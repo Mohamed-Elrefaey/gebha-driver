@@ -13,8 +13,12 @@
 import 'package:cloud_firestore/cloud_firestore.dart' as _i974;
 import 'package:cloud_functions/cloud_functions.dart' as _i809;
 import 'package:firebase_auth/firebase_auth.dart' as _i59;
+import 'package:firebase_messaging/firebase_messaging.dart' as _i892;
+import 'package:firebase_storage/firebase_storage.dart' as _i457;
 import 'package:gebha_driver/core/di/register_module.dart' as _i752;
 import 'package:gebha_driver/core/networking/callable_client.dart' as _i87;
+import 'package:gebha_driver/core/photos/photo_camera.dart' as _i105;
+import 'package:gebha_driver/core/photos/photo_uploader.dart' as _i283;
 import 'package:gebha_driver/core/routes/app_navigation.dart' as _i478;
 import 'package:gebha_driver/core/session/session.dart' as _i215;
 import 'package:gebha_driver/features/access/presentation/view_model/access_cubit.dart'
@@ -132,6 +136,7 @@ import 'package:gebha_driver/features/tracking/domain/use_case/watch_position_us
 import 'package:gebha_driver/features/tracking/presentation/view_model/location_cubit.dart'
     as _i678;
 import 'package:get_it/get_it.dart' as _i174;
+import 'package:image_picker/image_picker.dart' as _i183;
 import 'package:injectable/injectable.dart' as _i526;
 
 extension GetItInjectableX on _i174.GetIt {
@@ -146,6 +151,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i59.FirebaseAuth>(() => registerModule.auth);
     gh.lazySingleton<_i974.FirebaseFirestore>(() => registerModule.firestore);
     gh.lazySingleton<_i809.FirebaseFunctions>(() => registerModule.functions);
+    gh.lazySingleton<_i892.FirebaseMessaging>(() => registerModule.messaging);
+    gh.lazySingleton<_i457.FirebaseStorage>(() => registerModule.storage);
+    gh.lazySingleton<_i183.ImagePicker>(() => registerModule.imagePicker);
     gh.lazySingleton<_i478.AppNavigation>(() => _i478.AppNavigation());
     gh.lazySingleton<_i125.AccountDataSource>(
       () => _i913.FirebaseAccountDataSource(
@@ -174,8 +182,14 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i975.TrackingDataSource>(
       () => _i1067.FirestoreTrackingDataSource(gh<_i974.FirebaseFirestore>()),
     );
+    gh.lazySingleton<_i283.PhotoUploader>(
+      () => _i283.FirebasePhotoUploader(gh<_i457.FirebaseStorage>()),
+    );
     gh.lazySingleton<_i87.CallableClient>(
       () => _i87.CallableClient(gh<_i809.FirebaseFunctions>()),
+    );
+    gh.lazySingleton<_i105.PhotoCamera>(
+      () => _i105.DevicePhotoCamera(gh<_i183.ImagePicker>()),
     );
     gh.lazySingleton<_i215.Session>(
       () => _i215.FirebaseSession(gh<_i59.FirebaseAuth>()),

@@ -51,10 +51,16 @@ AppError<T> toAppError<T>(
 AppErrorType _typeOf(Object error) => switch (error) {
   TimeoutException() ||
   FirebaseException(code: 'deadline-exceeded') => AppErrorType.timeout,
-  FirebaseException(code: 'unavailable' || 'network-request-failed') =>
+  FirebaseException(
+    code: 'unavailable' ||
+        'network-request-failed' ||
+        // Storage gave up on a lost connection.
+        'retry-limit-exceeded',
+  ) =>
     AppErrorType.noInternet,
   FirebaseException(
     code: 'permission-denied' ||
+        'unauthorized' ||
         'unauthenticated' ||
         'user-disabled' ||
         'user-not-found' ||
