@@ -23,6 +23,7 @@ class DriverOrder {
     this.recipientPhone,
     this.budget,
     this.itemsTotal,
+    this.isStorePaid = false,
     this.deliveryFee,
     this.serviceFee,
     this.total,
@@ -52,6 +53,10 @@ class DriverOrder {
   final String? recipientPhone;
   final int? budget;
   final int? itemsTotal;
+
+  /// The customer already paid the store, so the driver pays it nothing.
+  final bool isStorePaid;
+
   final int? deliveryFee;
   final int? serviceFee;
 

@@ -175,6 +175,45 @@ void main() {
     });
   });
 
+  testWidgets('a store the customer paid is shown before and after accepting', (
+    tester,
+  ) async {
+    const paid = 'الحساب مدفوع، متدفعش حاجة للمحل';
+    final data = {
+      'number': 1,
+      'type': 'pickup',
+      'title': 'محل 1',
+      'costMode': 'paid',
+      'deliveryFee': 4000,
+    };
+    app.orders
+      ..available = [AvailableOrderDto.fromMap('1', data)!]
+      ..mine = {
+        '1': DriverOrderDto.fromMap('1', {
+          ...data,
+          'status': 'accepted',
+          'total': 4000,
+        })!,
+      };
+    await app.open(tester, access: AccountAccess.driver);
+    app.navigation.navigatorKey.currentState!.pushNamed(
+      AppRoutes.availableOrder,
+      arguments: app.orders.available.single,
+    );
+    await tester.pumpAndSettle();
+    expect(find.text(paid), findsOneWidget);
+    expect(find.text('مش معروف'), findsNothing);
+
+    app.navigation.navigatorKey.currentState!.pushReplacementNamed(
+      AppRoutes.order,
+      arguments: '1',
+    );
+    await tester.pumpAndSettle();
+    expect(find.byType(OrderScreen), findsOneWidget);
+    expect(find.text(paid), findsOneWidget);
+    expect(find.text('الإجمالي لسه ما اتحددش'), findsNothing);
+  });
+
   group('accepting', () {
     Future<void> openWaiting(WidgetTester tester) async {
       app.orders.available = [waiting('1', pickup: near)];

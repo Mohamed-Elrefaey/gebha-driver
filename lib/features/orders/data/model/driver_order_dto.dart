@@ -35,6 +35,7 @@ abstract final class DriverOrderDto {
       recipientPhone: OrderFields.text(data['recipientPhone']),
       budget: OrderFields.amount(data['budget']),
       itemsTotal: OrderFields.amount(data['itemsTotal']),
+      isStorePaid: data['costMode'] == 'paid',
       deliveryFee: OrderFields.amount(data['deliveryFee']),
       serviceFee: OrderFields.amount(data['serviceFee']),
       total: OrderFields.amount(data['total']),

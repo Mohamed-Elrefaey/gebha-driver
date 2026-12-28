@@ -26,6 +26,7 @@ abstract final class AvailableOrderDto {
       itemCount: OrderFields.amount(data['itemCount']),
       budget: OrderFields.amount(data['budget']),
       itemsTotal: OrderFields.amount(data['itemsTotal']),
+      isStorePaid: data['costMode'] == 'paid',
       deliveryFee: OrderFields.amount(data['deliveryFee']),
       distanceMeters: OrderFields.amount(data['distanceMeters']),
       createdAt: OrderFields.time(data['createdAt']),

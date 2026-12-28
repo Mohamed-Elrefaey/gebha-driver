@@ -17,6 +17,7 @@ class AvailableOrder {
     this.itemCount,
     this.budget,
     this.itemsTotal,
+    this.isStorePaid = false,
     this.deliveryFee,
     this.distanceMeters,
     this.createdAt,
@@ -41,6 +42,9 @@ class AvailableOrder {
 
   /// What the store is paid, when the customer knows it.
   final int? itemsTotal;
+
+  /// The customer already paid the store, so the driver pays it nothing.
+  final bool isStorePaid;
   final int? deliveryFee;
 
   /// By road, from the first pickup to the customer.

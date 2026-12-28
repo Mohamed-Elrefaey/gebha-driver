@@ -13,6 +13,7 @@ import 'package:gebha_driver/features/orders/domain/entities/order_type.dart';
 import 'package:gebha_driver/features/orders/presentation/view/widget/order_action_listener.dart';
 import 'package:gebha_driver/features/orders/presentation/view/widget/order_heading.dart';
 import 'package:gebha_driver/features/orders/presentation/view/widget/order_section.dart';
+import 'package:gebha_driver/features/orders/presentation/view/widget/store_paid_banner.dart';
 import 'package:gebha_driver/features/orders/presentation/view_model/available_order_cubit.dart';
 import 'package:gebha_driver/features/orders/presentation/view_model/order_action_cubit.dart';
 import 'package:material_ui/material_ui.dart';
@@ -108,6 +109,7 @@ class _AvailableOrderScreenState extends State<AvailableOrderScreen> {
           ),
         ],
         OrderType.pickup => [
+          if (order.isStorePaid) const StorePaidBanner(),
           OrderSection(
             title: 'هتستلم من',
             children: [
@@ -115,13 +117,14 @@ class _AvailableOrderScreenState extends State<AvailableOrderScreen> {
                 Text(store, style: context.text.bodyBold),
               if (order.pickupAddress case final address?)
                 Text(address, style: context.text.body),
-              OrderRow(
-                label: 'تمن الأوردر',
-                value: switch (order.itemsTotal) {
-                  final amount? => formatPrice(amount),
-                  null => 'مش معروف',
-                },
-              ),
+              if (!order.isStorePaid)
+                OrderRow(
+                  label: 'تمن الأوردر',
+                  value: switch (order.itemsTotal) {
+                    final amount? => formatPrice(amount),
+                    null => 'مش معروف',
+                  },
+                ),
             ],
           ),
         ],

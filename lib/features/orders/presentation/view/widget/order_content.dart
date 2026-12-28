@@ -13,6 +13,7 @@ import 'package:gebha_driver/features/orders/presentation/view/widget/order_head
 import 'package:gebha_driver/features/orders/presentation/view/widget/order_items_section.dart';
 import 'package:gebha_driver/features/orders/presentation/view/widget/order_labels.dart';
 import 'package:gebha_driver/features/orders/presentation/view/widget/order_section.dart';
+import 'package:gebha_driver/features/orders/presentation/view/widget/store_paid_banner.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Everything about an order the driver accepted. The middle sections depend on
@@ -60,6 +61,8 @@ class OrderContent extends StatelessWidget {
             ),
           ],
           OrderType.pickup => [
+            if (order.isStorePaid && order.status.isOpen)
+              const StorePaidBanner(),
             OrderSection(
               title: 'المحل',
               children: [
