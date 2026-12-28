@@ -7,6 +7,7 @@ import 'package:gebha_driver/features/account/presentation/view/screens/account_
 import 'package:gebha_driver/features/app_section/view/empty_tab.dart';
 import 'package:gebha_driver/features/app_section/view_model/app_section_cubit.dart';
 import 'package:gebha_driver/features/notifications/presentation/view/widget/unread_badge.dart';
+import 'package:gebha_driver/features/errands/presentation/view/screens/errands_screen.dart';
 import 'package:gebha_driver/features/orders/presentation/view/screens/orders_board_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -98,12 +99,7 @@ class _AppSectionScreenState extends State<AppSectionScreen> {
 
   Widget _screen(AppTab tab) => switch (tab) {
     AppTab.available => const OrdersBoardScreen(),
-    AppTab.errands => EmptyTab(
-      title: tab.label,
-      icon: tab.icon,
-      emptyTitle: 'الإيرند لسه مش شغال',
-      message: 'لما يشتغل، هتلاقي طلبات «اقضي لي خدمة» هنا.',
-    ),
+    AppTab.errands => const ErrandsScreen(),
     AppTab.wallet => EmptyTab(
       title: tab.label,
       icon: tab.icon,

@@ -31,7 +31,6 @@ class SignupScreen extends StatefulWidget {
 
 class _SignupScreenState extends State<SignupScreen> {
   bool _hasLoaded = false;
-  bool _hasLeft = false;
 
   void _onApplication(BuildContext context, BaseState<SignupView>? state) {
     if (state case SuccessState(:final data)) {
@@ -74,14 +73,14 @@ class _SignupScreenState extends State<SignupScreen> {
     }
   }
 
-  /// The answer of the server and the live application can both ask for it.
+  /// Back to the waiting screen, which is under this one. The answer of the
+  /// server, the live application and the waiting screen can all ask for it.
   void _leave() {
-    if (_hasLeft) return;
-    _hasLeft = true;
-    Navigator.pushNamedAndRemoveUntil(
+    if (!(ModalRoute.of(context)?.isActive ?? false)) return;
+    Navigator.popUntil(
       context,
-      AppRoutes.waitingApproval,
-      (_) => false,
+      (route) =>
+          route.isFirst || route.settings.name == AppRoutes.waitingApproval,
     );
   }
 

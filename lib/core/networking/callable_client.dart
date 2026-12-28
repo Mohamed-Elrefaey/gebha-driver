@@ -121,6 +121,15 @@ AppError<T> toCallableError<T>(Object error, {String? fallback}) {
     'الكود اتقفل بعد محاولات كتير، كلّم الدعم',
     AppErrorType.unauthorized,
   ),
+  'errand-changed' => (
+    'العميل عدّل الطلب، اقرا التفاصيل الجديدة وابعت عرضك تاني',
+    AppErrorType.badData,
+  ),
+  'errand-locked' => (
+    'الطلب ده اتقفل على التغيير، راجع آخر حالة',
+    AppErrorType.badData,
+  ),
+  'offer-closed' => ('العرض ده اتقفل ومبقاش متاح', AppErrorType.badData),
   'wrong-status' => ('حالة الطلب اتغيّرت، راجع آخر حالة', AppErrorType.badData),
   'invalid-input' => (
     'فيه بيانات مش صحيحة، راجعها وجرّب تاني',

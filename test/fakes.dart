@@ -36,6 +36,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'fake_access.dart';
+import 'fake_chat.dart';
+import 'fake_errands.dart';
 import 'fake_orders.dart';
 
 class FakeSession implements Session {
@@ -176,6 +178,8 @@ class DriverHarness {
       notifications: notifications,
       push: push,
     );
+    registerErrands(errands);
+    registerChat(orders, chat, chatOutbox);
     serviceLocator
       ..registerSingleton<Session>(session)
       ..registerSingleton(navigation)
@@ -217,6 +221,9 @@ class DriverHarness {
   final FakePushRepo push = FakePushRepo();
   final FakeOrdersRepo orders = FakeOrdersRepo();
   final FakeTrackingRepo tracking = FakeTrackingRepo();
+  final FakeErrandsRepo errands = FakeErrandsRepo();
+  final FakeChatDataSource chat = FakeChatDataSource();
+  final FakeChatOutbox chatOutbox = FakeChatOutbox();
   late ThemeModeCubit themeMode;
 
   /// Opens the app as [access] and waits for the splash.

@@ -21,8 +21,20 @@ import 'package:gebha_driver/core/photos/photo_camera.dart' as _i105;
 import 'package:gebha_driver/core/photos/photo_uploader.dart' as _i283;
 import 'package:gebha_driver/core/routes/app_navigation.dart' as _i478;
 import 'package:gebha_driver/core/session/session.dart' as _i215;
+import 'package:gebha_driver/features/access/data/repo/application_data_source_imp.dart'
+    as _i909;
+import 'package:gebha_driver/features/access/data/repo/application_repo_imp.dart'
+    as _i294;
+import 'package:gebha_driver/features/access/domain/repo/application_data_source_interface.dart'
+    as _i1073;
+import 'package:gebha_driver/features/access/domain/repo/application_repo_interface.dart'
+    as _i310;
+import 'package:gebha_driver/features/access/domain/use_case/watch_application_use_case.dart'
+    as _i100;
 import 'package:gebha_driver/features/access/presentation/view_model/access_cubit.dart'
     as _i794;
+import 'package:gebha_driver/features/access/presentation/view_model/application_cubit.dart'
+    as _i14;
 import 'package:gebha_driver/features/account/data/repo/account_data_source_imp.dart'
     as _i913;
 import 'package:gebha_driver/features/account/data/repo/account_repo_imp.dart'
@@ -64,7 +76,7 @@ import 'package:gebha_driver/features/auth/domain/use_case/verify_code_use_case.
 import 'package:gebha_driver/features/auth/presentation/view_model/complete_profile_cubit.dart'
     as _i446;
 import 'package:gebha_driver/features/auth/presentation/view_model/login_cubit.dart'
-    as _i806;
+    as _i807;
 import 'package:gebha_driver/features/auth/presentation/view_model/password_cubit.dart'
     as _i410;
 import 'package:gebha_driver/features/auth/presentation/view_model/reset_password_cubit.dart'
@@ -73,6 +85,124 @@ import 'package:gebha_driver/features/auth/presentation/view_model/sign_out_cubi
     as _i699;
 import 'package:gebha_driver/features/auth/presentation/view_model/verify_phone_cubit.dart'
     as _i711;
+import 'package:gebha_driver/features/chat/data/repo/chat_data_source_imp.dart'
+    as _i70;
+import 'package:gebha_driver/features/chat/data/repo/chat_outbox_imp.dart'
+    as _i797;
+import 'package:gebha_driver/features/chat/data/repo/chat_repo_imp.dart'
+    as _i996;
+import 'package:gebha_driver/features/chat/domain/repo/chat_data_source_interface.dart'
+    as _i22;
+import 'package:gebha_driver/features/chat/domain/repo/chat_outbox_interface.dart'
+    as _i685;
+import 'package:gebha_driver/features/chat/domain/repo/chat_repo_interface.dart'
+    as _i871;
+import 'package:gebha_driver/features/chat/domain/use_case/forget_unsent_messages_use_case.dart'
+    as _i898;
+import 'package:gebha_driver/features/chat/domain/use_case/get_unsent_messages_use_case.dart'
+    as _i339;
+import 'package:gebha_driver/features/chat/domain/use_case/mark_messages_read_use_case.dart'
+    as _i153;
+import 'package:gebha_driver/features/chat/domain/use_case/send_message_use_case.dart'
+    as _i518;
+import 'package:gebha_driver/features/chat/domain/use_case/watch_messages_use_case.dart'
+    as _i74;
+import 'package:gebha_driver/features/chat/presentation/view_model/chat_cubit.dart'
+    as _i585;
+import 'package:gebha_driver/features/errands/data/repo/errands_data_source_imp.dart'
+    as _i673;
+import 'package:gebha_driver/features/errands/data/repo/errands_repo_imp.dart'
+    as _i802;
+import 'package:gebha_driver/features/errands/domain/repo/errands_data_source_interface.dart'
+    as _i290;
+import 'package:gebha_driver/features/errands/domain/repo/errands_repo_interface.dart'
+    as _i455;
+import 'package:gebha_driver/features/errands/domain/use_case/finish_errand_use_case.dart'
+    as _i438;
+import 'package:gebha_driver/features/errands/domain/use_case/make_offer_use_case.dart'
+    as _i124;
+import 'package:gebha_driver/features/errands/domain/use_case/read_server_clock_use_case.dart'
+    as _i1004;
+import 'package:gebha_driver/features/errands/domain/use_case/start_errand_use_case.dart'
+    as _i806;
+import 'package:gebha_driver/features/errands/domain/use_case/take_lost_photo_use_case.dart'
+    as _i826;
+import 'package:gebha_driver/features/errands/domain/use_case/take_proof_photo_use_case.dart'
+    as _i485;
+import 'package:gebha_driver/features/errands/domain/use_case/upload_proof_use_case.dart'
+    as _i864;
+import 'package:gebha_driver/features/errands/domain/use_case/watch_errand_contact_use_case.dart'
+    as _i280;
+import 'package:gebha_driver/features/errands/domain/use_case/watch_errand_use_case.dart'
+    as _i6;
+import 'package:gebha_driver/features/errands/domain/use_case/watch_my_offer_use_case.dart'
+    as _i366;
+import 'package:gebha_driver/features/errands/domain/use_case/watch_my_offers_use_case.dart'
+    as _i329;
+import 'package:gebha_driver/features/errands/domain/use_case/watch_open_errands_use_case.dart'
+    as _i56;
+import 'package:gebha_driver/features/errands/domain/use_case/withdraw_offer_use_case.dart'
+    as _i931;
+import 'package:gebha_driver/features/errands/presentation/view_model/errand_action_cubit.dart'
+    as _i686;
+import 'package:gebha_driver/features/errands/presentation/view_model/errand_cubit.dart'
+    as _i1003;
+import 'package:gebha_driver/features/errands/presentation/view_model/errands_cubit.dart'
+    as _i891;
+import 'package:gebha_driver/features/errands/presentation/view_model/my_offers_cubit.dart'
+    as _i212;
+import 'package:gebha_driver/features/errands/presentation/view_model/offer_errand_cubit.dart'
+    as _i997;
+import 'package:gebha_driver/features/errands/presentation/view_model/proof_cubit.dart'
+    as _i504;
+import 'package:gebha_driver/features/errands/presentation/view_model/server_clock_cubit.dart'
+    as _i387;
+import 'package:gebha_driver/features/notifications/data/repo/notifications_data_source_imp.dart'
+    as _i547;
+import 'package:gebha_driver/features/notifications/data/repo/notifications_repo_imp.dart'
+    as _i440;
+import 'package:gebha_driver/features/notifications/data/repo/push_data_source_imp.dart'
+    as _i914;
+import 'package:gebha_driver/features/notifications/data/repo/push_repo_imp.dart'
+    as _i948;
+import 'package:gebha_driver/features/notifications/domain/repo/notifications_data_source_interface.dart'
+    as _i37;
+import 'package:gebha_driver/features/notifications/domain/repo/notifications_repo_interface.dart'
+    as _i102;
+import 'package:gebha_driver/features/notifications/domain/repo/push_data_source_interface.dart'
+    as _i1072;
+import 'package:gebha_driver/features/notifications/domain/repo/push_repo_interface.dart'
+    as _i397;
+import 'package:gebha_driver/features/notifications/domain/use_case/is_push_allowed_use_case.dart'
+    as _i1008;
+import 'package:gebha_driver/features/notifications/domain/use_case/mark_all_read_use_case.dart'
+    as _i784;
+import 'package:gebha_driver/features/notifications/domain/use_case/mark_notification_read_use_case.dart'
+    as _i295;
+import 'package:gebha_driver/features/notifications/domain/use_case/register_device_use_case.dart'
+    as _i687;
+import 'package:gebha_driver/features/notifications/domain/use_case/request_push_permission_once_use_case.dart'
+    as _i633;
+import 'package:gebha_driver/features/notifications/domain/use_case/request_push_permission_use_case.dart'
+    as _i31;
+import 'package:gebha_driver/features/notifications/domain/use_case/unregister_device_use_case.dart'
+    as _i564;
+import 'package:gebha_driver/features/notifications/domain/use_case/watch_notifications_use_case.dart'
+    as _i597;
+import 'package:gebha_driver/features/notifications/domain/use_case/watch_opened_push_use_case.dart'
+    as _i336;
+import 'package:gebha_driver/features/notifications/domain/use_case/watch_unread_count_use_case.dart'
+    as _i893;
+import 'package:gebha_driver/features/notifications/presentation/notification_opener.dart'
+    as _i551;
+import 'package:gebha_driver/features/notifications/presentation/view_model/notifications_cubit.dart'
+    as _i810;
+import 'package:gebha_driver/features/notifications/presentation/view_model/push_cubit.dart'
+    as _i217;
+import 'package:gebha_driver/features/notifications/presentation/view_model/push_permission_cubit.dart'
+    as _i90;
+import 'package:gebha_driver/features/notifications/presentation/view_model/unread_count_cubit.dart'
+    as _i639;
 import 'package:gebha_driver/features/orders/data/repo/orders_data_source_imp.dart'
     as _i97;
 import 'package:gebha_driver/features/orders/data/repo/orders_repo_imp.dart'
@@ -83,14 +213,24 @@ import 'package:gebha_driver/features/orders/domain/repo/orders_repo_interface.d
     as _i615;
 import 'package:gebha_driver/features/orders/domain/use_case/accept_order_use_case.dart'
     as _i575;
+import 'package:gebha_driver/features/orders/domain/use_case/add_delivery_proof_use_case.dart'
+    as _i690;
 import 'package:gebha_driver/features/orders/domain/use_case/advance_order_use_case.dart'
     as _i171;
 import 'package:gebha_driver/features/orders/domain/use_case/confirm_delivery_use_case.dart'
     as _i128;
 import 'package:gebha_driver/features/orders/domain/use_case/propose_item_change_use_case.dart'
     as _i429;
+import 'package:gebha_driver/features/orders/domain/use_case/report_locked_code_use_case.dart'
+    as _i60;
 import 'package:gebha_driver/features/orders/domain/use_case/submit_bill_use_case.dart'
     as _i273;
+import 'package:gebha_driver/features/orders/domain/use_case/take_lost_photo_use_case.dart'
+    as _i665;
+import 'package:gebha_driver/features/orders/domain/use_case/take_photo_use_case.dart'
+    as _i479;
+import 'package:gebha_driver/features/orders/domain/use_case/upload_order_photo_use_case.dart'
+    as _i21;
 import 'package:gebha_driver/features/orders/domain/use_case/watch_available_order_use_case.dart'
     as _i593;
 import 'package:gebha_driver/features/orders/domain/use_case/watch_available_orders_use_case.dart'
@@ -108,7 +248,9 @@ import 'package:gebha_driver/features/orders/presentation/view_model/available_o
 import 'package:gebha_driver/features/orders/presentation/view_model/order_action_cubit.dart'
     as _i462;
 import 'package:gebha_driver/features/orders/presentation/view_model/order_cubit.dart'
-    as _i807;
+    as _i808;
+import 'package:gebha_driver/features/orders/presentation/view_model/order_photo_cubit.dart'
+    as _i78;
 import 'package:gebha_driver/features/orders/presentation/view_model/orders_board_cubit.dart'
     as _i890;
 import 'package:gebha_driver/features/signup/data/repo/signup_data_source_imp.dart'
@@ -193,6 +335,18 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i457.FirebaseStorage>(() => registerModule.storage);
     gh.lazySingleton<_i183.ImagePicker>(() => registerModule.imagePicker);
     gh.lazySingleton<_i478.AppNavigation>(() => _i478.AppNavigation());
+    gh.lazySingleton<_i1073.ApplicationDataSource>(
+      () => _i909.FirebaseApplicationDataSource(
+        gh<_i59.FirebaseAuth>(),
+        gh<_i974.FirebaseFirestore>(),
+      ),
+    );
+    gh.lazySingleton<_i37.NotificationsDataSource>(
+      () => _i547.FirebaseNotificationsDataSource(
+        gh<_i59.FirebaseAuth>(),
+        gh<_i974.FirebaseFirestore>(),
+      ),
+    );
     gh.lazySingleton<_i125.AccountDataSource>(
       () => _i913.FirebaseAccountDataSource(
         gh<_i59.FirebaseAuth>(),
@@ -217,6 +371,15 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i300.AccountCubit>(
       () => _i300.AccountCubit(gh<_i123.WatchProfileUseCase>()),
     );
+    gh.lazySingleton<_i310.ApplicationRepo>(
+      () => _i294.ApplicationRepoImpl(gh<_i1073.ApplicationDataSource>()),
+    );
+    gh.factory<_i100.WatchApplicationUseCase>(
+      () => _i100.WatchApplicationUseCase(gh<_i310.ApplicationRepo>()),
+    );
+    gh.lazySingleton<_i685.ChatOutbox>(
+      () => _i797.DeviceChatOutbox(gh<_i59.FirebaseAuth>()),
+    );
     gh.lazySingleton<_i975.TrackingDataSource>(
       () => _i1067.FirestoreTrackingDataSource(gh<_i974.FirebaseFirestore>()),
     );
@@ -229,6 +392,13 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i105.PhotoCamera>(
       () => _i105.DevicePhotoCamera(gh<_i183.ImagePicker>()),
     );
+    gh.lazySingleton<_i1072.PushDataSource>(
+      () => _i914.FirebasePushDataSource(
+        gh<_i59.FirebaseAuth>(),
+        gh<_i974.FirebaseFirestore>(),
+        gh<_i892.FirebaseMessaging>(),
+      ),
+    );
     gh.lazySingleton<_i215.Session>(
       () => _i215.FirebaseSession(gh<_i59.FirebaseAuth>()),
     );
@@ -238,6 +408,33 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i283.PhotoUploader>(),
       ),
     );
+    gh.lazySingleton<_i102.NotificationsRepo>(
+      () => _i440.NotificationsRepoImpl(gh<_i37.NotificationsDataSource>()),
+    );
+    gh.factory<_i784.MarkAllReadUseCase>(
+      () => _i784.MarkAllReadUseCase(gh<_i102.NotificationsRepo>()),
+    );
+    gh.factory<_i295.MarkNotificationReadUseCase>(
+      () => _i295.MarkNotificationReadUseCase(gh<_i102.NotificationsRepo>()),
+    );
+    gh.factory<_i597.WatchNotificationsUseCase>(
+      () => _i597.WatchNotificationsUseCase(gh<_i102.NotificationsRepo>()),
+    );
+    gh.factory<_i893.WatchUnreadCountUseCase>(
+      () => _i893.WatchUnreadCountUseCase(gh<_i102.NotificationsRepo>()),
+    );
+    gh.lazySingleton<_i946.OrdersDataSource>(
+      () => _i97.FirebaseOrdersDataSource(
+        gh<_i59.FirebaseAuth>(),
+        gh<_i974.FirebaseFirestore>(),
+        gh<_i87.CallableClient>(),
+        gh<_i105.PhotoCamera>(),
+        gh<_i283.PhotoUploader>(),
+      ),
+    );
+    gh.factory<_i639.UnreadCountCubit>(
+      () => _i639.UnreadCountCubit(gh<_i893.WatchUnreadCountUseCase>()),
+    );
     gh.lazySingleton<_i270.SignupDataSource>(
       () => _i403.FirebaseSignupDataSource(
         gh<_i59.FirebaseAuth>(),
@@ -245,8 +442,27 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i87.CallableClient>(),
       ),
     );
+    gh.lazySingleton<_i290.ErrandsDataSource>(
+      () => _i673.FirebaseErrandsDataSource(
+        gh<_i59.FirebaseAuth>(),
+        gh<_i974.FirebaseFirestore>(),
+        gh<_i87.CallableClient>(),
+        gh<_i105.PhotoCamera>(),
+        gh<_i283.PhotoUploader>(),
+      ),
+    );
     gh.lazySingleton<_i265.AuthRepo>(
       () => _i976.AuthRepoImpl(gh<_i287.AuthDataSource>()),
+    );
+    gh.lazySingleton<_i455.ErrandsRepo>(
+      () => _i802.ErrandsRepoImpl(gh<_i290.ErrandsDataSource>()),
+    );
+    gh.lazySingleton<_i22.ChatDataSource>(
+      () => _i70.FirebaseChatDataSource(
+        gh<_i59.FirebaseAuth>(),
+        gh<_i974.FirebaseFirestore>(),
+        gh<_i87.CallableClient>(),
+      ),
     );
     gh.lazySingleton<_i81.TrackingRepo>(
       () => _i520.TrackingRepoImpl(
@@ -254,19 +470,9 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i975.TrackingDataSource>(),
       ),
     );
-    gh.lazySingleton<_i946.OrdersDataSource>(
-      () => _i97.FirebaseOrdersDataSource(
-        gh<_i59.FirebaseAuth>(),
-        gh<_i974.FirebaseFirestore>(),
-        gh<_i87.CallableClient>(),
-      ),
-    );
     gh.factory<_i794.AccessCubit>(() => _i794.AccessCubit(gh<_i215.Session>()));
-    gh.factory<_i1048.SignOutUseCase>(
-      () => _i1048.SignOutUseCase(gh<_i215.Session>()),
-    );
-    gh.factory<_i699.SignOutCubit>(
-      () => _i699.SignOutCubit(gh<_i1048.SignOutUseCase>()),
+    gh.lazySingleton<_i397.PushRepo>(
+      () => _i948.PushRepoImpl(gh<_i1072.PushDataSource>()),
     );
     gh.factory<_i985.CompleteProfileUseCase>(
       () => _i985.CompleteProfileUseCase(gh<_i265.AuthRepo>()),
@@ -298,6 +504,54 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i446.CompleteProfileCubit>(
       () => _i446.CompleteProfileCubit(gh<_i985.CompleteProfileUseCase>()),
     );
+    gh.factory<_i1008.IsPushAllowedUseCase>(
+      () => _i1008.IsPushAllowedUseCase(gh<_i397.PushRepo>()),
+    );
+    gh.factory<_i687.RegisterDeviceUseCase>(
+      () => _i687.RegisterDeviceUseCase(gh<_i397.PushRepo>()),
+    );
+    gh.factory<_i633.RequestPushPermissionOnceUseCase>(
+      () => _i633.RequestPushPermissionOnceUseCase(gh<_i397.PushRepo>()),
+    );
+    gh.factory<_i31.RequestPushPermissionUseCase>(
+      () => _i31.RequestPushPermissionUseCase(gh<_i397.PushRepo>()),
+    );
+    gh.factory<_i564.UnregisterDeviceUseCase>(
+      () => _i564.UnregisterDeviceUseCase(gh<_i397.PushRepo>()),
+    );
+    gh.factory<_i336.WatchOpenedPushUseCase>(
+      () => _i336.WatchOpenedPushUseCase(gh<_i397.PushRepo>()),
+    );
+    gh.factory<_i14.ApplicationCubit>(
+      () => _i14.ApplicationCubit(
+        gh<_i100.WatchApplicationUseCase>(),
+        gh<_i215.Session>(),
+      ),
+    );
+    gh.factory<_i1048.SignOutUseCase>(
+      () => _i1048.SignOutUseCase(
+        gh<_i215.Session>(),
+        gh<_i564.UnregisterDeviceUseCase>(),
+        gh<_i687.RegisterDeviceUseCase>(),
+      ),
+    );
+    gh.factory<_i810.NotificationsCubit>(
+      () => _i810.NotificationsCubit(
+        gh<_i597.WatchNotificationsUseCase>(),
+        gh<_i295.MarkNotificationReadUseCase>(),
+        gh<_i784.MarkAllReadUseCase>(),
+      ),
+    );
+    gh.lazySingleton<_i871.ChatRepo>(
+      () =>
+          _i996.ChatRepoImpl(gh<_i22.ChatDataSource>(), gh<_i685.ChatOutbox>()),
+    );
+    gh.factory<_i551.NotificationOpener>(
+      () => _i551.NotificationOpener(
+        gh<_i215.Session>(),
+        gh<_i478.AppNavigation>(),
+      ),
+    );
     gh.factory<_i284.CheckLocationAccessUseCase>(
       () => _i284.CheckLocationAccessUseCase(gh<_i81.TrackingRepo>()),
     );
@@ -322,11 +576,71 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i484.SharePositionUseCase>(),
       ),
     );
+    gh.factory<_i438.FinishErrandUseCase>(
+      () => _i438.FinishErrandUseCase(gh<_i455.ErrandsRepo>()),
+    );
+    gh.factory<_i124.MakeOfferUseCase>(
+      () => _i124.MakeOfferUseCase(gh<_i455.ErrandsRepo>()),
+    );
+    gh.factory<_i1004.ReadServerClockUseCase>(
+      () => _i1004.ReadServerClockUseCase(gh<_i455.ErrandsRepo>()),
+    );
+    gh.factory<_i806.StartErrandUseCase>(
+      () => _i806.StartErrandUseCase(gh<_i455.ErrandsRepo>()),
+    );
+    gh.factory<_i826.TakeLostPhotoUseCase>(
+      () => _i826.TakeLostPhotoUseCase(gh<_i455.ErrandsRepo>()),
+    );
+    gh.factory<_i485.TakeProofPhotoUseCase>(
+      () => _i485.TakeProofPhotoUseCase(gh<_i455.ErrandsRepo>()),
+    );
+    gh.factory<_i864.UploadProofUseCase>(
+      () => _i864.UploadProofUseCase(gh<_i455.ErrandsRepo>()),
+    );
+    gh.factory<_i280.WatchErrandContactUseCase>(
+      () => _i280.WatchErrandContactUseCase(gh<_i455.ErrandsRepo>()),
+    );
+    gh.factory<_i6.WatchErrandUseCase>(
+      () => _i6.WatchErrandUseCase(gh<_i455.ErrandsRepo>()),
+    );
+    gh.factory<_i366.WatchMyOfferUseCase>(
+      () => _i366.WatchMyOfferUseCase(gh<_i455.ErrandsRepo>()),
+    );
+    gh.factory<_i329.WatchMyOffersUseCase>(
+      () => _i329.WatchMyOffersUseCase(gh<_i455.ErrandsRepo>()),
+    );
+    gh.factory<_i56.WatchOpenErrandsUseCase>(
+      () => _i56.WatchOpenErrandsUseCase(gh<_i455.ErrandsRepo>()),
+    );
+    gh.factory<_i931.WithdrawOfferUseCase>(
+      () => _i931.WithdrawOfferUseCase(gh<_i455.ErrandsRepo>()),
+    );
     gh.lazySingleton<_i495.SignupRepo>(
       () => _i331.SignupRepoImpl(
         gh<_i270.SignupDataSource>(),
         gh<_i963.SignupPhotoDataSource>(),
       ),
+    );
+    gh.factory<_i898.ForgetUnsentMessagesUseCase>(
+      () => _i898.ForgetUnsentMessagesUseCase(gh<_i871.ChatRepo>()),
+    );
+    gh.factory<_i339.GetUnsentMessagesUseCase>(
+      () => _i339.GetUnsentMessagesUseCase(gh<_i871.ChatRepo>()),
+    );
+    gh.factory<_i153.MarkMessagesReadUseCase>(
+      () => _i153.MarkMessagesReadUseCase(gh<_i871.ChatRepo>()),
+    );
+    gh.factory<_i518.SendMessageUseCase>(
+      () => _i518.SendMessageUseCase(gh<_i871.ChatRepo>()),
+    );
+    gh.factory<_i74.WatchMessagesUseCase>(
+      () => _i74.WatchMessagesUseCase(gh<_i871.ChatRepo>()),
+    );
+    gh.factory<_i387.ServerClockCubit>(
+      () => _i387.ServerClockCubit(gh<_i1004.ReadServerClockUseCase>()),
+    );
+    gh.factory<_i891.ErrandsCubit>(
+      () => _i891.ErrandsCubit(gh<_i56.WatchOpenErrandsUseCase>()),
     );
     gh.lazySingleton<_i615.OrdersRepo>(
       () => _i574.OrdersRepoImpl(gh<_i946.OrdersDataSource>()),
@@ -334,8 +648,14 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i148.ResetPasswordCubit>(
       () => _i148.ResetPasswordCubit(gh<_i715.ResetPasswordUseCase>()),
     );
+    gh.factory<_i997.OfferErrandCubit>(
+      () => _i997.OfferErrandCubit(gh<_i6.WatchErrandUseCase>()),
+    );
     gh.factory<_i575.AcceptOrderUseCase>(
       () => _i575.AcceptOrderUseCase(gh<_i615.OrdersRepo>()),
+    );
+    gh.factory<_i690.AddDeliveryProofUseCase>(
+      () => _i690.AddDeliveryProofUseCase(gh<_i615.OrdersRepo>()),
     );
     gh.factory<_i171.AdvanceOrderUseCase>(
       () => _i171.AdvanceOrderUseCase(gh<_i615.OrdersRepo>()),
@@ -346,8 +666,20 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i429.ProposeItemChangeUseCase>(
       () => _i429.ProposeItemChangeUseCase(gh<_i615.OrdersRepo>()),
     );
+    gh.factory<_i60.ReportLockedCodeUseCase>(
+      () => _i60.ReportLockedCodeUseCase(gh<_i615.OrdersRepo>()),
+    );
     gh.factory<_i273.SubmitBillUseCase>(
       () => _i273.SubmitBillUseCase(gh<_i615.OrdersRepo>()),
+    );
+    gh.factory<_i665.TakeLostPhotoUseCase>(
+      () => _i665.TakeLostPhotoUseCase(gh<_i615.OrdersRepo>()),
+    );
+    gh.factory<_i479.TakePhotoUseCase>(
+      () => _i479.TakePhotoUseCase(gh<_i615.OrdersRepo>()),
+    );
+    gh.factory<_i21.UploadOrderPhotoUseCase>(
+      () => _i21.UploadOrderPhotoUseCase(gh<_i615.OrdersRepo>()),
     );
     gh.factory<_i593.WatchAvailableOrderUseCase>(
       () => _i593.WatchAvailableOrderUseCase(gh<_i615.OrdersRepo>()),
@@ -367,8 +699,8 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i753.WithdrawItemChangeUseCase>(
       () => _i753.WithdrawItemChangeUseCase(gh<_i615.OrdersRepo>()),
     );
-    gh.factory<_i806.LoginCubit>(
-      () => _i806.LoginCubit(gh<_i1021.StartLoginUseCase>()),
+    gh.factory<_i807.LoginCubit>(
+      () => _i807.LoginCubit(gh<_i1021.StartLoginUseCase>()),
     );
     gh.factory<_i890.OrdersBoardCubit>(
       () => _i890.OrdersBoardCubit(
@@ -382,10 +714,62 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i84.SendResetCodeUseCase>(),
       ),
     );
-    gh.factory<_i807.OrderCubit>(
-      () => _i807.OrderCubit(
+    gh.factory<_i504.ProofCubit>(
+      () => _i504.ProofCubit(
+        gh<_i485.TakeProofPhotoUseCase>(),
+        gh<_i826.TakeLostPhotoUseCase>(),
+        gh<_i864.UploadProofUseCase>(),
+        gh<_i438.FinishErrandUseCase>(),
+      ),
+    );
+    gh.factory<_i90.PushPermissionCubit>(
+      () => _i90.PushPermissionCubit(
+        gh<_i1008.IsPushAllowedUseCase>(),
+        gh<_i31.RequestPushPermissionUseCase>(),
+      ),
+    );
+    gh.factory<_i1003.ErrandCubit>(
+      () => _i1003.ErrandCubit(
+        gh<_i6.WatchErrandUseCase>(),
+        gh<_i366.WatchMyOfferUseCase>(),
+        gh<_i280.WatchErrandContactUseCase>(),
+      ),
+    );
+    gh.factory<_i699.SignOutCubit>(
+      () => _i699.SignOutCubit(gh<_i1048.SignOutUseCase>()),
+    );
+    gh.factory<_i217.PushCubit>(
+      () => _i217.PushCubit(
+        gh<_i687.RegisterDeviceUseCase>(),
+        gh<_i336.WatchOpenedPushUseCase>(),
+        gh<_i295.MarkNotificationReadUseCase>(),
+        gh<_i633.RequestPushPermissionOnceUseCase>(),
+      ),
+    );
+    gh.factory<_i585.ChatCubit>(
+      () => _i585.ChatCubit(
+        gh<_i119.WatchOrderUseCase>(),
+        gh<_i74.WatchMessagesUseCase>(),
+        gh<_i518.SendMessageUseCase>(),
+        gh<_i339.GetUnsentMessagesUseCase>(),
+        gh<_i898.ForgetUnsentMessagesUseCase>(),
+        gh<_i153.MarkMessagesReadUseCase>(),
+      ),
+    );
+    gh.factory<_i212.MyOffersCubit>(
+      () => _i212.MyOffersCubit(gh<_i329.WatchMyOffersUseCase>()),
+    );
+    gh.factory<_i808.OrderCubit>(
+      () => _i808.OrderCubit(
         gh<_i119.WatchOrderUseCase>(),
         gh<_i508.WatchOrderItemsUseCase>(),
+      ),
+    );
+    gh.factory<_i686.ErrandActionCubit>(
+      () => _i686.ErrandActionCubit(
+        gh<_i124.MakeOfferUseCase>(),
+        gh<_i931.WithdrawOfferUseCase>(),
+        gh<_i806.StartErrandUseCase>(),
       ),
     );
     gh.factory<_i877.SaveNameUseCase>(
@@ -415,6 +799,14 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i738.WatchApplicationUseCase>(
       () => _i738.WatchApplicationUseCase(gh<_i495.SignupRepo>()),
     );
+    gh.factory<_i78.OrderPhotoCubit>(
+      () => _i78.OrderPhotoCubit(
+        gh<_i479.TakePhotoUseCase>(),
+        gh<_i665.TakeLostPhotoUseCase>(),
+        gh<_i21.UploadOrderPhotoUseCase>(),
+        gh<_i690.AddDeliveryProofUseCase>(),
+      ),
+    );
     gh.factory<_i462.OrderActionCubit>(
       () => _i462.OrderActionCubit(
         gh<_i575.AcceptOrderUseCase>(),
@@ -423,6 +815,7 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i429.ProposeItemChangeUseCase>(),
         gh<_i753.WithdrawItemChangeUseCase>(),
         gh<_i128.ConfirmDeliveryUseCase>(),
+        gh<_i60.ReportLockedCodeUseCase>(),
       ),
     );
     gh.factory<_i550.AvailableOrderCubit>(

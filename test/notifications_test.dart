@@ -276,6 +276,8 @@ void main() {
     tester,
   ) async {
     app.notifications.items = [notification('n1')];
+    // The chat then says so, which is enough here.
+    app.orders.listError = 'الطلب مش موجود';
     app.push.launch = const NotificationTarget(
       type: NotificationType.chat,
       orderId: 'o1',

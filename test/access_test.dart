@@ -17,6 +17,7 @@ import 'package:gebha_driver/features/app_section/view/app_section_screen.dart';
 import 'package:gebha_driver/features/auth/presentation/view/screens/login_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'fake_signup.dart';
 import 'fakes.dart';
 
 const _draft = DriverApplication(status: ApplicationStatus.draft);
@@ -119,7 +120,10 @@ class _FakeDocument extends Fake
 void main() {
   late DriverHarness app;
 
-  setUp(() => app = DriverHarness());
+  setUp(() {
+    app = DriverHarness();
+    SignupHarness();
+  });
   tearDown(serviceLocator.reset);
 
   String? topRoute() {

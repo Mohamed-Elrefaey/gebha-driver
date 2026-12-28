@@ -29,8 +29,10 @@ abstract final class AppRoutes {
   /// Opened with the order's id.
   static const String chat = '/chat';
 
-  /// Opened with the errand's id.
+  /// Opened with the errand's id, also from a notification.
   static const String errand = '/errand';
+  static const String errandProof = '/errand-proof';
+  static const String myOffers = '/my-offers';
 
   /// The first screen of an account.
   static String startOf(AccountAccess access) => switch (access) {
