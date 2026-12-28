@@ -3,10 +3,10 @@ import 'dart:math';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../theme/app_dimens.dart';
-import '../theme/app_palette.dart';
-import '../utils/egyptian_phone.dart';
-import 'inline_error.dart';
+import 'package:gebha_driver/core/theme/app_dimens.dart';
+import 'package:gebha_driver/core/theme/app_palette.dart';
+import 'package:gebha_driver/core/utils/egyptian_phone.dart';
+import 'package:gebha_driver/core/widgets/inline_error.dart';
 
 /// Boxes for a 6-digit code or password, drawn under one invisible text field, so paste, delete and SMS
 /// autofill work as in any other field.

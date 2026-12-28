@@ -9,7 +9,7 @@ import 'package:gebha_driver/core/utils/app_dialogs.dart';
 import 'package:gebha_driver/core/widgets/custom_button.dart';
 import 'package:gebha_driver/core/widgets/screen_header.dart';
 import 'package:gebha_driver/features/auth/presentation/view_model/reset_password_cubit.dart';
-import 'package:gebha_driver/core/widgets/six_digit_field.dart';
+import 'package:gebha_driver/features/auth/presentation/view/widget/six_digit_field.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Shown after a user who forgot their password confirms their number.

@@ -13,7 +13,7 @@ import 'package:gebha_driver/core/widgets/custom_button.dart';
 import 'package:gebha_driver/core/widgets/screen_header.dart';
 import 'package:gebha_driver/features/auth/domain/entities/phone_verification.dart';
 import 'package:gebha_driver/features/auth/presentation/view_model/verify_phone_cubit.dart';
-import 'package:gebha_driver/core/widgets/six_digit_field.dart';
+import 'package:gebha_driver/features/auth/presentation/view/widget/six_digit_field.dart';
 import 'package:material_ui/material_ui.dart';
 
 class VerifyPhoneScreen extends StatefulWidget {
