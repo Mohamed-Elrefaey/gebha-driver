@@ -10,8 +10,6 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  gebha_core:
-    path: ../../packages/gebha_core
   material_ui: ^1.1.0
 
 dev_dependencies:
