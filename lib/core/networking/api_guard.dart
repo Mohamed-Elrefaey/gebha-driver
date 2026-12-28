@@ -1,0 +1,86 @@
+import 'dart:async';
+import 'dart:developer';
+
+import 'package:firebase_core/firebase_core.dart';
+import 'package:gebha_driver/core/networking/result_api.dart';
+
+/// How long to wait for an operation that needs the server. Offline, Firestore
+/// keeps a write waiting forever instead of failing.
+const Duration serverTimeout = Duration(seconds: 15);
+
+/// Runs [action] and turns whatever it throws into an [AppError].
+///
+/// Pass `timeout: serverTimeout` for Firestore writes. A write that timed out
+/// can still reach the server later, so it must be safe to repeat.
+Future<ResultApi<T>> guardApi<T>(
+  String operation,
+  Future<T> Function() action, {
+  String? fallback,
+  String? Function(String code)? messageForCode,
+  Duration? timeout,
+}) async {
+  try {
+    final result = action();
+    return Success(await (timeout == null ? result : result.timeout(timeout)));
+  } catch (error, stackTrace) {
+    log('$operation failed', error: error, stackTrace: stackTrace);
+    return toAppError(
+      error,
+      fallback: fallback,
+      messageForCode: messageForCode,
+    );
+  }
+}
+
+/// The only place that decides an error's type and Arabic message.
+///
+/// [messageForCode] can word a Firebase code for one feature. [fallback]
+/// replaces the general message of bad data and server errors.
+AppError<T> toAppError<T>(
+  Object error, {
+  String? fallback,
+  String? Function(String code)? messageForCode,
+}) {
+  final type = _typeOf(error);
+  final ownMessage = error is FirebaseException
+      ? messageForCode?.call(error.code)
+      : null;
+  return AppError(ownMessage ?? _messageOf(type, fallback), type: type);
+}
+
+AppErrorType _typeOf(Object error) => switch (error) {
+  TimeoutException() ||
+  FirebaseException(code: 'deadline-exceeded') => AppErrorType.timeout,
+  FirebaseException(code: 'unavailable' || 'network-request-failed') =>
+    AppErrorType.noInternet,
+  FirebaseException(
+    code: 'permission-denied' ||
+        'unauthenticated' ||
+        'user-disabled' ||
+        'user-not-found' ||
+        'user-token-expired' ||
+        'invalid-user-token' ||
+        'requires-recent-login' ||
+        'wrong-password' ||
+        'invalid-credential',
+  ) =>
+    AppErrorType.unauthorized,
+  FirebaseException(
+    code: 'invalid-argument' ||
+        'out-of-range' ||
+        'data-loss' ||
+        'invalid-phone-number' ||
+        'invalid-verification-code',
+  ) ||
+  FormatException() ||
+  TypeError() => AppErrorType.badData,
+  _ => AppErrorType.server,
+};
+
+String _messageOf(AppErrorType type, String? fallback) => switch (type) {
+  AppErrorType.noInternet => 'مفيش اتصال بالإنترنت، اتأكد وجرّب تاني',
+  AppErrorType.timeout => 'السيرفر اتأخر في الرد، اتأكد من الإنترنت وجرّب تاني',
+  AppErrorType.unauthorized => 'مش مسموح لك بالعملية دي، سجّل دخولك تاني',
+  AppErrorType.badData => fallback ?? 'فيه مشكلة في البيانات، جرّب تاني',
+  AppErrorType.server => fallback ?? 'حصلت مشكلة عندنا، جرّب تاني',
+};

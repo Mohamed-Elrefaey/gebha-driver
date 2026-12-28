@@ -1,0 +1,27 @@
+import 'package:gebha_driver/core/session/session.dart';
+
+abstract final class AppRoutes {
+  static const String splash = '/splash';
+
+  /// The splash without its wait, for after sign-in. It reads the account's
+  /// role and opens the right screen.
+  static const String opening = '/opening';
+  static const String login = '/login';
+  static const String password = '/password';
+  static const String verifyPhone = '/verify-phone';
+  static const String verifyReset = '/verify-reset';
+  static const String resetPassword = '/reset-password';
+  static const String completeProfile = '/complete-profile';
+  static const String terms = '/terms';
+  static const String waitingApproval = '/waiting-approval';
+  static const String home = '/home';
+
+  /// The first screen of an account.
+  static String startOf(AccountAccess access) => switch (access) {
+    AccountAccess.signedOut => login,
+    AccountAccess.newUser => completeProfile,
+    AccountAccess.unknown => opening,
+    AccountAccess.notDriver => waitingApproval,
+    AccountAccess.driver => home,
+  };
+}

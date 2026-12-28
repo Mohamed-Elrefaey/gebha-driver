@@ -1,0 +1,137 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:gebha_driver/core/di/service_locator.dart';
+import 'package:gebha_driver/core/routes/app_routes.dart';
+import 'package:gebha_driver/core/session/session.dart';
+import 'package:gebha_driver/features/access/presentation/view/screens/waiting_approval_screen.dart';
+import 'package:gebha_driver/features/access/presentation/view_model/access_cubit.dart';
+import 'package:gebha_driver/features/account/presentation/view_model/account_cubit.dart';
+import 'package:gebha_driver/features/app_section/view/app_section_screen.dart';
+import 'package:gebha_driver/features/app_section/view_model/app_section_cubit.dart';
+import 'package:gebha_driver/features/auth/domain/entities/phone_verification.dart';
+import 'package:gebha_driver/features/auth/presentation/view/screens/complete_profile_screen.dart';
+import 'package:gebha_driver/features/auth/presentation/view/screens/login_screen.dart';
+import 'package:gebha_driver/features/auth/presentation/view/screens/password_screen.dart';
+import 'package:gebha_driver/features/auth/presentation/view/screens/reset_password_screen.dart';
+import 'package:gebha_driver/features/auth/presentation/view/screens/terms_screen.dart';
+import 'package:gebha_driver/features/auth/presentation/view/screens/verify_phone_screen.dart';
+import 'package:gebha_driver/features/auth/presentation/view_model/complete_profile_cubit.dart';
+import 'package:gebha_driver/features/auth/presentation/view_model/login_cubit.dart';
+import 'package:gebha_driver/features/auth/presentation/view_model/password_cubit.dart';
+import 'package:gebha_driver/features/auth/presentation/view_model/reset_password_cubit.dart';
+import 'package:gebha_driver/features/auth/presentation/view_model/sign_out_cubit.dart';
+import 'package:gebha_driver/features/auth/presentation/view_model/verify_phone_cubit.dart';
+import 'package:gebha_driver/features/splash/presentation/view/screens/splash_screen.dart';
+import 'package:material_ui/material_ui.dart';
+
+/// Builds the screen of every route in [AppRoutes].
+abstract final class AppRouter {
+  static final Map<String, WidgetBuilder> _routes = {
+    AppRoutes.splash: (_) => _splash(const Duration(seconds: 2)),
+    AppRoutes.opening: (_) => _splash(Duration.zero),
+    AppRoutes.login: (context) => BlocProvider(
+      create: (_) => serviceLocator<LoginCubit>(),
+      child: LoginScreen(notice: serviceLocator<Session>().endMessage),
+    ),
+    AppRoutes.password: (context) => BlocProvider(
+      create: (_) => serviceLocator<PasswordCubit>(),
+      child: _withArguments<PasswordRequired>(
+        context,
+        (step) => PasswordScreen(phoneNumber: step.phoneNumber),
+      ),
+    ),
+    AppRoutes.verifyPhone: (context) => BlocProvider(
+      create: (_) => serviceLocator<VerifyPhoneCubit>(),
+      child: _withArguments<CodeSent>(
+        context,
+        (codeSent) => VerifyPhoneScreen(codeSent: codeSent),
+      ),
+    ),
+    AppRoutes.verifyReset: (context) => BlocProvider(
+      create: (_) => serviceLocator<VerifyPhoneCubit>(),
+      child: _withArguments<CodeSent>(
+        context,
+        (codeSent) =>
+            VerifyPhoneScreen(codeSent: codeSent, isPasswordReset: true),
+      ),
+    ),
+    AppRoutes.resetPassword: (_) => BlocProvider(
+      create: (_) => serviceLocator<ResetPasswordCubit>(),
+      child: const ResetPasswordScreen(),
+    ),
+    AppRoutes.completeProfile: (_) => BlocProvider(
+      create: (_) => serviceLocator<CompleteProfileCubit>(),
+      child: const CompleteProfileScreen(),
+    ),
+    AppRoutes.terms: (context) => TermsScreen(
+      readOnly: ModalRoute.settingsOf(context)?.arguments == true,
+    ),
+    AppRoutes.waitingApproval: (_) => MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (_) => serviceLocator<AccessCubit>()),
+        BlocProvider(create: (_) => serviceLocator<SignOutCubit>()),
+      ],
+      child: const WaitingApprovalScreen(),
+    ),
+    AppRoutes.home: (_) => MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (_) => serviceLocator<AppSectionCubit>()),
+        BlocProvider(create: (_) => serviceLocator<AccountCubit>()..load()),
+        BlocProvider(create: (_) => serviceLocator<SignOutCubit>()),
+      ],
+      child: const AppSectionScreen(),
+    ),
+  };
+
+  static Widget _splash(Duration duration) => BlocProvider(
+    create: (_) => serviceLocator<AccessCubit>()..check(),
+    child: SplashScreen(duration: duration),
+  );
+
+  /// A route that is not listed here is only for drivers.
+  static bool _isAllowed(String? name, AccountAccess access) => switch (name) {
+    AppRoutes.splash ||
+    AppRoutes.opening ||
+    AppRoutes.login ||
+    AppRoutes.password ||
+    AppRoutes.verifyPhone ||
+    AppRoutes.verifyReset ||
+    AppRoutes.terms => true,
+    AppRoutes.resetPassword => access != AccountAccess.signedOut,
+    AppRoutes.completeProfile => access == AccountAccess.newUser,
+    AppRoutes.waitingApproval => access == AccountAccess.notDriver,
+    _ => access == AccountAccess.driver,
+  };
+
+  /// Opens the account's own first screen in place of a route it may not open.
+  static Route<dynamic>? onGenerateRoute(RouteSettings settings) {
+    // Flutter also asks for "/", which this app does not have.
+    if (settings.name == Navigator.defaultRouteName) return null;
+    final access = serviceLocator<Session>().access;
+    final allowed = _isAllowed(settings.name, access)
+        ? settings
+        : RouteSettings(name: AppRoutes.startOf(access));
+    return MaterialPageRoute<dynamic>(
+      settings: allowed,
+      builder: _routes[allowed.name] ?? (_) => const _NotReadyPage(),
+    );
+  }
+
+  /// Builds a screen from the route's argument, which must be a [T].
+  static Widget _withArguments<T extends Object>(
+    BuildContext context,
+    Widget Function(T arguments) build,
+  ) => switch (ModalRoute.settingsOf(context)?.arguments) {
+    final T arguments => build(arguments),
+    _ => const _NotReadyPage(),
+  };
+}
+
+class _NotReadyPage extends StatelessWidget {
+  const _NotReadyPage();
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(),
+    body: const Center(child: Text('الصفحة دي لسه مش جاهزة')),
+  );
+}

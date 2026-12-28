@@ -1,21 +1,94 @@
+import 'dart:async';
+import 'dart:developer';
+
+import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:gebha_driver/core/di/service_locator.dart';
+import 'package:gebha_driver/core/routes/app_navigation.dart';
+import 'package:gebha_driver/core/routes/app_router.dart';
+import 'package:gebha_driver/core/routes/app_routes.dart';
+import 'package:gebha_driver/core/session/session.dart';
+import 'package:gebha_driver/core/theme/app_theme.dart';
+import 'package:gebha_driver/core/theme/theme_mode_cubit.dart';
+import 'package:gebha_driver/missing_config_app.dart';
 import 'package:material_ui/material_ui.dart';
 
-void main() => runApp(const GebhaDriver());
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
 
-class GebhaDriver extends StatelessWidget {
-  const GebhaDriver({super.key});
+  final themeMode = await ThemeModeCubit.load();
+  try {
+    await Firebase.initializeApp();
+  } catch (error, stackTrace) {
+    log('Firebase did not start', error: error, stackTrace: stackTrace);
+    return runApp(MissingConfigApp(themeMode: themeMode.state));
+  }
+  configureDependencies();
+  runApp(BlocProvider.value(value: themeMode, child: const GebhaDriver()));
+}
+
+class GebhaDriver extends StatefulWidget {
+  const GebhaDriver({super.key, this.initialRoute = AppRoutes.splash});
+
+  final String initialRoute;
+
+  @override
+  State<GebhaDriver> createState() => _GebhaDriverState();
+}
+
+class _GebhaDriverState extends State<GebhaDriver> {
+  final _session = serviceLocator<Session>();
+  final _navigation = serviceLocator<AppNavigation>();
+  late final StreamSubscription<void> _sessionEnd;
+  late final AppLifecycleListener _lifecycle;
+
+  @override
+  void initState() {
+    super.initState();
+    _sessionEnd = _session.ended.listen(
+      (_) => _navigation.openStartOf(AccountAccess.signedOut),
+    );
+    _lifecycle = AppLifecycleListener(onResume: _onResume);
+  }
+
+  @override
+  void dispose() {
+    _sessionEnd.cancel();
+    _lifecycle.dispose();
+    super.dispose();
+  }
+
+  /// An admin may have approved, removed or disabled the driver meanwhile.
+  Future<void> _onResume() async {
+    final before = _session.access;
+    if (before == AccountAccess.signedOut) return;
+    await _session.refresh();
+    final after = _session.access;
+    // While the role is unknown the splash is reading it, and when the session
+    // ends `ended` opens login.
+    if (!mounted ||
+        before == AccountAccess.unknown ||
+        after == before ||
+        after == AccountAccess.signedOut) {
+      return;
+    }
+    _navigation.openStartOf(after);
+  }
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'جبها كابتن',
       debugShowCheckedModeBanner: false,
+      theme: AppTheme.light,
+      darkTheme: AppTheme.dark,
+      themeMode: context.watch<ThemeModeCubit>().state,
       // The app is Arabic only, so every route and dialog is laid out RTL.
       builder: (context, child) =>
           Directionality(textDirection: TextDirection.rtl, child: child!),
-      home: const Scaffold(
-        body: Center(child: Text('تطبيق الكابتن لسه تحت التجهيز')),
-      ),
+      navigatorKey: _navigation.navigatorKey,
+      initialRoute: widget.initialRoute,
+      onGenerateRoute: AppRouter.onGenerateRoute,
     );
   }
 }
