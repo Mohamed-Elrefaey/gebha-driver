@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:gebha_driver/core/widgets/app_toast.dart';
 import 'package:gebha_driver/core/routes/app_routes.dart';
 import 'package:gebha_driver/core/state/base_state.dart';
 import 'package:gebha_driver/core/theme/app_dimens.dart';
@@ -44,12 +45,11 @@ class _LoginScreenState extends State<LoginScreen> {
       case null:
         break;
       case LoadingState():
-        ScaffoldMessenger.of(context).hideCurrentSnackBar();
+        AppToast.hide();
         AppDialogs.showLoadingDialog(context);
       case ErrorState(:final error):
         navigator.pop();
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(error)));
+        AppToast.show(context, error, tone: BannerTone.danger);
       case SuccessState(:final data):
         navigator.pop();
         switch (data) {

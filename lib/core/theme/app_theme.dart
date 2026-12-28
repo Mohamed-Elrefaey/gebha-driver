@@ -89,6 +89,19 @@ abstract final class AppTheme {
           side: BorderSide(color: colors.line),
         ),
       ),
+      // The default colors of a switch that is off hardly show.
+      switchTheme: SwitchThemeData(
+        thumbColor: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.selected)
+              ? colors.onPrimary
+              : colors.inkTertiary,
+        ),
+        trackOutlineColor: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.selected)
+              ? colors.primary
+              : colors.inkTertiary,
+        ),
+      ),
       dialogTheme: DialogThemeData(
         backgroundColor: colors.surface,
         titleTextStyle: text.heading,

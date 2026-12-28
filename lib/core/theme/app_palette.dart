@@ -51,12 +51,13 @@ class AppPalette extends ThemeExtension<AppPalette> {
 
   /// The page is true black (the owner's choice), so the pixels of an OLED
   /// screen are off. Cards are lifted by a lighter surface and a border, since
-  /// a shadow does not show on black. The colors are not from Figma.
+  /// a shadow does not show on black. The colors are not from Figma. They are
+  /// muted, because bright saturated colors glow like neon on black.
   static const AppPalette dark = AppPalette(
-    primary: Color(0xFF2EC4B6),
-    primaryDark: Color(0xFF8AE3DA),
-    primarySoft: Color(0xFF0B2B28),
-    onPrimary: Color(0xFF00201D),
+    primary: Color(0xFF4E938B),
+    primaryDark: Color(0xFF9DBFBA),
+    primarySoft: Color(0xFF122220),
+    onPrimary: Color(0xFF06110F),
     inkPrimary: Color(0xFFF3F5F4),
     inkSecondary: Color(0xFFB9C0BD),
     inkTertiary: Color(0xFF8C9490),
@@ -64,12 +65,12 @@ class AppPalette extends ThemeExtension<AppPalette> {
     surface: Color(0xFF121514),
     muted: Color(0xFF202524),
     line: Color(0xFF303735),
-    success: Color(0xFF4FCB80),
-    successSoft: Color(0xFF0C2A18),
-    warning: Color(0xFFF0B354),
-    warningSoft: Color(0xFF2F220B),
-    danger: Color(0xFFFF8A7D),
-    dangerSoft: Color(0xFF36130F),
+    success: Color(0xFF6F9C7C),
+    successSoft: Color(0xFF15231A),
+    warning: Color(0xFFB5966A),
+    warningSoft: Color(0xFF262014),
+    danger: Color(0xFFC4857C),
+    dangerSoft: Color(0xFF2B1A18),
   );
 
   final Color primary;

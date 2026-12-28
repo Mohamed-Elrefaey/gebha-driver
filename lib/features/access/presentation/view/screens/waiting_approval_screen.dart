@@ -1,4 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:gebha_driver/core/widgets/app_banner.dart';
+import 'package:gebha_driver/core/widgets/app_toast.dart';
 import 'package:gebha_driver/core/routes/app_routes.dart';
 import 'package:gebha_driver/core/session/session.dart';
 import 'package:gebha_driver/core/state/base_state.dart';
@@ -15,16 +17,14 @@ class WaitingApprovalScreen extends StatelessWidget {
   const WaitingApprovalScreen({super.key});
 
   void _onAccessChanged(BuildContext context, BaseState<AccountAccess>? state) {
-    final messenger = ScaffoldMessenger.of(context)..hideCurrentSnackBar();
+    AppToast.hide();
     switch (state) {
       case null || LoadingState():
         break;
       case ErrorState(:final error):
-        messenger.showSnackBar(SnackBar(content: Text(error)));
+        AppToast.show(context, error, tone: BannerTone.danger);
       case SuccessState(data: AccountAccess.notDriver):
-        messenger.showSnackBar(
-          const SnackBar(content: Text('الحساب لسه متوافقش عليه')),
-        );
+        AppToast.show(context, 'الحساب لسه متوافقش عليه');
       case SuccessState(:final data):
         Navigator.pushNamedAndRemoveUntil(
           context,

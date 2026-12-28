@@ -1,4 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:gebha_driver/core/widgets/app_banner.dart';
+import 'package:gebha_driver/core/widgets/app_toast.dart';
 import 'package:gebha_driver/core/state/base_state.dart';
 import 'package:gebha_driver/core/utils/app_dialogs.dart';
 import 'package:gebha_driver/core/widgets/custom_button.dart';
@@ -13,12 +15,11 @@ class SignOutButton extends StatelessWidget {
       case null:
         break;
       case LoadingState():
-        ScaffoldMessenger.of(context).hideCurrentSnackBar();
+        AppToast.hide();
         AppDialogs.showLoadingDialog(context);
       case ErrorState(:final error):
         Navigator.pop(context);
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(error)));
+        AppToast.show(context, error, tone: BannerTone.danger);
       case SuccessState():
         // `Session.ended` opens login, however the session ends.
         break;

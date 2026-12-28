@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:gebha_driver/core/widgets/app_toast.dart';
 import 'package:gebha_driver/core/routes/app_routes.dart';
 import 'package:gebha_driver/core/state/base_state.dart';
 import 'package:gebha_driver/core/theme/app_dimens.dart';
@@ -81,11 +82,11 @@ class _VerifyPhoneScreenState extends State<VerifyPhoneScreen> {
       case null:
         break;
       case LoadingState():
-        ScaffoldMessenger.of(context).hideCurrentSnackBar();
+        AppToast.hide();
         AppDialogs.showLoadingDialog(context);
       case ErrorState(:final error):
         navigator.pop();
-        _showMessage(error);
+        AppToast.show(context, error, tone: BannerTone.danger);
       case SuccessState(:final data):
         navigator.pop();
         switch (data) {
@@ -96,7 +97,7 @@ class _VerifyPhoneScreenState extends State<VerifyPhoneScreen> {
               _codeSent = data;
               _startTimer();
             });
-            _showMessage('بعتنالك كود جديد');
+            AppToast.show(context, 'بعتنالك كود جديد');
           case SignedIn(isNewUser: false) when widget.isPasswordReset:
             // The password screen stays below, to ask for another code.
             navigator.pushReplacementNamed(AppRoutes.resetPassword);
@@ -105,10 +106,6 @@ class _VerifyPhoneScreenState extends State<VerifyPhoneScreen> {
         }
     }
   }
-
-  void _showMessage(String message) =>
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(message)));
 
   @override
   Widget build(BuildContext context) {
