@@ -111,6 +111,44 @@ import 'package:gebha_driver/features/orders/presentation/view_model/order_cubit
     as _i807;
 import 'package:gebha_driver/features/orders/presentation/view_model/orders_board_cubit.dart'
     as _i890;
+import 'package:gebha_driver/features/signup/data/repo/signup_data_source_imp.dart'
+    as _i403;
+import 'package:gebha_driver/features/signup/data/repo/signup_photo_data_source_imp.dart'
+    as _i855;
+import 'package:gebha_driver/features/signup/data/repo/signup_repo_imp.dart'
+    as _i331;
+import 'package:gebha_driver/features/signup/domain/repo/signup_data_source_interface.dart'
+    as _i270;
+import 'package:gebha_driver/features/signup/domain/repo/signup_photo_data_source_interface.dart'
+    as _i963;
+import 'package:gebha_driver/features/signup/domain/repo/signup_repo_interface.dart'
+    as _i495;
+import 'package:gebha_driver/features/signup/domain/use_case/save_name_use_case.dart'
+    as _i877;
+import 'package:gebha_driver/features/signup/domain/use_case/save_plate_number_use_case.dart'
+    as _i900;
+import 'package:gebha_driver/features/signup/domain/use_case/save_step_use_case.dart'
+    as _i113;
+import 'package:gebha_driver/features/signup/domain/use_case/save_vehicle_use_case.dart'
+    as _i926;
+import 'package:gebha_driver/features/signup/domain/use_case/submit_application_use_case.dart'
+    as _i657;
+import 'package:gebha_driver/features/signup/domain/use_case/take_lost_photo_use_case.dart'
+    as _i1000;
+import 'package:gebha_driver/features/signup/domain/use_case/take_photo_use_case.dart'
+    as _i55;
+import 'package:gebha_driver/features/signup/domain/use_case/upload_photo_use_case.dart'
+    as _i106;
+import 'package:gebha_driver/features/signup/domain/use_case/watch_application_use_case.dart'
+    as _i738;
+import 'package:gebha_driver/features/signup/presentation/view_model/save_draft_cubit.dart'
+    as _i249;
+import 'package:gebha_driver/features/signup/presentation/view_model/signup_cubit.dart'
+    as _i289;
+import 'package:gebha_driver/features/signup/presentation/view_model/signup_photos_cubit.dart'
+    as _i195;
+import 'package:gebha_driver/features/signup/presentation/view_model/submit_application_cubit.dart'
+    as _i696;
 import 'package:gebha_driver/features/tracking/data/repo/device_location_imp.dart'
     as _i353;
 import 'package:gebha_driver/features/tracking/data/repo/tracking_data_source_imp.dart'
@@ -194,6 +232,19 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i215.Session>(
       () => _i215.FirebaseSession(gh<_i59.FirebaseAuth>()),
     );
+    gh.lazySingleton<_i963.SignupPhotoDataSource>(
+      () => _i855.DeviceSignupPhotoDataSource(
+        gh<_i105.PhotoCamera>(),
+        gh<_i283.PhotoUploader>(),
+      ),
+    );
+    gh.lazySingleton<_i270.SignupDataSource>(
+      () => _i403.FirebaseSignupDataSource(
+        gh<_i59.FirebaseAuth>(),
+        gh<_i974.FirebaseFirestore>(),
+        gh<_i87.CallableClient>(),
+      ),
+    );
     gh.lazySingleton<_i265.AuthRepo>(
       () => _i976.AuthRepoImpl(gh<_i287.AuthDataSource>()),
     );
@@ -271,6 +322,12 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i484.SharePositionUseCase>(),
       ),
     );
+    gh.lazySingleton<_i495.SignupRepo>(
+      () => _i331.SignupRepoImpl(
+        gh<_i270.SignupDataSource>(),
+        gh<_i963.SignupPhotoDataSource>(),
+      ),
+    );
     gh.lazySingleton<_i615.OrdersRepo>(
       () => _i574.OrdersRepoImpl(gh<_i946.OrdersDataSource>()),
     );
@@ -331,6 +388,33 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i508.WatchOrderItemsUseCase>(),
       ),
     );
+    gh.factory<_i877.SaveNameUseCase>(
+      () => _i877.SaveNameUseCase(gh<_i495.SignupRepo>()),
+    );
+    gh.factory<_i900.SavePlateNumberUseCase>(
+      () => _i900.SavePlateNumberUseCase(gh<_i495.SignupRepo>()),
+    );
+    gh.factory<_i113.SaveStepUseCase>(
+      () => _i113.SaveStepUseCase(gh<_i495.SignupRepo>()),
+    );
+    gh.factory<_i926.SaveVehicleUseCase>(
+      () => _i926.SaveVehicleUseCase(gh<_i495.SignupRepo>()),
+    );
+    gh.factory<_i657.SubmitApplicationUseCase>(
+      () => _i657.SubmitApplicationUseCase(gh<_i495.SignupRepo>()),
+    );
+    gh.factory<_i1000.TakeLostPhotoUseCase>(
+      () => _i1000.TakeLostPhotoUseCase(gh<_i495.SignupRepo>()),
+    );
+    gh.factory<_i55.TakePhotoUseCase>(
+      () => _i55.TakePhotoUseCase(gh<_i495.SignupRepo>()),
+    );
+    gh.factory<_i106.UploadPhotoUseCase>(
+      () => _i106.UploadPhotoUseCase(gh<_i495.SignupRepo>()),
+    );
+    gh.factory<_i738.WatchApplicationUseCase>(
+      () => _i738.WatchApplicationUseCase(gh<_i495.SignupRepo>()),
+    );
     gh.factory<_i462.OrderActionCubit>(
       () => _i462.OrderActionCubit(
         gh<_i575.AcceptOrderUseCase>(),
@@ -343,6 +427,29 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i550.AvailableOrderCubit>(
       () => _i550.AvailableOrderCubit(gh<_i593.WatchAvailableOrderUseCase>()),
+    );
+    gh.factory<_i249.SaveDraftCubit>(
+      () => _i249.SaveDraftCubit(
+        gh<_i877.SaveNameUseCase>(),
+        gh<_i926.SaveVehicleUseCase>(),
+        gh<_i900.SavePlateNumberUseCase>(),
+      ),
+    );
+    gh.factory<_i195.SignupPhotosCubit>(
+      () => _i195.SignupPhotosCubit(
+        gh<_i55.TakePhotoUseCase>(),
+        gh<_i1000.TakeLostPhotoUseCase>(),
+        gh<_i106.UploadPhotoUseCase>(),
+      ),
+    );
+    gh.factory<_i696.SubmitApplicationCubit>(
+      () => _i696.SubmitApplicationCubit(gh<_i657.SubmitApplicationUseCase>()),
+    );
+    gh.factory<_i289.SignupCubit>(
+      () => _i289.SignupCubit(
+        gh<_i738.WatchApplicationUseCase>(),
+        gh<_i113.SaveStepUseCase>(),
+      ),
     );
     return this;
   }

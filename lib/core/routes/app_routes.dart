@@ -14,6 +14,9 @@ abstract final class AppRoutes {
   static const String completeProfile = '/complete-profile';
   static const String terms = '/terms';
   static const String waitingApproval = '/waiting-approval';
+
+  /// The driver's application, or the correction of a rejected one.
+  static const String signup = '/signup';
   static const String home = '/home';
 
   /// Opened with an `AvailableOrder`, the next three with the order's id.
