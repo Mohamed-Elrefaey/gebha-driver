@@ -259,6 +259,42 @@ void main() {
       expect(repo.contactReads, 0);
     });
 
+    testWidgets('a cash errand starts at once and says what to collect', (
+      tester,
+    ) async {
+      repo.errands = {
+        'a': errand(
+          'a',
+          status: ErrandStatus.accepted,
+          amount: 14000,
+          isCash: true,
+        ),
+      };
+      await openErrand(tester);
+      expect(find.textContaining('01001234567'), findsOneWidget);
+      expect(find.textContaining('كاش'), findsOneWidget);
+      await tapText(tester, 'ابدأ الخدمة');
+      expect(repo.actions.single, ('start', 'a'));
+      AppToast.hide();
+      for (final status in [
+        ErrandStatus.inProgress,
+        ErrandStatus.finished,
+        ErrandStatus.completed,
+      ]) {
+        repo.change(
+          () => repo.errands['a'] = errand(
+            'a',
+            status: status,
+            amount: 14000,
+            isCash: true,
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(find.textContaining('كاش'), findsOneWidget, reason: status.name);
+        expect(find.textContaining('محجوزة'), findsNothing);
+      }
+    });
+
     testWidgets('after payment shows the contact and starts', (tester) async {
       repo.errands = {
         'a': errand('a', status: ErrandStatus.paid, amount: 14000),

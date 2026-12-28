@@ -65,7 +65,9 @@ class _OrdersBoardScreenState extends State<OrdersBoardScreen> {
           listener: _followOpenOrders,
           builder: (context, state) => ListView(
             physics: const AlwaysScrollableScrollPhysics(),
-            padding: const EdgeInsets.all(AppSpacing.xl),
+            padding: const EdgeInsets.all(AppSpacing.xl).add(
+              EdgeInsets.only(bottom: MediaQuery.paddingOf(context).bottom),
+            ),
             children: switch (state) {
               null || LoadingState() => [
                 const _Title('المتاح'),

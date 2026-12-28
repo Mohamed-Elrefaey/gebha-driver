@@ -6,6 +6,7 @@ import 'package:gebha_driver/core/session/session.dart';
 import 'package:gebha_driver/core/state/base_state.dart';
 import 'package:gebha_driver/core/theme/app_dimens.dart';
 import 'package:gebha_driver/core/theme/app_palette.dart';
+import 'package:gebha_driver/core/widgets/app_logo.dart';
 import 'package:gebha_driver/core/widgets/tab_status.dart';
 import 'package:gebha_driver/features/access/presentation/view_model/access_cubit.dart';
 import 'package:material_ui/material_ui.dart';
@@ -55,7 +56,7 @@ class _SplashScreenState extends State<SplashScreen> {
           child: SingleChildScrollView(
             child: Column(
               children: [
-                Image.asset('assets/image/Group.png'),
+                const AppLogo(),
                 const SizedBox(height: AppSpacing.lg),
                 Text(
                   'جبها كابتن',

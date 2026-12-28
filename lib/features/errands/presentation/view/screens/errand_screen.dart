@@ -138,7 +138,7 @@ class _ErrandScreenState extends State<ErrandScreen> {
           onTap: isLoading ? null : () => _offer(askForOffer(context, errand)),
         ),
       ],
-      ErrandStatus.paid => [
+      ErrandStatus.accepted || ErrandStatus.paid => [
         CustomButton(
           title: 'ابدأ الخدمة',
           isLoading: isLoading,

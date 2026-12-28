@@ -41,6 +41,7 @@ Errand errand(
   int? amount,
   DateTime? paymentDueAt,
   ErrandCloseReason? closeReason,
+  bool isCash = false,
 }) => Errand(
   id: id,
   title: title ?? 'طلب $id',
@@ -49,6 +50,7 @@ Errand errand(
   price: price,
   status: status,
   revision: revision,
+  isCash: isCash,
   createdAt: serverNow.subtract(Duration(minutes: minutesAgo)),
   amount: amount,
   paymentDueAt: paymentDueAt,

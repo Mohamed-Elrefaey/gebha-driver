@@ -23,6 +23,7 @@ String areaAndTime(Errand errand) => [
       ),
       OfferStatus.accepted => switch (errand?.status) {
         ErrandStatus.awaitingPayment => ('مستني الدفع', ChipTone.brand),
+        ErrandStatus.accepted => ('اختارك، تقدر تبدأ', ChipTone.success),
         ErrandStatus.paid => ('اتأكد، تقدر تبدأ', ChipTone.success),
         ErrandStatus.inProgress => ('الخدمة شغالة', ChipTone.success),
         ErrandStatus.finished => ('مستني تأكيد العميل', ChipTone.warning),

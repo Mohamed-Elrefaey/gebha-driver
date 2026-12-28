@@ -1,6 +1,11 @@
 /// Names as the server writes them in `errands/{id}.status`.
 enum ErrandStatus {
   open,
+
+  /// Cash at the end, so the driver may start at once.
+  accepted,
+
+  /// This one and [paid] are only for online payment.
   awaitingPayment,
   paid,
   inProgress,
@@ -9,10 +14,10 @@ enum ErrandStatus {
   expired,
   cancelled;
 
-  /// The payment is held and the errand is not closed, so the chosen driver
+  /// The driver may start and the errand is not closed, so the chosen driver
   /// may see the customer's contact.
   bool get showsContact => switch (this) {
-    paid || inProgress || finished => true,
+    accepted || paid || inProgress || finished => true,
     _ => false,
   };
 }
@@ -29,6 +34,7 @@ class Errand {
     required this.price,
     required this.status,
     required this.revision,
+    this.isCash = false,
     this.createdAt,
     this.expiresAt,
     this.amount,
@@ -45,6 +51,9 @@ class Errand {
   /// The price the customer posted, in piasters.
   final int price;
   final ErrandStatus status;
+
+  /// The customer pays the driver in person. Known once an offer is accepted.
+  final bool isCash;
 
   /// Grows with each edit, so an offer is for what the driver read.
   final int revision;

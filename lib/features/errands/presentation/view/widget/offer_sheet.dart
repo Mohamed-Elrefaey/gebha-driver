@@ -11,8 +11,8 @@ import 'package:gebha_driver/features/errands/domain/entities/my_offer.dart';
 import 'package:material_ui/material_ui.dart';
 
 const String _howItWorks =
-    'العميل بيشوف عرضك مع باقي العروض. لو قبله لازم يدفع في التطبيق، '
-    'والفلوس بتتحجز لحد ما الخدمة تخلص.';
+    'العميل بيشوف عرضك مع باقي العروض. لو قبله تقدر تبدأ على طول، '
+    'وهيدفعلك كاش لما الخدمة تخلص.';
 
 /// Confirms an offer at the posted price. Null when the driver goes back.
 ///

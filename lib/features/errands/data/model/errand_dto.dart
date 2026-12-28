@@ -27,6 +27,7 @@ abstract final class ErrandDto {
           price: price,
           status: status,
           revision: revision,
+          isCash: data['payment'] == 'cash',
           createdAt: _time(data['createdAt']),
           expiresAt: _time(data['expiresAt']),
           amount: switch (data['amount']) {

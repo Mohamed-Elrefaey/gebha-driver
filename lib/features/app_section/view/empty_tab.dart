@@ -24,7 +24,8 @@ class EmptyTab extends StatelessWidget {
     return SafeArea(
       bottom: false,
       child: ListView(
-        padding: const EdgeInsets.all(AppSpacing.xl),
+        padding: const EdgeInsets.all(AppSpacing.xl)
+            .add(EdgeInsets.only(bottom: MediaQuery.paddingOf(context).bottom)),
         children: [
           Text(title, style: context.text.title),
           const SizedBox(height: AppSpacing.section),

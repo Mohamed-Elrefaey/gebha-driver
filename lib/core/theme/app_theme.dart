@@ -116,15 +116,6 @@ abstract final class AppTheme {
         thickness: 1,
         space: 1,
       ),
-      bottomNavigationBarTheme: BottomNavigationBarThemeData(
-        type: BottomNavigationBarType.fixed,
-        backgroundColor: isDark ? colors.canvas : colors.surface,
-        elevation: 0,
-        selectedItemColor: colors.primary,
-        unselectedItemColor: colors.inkTertiary,
-        selectedLabelStyle: text.micro,
-        unselectedLabelStyle: text.micro,
-      ),
     );
   }
 

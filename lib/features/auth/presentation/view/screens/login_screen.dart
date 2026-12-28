@@ -7,6 +7,7 @@ import 'package:gebha_driver/core/theme/app_palette.dart';
 import 'package:gebha_driver/core/utils/app_dialogs.dart';
 import 'package:gebha_driver/core/utils/egyptian_phone.dart';
 import 'package:gebha_driver/core/widgets/app_banner.dart';
+import 'package:gebha_driver/core/widgets/app_logo.dart';
 import 'package:gebha_driver/core/widgets/custom_button.dart';
 import 'package:gebha_driver/core/widgets/text_form_field_widget.dart';
 import 'package:gebha_driver/features/auth/domain/entities/phone_verification.dart';
@@ -83,7 +84,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     child: Column(
                       children: [
                         const SizedBox(height: AppSpacing.screenTop),
-                        Image.asset('assets/image/Group.png'),
+                        const AppLogo(),
                         const SizedBox(height: AppSpacing.md),
                         Text('جبها كابتن', style: context.text.title),
                         const SizedBox(height: AppSpacing.section),

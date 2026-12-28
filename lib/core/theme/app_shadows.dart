@@ -7,6 +7,11 @@ abstract final class AppShadows {
     BoxShadow(color: Color(0x14111815), blurRadius: 12, offset: Offset(0, 4)),
   ];
 
+  /// The floating tab bar.
+  static const List<BoxShadow> floating = [
+    BoxShadow(color: Color(0x24111815), blurRadius: 24, offset: Offset(0, 8)),
+  ];
+
   static const List<BoxShadow> sheet = [
     BoxShadow(color: Color(0x1F111815), blurRadius: 24, offset: Offset(0, -4)),
   ];

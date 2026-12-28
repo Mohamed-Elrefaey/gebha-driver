@@ -50,7 +50,9 @@ class PagedList<C extends LivePagesCubit<T>, T> extends StatelessWidget {
           _ => <T>[],
         };
         return ListView.builder(
-          padding: const EdgeInsets.all(AppSpacing.xl),
+          padding: const EdgeInsets.all(
+            AppSpacing.xl,
+          ).add(EdgeInsets.only(bottom: MediaQuery.paddingOf(context).bottom)),
           itemCount: header.length + items.length + footer.length,
           itemBuilder: (context, index) {
             final item = index - header.length;

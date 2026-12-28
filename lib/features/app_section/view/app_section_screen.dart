@@ -5,6 +5,7 @@ import 'package:gebha_driver/core/theme/app_palette.dart';
 import 'package:gebha_driver/core/widgets/app_icon.dart';
 import 'package:gebha_driver/features/account/presentation/view/screens/account_screen.dart';
 import 'package:gebha_driver/features/app_section/view/empty_tab.dart';
+import 'package:gebha_driver/features/app_section/view/floating_tab_bar.dart';
 import 'package:gebha_driver/features/app_section/view_model/app_section_cubit.dart';
 import 'package:gebha_driver/features/notifications/presentation/view/widget/unread_badge.dart';
 import 'package:gebha_driver/features/errands/presentation/view/screens/errands_screen.dart';
@@ -52,6 +53,7 @@ class _AppSectionScreenState extends State<AppSectionScreen> {
             if (!didPop) cubit.open(AppTab.available);
           },
           child: Scaffold(
+            extendBody: true,
             body: SafeArea(
               bottom: false,
               child: Column(
@@ -72,24 +74,13 @@ class _AppSectionScreenState extends State<AppSectionScreen> {
                 ],
               ),
             ),
-            bottomNavigationBar: DecoratedBox(
-              position: DecorationPosition.foreground,
-              decoration: BoxDecoration(
-                border: Border(top: BorderSide(color: context.colors.line)),
-              ),
-              child: BottomNavigationBar(
-                currentIndex: current.index,
-                onTap: (index) => cubit.open(AppTab.values[index]),
-                selectedFontSize: 11,
-                unselectedFontSize: 11,
-                items: [
-                  for (final tab in AppTab.values)
-                    BottomNavigationBarItem(
-                      icon: AppIcon(tab.icon),
-                      label: tab.label,
-                    ),
-                ],
-              ),
+            bottomNavigationBar: FloatingTabBar(
+              tabs: [
+                for (final tab in AppTab.values)
+                  (icon: tab.icon, label: tab.label),
+              ],
+              current: current.index,
+              onSelect: (index) => cubit.open(AppTab.values[index]),
             ),
           ),
         );

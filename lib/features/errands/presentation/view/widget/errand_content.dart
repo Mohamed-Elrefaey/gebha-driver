@@ -71,8 +71,28 @@ class _StatusBanner extends StatelessWidget {
     final (title, message, tone) = switch (errand.status) {
       ErrandStatus.open => (
         'مفتوح، مستني عروض',
-        'العنوان ورقم العميل بيظهروا للسواق المختار بعد الدفع بس.',
+        'العنوان ورقم العميل بيظهروا للسواق اللي العميل يختاره بس.',
         BannerTone.info,
+      ),
+      ErrandStatus.accepted => (
+        'العميل قبل عرضك',
+        'هتاخد $amount كاش من العميل لما الخدمة تخلص. ابدأ لما تكون جاهز.',
+        BannerTone.success,
+      ),
+      ErrandStatus.inProgress when errand.isCash => (
+        'الخدمة شغالة',
+        'لما تخلص، صوّر إثبات التنفيذ وخد $amount كاش من العميل.',
+        BannerTone.info,
+      ),
+      ErrandStatus.finished when errand.isCash => (
+        'مستنيين تأكيد العميل',
+        'بعت إن الخدمة خلصت. خد $amount كاش من العميل، وهو هيأكد من عنده.',
+        BannerTone.warning,
+      ),
+      ErrandStatus.completed when errand.isCash => (
+        'الخدمة خلصت',
+        'العميل أكّد إن الخدمة خلصت ودفع $amount كاش.',
+        BannerTone.success,
       ),
       ErrandStatus.awaitingPayment => (
         'العميل قبل عرضك، ومستنيين الدفع',
