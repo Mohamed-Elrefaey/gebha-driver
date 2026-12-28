@@ -1,0 +1,64 @@
+import 'package:gebha_driver/core/theme/app_dimens.dart';
+import 'package:gebha_driver/core/theme/app_palette.dart';
+import 'package:material_ui/material_ui.dart';
+
+class ChatBubble extends StatelessWidget {
+  const ChatBubble({
+    super.key,
+    required this.text,
+    required this.isMine,
+    required this.footer,
+  });
+
+  final String text;
+  final bool isMine;
+
+  /// The time, or what happens to a message that was not sent yet.
+  final Widget footer;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    return Align(
+      alignment: isMine
+          ? AlignmentDirectional.centerEnd
+          : AlignmentDirectional.centerStart,
+      child: FractionallySizedBox(
+        widthFactor: 0.8,
+        alignment: isMine
+            ? AlignmentDirectional.centerEnd
+            : AlignmentDirectional.centerStart,
+        child: Align(
+          alignment: isMine
+              ? AlignmentDirectional.centerEnd
+              : AlignmentDirectional.centerStart,
+          child: Container(
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppSpacing.card,
+              vertical: AppSpacing.sm,
+            ),
+            decoration: BoxDecoration(
+              color: isMine ? colors.primarySoft : colors.surface,
+              border: Border.all(
+                color: isMine ? colors.primarySoft : colors.line,
+              ),
+              borderRadius: BorderRadius.circular(AppRadius.lg),
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: AppSpacing.xxs,
+              children: [
+                Semantics(
+                  label: isMine ? 'أنت' : 'العميل',
+                  child: Text(text, style: context.text.body),
+                ),
+                footer,
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

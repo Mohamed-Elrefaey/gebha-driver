@@ -10,11 +10,14 @@ import 'package:gebha_driver/core/widgets/screen_header.dart';
 import 'package:gebha_driver/core/widgets/tab_status.dart';
 import 'package:gebha_driver/core/widgets/text_form_field_widget.dart';
 import 'package:gebha_driver/features/orders/domain/entities/driver_order.dart';
+import 'package:gebha_driver/features/orders/domain/entities/order_photo.dart';
 import 'package:gebha_driver/features/orders/presentation/view/widget/order_action_listener.dart';
 import 'package:gebha_driver/features/orders/presentation/view/widget/order_items_section.dart';
 import 'package:gebha_driver/features/orders/presentation/view/widget/order_skeletons.dart';
+import 'package:gebha_driver/features/orders/presentation/view/widget/photo_box.dart';
 import 'package:gebha_driver/features/orders/presentation/view_model/order_action_cubit.dart';
 import 'package:gebha_driver/features/orders/presentation/view_model/order_cubit.dart';
+import 'package:gebha_driver/features/orders/presentation/view_model/order_photo_cubit.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The driver enters what the shops were paid.
@@ -40,6 +43,7 @@ class _OrderBillScreenState extends State<OrderBillScreen> {
   void initState() {
     super.initState();
     _load();
+    context.read<OrderPhotoCubit>().recover();
   }
 
   @override
@@ -53,13 +57,18 @@ class _OrderBillScreenState extends State<OrderBillScreen> {
     return amount != null && amount > 0 && amount <= _maxAmount ? amount : null;
   }
 
-  void _send() {
+  Future<void> _send(String? savedPhoto) async {
     if (!_formKey.currentState!.validate()) return;
     FocusScope.of(context).unfocus();
-    context.read<OrderActionCubit>().submitBill(
-      widget.orderId,
-      _read(_amount.text)!,
-    );
+    final amount = _read(_amount.text)!;
+    final photos = context.read<OrderPhotoCubit>();
+    final actions = context.read<OrderActionCubit>();
+    // A photo taken now takes the place of the one the order has.
+    final photo = photos.state is SuccessState<OrderPhoto>
+        ? await photos.upload(widget.orderId, OrderPhotoKind.bill)
+        : savedPhoto;
+    if (photo == null || !mounted) return;
+    await actions.submitBill(widget.orderId, amount, photo);
   }
 
   @override
@@ -70,7 +79,7 @@ class _OrderBillScreenState extends State<OrderBillScreen> {
         body: SafeArea(
           child: Column(
             children: [
-              const ScreenHeader(title: 'حساب الحاجات'),
+              const ScreenHeader(title: 'فاتورة الطلب'),
               Expanded(
                 child: BlocBuilder<OrderCubit, BaseState<OrderView>?>(
                   builder: (context, state) => SingleChildScrollView(
@@ -96,6 +105,16 @@ class _OrderBillScreenState extends State<OrderBillScreen> {
   Widget _form(BuildContext context, OrderView view) {
     final order = view.order;
     final budget = order.budget;
+    final photos = context.watch<OrderPhotoCubit>();
+    final (photo, cameraError) = switch (photos.state) {
+      SuccessState(:final data) => (data, null),
+      ErrorState(:final error) => (null, error),
+      _ => (null, null),
+    };
+    final isSending =
+        (photo?.isSending ?? false) ||
+        context.watch<OrderActionCubit>().state is LoadingState;
+    final hasPhoto = photo != null || order.billPhoto != null;
     return Form(
       key: _formKey,
       child: Column(
@@ -109,9 +128,20 @@ class _OrderBillScreenState extends State<OrderBillScreen> {
               tone: BannerTone.danger,
             ),
           OrderItemsSection(items: view.items),
+          PhotoBox(
+            title: order.billPhoto == null
+                ? 'صوّر الفاتورة'
+                : 'صوّر فاتورة تانية',
+            hint: order.billPhoto == null
+                ? 'خلّي الفاتورة واضحة والأرقام كلها ظاهرة'
+                : 'صورة الفاتورة وصلت. لو المبلغ بس اللي غلط، عدّله وابعت.',
+            photo: photo,
+            error: cameraError,
+            onTake: isSending || !order.canEditBill ? null : photos.take,
+          ),
           TextFormFieldWidget(
             controller: _amount,
-            label: 'دفعت كام في المحلات؟ (بالجنيه)',
+            label: 'المبلغ اللي دفعته (ج.م)',
             hintText: switch (order.itemsTotal) {
               final before? => 'كتبت قبل كده ${typedPrice(before)}',
               null => 'مثلاً 185.50',
@@ -121,7 +151,7 @@ class _OrderBillScreenState extends State<OrderBillScreen> {
                 _read(typed) == null ? 'اكتب المبلغ صح، زي 185.50' : null,
           ),
           Text(
-            'من غير التوصيل، والعميل هيشوف المبلغ ده بالظبط.',
+            'اكتب المبلغ من الفاتورة نفسها، من غير التوصيل.',
             style: context.text.caption,
           ),
           if (budget != null)
@@ -140,10 +170,19 @@ class _OrderBillScreenState extends State<OrderBillScreen> {
                       message: formatPrice(budget),
                     ),
             ),
+          const AppBanner(
+            title: 'المبلغ هيتضاف لسعر التوصيل ويظهر للعميل',
+            message: 'لو المبلغ غلط، العميل بيعترض من شاشة الطلب.',
+            tone: BannerTone.warning,
+          ),
+          if (!hasPhoto)
+            Text('صوّر الفاتورة الأول', style: context.text.caption),
           CustomButton(
-            title: 'ابعت الحساب للعميل',
-            isLoading: context.watch<OrderActionCubit>().state is LoadingState,
-            onTap: order.canEditBill ? _send : null,
+            title: 'تأكيد الفاتورة',
+            isLoading: isSending,
+            onTap: order.canEditBill && hasPhoto
+                ? () => _send(order.billPhoto)
+                : null,
           ),
         ],
       ),

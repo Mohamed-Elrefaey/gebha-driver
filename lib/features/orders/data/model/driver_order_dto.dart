@@ -42,6 +42,7 @@ abstract final class DriverOrderDto {
       billStatus: BillStatus.values.asNameMap()[data['billStatus']],
       billObjection: OrderFields.text(data['billObjection']),
       itemChange: _change(data['itemChange']),
+      billPhoto: OrderFields.text(data['billPhoto']),
     );
   }
 

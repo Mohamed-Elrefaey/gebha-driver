@@ -1,6 +1,8 @@
 import 'package:gebha_driver/features/orders/domain/entities/available_order.dart';
+import 'package:gebha_driver/features/orders/domain/entities/code_check.dart';
 import 'package:gebha_driver/features/orders/domain/entities/driver_order.dart';
 import 'package:gebha_driver/features/orders/domain/entities/item_change.dart';
+import 'package:gebha_driver/features/orders/domain/entities/order_photo.dart';
 import 'package:gebha_driver/features/orders/domain/entities/order_status.dart';
 
 abstract interface class OrdersDataSource {
@@ -16,8 +18,26 @@ abstract interface class OrdersDataSource {
 
   Future<void> accept(String orderId);
   Future<void> advance(String orderId, OrderStatus status);
-  Future<BillStatus> submitBill(String orderId, int itemsTotal);
+  Future<BillStatus> submitBill(String orderId, int itemsTotal, String photo);
   Future<void> proposeItemChange(ItemProposal proposal);
   Future<void> withdrawItemChange(String orderId, String changeId);
-  Future<void> confirmDelivery(String orderId, String code);
+  Future<CodeCheck> confirmDelivery(String orderId, String code);
+  Future<void> addDeliveryProof(String orderId, String photo);
+
+  /// Tells the support that the code of the order is locked.
+  Future<void> reportLockedCode(String orderId);
+
+  /// Null when the user went back.
+  Future<String?> takePhoto();
+
+  /// The photo taken while Android had closed the app, or null.
+  Future<String?> takeLostPhoto();
+
+  /// Uploads [file] to a new path of the order, and returns the path.
+  Future<String> uploadPhoto(
+    String orderId,
+    OrderPhotoKind kind,
+    String file, {
+    void Function(double progress)? onProgress,
+  });
 }

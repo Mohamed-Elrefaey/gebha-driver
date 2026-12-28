@@ -308,7 +308,9 @@ void main() {
       expect(isEnabled(tester, leave), isFalse);
 
       await tapText(tester, 'اكتب الحساب');
-      await tapText(tester, 'ابعت الحساب للعميل');
+      expect(isEnabled(tester, 'تأكيد الفاتورة'), isFalse);
+      await tapText(tester, 'صوّر الفاتورة');
+      await tapText(tester, 'تأكيد الفاتورة');
       expect(app.orders.actions, isEmpty);
       await tester.enterText(find.byType(TextField), '٢٥٠.٥');
       await tester.pumpAndSettle();
@@ -325,7 +327,7 @@ void main() {
             ),
           },
         );
-      await tapText(tester, 'ابعت الحساب للعميل');
+      await tapText(tester, 'تأكيد الفاتورة');
       expect(app.orders.actions, [('bill', '1', 25050)]);
       expect(find.text('الحساب زاد عن الميزانية'), findsOneWidget);
       expect(isEnabled(tester, leave), isFalse);

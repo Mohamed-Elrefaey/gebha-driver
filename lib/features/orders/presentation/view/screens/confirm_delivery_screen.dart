@@ -2,11 +2,15 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gebha_driver/core/state/base_state.dart';
 import 'package:gebha_driver/core/theme/app_dimens.dart';
 import 'package:gebha_driver/core/theme/app_palette.dart';
+import 'package:gebha_driver/core/widgets/app_banner.dart';
 import 'package:gebha_driver/core/widgets/custom_button.dart';
 import 'package:gebha_driver/core/widgets/screen_header.dart';
 import 'package:gebha_driver/core/widgets/six_digit_field.dart';
+import 'package:gebha_driver/features/orders/domain/entities/order_photo.dart';
 import 'package:gebha_driver/features/orders/presentation/view/widget/order_action_listener.dart';
+import 'package:gebha_driver/features/orders/presentation/view/widget/photo_box.dart';
 import 'package:gebha_driver/features/orders/presentation/view_model/order_action_cubit.dart';
+import 'package:gebha_driver/features/orders/presentation/view_model/order_photo_cubit.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The customer, or whoever receives a package, says the code.
@@ -23,6 +27,19 @@ class _ConfirmDeliveryScreenState extends State<ConfirmDeliveryScreen> {
   final _code = TextEditingController();
 
   @override
+  void initState() {
+    super.initState();
+    // Not sent by itself: it may have been taken for another screen.
+    context.read<OrderPhotoCubit>().recover();
+  }
+
+  Future<void> _takeProof() async {
+    final photos = context.read<OrderPhotoCubit>();
+    await photos.take();
+    if (mounted) await photos.sendProof(widget.orderId);
+  }
+
+  @override
   void dispose() {
     _code.dispose();
     super.dispose();
@@ -35,10 +52,26 @@ class _ConfirmDeliveryScreenState extends State<ConfirmDeliveryScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final state = context.watch<OrderActionCubit>().state;
-    final isLoading = state is LoadingState;
+    final actions = context.watch<OrderActionCubit>();
+    final isLoading = actions.state is LoadingState;
+    final attemptsLeft = actions.attemptsLeft;
+    final isLocked = attemptsLeft == 0;
+    final photos = context.watch<OrderPhotoCubit>();
+    final (photo, cameraError) = switch (photos.state) {
+      SuccessState(:final data) => (data, null),
+      ErrorState(:final error) => (null, error),
+      _ => (null, null),
+    };
+    final isUploading = photo?.isSending ?? false;
     return OrderActionListener(
-      onDone: (_) => Navigator.pop(context),
+      onDone: (action) {
+        switch (action) {
+          case OrderAction.delivered:
+            Navigator.pop(context);
+          case _:
+            break;
+        }
+      },
       child: Scaffold(
         body: SafeArea(
           child: Column(
@@ -56,21 +89,46 @@ class _ConfirmDeliveryScreenState extends State<ConfirmDeliveryScreen> {
                         'من اللي بيستلم. الكود 6 أرقام.',
                         style: context.text.body,
                       ),
+                      _proof(context, photo, cameraError),
                       SixDigitField(
                         controller: _code,
                         autofocus: true,
-                        enabled: !isLoading,
+                        enabled: !isLoading && !isLocked,
+                        errorText: switch (attemptsLeft) {
+                          null || 0 => null,
+                          final left => 'الكود مش صحيح، فاضل لك $left محاولات',
+                        },
                       ),
-                      ListenableBuilder(
-                        listenable: _code,
-                        builder: (context, _) => CustomButton(
-                          title: 'أكّد التسليم',
-                          isLoading: isLoading,
-                          onTap: _code.text.length == SixDigitField.length
-                              ? _confirm
-                              : null,
+                      if (isLocked) ...[
+                        const AppBanner(
+                          title: 'الكود اتقفل',
+                          message:
+                              'المحاولات خلصت. دوس «بلّغ الدعم» وهما هيراجعوا '
+                              'الطلب ويأكّدوا التسليم. ماتمشيش من غير ما تتفق '
+                              'معاهم.',
+                          tone: BannerTone.danger,
                         ),
-                      ),
+                        CustomButton(
+                          title: 'بلّغ الدعم',
+                          isLoading: isLoading,
+                          onTap: switch (actions.state) {
+                            SuccessState(data: OrderAction.supportTold) => null,
+                            _ => () => actions.reportLockedCode(widget.orderId),
+                          },
+                        ),
+                      ] else
+                        ListenableBuilder(
+                          listenable: _code,
+                          builder: (context, _) => CustomButton(
+                            title: 'أكّد التسليم',
+                            isLoading: isLoading,
+                            onTap:
+                                _code.text.length == SixDigitField.length &&
+                                    !isUploading
+                                ? _confirm
+                                : null,
+                          ),
+                        ),
                     ],
                   ),
                 ),
@@ -79,6 +137,34 @@ class _ConfirmDeliveryScreenState extends State<ConfirmDeliveryScreen> {
           ),
         ),
       ),
+    );
+  }
+
+  Widget _proof(BuildContext context, OrderPhoto? photo, String? cameraError) {
+    final photos = context.read<OrderPhotoCubit>();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: AppSpacing.sm,
+      children: [
+        PhotoBox(
+          title: 'صوّر إثبات التسليم (اختياري)',
+          hint: 'صورة واضحة للحاجة وهي بتتسلّم',
+          photo: photo,
+          error: cameraError,
+          onTake: _takeProof,
+          onRetry: photo?.error == null
+              ? null
+              : () => photos.sendProof(widget.orderId),
+        ),
+        if (photo != null && photo.isSent)
+          Text('صورة الإثبات اتضافت للطلب', style: context.text.caption)
+        else if (photo != null && !photo.isSending && photo.error == null)
+          CustomButton(
+            title: 'ارفع الصورة',
+            kind: ButtonKind.secondary,
+            onTap: () => photos.sendProof(widget.orderId),
+          ),
+      ],
     );
   }
 }

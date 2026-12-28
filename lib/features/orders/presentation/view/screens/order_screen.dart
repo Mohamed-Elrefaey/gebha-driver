@@ -2,6 +2,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gebha_driver/core/routes/app_routes.dart';
 import 'package:gebha_driver/core/state/base_state.dart';
 import 'package:gebha_driver/core/theme/app_dimens.dart';
+import 'package:gebha_driver/core/theme/app_palette.dart';
+import 'package:gebha_driver/core/widgets/app_card.dart';
+import 'package:gebha_driver/core/widgets/app_icon.dart';
 import 'package:gebha_driver/core/widgets/custom_button.dart';
 import 'package:gebha_driver/core/widgets/screen_header.dart';
 import 'package:gebha_driver/core/widgets/tab_status.dart';
@@ -75,6 +78,8 @@ class _OrderScreenState extends State<OrderScreen> {
                             view: data,
                             onChangeItem: _proposeChange,
                           ),
+                          const SizedBox(height: AppSpacing.md),
+                          _chat(context),
                         ],
                       ),
                     },
@@ -93,6 +98,20 @@ class _OrderScreenState extends State<OrderScreen> {
       ),
     );
   }
+
+  /// Read only once the order is finished, which the chat screen says.
+  Widget _chat(BuildContext context) => AppCard(
+    onTap: () => _open(AppRoutes.chat),
+    child: Row(
+      spacing: AppSpacing.md,
+      children: [
+        AppIcon(AppIcons.user, color: context.colors.primary),
+        Expanded(child: Text('محادثة العميل', style: context.text.bodyBold)),
+        // Mirrored in RTL.
+        Icon(Icons.chevron_right, color: context.colors.inkTertiary),
+      ],
+    ),
+  );
 
   Widget _buttons(BuildContext context, DriverOrder order) {
     final cubit = context.read<OrderActionCubit>();
