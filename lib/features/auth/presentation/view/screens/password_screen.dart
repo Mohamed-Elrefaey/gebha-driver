@@ -11,7 +11,7 @@ import 'package:gebha_driver/core/widgets/custom_button.dart';
 import 'package:gebha_driver/core/widgets/screen_header.dart';
 import 'package:gebha_driver/features/auth/domain/entities/phone_verification.dart';
 import 'package:gebha_driver/features/auth/presentation/view_model/password_cubit.dart';
-import 'package:gebha_driver/features/auth/presentation/view/widget/six_digit_field.dart';
+import 'package:gebha_driver/core/widgets/six_digit_field.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Signs in a user whose number already has an account.

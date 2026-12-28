@@ -1,0 +1,44 @@
+/// [piasters] in pounds, such as `205 ج.م` or `20.50 ج.م`.
+String formatPrice(int piasters) => '\u2066${typedPrice(piasters)}\u2069 ج.م';
+
+/// Such as `النهاردة 12:41`, `امبارح 9:12` or `28/12/2026 6:30`.
+String formatOrderTime(DateTime time, {DateTime? now}) {
+  final today = now ?? DateTime.now();
+  final days = DateTime.utc(
+    today.year,
+    today.month,
+    today.day,
+  ).difference(DateTime.utc(time.year, time.month, time.day)).inDays;
+  final day = switch (days) {
+    0 => 'النهاردة',
+    1 => 'امبارح',
+    _ => '\u2066${time.day}/${time.month}/${time.year}\u2069',
+  };
+  final hour = time.hour % 12 == 0 ? 12 : time.hour % 12;
+  final minute = time.minute.toString().padLeft(2, '0');
+  return '$day \u2066$hour:$minute\u2069 ${time.hour < 12 ? 'ص' : 'م'}';
+}
+
+/// The amount typed in pounds, such as `20.5`, in piasters. Null when it is
+/// not an amount. Works on the digits, so nothing is lost to rounding.
+int? parsePrice(String pounds) {
+  final match = RegExp(r'^(\d+)(?:\.(\d{0,2}))?$').firstMatch(pounds.trim());
+  if (match == null) return null;
+  return int.parse(match[1]!) * 100 +
+      int.parse((match[2] ?? '').padRight(2, '0'));
+}
+
+/// [piasters] as the customer types it, the opposite of [parsePrice].
+String typedPrice(int piasters) {
+  final pounds = '${piasters ~/ 100}';
+  final rest = piasters.remainder(100);
+  return rest == 0 ? pounds : '$pounds.${rest.toString().padLeft(2, '0')}';
+}
+
+/// Keeps a code, number or price in its own order inside Arabic text.
+String ltr(String text) => '\u2066$text\u2069';
+
+/// Such as `450 متر` or `3.2 كم`.
+String formatDistance(num meters) => meters < 950
+    ? '${ltr('${(meters / 50).round() * 50}')} متر'
+    : '${ltr((meters / 1000).toStringAsFixed(1))} كم';

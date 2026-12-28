@@ -4,6 +4,7 @@ import 'package:gebha_driver/core/widgets/app_icon.dart';
 import 'package:gebha_driver/features/account/presentation/view/screens/account_screen.dart';
 import 'package:gebha_driver/features/app_section/view/empty_tab.dart';
 import 'package:gebha_driver/features/app_section/view_model/app_section_cubit.dart';
+import 'package:gebha_driver/features/orders/presentation/view/screens/orders_board_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
 extension on AppTab {
@@ -80,12 +81,7 @@ class _AppSectionScreenState extends State<AppSectionScreen> {
   }
 
   Widget _screen(AppTab tab) => switch (tab) {
-    AppTab.available => EmptyTab(
-      title: tab.label,
-      icon: tab.icon,
-      emptyTitle: 'الطلبات لسه مش شغالة',
-      message: 'لما تشتغل، هتلاقي الطلبات القريبة منك هنا.',
-    ),
+    AppTab.available => const OrdersBoardScreen(),
     AppTab.errands => EmptyTab(
       title: tab.label,
       icon: tab.icon,

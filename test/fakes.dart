@@ -33,6 +33,8 @@ import 'package:gebha_driver/main.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'fake_orders.dart';
+
 class FakeSession implements Session {
   @override
   AccountAccess access = AccountAccess.signedOut;
@@ -163,6 +165,7 @@ class FakeAccountRepo implements AccountRepo {
 /// The whole app on fakes.
 class DriverHarness {
   DriverHarness() {
+    registerOrders(orders, tracking);
     serviceLocator
       ..registerSingleton<Session>(session)
       ..registerSingleton(navigation)
@@ -191,6 +194,8 @@ class DriverHarness {
   final AppNavigation navigation = AppNavigation();
   late final FakeAuthRepo auth = FakeAuthRepo(session);
   final FakeAccountRepo account = FakeAccountRepo();
+  final FakeOrdersRepo orders = FakeOrdersRepo();
+  final FakeTrackingRepo tracking = FakeTrackingRepo();
   late ThemeModeCubit themeMode;
 
   /// Opens the app as [access] and waits for the splash.

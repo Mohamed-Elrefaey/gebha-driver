@@ -1,0 +1,116 @@
+import 'package:gebha_driver/features/orders/domain/entities/item_change.dart';
+import 'package:gebha_driver/features/orders/domain/entities/order_shop.dart';
+import 'package:gebha_driver/features/orders/domain/entities/order_status.dart';
+import 'package:gebha_driver/features/orders/domain/entities/order_type.dart';
+
+/// An order this driver accepted. The amounts are in piasters.
+class DriverOrder {
+  const DriverOrder({
+    required this.id,
+    required this.number,
+    required this.type,
+    required this.status,
+    this.title,
+    this.customerName,
+    this.description,
+    this.note,
+    this.pickupAddress,
+    this.deliveryAddress,
+    this.shops = const [],
+    this.storeName,
+    this.storeOrderNumber,
+    this.recipientName,
+    this.recipientPhone,
+    this.budget,
+    this.itemsTotal,
+    this.deliveryFee,
+    this.serviceFee,
+    this.total,
+    this.billStatus,
+    this.billObjection,
+    this.itemChange,
+  });
+
+  final String id;
+  final int number;
+  final OrderType type;
+  final OrderStatus status;
+  final String? title;
+  final String? customerName;
+  final String? description;
+  final String? note;
+  final String? pickupAddress;
+  final String? deliveryAddress;
+
+  /// Of a buy order, in the order to visit them.
+  final List<OrderShop> shops;
+  final String? storeName;
+  final String? storeOrderNumber;
+  final String? recipientName;
+
+  /// Stored as `0020...`.
+  final String? recipientPhone;
+  final int? budget;
+  final int? itemsTotal;
+  final int? deliveryFee;
+  final int? serviceFee;
+
+  /// What the customer pays. Null while the cost is not known.
+  final int? total;
+  final BillStatus? billStatus;
+  final String? billObjection;
+
+  /// The last one proposed, answered or not.
+  final ItemChange? itemChange;
+
+  bool get hasPendingChange => itemChange?.status == ItemChangeStatus.pending;
+
+  /// The server checks the same before the order leaves or is delivered.
+  bool get billAllowsDelivery =>
+      type != OrderType.buy ||
+      billStatus == BillStatus.open ||
+      billStatus == BillStatus.approved;
+
+  /// The driver can enter the cost, or correct it until the customer approves.
+  bool get canEditBill =>
+      type == OrderType.buy &&
+      (status == OrderStatus.preparing || status == OrderStatus.onTheWay) &&
+      billStatus != BillStatus.approved &&
+      !hasPendingChange;
+
+  /// Items change only before the bill is entered.
+  bool get canChangeItems =>
+      type == OrderType.buy &&
+      status == OrderStatus.preparing &&
+      billStatus == null;
+}
+
+/// The names are stored in Firestore as an order's `billStatus`.
+enum BillStatus { open, overBudget, approved, objected }
+
+class OrderItem {
+  const OrderItem({
+    required this.id,
+    required this.name,
+    required this.quantity,
+    this.price,
+    this.place,
+    this.note,
+  });
+
+  final String id;
+  final String name;
+  final int quantity;
+  final int? price;
+
+  /// The name of its shop.
+  final String? place;
+  final String? note;
+}
+
+class OrderView {
+  const OrderView({required this.order, required this.items});
+
+  final DriverOrder order;
+  final List<OrderItem> items;
+}

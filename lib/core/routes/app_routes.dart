@@ -16,6 +16,12 @@ abstract final class AppRoutes {
   static const String waitingApproval = '/waiting-approval';
   static const String home = '/home';
 
+  /// Opened with an `AvailableOrder`, the next three with the order's id.
+  static const String availableOrder = '/available-order';
+  static const String order = '/order';
+  static const String orderBill = '/order-bill';
+  static const String confirmDelivery = '/confirm-delivery';
+
   /// The first screen of an account.
   static String startOf(AccountAccess access) => switch (access) {
     AccountAccess.signedOut => login,

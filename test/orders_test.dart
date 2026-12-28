@@ -1,0 +1,434 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:cloud_functions/cloud_functions.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:gebha_driver/core/di/service_locator.dart';
+import 'package:gebha_driver/core/networking/callable_client.dart';
+import 'package:gebha_driver/core/routes/app_routes.dart';
+import 'package:gebha_driver/core/session/session.dart';
+import 'package:gebha_driver/core/utils/formatters.dart';
+import 'package:gebha_driver/core/utils/geo_position.dart';
+import 'package:gebha_driver/core/widgets/app_toast.dart';
+import 'package:gebha_driver/core/widgets/custom_button.dart';
+import 'package:gebha_driver/core/widgets/six_digit_field.dart';
+import 'package:gebha_driver/core/widgets/skeleton.dart';
+import 'package:gebha_driver/features/orders/data/model/available_order_dto.dart';
+import 'package:gebha_driver/features/orders/data/model/driver_order_dto.dart';
+import 'package:gebha_driver/features/orders/domain/entities/available_order.dart';
+import 'package:gebha_driver/features/orders/domain/entities/driver_order.dart';
+import 'package:gebha_driver/features/orders/domain/entities/item_change.dart';
+import 'package:gebha_driver/features/orders/domain/entities/order_shop.dart';
+import 'package:gebha_driver/features/orders/domain/entities/order_status.dart';
+import 'package:gebha_driver/features/orders/domain/entities/order_type.dart';
+import 'package:gebha_driver/features/orders/presentation/view/screens/available_order_screen.dart';
+import 'package:gebha_driver/features/orders/presentation/view/screens/order_screen.dart';
+import 'package:gebha_driver/features/orders/presentation/view/widget/available_order_card.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'fakes.dart';
+
+const near = GeoPosition(30.46, 31.18);
+const far = GeoPosition(30.50, 31.25);
+
+AvailableOrder waiting(String id, {GeoPosition? pickup, OrderType? type}) =>
+    AvailableOrder(
+      id: id,
+      number: int.parse(id),
+      type: type ?? OrderType.pickup,
+      title: 'محل $id',
+      pickup: pickup,
+      pickupAddress: 'المحطة',
+      itemsTotal: 20000,
+      deliveryFee: 4000,
+      distanceMeters: 8000,
+    );
+
+DriverOrder accepted({
+  OrderType type = OrderType.send,
+  OrderStatus status = OrderStatus.accepted,
+  int? itemsTotal,
+  BillStatus? billStatus,
+  ItemChange? itemChange,
+}) => DriverOrder(
+  id: '1',
+  number: 1,
+  type: type,
+  status: status,
+  customerName: 'منى',
+  title: 'الفرن',
+  description: type == OrderType.send ? 'ورق' : null,
+  shops: [
+    if (type == OrderType.buy) const OrderShop(name: 'الفرن', address: 'السوق'),
+  ],
+  pickupAddress: 'المحطة',
+  deliveryAddress: 'شارع سعد',
+  recipientPhone: type == OrderType.send ? '00201001234567' : null,
+  budget: type == OrderType.buy ? 20000 : null,
+  deliveryFee: 4000,
+  serviceFee: 0,
+  itemsTotal: itemsTotal,
+  billStatus: billStatus,
+  itemChange: itemChange,
+);
+
+const change = ItemChange(
+  id: 'c1',
+  oldName: 'عيش',
+  name: 'فينو',
+  quantity: 5,
+  status: ItemChangeStatus.pending,
+);
+
+void main() {
+  late DriverHarness app;
+
+  setUp(() => app = DriverHarness());
+  tearDown(() async {
+    AppToast.hide();
+    await serviceLocator.reset();
+  });
+
+  Future<void> openOrder(WidgetTester tester, DriverOrder order) async {
+    app.orders
+      ..mine = {'1': order}
+      ..items = const [OrderItem(id: '000', name: 'عيش', quantity: 10)];
+    await app.open(tester, access: AccountAccess.driver);
+    app.navigation.navigatorKey.currentState!.pushNamed(
+      AppRoutes.order,
+      arguments: '1',
+    );
+    await tester.pumpAndSettle();
+  }
+
+  bool isEnabled(WidgetTester tester, String title) =>
+      tester
+          .widget<CustomButton>(
+            find.byWidgetPredicate(
+              (widget) => widget is CustomButton && widget.title == title,
+            ),
+          )
+          .onTap !=
+      null;
+
+  Future<void> endToast(WidgetTester tester) async {
+    await tester.pump(const Duration(seconds: 5));
+    await tester.pumpAndSettle();
+  }
+
+  group('the list', () {
+    testWidgets('new orders appear by themselves, the nearest first', (
+      tester,
+    ) async {
+      await app.open(tester, access: AccountAccess.driver);
+      expect(find.text('مفيش طلبات دلوقتي'), findsOneWidget);
+
+      app.orders.change(
+        () => app.orders.available = [
+          waiting('1', pickup: far),
+          waiting('2'),
+          waiting('3', pickup: near),
+        ],
+      );
+      await tester.pumpAndSettle();
+      final cards = tester.widgetList<AvailableOrderCard>(
+        find.byType(AvailableOrderCard, skipOffstage: false),
+      );
+      expect(cards.map((card) => card.order.id), ['3', '1', '2']);
+
+      app.orders.change(() => app.orders.available = []);
+      await tester.pumpAndSettle();
+      expect(find.text('مفيش طلبات دلوقتي'), findsOneWidget);
+    });
+
+    testWidgets('it loads with a skeleton and retries after an error', (
+      tester,
+    ) async {
+      app.orders.isSilent = true;
+      app.session.access = AccountAccess.driver;
+      await app.start(tester);
+      await tester.pump(const Duration(seconds: 2));
+      await tester.pump(const Duration(seconds: 1));
+      expect(find.byType(Skeleton), findsOneWidget);
+      await tester.pumpWidget(const SizedBox());
+
+      app.orders
+        ..isSilent = false
+        ..listError = 'فشل';
+      await app.open(tester, access: AccountAccess.driver);
+      expect(find.text('فشل'), findsOneWidget);
+      app.orders
+        ..listError = null
+        ..available = [waiting('1')];
+      await tapText(tester, 'جرّب تاني');
+      expect(find.text('محل 1'), findsOneWidget);
+    });
+
+    testWidgets('pulling down reads the orders again', (tester) async {
+      await app.open(tester, access: AccountAccess.driver);
+      app.orders.available = [waiting('1')];
+      await tester.fling(
+        find.text('مفيش طلبات دلوقتي'),
+        const Offset(0, 400),
+        1000,
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('محل 1'), findsOneWidget);
+    });
+  });
+
+  group('accepting', () {
+    Future<void> openWaiting(WidgetTester tester) async {
+      app.orders.available = [waiting('1', pickup: near)];
+      await app.open(tester, access: AccountAccess.driver);
+      await tapText(tester, 'محل 1');
+      expect(find.byType(AvailableOrderScreen), findsOneWidget);
+    }
+
+    testWidgets('it opens the order with its customer', (tester) async {
+      await openWaiting(tester);
+      expect(find.text('شارع سعد'), findsNothing);
+      app.orders.onAction = (_) => app.orders.change(() {
+        app.orders
+          ..available = []
+          ..mine = {'1': accepted()};
+      });
+      await tapText(tester, 'اقبل الطلب');
+      expect(app.orders.actions, [('accept', '1')]);
+      expect(find.byType(OrderScreen), findsOneWidget);
+      expect(find.byType(AvailableOrderScreen), findsNothing);
+      expect(find.text('منى'), findsOneWidget);
+      expect(find.text('شارع سعد'), findsOneWidget);
+      await endToast(tester);
+    });
+
+    testWidgets('the driver who was late is told and stays', (tester) async {
+      await openWaiting(tester);
+      app.orders.actionError = 'سواق تاني سبقك';
+      await tapText(tester, 'اقبل الطلب');
+      expect(find.text('سواق تاني سبقك'), findsOneWidget);
+      expect(find.byType(AvailableOrderScreen), findsOneWidget);
+
+      app.orders.change(() => app.orders.available = []);
+      await tester.pumpAndSettle();
+      expect(find.text('الطلب ده مبقاش متاح'), findsOneWidget);
+      expect(find.text('اقبل الطلب'), findsNothing);
+      await endToast(tester);
+    });
+  });
+
+  group('the order', () {
+    testWidgets('a package goes through its statuses in order', (tester) async {
+      await openOrder(tester, accepted());
+      expect(find.textContaining('0100 123 4567'), findsOneWidget);
+      app.orders.onAction = (action) {
+        if (action case ('advance', _, final OrderStatus status)) {
+          app.orders.change(
+            () => app.orders.mine = {'1': accepted(status: status)},
+          );
+        }
+      };
+      await tapText(tester, 'رايح أستلم الحاجة');
+      await tapText(tester, 'استلمت الحاجة، رايح للمستلم');
+      expect(app.orders.actions, [
+        ('advance', '1', OrderStatus.preparing),
+        ('advance', '1', OrderStatus.onTheWay),
+      ]);
+
+      await tapText(tester, 'سلّم بكود العميل');
+      expect(isEnabled(tester, 'أكّد التسليم'), isFalse);
+      await tester.enterText(
+        find.descendant(
+          of: find.byType(SixDigitField),
+          matching: find.byType(TextField),
+        ),
+        '٠١٢٣٤٥',
+      );
+      await tester.pump();
+      app.orders.actionError = 'الكود مش صحيح';
+      await tapText(tester, 'أكّد التسليم');
+      expect(find.text('الكود مش صحيح'), findsOneWidget);
+
+      app.orders
+        ..actionError = null
+        ..onAction = (_) => app.orders.change(
+          () =>
+              app.orders.mine = {'1': accepted(status: OrderStatus.delivered)},
+        );
+      await tapText(tester, 'أكّد التسليم');
+      expect(app.orders.actions.last, ('deliver', '1', '012345'));
+      expect(find.text('الطلب اتسلّم'), findsOneWidget);
+      expect(find.text('سلّم بكود العميل'), findsNothing);
+      await endToast(tester);
+    });
+
+    testWidgets('a buy order waits for its bill', (tester) async {
+      const leave = 'اشتريت كله، رايح للعميل';
+      await openOrder(
+        tester,
+        accepted(type: OrderType.buy, status: OrderStatus.preparing),
+      );
+      expect(isEnabled(tester, leave), isFalse);
+
+      await tapText(tester, 'اكتب الحساب');
+      await tapText(tester, 'ابعت الحساب للعميل');
+      expect(app.orders.actions, isEmpty);
+      await tester.enterText(find.byType(TextField), '٢٥٠.٥');
+      await tester.pumpAndSettle();
+      expect(find.text('أكتر من ميزانية العميل'), findsOneWidget);
+      app.orders
+        ..billAnswer = BillStatus.overBudget
+        ..onAction = (_) => app.orders.change(
+          () => app.orders.mine = {
+            '1': accepted(
+              type: OrderType.buy,
+              status: OrderStatus.preparing,
+              itemsTotal: 25050,
+              billStatus: BillStatus.overBudget,
+            ),
+          },
+        );
+      await tapText(tester, 'ابعت الحساب للعميل');
+      expect(app.orders.actions, [('bill', '1', 25050)]);
+      expect(find.text('الحساب زاد عن الميزانية'), findsOneWidget);
+      expect(isEnabled(tester, leave), isFalse);
+
+      // The customer approves on their phone.
+      app.orders.change(
+        () => app.orders.mine = {
+          '1': accepted(
+            type: OrderType.buy,
+            status: OrderStatus.preparing,
+            itemsTotal: 25050,
+            billStatus: BillStatus.approved,
+          ),
+        },
+      );
+      await tester.pumpAndSettle();
+      expect(isEnabled(tester, leave), isTrue);
+      expect(find.text('عدّل الحساب'), findsNothing);
+      await endToast(tester);
+    });
+
+    testWidgets('another item waits for the customer', (tester) async {
+      await openOrder(
+        tester,
+        accepted(type: OrderType.buy, status: OrderStatus.preparing),
+      );
+      await tapText(tester, 'اقترح بديل');
+      final fields = find.byType(TextField);
+      await tester.enterText(fields.at(0), 'فينو');
+      await tester.enterText(fields.at(1), '0');
+      await tapText(tester, 'ابعت للعميل');
+      expect(app.orders.actions, isEmpty);
+      await tester.enterText(fields.at(1), '5');
+      await tester.enterText(fields.at(2), '25');
+      app.orders.onAction = (_) => app.orders.change(
+        () => app.orders.mine = {
+          '1': accepted(
+            type: OrderType.buy,
+            status: OrderStatus.preparing,
+            itemChange: change,
+          ),
+        },
+      );
+      await tapText(tester, 'ابعت للعميل');
+      final sent = app.orders.actions.single as ItemProposal;
+      expect(
+        (sent.orderId, sent.itemId, sent.name, sent.quantity, sent.price),
+        ('1', '000', 'فينو', 5, 2500),
+      );
+      expect(sent.note, isNull);
+      expect(find.text('مستنيين رد العميل'), findsOneWidget);
+      // The item is still the old one, and nothing goes on.
+      expect(find.textContaining('عيش ×'), findsOneWidget);
+      expect(find.text('اكتب الحساب'), findsNothing);
+      expect(find.text('اقترح بديل'), findsNothing);
+      await endToast(tester);
+
+      await tapText(tester, 'اسحب الاقتراح');
+      expect(app.orders.actions.last, ('withdraw', '1', 'c1'));
+      await endToast(tester);
+    });
+
+    testWidgets('a cancelled order has no buttons', (tester) async {
+      await openOrder(tester, accepted());
+      app.orders.change(
+        () => app.orders.mine = {'1': accepted(status: OrderStatus.cancelled)},
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('الطلب اتلغى'), findsOneWidget);
+      expect(find.byType(CustomButton), findsNothing);
+    });
+  });
+
+  group('reading', () {
+    test('an available order', () {
+      final order = AvailableOrderDto.fromMap('o1', {
+        'number': 7,
+        'type': 'buy',
+        'createdAt': Timestamp.fromMillisecondsSinceEpoch(0),
+        'title': 'الفرن',
+        'pickupLocation': const GeoPoint(30.46, 31.18),
+        'shops': [
+          {'name': 'الفرن', 'address': 'السوق'},
+          'x',
+        ],
+        'itemCount': 3,
+        'budget': 20000,
+        'deliveryFee': 4000,
+        'distanceMeters': 8000,
+      })!;
+      expect(order.pickup?.latitude, 30.46);
+      expect(order.shops.single.address, 'السوق');
+      expect((order.itemCount, order.distanceMeters), (3, 8000));
+      expect(AvailableOrderDto.fromMap('o1', {'number': 1}), isNull);
+    });
+
+    test('an accepted order with its change', () {
+      final data = {
+        'number': 7,
+        'type': 'buy',
+        'status': 'preparing',
+        'customerName': 'منى',
+        'billStatus': 'objected',
+        'itemChange': {
+          'id': 'c1',
+          'oldName': 'عيش',
+          'name': 'فينو',
+          'quantity': 5,
+          'price': 2500,
+          'status': 'pending',
+        },
+      };
+      final order = DriverOrderDto.fromMap('o1', data)!;
+      expect(order.billStatus, BillStatus.objected);
+      expect(order.itemChange?.price, 2500);
+      expect(order.hasPendingChange, isTrue);
+      expect(
+        DriverOrderDto.fromMap('o1', {...data, 'status': 'searching'}),
+        isNull,
+      );
+    });
+
+    test('the reasons of the server are clear', () {
+      String messageOf(Map<String, Object> details) => toCallableError<void>(
+        FirebaseFunctionsException(
+          message: 'x',
+          code: 'failed-precondition',
+          details: details,
+        ),
+      ).messageError;
+      expect(messageOf({'reason': 'order-taken'}), contains('سواق تاني'));
+      expect(
+        messageOf({'reason': 'wrong-code', 'attemptsLeft': 3}),
+        contains('3'),
+      );
+    });
+
+    test('distances', () {
+      expect(near.metersTo(near), 0);
+      expect(near.metersTo(far), closeTo(8040, 60));
+      expect(formatDistance(430), contains('450'));
+      expect(formatDistance(8040), contains('8.0'));
+    });
+  });
+}

@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 /// Icons exported from Figma at the size they are drawn in the design.
 enum AppIcons {
+  bag('bag', 24),
   box('box', 24),
   tool('tool', 24),
   receipt('receipt', 24),

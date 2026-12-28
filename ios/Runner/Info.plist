@@ -36,6 +36,8 @@
 			</array>
 		</dict>
 	</array>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>بنستخدم مكانك علشان نرتّب لك الطلبات الأقرب، والعميل يتابع طلبه لحد ما يوصل.</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>UIApplicationSceneManifest</key>

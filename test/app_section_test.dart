@@ -22,7 +22,7 @@ void main() {
     tester,
   ) async {
     await app.open(tester, access: AccountAccess.driver);
-    expect(find.text('الطلبات لسه مش شغالة'), findsOneWidget);
+    expect(find.text('مفيش طلبات دلوقتي'), findsOneWidget);
     await tapText(tester, 'الإيرند');
     expect(find.text('الإيرند لسه مش شغال'), findsOneWidget);
     await tapText(tester, 'حسابي');
@@ -30,7 +30,7 @@ void main() {
 
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
-    expect(find.text('الطلبات لسه مش شغالة'), findsOneWidget);
+    expect(find.text('مفيش طلبات دلوقتي'), findsOneWidget);
     await tapText(tester, 'حسابي');
     expect(tester.element(find.byType(AccountScreen)), same(account));
   });

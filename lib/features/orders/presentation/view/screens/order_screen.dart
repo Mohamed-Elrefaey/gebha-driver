@@ -1,0 +1,150 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:gebha_driver/core/routes/app_routes.dart';
+import 'package:gebha_driver/core/state/base_state.dart';
+import 'package:gebha_driver/core/theme/app_dimens.dart';
+import 'package:gebha_driver/core/widgets/custom_button.dart';
+import 'package:gebha_driver/core/widgets/screen_header.dart';
+import 'package:gebha_driver/core/widgets/tab_status.dart';
+import 'package:gebha_driver/features/orders/domain/entities/driver_order.dart';
+import 'package:gebha_driver/features/orders/domain/entities/order_status.dart';
+import 'package:gebha_driver/features/orders/presentation/view/widget/item_change_sheet.dart';
+import 'package:gebha_driver/features/orders/presentation/view/widget/order_action_listener.dart';
+import 'package:gebha_driver/features/orders/presentation/view/widget/order_content.dart';
+import 'package:gebha_driver/features/orders/presentation/view/widget/order_labels.dart';
+import 'package:gebha_driver/features/orders/presentation/view/widget/order_skeletons.dart';
+import 'package:gebha_driver/features/orders/presentation/view_model/order_action_cubit.dart';
+import 'package:gebha_driver/features/orders/presentation/view_model/order_cubit.dart';
+import 'package:gebha_driver/features/tracking/presentation/view/widget/location_card.dart';
+import 'package:material_ui/material_ui.dart';
+
+/// An order the driver accepted, with the buttons for its status.
+class OrderScreen extends StatefulWidget {
+  const OrderScreen({super.key, required this.orderId});
+
+  final String orderId;
+
+  @override
+  State<OrderScreen> createState() => _OrderScreenState();
+}
+
+class _OrderScreenState extends State<OrderScreen> {
+  void _load() => context.read<OrderCubit>().load(widget.orderId);
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _proposeChange(OrderItem item) async {
+    final proposal = await askForItemChange(
+      context,
+      orderId: widget.orderId,
+      item: item,
+    );
+    if (proposal == null || !mounted) return;
+    await context.read<OrderActionCubit>().proposeItemChange(proposal);
+  }
+
+  void _open(String route) =>
+      Navigator.pushNamed(context, route, arguments: widget.orderId);
+
+  @override
+  Widget build(BuildContext context) {
+    return OrderActionListener(
+      child: Scaffold(
+        body: SafeArea(
+          child: BlocBuilder<OrderCubit, BaseState<OrderView>?>(
+            builder: (context, state) => Column(
+              children: [
+                const ScreenHeader(title: 'تفاصيل الطلب'),
+                Expanded(
+                  child: SingleChildScrollView(
+                    padding: const EdgeInsets.all(AppSpacing.xl),
+                    child: switch (state) {
+                      null || LoadingState() => const OrderSkeleton(),
+                      ErrorState(:final error) => TabError(
+                        message: error,
+                        onRetry: _load,
+                      ),
+                      SuccessState(:final data) => Column(
+                        children: [
+                          if (data.order.status.isOpen)
+                            const LocationCard(hasOpenOrder: true),
+                          OrderContent(
+                            view: data,
+                            onChangeItem: _proposeChange,
+                          ),
+                        ],
+                      ),
+                    },
+                  ),
+                ),
+                if (state case SuccessState(:final data)
+                    when data.order.status.isOpen)
+                  Padding(
+                    padding: const EdgeInsets.all(AppSpacing.xl),
+                    child: _buttons(context, data.order),
+                  ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buttons(BuildContext context, DriverOrder order) {
+    final cubit = context.read<OrderActionCubit>();
+    final isLoading = context.watch<OrderActionCubit>().state is LoadingState;
+    final change = order.itemChange;
+
+    CustomButton next(String title, OrderStatus status) => CustomButton(
+      title: title,
+      isLoading: isLoading,
+      onTap: order.billAllowsDelivery || status == OrderStatus.preparing
+          ? () => cubit.advance(order.id, status)
+          : null,
+    );
+
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      spacing: AppSpacing.sm,
+      children: [
+        if (change != null && order.hasPendingChange)
+          CustomButton(
+            title: 'اسحب الاقتراح',
+            kind: ButtonKind.secondary,
+            isLoading: isLoading,
+            onTap: () => cubit.withdrawItemChange(order.id, change.id),
+          ),
+        if (order.canEditBill)
+          CustomButton(
+            title: order.billStatus == null ? 'اكتب الحساب' : 'عدّل الحساب',
+            kind: order.billAllowsDelivery
+                ? ButtonKind.secondary
+                : ButtonKind.primary,
+            onTap: isLoading ? null : () => _open(AppRoutes.orderBill),
+          ),
+        switch (order.status) {
+          OrderStatus.accepted => next(
+            order.type.startLabel,
+            OrderStatus.preparing,
+          ),
+          OrderStatus.preparing => next(
+            order.type.leaveLabel,
+            OrderStatus.onTheWay,
+          ),
+          OrderStatus.onTheWay => CustomButton(
+            title: 'سلّم بكود العميل',
+            onTap: order.billAllowsDelivery
+                ? () => _open(AppRoutes.confirmDelivery)
+                : null,
+          ),
+          OrderStatus.delivered ||
+          OrderStatus.cancelled => const SizedBox.shrink(),
+        },
+      ],
+    );
+  }
+}
