@@ -9,6 +9,9 @@ class SubmitBillUseCase {
 
   final OrdersRepo _ordersRepo;
 
-  Future<ResultApi<BillStatus>> call(String orderId, int itemsTotal) =>
-      _ordersRepo.submitBill(orderId, itemsTotal);
+  Future<ResultApi<BillStatus>> call(
+    String orderId,
+    int itemsTotal,
+    String photo,
+  ) => _ordersRepo.submitBill(orderId, itemsTotal, photo);
 }

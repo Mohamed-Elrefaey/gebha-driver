@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gebha_driver/core/networking/result_api.dart';
 import 'package:gebha_driver/core/state/base_state.dart';
+import 'package:gebha_driver/features/orders/domain/entities/code_check.dart';
 import 'package:gebha_driver/features/orders/domain/entities/driver_order.dart';
 import 'package:gebha_driver/features/orders/domain/entities/item_change.dart';
 import 'package:gebha_driver/features/orders/domain/entities/order_status.dart';
@@ -8,6 +9,7 @@ import 'package:gebha_driver/features/orders/domain/use_case/accept_order_use_ca
 import 'package:gebha_driver/features/orders/domain/use_case/advance_order_use_case.dart';
 import 'package:gebha_driver/features/orders/domain/use_case/confirm_delivery_use_case.dart';
 import 'package:gebha_driver/features/orders/domain/use_case/propose_item_change_use_case.dart';
+import 'package:gebha_driver/features/orders/domain/use_case/report_locked_code_use_case.dart';
 import 'package:gebha_driver/features/orders/domain/use_case/submit_bill_use_case.dart';
 import 'package:gebha_driver/features/orders/domain/use_case/withdraw_item_change_use_case.dart';
 import 'package:injectable/injectable.dart';
@@ -21,6 +23,8 @@ enum OrderAction {
   changeProposed,
   changeWithdrawn,
   delivered,
+  codeRefused,
+  supportTold,
 }
 
 /// Runs one action on an order at a time. The state is null until the first,
@@ -34,6 +38,7 @@ class OrderActionCubit extends Cubit<BaseState<OrderAction>?> {
     this._proposeItemChange,
     this._withdrawItemChange,
     this._confirmDelivery,
+    this._reportLockedCode,
   ) : super(null);
 
   final AcceptOrderUseCase _acceptOrder;
@@ -42,6 +47,12 @@ class OrderActionCubit extends Cubit<BaseState<OrderAction>?> {
   final ProposeItemChangeUseCase _proposeItemChange;
   final WithdrawItemChangeUseCase _withdrawItemChange;
   final ConfirmDeliveryUseCase _confirmDelivery;
+  final ReportLockedCodeUseCase _reportLockedCode;
+
+  /// How many tries of the delivery code are left. Null until a code is
+  /// refused, and 0 once it is locked.
+  int? get attemptsLeft => _attemptsLeft;
+  int? _attemptsLeft;
 
   Future<void> accept(String orderId) =>
       _run(() => _acceptOrder(orderId), (_) => OrderAction.accepted);
@@ -49,8 +60,8 @@ class OrderActionCubit extends Cubit<BaseState<OrderAction>?> {
   Future<void> advance(String orderId, OrderStatus status) =>
       _run(() => _advanceOrder(orderId, status), (_) => OrderAction.advanced);
 
-  Future<void> submitBill(String orderId, int itemsTotal) => _run(
-    () => _submitBill(orderId, itemsTotal),
+  Future<void> submitBill(String orderId, int itemsTotal, String photo) => _run(
+    () => _submitBill(orderId, itemsTotal, photo),
     (status) => status == BillStatus.overBudget
         ? OrderAction.billOverBudget
         : OrderAction.billSent,
@@ -67,7 +78,18 @@ class OrderActionCubit extends Cubit<BaseState<OrderAction>?> {
   );
 
   Future<void> confirmDelivery(String orderId, String code) =>
-      _run(() => _confirmDelivery(orderId, code), (_) => OrderAction.delivered);
+      _run(() => _confirmDelivery(orderId, code), (check) {
+        switch (check) {
+          case CodeAccepted():
+            return OrderAction.delivered;
+          case CodeRefused(:final attemptsLeft):
+            _attemptsLeft = attemptsLeft;
+            return OrderAction.codeRefused;
+        }
+      });
+
+  Future<void> reportLockedCode(String orderId) =>
+      _run(() => _reportLockedCode(orderId), (_) => OrderAction.supportTold);
 
   Future<void> _run<T>(
     Future<ResultApi<T>> Function() action,

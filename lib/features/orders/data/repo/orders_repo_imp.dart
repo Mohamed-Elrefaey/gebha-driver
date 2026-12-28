@@ -1,9 +1,12 @@
+import 'package:gebha_driver/core/networking/api_guard.dart';
 import 'package:gebha_driver/core/networking/callable_client.dart';
 import 'package:gebha_driver/core/networking/firestore_stream.dart';
 import 'package:gebha_driver/core/networking/result_api.dart';
 import 'package:gebha_driver/features/orders/domain/entities/available_order.dart';
+import 'package:gebha_driver/features/orders/domain/entities/code_check.dart';
 import 'package:gebha_driver/features/orders/domain/entities/driver_order.dart';
 import 'package:gebha_driver/features/orders/domain/entities/item_change.dart';
+import 'package:gebha_driver/features/orders/domain/entities/order_photo.dart';
 import 'package:gebha_driver/features/orders/domain/entities/order_status.dart';
 import 'package:gebha_driver/features/orders/domain/repo/orders_data_source_interface.dart';
 import 'package:gebha_driver/features/orders/domain/repo/orders_repo_interface.dart';
@@ -62,12 +65,15 @@ class OrdersRepoImpl implements OrdersRepo {
       );
 
   @override
-  Future<ResultApi<BillStatus>> submitBill(String orderId, int itemsTotal) =>
-      guardCallable(
-        'submitBill',
-        () => _dataSource.submitBill(orderId, itemsTotal),
-        fallback: 'مقدرناش نبعت الحساب، جرّب تاني',
-      );
+  Future<ResultApi<BillStatus>> submitBill(
+    String orderId,
+    int itemsTotal,
+    String photo,
+  ) => guardCallable(
+    'submitBill',
+    () => _dataSource.submitBill(orderId, itemsTotal, photo),
+    fallback: 'مقدرناش نبعت الحساب، جرّب تاني',
+  );
 
   @override
   Future<ResultApi<void>> proposeItemChange(ItemProposal proposal) =>
@@ -86,10 +92,51 @@ class OrdersRepoImpl implements OrdersRepo {
       );
 
   @override
-  Future<ResultApi<void>> confirmDelivery(String orderId, String code) =>
+  Future<ResultApi<CodeCheck>> confirmDelivery(String orderId, String code) =>
       guardCallable(
         'confirmDelivery',
         () => _dataSource.confirmDelivery(orderId, code),
         fallback: 'مقدرناش نأكّد التسليم، جرّب تاني',
       );
+
+  @override
+  Future<ResultApi<void>> addDeliveryProof(String orderId, String photo) =>
+      guardCallable(
+        'addDeliveryProof',
+        () => _dataSource.addDeliveryProof(orderId, photo),
+        fallback: 'مقدرناش نضيف الصورة للطلب، جرّب تاني',
+      );
+
+  @override
+  Future<ResultApi<void>> reportLockedCode(String orderId) => guardCallable(
+    'reportLockedCode',
+    () => _dataSource.reportLockedCode(orderId),
+    fallback: 'مقدرناش نبلّغ الدعم، جرّب تاني',
+  );
+
+  static const String _cameraError =
+      'الكاميرا مافتحتش، اتأكد إنك سامح للتطبيق يستخدمها';
+
+  @override
+  Future<ResultApi<String?>> takePhoto() =>
+      guardApi('takePhoto', _dataSource.takePhoto, fallback: _cameraError);
+
+  @override
+  Future<ResultApi<String?>> takeLostPhoto() => guardApi(
+    'takeLostPhoto',
+    _dataSource.takeLostPhoto,
+    fallback: _cameraError,
+  );
+
+  @override
+  Future<ResultApi<String>> uploadPhoto(
+    String orderId,
+    OrderPhotoKind kind,
+    String file, {
+    void Function(double progress)? onProgress,
+  }) => guardApi(
+    'uploadPhoto',
+    () => _dataSource.uploadPhoto(orderId, kind, file, onProgress: onProgress),
+    fallback: 'الصورة مااترفعتش، جرّب تاني',
+  );
 }

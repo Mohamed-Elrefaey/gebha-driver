@@ -100,6 +100,14 @@ AppError<T> toCallableError<T>(Object error, {String? fallback}) {
     'اكتب الحساب الأول، ولو محتاج موافقة استنى رد العميل',
     AppErrorType.badData,
   ),
+  'photo-missing' => (
+    'لازم صورة الفاتورة قبل التسليم، صوّرها من شاشة «عدّل الحساب»',
+    AppErrorType.badData,
+  ),
+  'application-incomplete' => (
+    'طلبك ناقص، كمّل البيانات والصور وابعته تاني',
+    AppErrorType.badData,
+  ),
   'change-pending' => (
     'استنى رد العميل على البديل، أو اسحب الاقتراح',
     AppErrorType.badData,

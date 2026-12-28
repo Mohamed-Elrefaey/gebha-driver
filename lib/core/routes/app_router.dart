@@ -20,6 +20,8 @@ import 'package:gebha_driver/features/auth/presentation/view_model/password_cubi
 import 'package:gebha_driver/features/auth/presentation/view_model/reset_password_cubit.dart';
 import 'package:gebha_driver/features/auth/presentation/view_model/sign_out_cubit.dart';
 import 'package:gebha_driver/features/auth/presentation/view_model/verify_phone_cubit.dart';
+import 'package:gebha_driver/features/chat/presentation/view/screens/chat_screen.dart';
+import 'package:gebha_driver/features/chat/presentation/view_model/chat_cubit.dart';
 import 'package:gebha_driver/features/orders/domain/entities/available_order.dart';
 import 'package:gebha_driver/features/orders/presentation/view/screens/available_order_screen.dart';
 import 'package:gebha_driver/features/orders/presentation/view/screens/confirm_delivery_screen.dart';
@@ -28,6 +30,7 @@ import 'package:gebha_driver/features/orders/presentation/view/screens/order_scr
 import 'package:gebha_driver/features/orders/presentation/view_model/available_order_cubit.dart';
 import 'package:gebha_driver/features/orders/presentation/view_model/order_action_cubit.dart';
 import 'package:gebha_driver/features/orders/presentation/view_model/order_cubit.dart';
+import 'package:gebha_driver/features/orders/presentation/view_model/order_photo_cubit.dart';
 import 'package:gebha_driver/features/orders/presentation/view_model/orders_board_cubit.dart';
 import 'package:gebha_driver/features/tracking/presentation/view_model/location_cubit.dart';
 import 'package:gebha_driver/features/splash/presentation/view/screens/splash_screen.dart';
@@ -116,6 +119,7 @@ abstract final class AppRouter {
     AppRoutes.orderBill: (context) => MultiBlocProvider(
       providers: [
         BlocProvider(create: (_) => serviceLocator<OrderCubit>()),
+        BlocProvider(create: (_) => serviceLocator<OrderPhotoCubit>()),
         _orderActions,
       ],
       child: _withArguments<String>(
@@ -124,10 +128,20 @@ abstract final class AppRouter {
       ),
     ),
     AppRoutes.confirmDelivery: (context) => MultiBlocProvider(
-      providers: [_orderActions],
+      providers: [
+        BlocProvider(create: (_) => serviceLocator<OrderPhotoCubit>()),
+        _orderActions,
+      ],
       child: _withArguments<String>(
         context,
         (orderId) => ConfirmDeliveryScreen(orderId: orderId),
+      ),
+    ),
+    AppRoutes.chat: (context) => BlocProvider(
+      create: (_) => serviceLocator<ChatCubit>(),
+      child: _withArguments<String>(
+        context,
+        (orderId) => ChatScreen(orderId: orderId),
       ),
     ),
   };

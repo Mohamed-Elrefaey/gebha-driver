@@ -30,6 +30,7 @@ class DriverOrder {
     this.billStatus,
     this.billObjection,
     this.itemChange,
+    this.billPhoto,
   });
 
   final String id;
@@ -67,6 +68,9 @@ class DriverOrder {
 
   /// The last one proposed, answered or not.
   final ItemChange? itemChange;
+
+  /// The Storage path of the bill's photo, once the bill was sent with one.
+  final String? billPhoto;
 
   bool get hasPendingChange => itemChange?.status == ItemChangeStatus.pending;
 

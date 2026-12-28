@@ -21,6 +21,9 @@ class OrderActionListener extends StatelessWidget {
             break;
           case ErrorState(:final error):
             AppToast.show(context, error, tone: BannerTone.danger);
+          // The code screen shows it under the field.
+          case SuccessState(data: OrderAction.codeRefused):
+            break;
           case SuccessState(:final data):
             final (message, tone) = _messageOf(data);
             AppToast.show(context, message, tone: tone);
@@ -47,6 +50,11 @@ class OrderActionListener extends StatelessWidget {
         OrderAction.changeWithdrawn => ('سحبت الاقتراح', BannerTone.info),
         OrderAction.delivered => (
           'الطلب اتسلّم، تسلم إيدك',
+          BannerTone.success,
+        ),
+        OrderAction.codeRefused => ('الكود مش صحيح', BannerTone.danger),
+        OrderAction.supportTold => (
+          'وصلت للدعم، وهيتواصلوا معاك',
           BannerTone.success,
         ),
       };

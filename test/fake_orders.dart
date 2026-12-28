@@ -4,15 +4,22 @@ import 'package:gebha_driver/core/di/service_locator.dart';
 import 'package:gebha_driver/core/networking/result_api.dart';
 import 'package:gebha_driver/core/utils/geo_position.dart';
 import 'package:gebha_driver/features/orders/domain/entities/available_order.dart';
+import 'package:gebha_driver/features/orders/domain/entities/code_check.dart';
 import 'package:gebha_driver/features/orders/domain/entities/driver_order.dart';
+import 'package:gebha_driver/features/orders/domain/entities/order_photo.dart';
 import 'package:gebha_driver/features/orders/domain/entities/item_change.dart';
 import 'package:gebha_driver/features/orders/domain/entities/order_status.dart';
 import 'package:gebha_driver/features/orders/domain/repo/orders_repo_interface.dart';
 import 'package:gebha_driver/features/orders/domain/use_case/accept_order_use_case.dart';
+import 'package:gebha_driver/features/orders/domain/use_case/add_delivery_proof_use_case.dart';
 import 'package:gebha_driver/features/orders/domain/use_case/advance_order_use_case.dart';
 import 'package:gebha_driver/features/orders/domain/use_case/confirm_delivery_use_case.dart';
 import 'package:gebha_driver/features/orders/domain/use_case/propose_item_change_use_case.dart';
+import 'package:gebha_driver/features/orders/domain/use_case/report_locked_code_use_case.dart';
 import 'package:gebha_driver/features/orders/domain/use_case/submit_bill_use_case.dart';
+import 'package:gebha_driver/features/orders/domain/use_case/take_lost_photo_use_case.dart';
+import 'package:gebha_driver/features/orders/domain/use_case/take_photo_use_case.dart';
+import 'package:gebha_driver/features/orders/domain/use_case/upload_order_photo_use_case.dart';
 import 'package:gebha_driver/features/orders/domain/use_case/watch_available_order_use_case.dart';
 import 'package:gebha_driver/features/orders/domain/use_case/watch_available_orders_use_case.dart';
 import 'package:gebha_driver/features/orders/domain/use_case/watch_my_orders_use_case.dart';
@@ -22,6 +29,7 @@ import 'package:gebha_driver/features/orders/domain/use_case/withdraw_item_chang
 import 'package:gebha_driver/features/orders/presentation/view_model/available_order_cubit.dart';
 import 'package:gebha_driver/features/orders/presentation/view_model/order_action_cubit.dart';
 import 'package:gebha_driver/features/orders/presentation/view_model/order_cubit.dart';
+import 'package:gebha_driver/features/orders/presentation/view_model/order_photo_cubit.dart';
 import 'package:gebha_driver/features/orders/presentation/view_model/orders_board_cubit.dart';
 import 'package:gebha_driver/features/tracking/domain/entities/driver_location.dart';
 import 'package:gebha_driver/features/tracking/domain/entities/driver_position.dart';
@@ -110,9 +118,18 @@ class FakeOrdersRepo implements OrdersRepo {
   Future<ResultApi<void>> advance(String orderId, OrderStatus status) =>
       _act(('advance', orderId, status), null);
 
+  /// The photo paths sent with the bills.
+  final List<String> billPhotos = [];
+
   @override
-  Future<ResultApi<BillStatus>> submitBill(String orderId, int itemsTotal) =>
-      _act(('bill', orderId, itemsTotal), billAnswer);
+  Future<ResultApi<BillStatus>> submitBill(
+    String orderId,
+    int itemsTotal,
+    String photo,
+  ) {
+    billPhotos.add(photo);
+    return _act(('bill', orderId, itemsTotal), billAnswer);
+  }
 
   @override
   Future<ResultApi<void>> proposeItemChange(ItemProposal proposal) =>
@@ -122,9 +139,59 @@ class FakeOrdersRepo implements OrdersRepo {
   Future<ResultApi<void>> withdrawItemChange(String orderId, String changeId) =>
       _act(('withdraw', orderId, changeId), null);
 
+  CodeCheck codeAnswer = const CodeAccepted();
+
   @override
-  Future<ResultApi<void>> confirmDelivery(String orderId, String code) =>
-      _act(('deliver', orderId, code), null);
+  Future<ResultApi<CodeCheck>> confirmDelivery(String orderId, String code) =>
+      _act(('deliver', orderId, code), codeAnswer);
+
+  @override
+  Future<ResultApi<void>> addDeliveryProof(String orderId, String photo) =>
+      _act(('proof', orderId, photo), null);
+
+  @override
+  Future<ResultApi<void>> reportLockedCode(String orderId) =>
+      _act(('support', orderId), null);
+
+  /// What the camera gives next, or null when the driver goes back.
+  String? photo = 'photo.jpg';
+
+  /// The photo Android kept while the app was closed.
+  String? lostPhoto;
+
+  /// Fails the next uploads when not null.
+  String? uploadError;
+
+  /// Keeps the uploads waiting when not null.
+  Completer<void>? uploadGate;
+
+  /// The local file and the Storage path of every upload that was tried.
+  final List<(String, String)> uploads = [];
+
+  @override
+  Future<ResultApi<String?>> takePhoto() async => Success(photo);
+
+  @override
+  Future<ResultApi<String?>> takeLostPhoto() async {
+    final lost = lostPhoto;
+    lostPhoto = null;
+    return Success(lost);
+  }
+
+  @override
+  Future<ResultApi<String>> uploadPhoto(
+    String orderId,
+    OrderPhotoKind kind,
+    String file, {
+    void Function(double progress)? onProgress,
+  }) async {
+    final path = 'orders/$orderId/${kind.name}/${uploads.length}.jpg';
+    uploads.add((file, path));
+    onProgress?.call(0.5);
+    await uploadGate?.future;
+    if (uploadError case final error?) return AppError(error);
+    return Success(path);
+  }
 }
 
 class FakeTrackingRepo implements TrackingRepo {
@@ -203,6 +270,15 @@ void registerOrders(OrdersRepo orders, TrackingRepo tracking) {
         ProposeItemChangeUseCase(orders),
         WithdrawItemChangeUseCase(orders),
         ConfirmDeliveryUseCase(orders),
+        ReportLockedCodeUseCase(orders),
+      ),
+    )
+    ..registerFactory(
+      () => OrderPhotoCubit(
+        TakePhotoUseCase(orders),
+        TakeLostPhotoUseCase(orders),
+        UploadOrderPhotoUseCase(orders),
+        AddDeliveryProofUseCase(orders),
       ),
     )
     ..registerLazySingleton(

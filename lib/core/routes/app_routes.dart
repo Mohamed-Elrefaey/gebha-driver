@@ -22,6 +22,9 @@ abstract final class AppRoutes {
   static const String orderBill = '/order-bill';
   static const String confirmDelivery = '/confirm-delivery';
 
+  /// Opened with the order's id.
+  static const String chat = '/chat';
+
   /// The first screen of an account.
   static String startOf(AccountAccess access) => switch (access) {
     AccountAccess.signedOut => login,
