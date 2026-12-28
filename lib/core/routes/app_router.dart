@@ -29,6 +29,11 @@ import 'package:gebha_driver/features/orders/presentation/view_model/available_o
 import 'package:gebha_driver/features/orders/presentation/view_model/order_action_cubit.dart';
 import 'package:gebha_driver/features/orders/presentation/view_model/order_cubit.dart';
 import 'package:gebha_driver/features/orders/presentation/view_model/orders_board_cubit.dart';
+import 'package:gebha_driver/features/signup/presentation/view/screens/signup_screen.dart';
+import 'package:gebha_driver/features/signup/presentation/view_model/save_draft_cubit.dart';
+import 'package:gebha_driver/features/signup/presentation/view_model/signup_cubit.dart';
+import 'package:gebha_driver/features/signup/presentation/view_model/signup_photos_cubit.dart';
+import 'package:gebha_driver/features/signup/presentation/view_model/submit_application_cubit.dart';
 import 'package:gebha_driver/features/tracking/presentation/view_model/location_cubit.dart';
 import 'package:gebha_driver/features/splash/presentation/view/screens/splash_screen.dart';
 import 'package:material_ui/material_ui.dart';
@@ -81,6 +86,15 @@ abstract final class AppRouter {
         BlocProvider(create: (_) => serviceLocator<SignOutCubit>()),
       ],
       child: const WaitingApprovalScreen(),
+    ),
+    AppRoutes.signup: (_) => MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (_) => serviceLocator<SignupCubit>()..load()),
+        BlocProvider(create: (_) => serviceLocator<SignupPhotosCubit>()),
+        BlocProvider(create: (_) => serviceLocator<SaveDraftCubit>()),
+        BlocProvider(create: (_) => serviceLocator<SubmitApplicationCubit>()),
+      ],
+      child: const SignupScreen(),
     ),
     AppRoutes.home: (_) => MultiBlocProvider(
       providers: [
@@ -151,7 +165,8 @@ abstract final class AppRouter {
     AppRoutes.terms => true,
     AppRoutes.resetPassword => access != AccountAccess.signedOut,
     AppRoutes.completeProfile => access == AccountAccess.newUser,
-    AppRoutes.waitingApproval => access == AccountAccess.notDriver,
+    AppRoutes.waitingApproval ||
+    AppRoutes.signup => access == AccountAccess.notDriver,
     _ => access == AccountAccess.driver,
   };
 
