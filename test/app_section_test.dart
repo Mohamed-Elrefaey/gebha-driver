@@ -24,7 +24,7 @@ void main() {
     await app.open(tester, access: AccountAccess.driver);
     expect(find.text('مفيش طلبات دلوقتي'), findsOneWidget);
     await tapText(tester, 'الإيرند');
-    expect(find.text('الإيرند لسه مش شغال'), findsOneWidget);
+    expect(find.text('مفيش طلبات خدمة دلوقتي'), findsOneWidget);
     await tapText(tester, 'حسابي');
     final account = tester.element(find.byType(AccountScreen));
 

@@ -64,7 +64,7 @@ import 'package:gebha_driver/features/auth/domain/use_case/verify_code_use_case.
 import 'package:gebha_driver/features/auth/presentation/view_model/complete_profile_cubit.dart'
     as _i446;
 import 'package:gebha_driver/features/auth/presentation/view_model/login_cubit.dart'
-    as _i806;
+    as _i807;
 import 'package:gebha_driver/features/auth/presentation/view_model/password_cubit.dart'
     as _i410;
 import 'package:gebha_driver/features/auth/presentation/view_model/reset_password_cubit.dart'
@@ -73,6 +73,54 @@ import 'package:gebha_driver/features/auth/presentation/view_model/sign_out_cubi
     as _i699;
 import 'package:gebha_driver/features/auth/presentation/view_model/verify_phone_cubit.dart'
     as _i711;
+import 'package:gebha_driver/features/errands/data/repo/errands_data_source_imp.dart'
+    as _i673;
+import 'package:gebha_driver/features/errands/data/repo/errands_repo_imp.dart'
+    as _i802;
+import 'package:gebha_driver/features/errands/domain/repo/errands_data_source_interface.dart'
+    as _i290;
+import 'package:gebha_driver/features/errands/domain/repo/errands_repo_interface.dart'
+    as _i455;
+import 'package:gebha_driver/features/errands/domain/use_case/finish_errand_use_case.dart'
+    as _i438;
+import 'package:gebha_driver/features/errands/domain/use_case/make_offer_use_case.dart'
+    as _i124;
+import 'package:gebha_driver/features/errands/domain/use_case/read_server_clock_use_case.dart'
+    as _i1004;
+import 'package:gebha_driver/features/errands/domain/use_case/start_errand_use_case.dart'
+    as _i806;
+import 'package:gebha_driver/features/errands/domain/use_case/take_lost_photo_use_case.dart'
+    as _i826;
+import 'package:gebha_driver/features/errands/domain/use_case/take_proof_photo_use_case.dart'
+    as _i485;
+import 'package:gebha_driver/features/errands/domain/use_case/upload_proof_use_case.dart'
+    as _i864;
+import 'package:gebha_driver/features/errands/domain/use_case/watch_errand_contact_use_case.dart'
+    as _i280;
+import 'package:gebha_driver/features/errands/domain/use_case/watch_errand_use_case.dart'
+    as _i6;
+import 'package:gebha_driver/features/errands/domain/use_case/watch_my_offer_use_case.dart'
+    as _i366;
+import 'package:gebha_driver/features/errands/domain/use_case/watch_my_offers_use_case.dart'
+    as _i329;
+import 'package:gebha_driver/features/errands/domain/use_case/watch_open_errands_use_case.dart'
+    as _i56;
+import 'package:gebha_driver/features/errands/domain/use_case/withdraw_offer_use_case.dart'
+    as _i931;
+import 'package:gebha_driver/features/errands/presentation/view_model/errand_action_cubit.dart'
+    as _i685;
+import 'package:gebha_driver/features/errands/presentation/view_model/errand_cubit.dart'
+    as _i1003;
+import 'package:gebha_driver/features/errands/presentation/view_model/errands_cubit.dart'
+    as _i891;
+import 'package:gebha_driver/features/errands/presentation/view_model/my_offers_cubit.dart'
+    as _i212;
+import 'package:gebha_driver/features/errands/presentation/view_model/offer_errand_cubit.dart'
+    as _i997;
+import 'package:gebha_driver/features/errands/presentation/view_model/proof_cubit.dart'
+    as _i504;
+import 'package:gebha_driver/features/errands/presentation/view_model/server_clock_cubit.dart'
+    as _i387;
 import 'package:gebha_driver/features/orders/data/repo/orders_data_source_imp.dart'
     as _i97;
 import 'package:gebha_driver/features/orders/data/repo/orders_repo_imp.dart'
@@ -108,7 +156,7 @@ import 'package:gebha_driver/features/orders/presentation/view_model/available_o
 import 'package:gebha_driver/features/orders/presentation/view_model/order_action_cubit.dart'
     as _i462;
 import 'package:gebha_driver/features/orders/presentation/view_model/order_cubit.dart'
-    as _i807;
+    as _i808;
 import 'package:gebha_driver/features/orders/presentation/view_model/orders_board_cubit.dart'
     as _i890;
 import 'package:gebha_driver/features/tracking/data/repo/device_location_imp.dart'
@@ -194,8 +242,20 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i215.Session>(
       () => _i215.FirebaseSession(gh<_i59.FirebaseAuth>()),
     );
+    gh.lazySingleton<_i290.ErrandsDataSource>(
+      () => _i673.FirebaseErrandsDataSource(
+        gh<_i59.FirebaseAuth>(),
+        gh<_i974.FirebaseFirestore>(),
+        gh<_i87.CallableClient>(),
+        gh<_i105.PhotoCamera>(),
+        gh<_i283.PhotoUploader>(),
+      ),
+    );
     gh.lazySingleton<_i265.AuthRepo>(
       () => _i976.AuthRepoImpl(gh<_i287.AuthDataSource>()),
+    );
+    gh.lazySingleton<_i455.ErrandsRepo>(
+      () => _i802.ErrandsRepoImpl(gh<_i290.ErrandsDataSource>()),
     );
     gh.lazySingleton<_i81.TrackingRepo>(
       () => _i520.TrackingRepoImpl(
@@ -271,11 +331,59 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i484.SharePositionUseCase>(),
       ),
     );
+    gh.factory<_i438.FinishErrandUseCase>(
+      () => _i438.FinishErrandUseCase(gh<_i455.ErrandsRepo>()),
+    );
+    gh.factory<_i124.MakeOfferUseCase>(
+      () => _i124.MakeOfferUseCase(gh<_i455.ErrandsRepo>()),
+    );
+    gh.factory<_i1004.ReadServerClockUseCase>(
+      () => _i1004.ReadServerClockUseCase(gh<_i455.ErrandsRepo>()),
+    );
+    gh.factory<_i806.StartErrandUseCase>(
+      () => _i806.StartErrandUseCase(gh<_i455.ErrandsRepo>()),
+    );
+    gh.factory<_i826.TakeLostPhotoUseCase>(
+      () => _i826.TakeLostPhotoUseCase(gh<_i455.ErrandsRepo>()),
+    );
+    gh.factory<_i485.TakeProofPhotoUseCase>(
+      () => _i485.TakeProofPhotoUseCase(gh<_i455.ErrandsRepo>()),
+    );
+    gh.factory<_i864.UploadProofUseCase>(
+      () => _i864.UploadProofUseCase(gh<_i455.ErrandsRepo>()),
+    );
+    gh.factory<_i280.WatchErrandContactUseCase>(
+      () => _i280.WatchErrandContactUseCase(gh<_i455.ErrandsRepo>()),
+    );
+    gh.factory<_i6.WatchErrandUseCase>(
+      () => _i6.WatchErrandUseCase(gh<_i455.ErrandsRepo>()),
+    );
+    gh.factory<_i366.WatchMyOfferUseCase>(
+      () => _i366.WatchMyOfferUseCase(gh<_i455.ErrandsRepo>()),
+    );
+    gh.factory<_i329.WatchMyOffersUseCase>(
+      () => _i329.WatchMyOffersUseCase(gh<_i455.ErrandsRepo>()),
+    );
+    gh.factory<_i56.WatchOpenErrandsUseCase>(
+      () => _i56.WatchOpenErrandsUseCase(gh<_i455.ErrandsRepo>()),
+    );
+    gh.factory<_i931.WithdrawOfferUseCase>(
+      () => _i931.WithdrawOfferUseCase(gh<_i455.ErrandsRepo>()),
+    );
+    gh.factory<_i387.ServerClockCubit>(
+      () => _i387.ServerClockCubit(gh<_i1004.ReadServerClockUseCase>()),
+    );
+    gh.factory<_i891.ErrandsCubit>(
+      () => _i891.ErrandsCubit(gh<_i56.WatchOpenErrandsUseCase>()),
+    );
     gh.lazySingleton<_i615.OrdersRepo>(
       () => _i574.OrdersRepoImpl(gh<_i946.OrdersDataSource>()),
     );
     gh.factory<_i148.ResetPasswordCubit>(
       () => _i148.ResetPasswordCubit(gh<_i715.ResetPasswordUseCase>()),
+    );
+    gh.factory<_i997.OfferErrandCubit>(
+      () => _i997.OfferErrandCubit(gh<_i6.WatchErrandUseCase>()),
     );
     gh.factory<_i575.AcceptOrderUseCase>(
       () => _i575.AcceptOrderUseCase(gh<_i615.OrdersRepo>()),
@@ -310,8 +418,8 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i753.WithdrawItemChangeUseCase>(
       () => _i753.WithdrawItemChangeUseCase(gh<_i615.OrdersRepo>()),
     );
-    gh.factory<_i806.LoginCubit>(
-      () => _i806.LoginCubit(gh<_i1021.StartLoginUseCase>()),
+    gh.factory<_i807.LoginCubit>(
+      () => _i807.LoginCubit(gh<_i1021.StartLoginUseCase>()),
     );
     gh.factory<_i890.OrdersBoardCubit>(
       () => _i890.OrdersBoardCubit(
@@ -325,10 +433,35 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i84.SendResetCodeUseCase>(),
       ),
     );
-    gh.factory<_i807.OrderCubit>(
-      () => _i807.OrderCubit(
+    gh.factory<_i504.ProofCubit>(
+      () => _i504.ProofCubit(
+        gh<_i485.TakeProofPhotoUseCase>(),
+        gh<_i826.TakeLostPhotoUseCase>(),
+        gh<_i864.UploadProofUseCase>(),
+        gh<_i438.FinishErrandUseCase>(),
+      ),
+    );
+    gh.factory<_i1003.ErrandCubit>(
+      () => _i1003.ErrandCubit(
+        gh<_i6.WatchErrandUseCase>(),
+        gh<_i366.WatchMyOfferUseCase>(),
+        gh<_i280.WatchErrandContactUseCase>(),
+      ),
+    );
+    gh.factory<_i212.MyOffersCubit>(
+      () => _i212.MyOffersCubit(gh<_i329.WatchMyOffersUseCase>()),
+    );
+    gh.factory<_i808.OrderCubit>(
+      () => _i808.OrderCubit(
         gh<_i119.WatchOrderUseCase>(),
         gh<_i508.WatchOrderItemsUseCase>(),
+      ),
+    );
+    gh.factory<_i685.ErrandActionCubit>(
+      () => _i685.ErrandActionCubit(
+        gh<_i124.MakeOfferUseCase>(),
+        gh<_i931.WithdrawOfferUseCase>(),
+        gh<_i806.StartErrandUseCase>(),
       ),
     );
     gh.factory<_i462.OrderActionCubit>(

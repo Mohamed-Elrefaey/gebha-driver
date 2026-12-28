@@ -20,6 +20,15 @@ import 'package:gebha_driver/features/auth/presentation/view_model/password_cubi
 import 'package:gebha_driver/features/auth/presentation/view_model/reset_password_cubit.dart';
 import 'package:gebha_driver/features/auth/presentation/view_model/sign_out_cubit.dart';
 import 'package:gebha_driver/features/auth/presentation/view_model/verify_phone_cubit.dart';
+import 'package:gebha_driver/features/errands/presentation/view/screens/errand_proof_screen.dart';
+import 'package:gebha_driver/features/errands/presentation/view/screens/errand_screen.dart';
+import 'package:gebha_driver/features/errands/presentation/view/screens/my_offers_screen.dart';
+import 'package:gebha_driver/features/errands/presentation/view_model/errand_action_cubit.dart';
+import 'package:gebha_driver/features/errands/presentation/view_model/errand_cubit.dart';
+import 'package:gebha_driver/features/errands/presentation/view_model/errands_cubit.dart';
+import 'package:gebha_driver/features/errands/presentation/view_model/my_offers_cubit.dart';
+import 'package:gebha_driver/features/errands/presentation/view_model/proof_cubit.dart';
+import 'package:gebha_driver/features/errands/presentation/view_model/server_clock_cubit.dart';
 import 'package:gebha_driver/features/orders/domain/entities/available_order.dart';
 import 'package:gebha_driver/features/orders/presentation/view/screens/available_order_screen.dart';
 import 'package:gebha_driver/features/orders/presentation/view/screens/confirm_delivery_screen.dart';
@@ -89,6 +98,7 @@ abstract final class AppRouter {
         BlocProvider.value(value: serviceLocator<LocationCubit>()),
         BlocProvider(create: (_) => serviceLocator<AccountCubit>()..load()),
         BlocProvider(create: (_) => serviceLocator<SignOutCubit>()),
+        BlocProvider(create: (_) => serviceLocator<ErrandsCubit>()),
       ],
       child: const AppSectionScreen(),
     ),
@@ -129,6 +139,31 @@ abstract final class AppRouter {
         context,
         (orderId) => ConfirmDeliveryScreen(orderId: orderId),
       ),
+    ),
+    AppRoutes.errand: (context) => MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (_) => serviceLocator<ErrandCubit>()),
+        BlocProvider(create: (_) => serviceLocator<ErrandActionCubit>()),
+        BlocProvider(create: (_) => serviceLocator<ServerClockCubit>()),
+      ],
+      child: _withArguments<String>(
+        context,
+        (errandId) => ErrandScreen(errandId: errandId),
+      ),
+    ),
+    AppRoutes.errandProof: (context) => BlocProvider(
+      create: (_) => serviceLocator<ProofCubit>(),
+      child: _withArguments<String>(
+        context,
+        (errandId) => ErrandProofScreen(errandId: errandId),
+      ),
+    ),
+    AppRoutes.myOffers: (_) => MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (_) => serviceLocator<MyOffersCubit>()),
+        BlocProvider(create: (_) => serviceLocator<ServerClockCubit>()),
+      ],
+      child: const MyOffersScreen(),
     ),
   };
 
