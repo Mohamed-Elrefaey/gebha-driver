@@ -14,13 +14,26 @@ class AppNavigation {
     final navigator = navigatorKey.currentState;
     if (navigator == null) return;
     final route = AppRoutes.startOf(access);
-    String? current;
+    if (_topOf(navigator)?.name == route) return;
+    navigator.pushNamedAndRemoveUntil(route, (_) => false);
+  }
+
+  /// Opens [route] on top of the others, unless it is there already.
+  void open(RouteSettings route) {
+    final navigator = navigatorKey.currentState;
+    if (navigator == null) return;
+    final top = _topOf(navigator);
+    if (top?.name == route.name && top?.arguments == route.arguments) return;
+    navigator.pushNamed(route.name!, arguments: route.arguments);
+  }
+
+  static RouteSettings? _topOf(NavigatorState navigator) {
+    RouteSettings? top;
     // Pops nothing. It is how a navigator tells which route is on top.
-    navigator.popUntil((top) {
-      current = top.settings.name;
+    navigator.popUntil((route) {
+      top = route.settings;
       return true;
     });
-    if (current == route) return;
-    navigator.pushNamedAndRemoveUntil(route, (_) => false);
+    return top;
   }
 }

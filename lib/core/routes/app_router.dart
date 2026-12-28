@@ -4,6 +4,7 @@ import 'package:gebha_driver/core/routes/app_routes.dart';
 import 'package:gebha_driver/core/session/session.dart';
 import 'package:gebha_driver/features/access/presentation/view/screens/waiting_approval_screen.dart';
 import 'package:gebha_driver/features/access/presentation/view_model/access_cubit.dart';
+import 'package:gebha_driver/features/access/presentation/view_model/application_cubit.dart';
 import 'package:gebha_driver/features/account/presentation/view_model/account_cubit.dart';
 import 'package:gebha_driver/features/app_section/view/app_section_screen.dart';
 import 'package:gebha_driver/features/app_section/view_model/app_section_cubit.dart';
@@ -20,6 +21,12 @@ import 'package:gebha_driver/features/auth/presentation/view_model/password_cubi
 import 'package:gebha_driver/features/auth/presentation/view_model/reset_password_cubit.dart';
 import 'package:gebha_driver/features/auth/presentation/view_model/sign_out_cubit.dart';
 import 'package:gebha_driver/features/auth/presentation/view_model/verify_phone_cubit.dart';
+import 'package:gebha_driver/features/notifications/presentation/view/screens/notifications_screen.dart';
+import 'package:gebha_driver/features/notifications/presentation/view/widget/push_listener.dart';
+import 'package:gebha_driver/features/notifications/presentation/view_model/notifications_cubit.dart';
+import 'package:gebha_driver/features/notifications/presentation/view_model/push_cubit.dart';
+import 'package:gebha_driver/features/notifications/presentation/view_model/push_permission_cubit.dart';
+import 'package:gebha_driver/features/notifications/presentation/view_model/unread_count_cubit.dart';
 import 'package:gebha_driver/features/orders/domain/entities/available_order.dart';
 import 'package:gebha_driver/features/orders/presentation/view/screens/available_order_screen.dart';
 import 'package:gebha_driver/features/orders/presentation/view/screens/confirm_delivery_screen.dart';
@@ -82,10 +89,16 @@ abstract final class AppRouter {
     ),
     AppRoutes.waitingApproval: (_) => MultiBlocProvider(
       providers: [
+        BlocProvider(create: (_) => serviceLocator<ApplicationCubit>()..load()),
         BlocProvider(create: (_) => serviceLocator<AccessCubit>()),
         BlocProvider(create: (_) => serviceLocator<SignOutCubit>()),
+        BlocProvider(
+          // Must run even though nothing reads it at first.
+          lazy: false,
+          create: (_) => serviceLocator<PushCubit>()..start(),
+        ),
       ],
-      child: const WaitingApprovalScreen(),
+      child: const PushListener(child: WaitingApprovalScreen()),
     ),
     AppRoutes.signup: (_) => MultiBlocProvider(
       providers: [
@@ -103,8 +116,27 @@ abstract final class AppRouter {
         BlocProvider.value(value: serviceLocator<LocationCubit>()),
         BlocProvider(create: (_) => serviceLocator<AccountCubit>()..load()),
         BlocProvider(create: (_) => serviceLocator<SignOutCubit>()),
+        BlocProvider(create: (_) => serviceLocator<UnreadCountCubit>()..load()),
+        BlocProvider(
+          lazy: false,
+          create: (_) => serviceLocator<PushCubit>()
+            ..start()
+            ..askPermission(),
+        ),
       ],
-      child: const AppSectionScreen(),
+      child: const PushListener(child: AppSectionScreen()),
+    ),
+    AppRoutes.notifications: (_) => MultiBlocProvider(
+      providers: [
+        BlocProvider(
+          create: (_) => serviceLocator<NotificationsCubit>()..load(),
+        ),
+        BlocProvider(
+          create: (_) => serviceLocator<PushPermissionCubit>()..load(),
+        ),
+        BlocProvider(create: (_) => serviceLocator<UnreadCountCubit>()..load()),
+      ],
+      child: const NotificationsScreen(),
     ),
     AppRoutes.availableOrder: (context) => MultiBlocProvider(
       providers: [

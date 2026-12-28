@@ -1,0 +1,50 @@
+import 'dart:developer';
+
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:gebha_driver/features/notifications/domain/entities/app_notification.dart';
+import 'package:gebha_driver/features/notifications/domain/entities/notification_target.dart';
+
+abstract final class AppNotificationDto {
+  /// Null for a notification this app version cannot read.
+  ///
+  /// The app writes only `readAt`, so [hasPendingWrites] means that it is being
+  /// marked as read. The time itself is null until the server sets it.
+  static AppNotification? fromMap(
+    String id,
+    Map<String, dynamic> data, {
+    bool hasPendingWrites = false,
+  }) {
+    if (data case {
+      'title': final String title,
+      'body': final String body,
+      'createdAt': final Timestamp createdAt,
+    }) {
+      return AppNotification(
+        id: id,
+        target: targetFromMap(data, notificationId: id),
+        title: title,
+        body: body,
+        createdAt: createdAt.toDate(),
+        isRead: hasPendingWrites || data['readAt'] != null,
+      );
+    }
+    log('Skipped unreadable notification $id');
+    return null;
+  }
+
+  /// Also reads the data of a push message, which adds `notificationId`.
+  static NotificationTarget targetFromMap(
+    Map<String, dynamic> data, {
+    String? notificationId,
+  }) => NotificationTarget(
+    type:
+        NotificationType.values.asNameMap()[data['type']] ??
+        NotificationType.general,
+    orderId: _id(data['orderId']),
+    errandId: _id(data['errandId']),
+    notificationId: notificationId ?? _id(data['notificationId']),
+  );
+
+  static String? _id(Object? value) =>
+      value is String && value.isNotEmpty ? value : null;
+}

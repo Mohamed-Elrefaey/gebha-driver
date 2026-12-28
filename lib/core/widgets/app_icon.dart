@@ -7,7 +7,8 @@ enum AppIcons {
   box('box', 24),
   tool('tool', 24),
   receipt('receipt', 24),
-  user('user', 24);
+  user('user', 24),
+  bell('bell', 22);
 
   const AppIcons(this._name, this.size);
   final String _name;

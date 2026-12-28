@@ -18,12 +18,19 @@ abstract final class AppRoutes {
   /// The driver's application, or the correction of a rejected one.
   static const String signup = '/signup';
   static const String home = '/home';
+  static const String notifications = '/notifications';
 
   /// Opened with an `AvailableOrder`, the next three with the order's id.
   static const String availableOrder = '/available-order';
   static const String order = '/order';
   static const String orderBill = '/order-bill';
   static const String confirmDelivery = '/confirm-delivery';
+
+  /// Opened with the order's id.
+  static const String chat = '/chat';
+
+  /// Opened with the errand's id.
+  static const String errand = '/errand';
 
   /// The first screen of an account.
   static String startOf(AccountAccess access) => switch (access) {
