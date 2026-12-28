@@ -29,10 +29,13 @@ import 'package:gebha_driver/features/auth/presentation/view_model/password_cubi
 import 'package:gebha_driver/features/auth/presentation/view_model/reset_password_cubit.dart';
 import 'package:gebha_driver/features/auth/presentation/view_model/sign_out_cubit.dart';
 import 'package:gebha_driver/features/auth/presentation/view_model/verify_phone_cubit.dart';
+import 'package:gebha_driver/features/notifications/domain/use_case/register_device_use_case.dart';
+import 'package:gebha_driver/features/notifications/domain/use_case/unregister_device_use_case.dart';
 import 'package:gebha_driver/main.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'fake_access.dart';
 import 'fake_orders.dart';
 
 class FakeSession implements Session {
@@ -166,13 +169,28 @@ class FakeAccountRepo implements AccountRepo {
 class DriverHarness {
   DriverHarness() {
     registerOrders(orders, tracking);
+    registerAccess(
+      session,
+      navigation,
+      application: application,
+      notifications: notifications,
+      push: push,
+    );
     serviceLocator
       ..registerSingleton<Session>(session)
       ..registerSingleton(navigation)
       ..registerFactory(() => AccessCubit(session))
       ..registerFactory(AppSectionCubit.new)
       ..registerFactory(() => AccountCubit(WatchProfileUseCase(account)))
-      ..registerFactory(() => SignOutCubit(SignOutUseCase(session)))
+      ..registerFactory(
+        () => SignOutCubit(
+          SignOutUseCase(
+            session,
+            UnregisterDeviceUseCase(push),
+            RegisterDeviceUseCase(push),
+          ),
+        ),
+      )
       ..registerFactory(() => LoginCubit(StartLoginUseCase(auth)))
       ..registerFactory(
         () => PasswordCubit(
@@ -194,6 +212,9 @@ class DriverHarness {
   final AppNavigation navigation = AppNavigation();
   late final FakeAuthRepo auth = FakeAuthRepo(session);
   final FakeAccountRepo account = FakeAccountRepo();
+  final FakeApplicationRepo application = FakeApplicationRepo();
+  final FakeNotificationsRepo notifications = FakeNotificationsRepo();
+  final FakePushRepo push = FakePushRepo();
   final FakeOrdersRepo orders = FakeOrdersRepo();
   final FakeTrackingRepo tracking = FakeTrackingRepo();
   late ThemeModeCubit themeMode;

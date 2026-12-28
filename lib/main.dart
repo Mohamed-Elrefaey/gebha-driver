@@ -10,6 +10,7 @@ import 'package:gebha_driver/core/routes/app_routes.dart';
 import 'package:gebha_driver/core/session/session.dart';
 import 'package:gebha_driver/core/theme/app_theme.dart';
 import 'package:gebha_driver/core/theme/theme_mode_cubit.dart';
+import 'package:gebha_driver/features/notifications/domain/use_case/unregister_device_use_case.dart';
 import 'package:gebha_driver/missing_config_app.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -45,9 +46,7 @@ class _GebhaDriverState extends State<GebhaDriver> {
   @override
   void initState() {
     super.initState();
-    _sessionEnd = _session.ended.listen(
-      (_) => _navigation.openStartOf(AccountAccess.signedOut),
-    );
+    _sessionEnd = _session.ended.listen((_) => _onSessionEnd());
     _lifecycle = AppLifecycleListener(onResume: _onResume);
   }
 
@@ -56,6 +55,15 @@ class _GebhaDriverState extends State<GebhaDriver> {
     _sessionEnd.cancel();
     _lifecycle.dispose();
     super.dispose();
+  }
+
+  void _onSessionEnd() {
+    // The user's own sign-out did this already. After the server ends the
+    // session, the messages must stop too.
+    if (_session.endMessage != null) {
+      unawaited(serviceLocator<UnregisterDeviceUseCase>()());
+    }
+    _navigation.openStartOf(AccountAccess.signedOut);
   }
 
   /// An admin may have approved, removed or disabled the driver meanwhile.

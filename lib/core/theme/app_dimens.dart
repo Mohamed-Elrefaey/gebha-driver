@@ -39,4 +39,7 @@ abstract final class AppSizes {
   static const double spinner = 20;
   static const double statusIcon = 18;
   static const double emptyIcon = 72;
+
+  /// Marks an unread notification.
+  static const double dot = 8;
 }
