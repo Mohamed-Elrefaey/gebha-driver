@@ -67,11 +67,13 @@ ChatMessage chatMessage(
   String text, {
   bool isMine = false,
   bool isRead = false,
+  String? photo,
 }) => ChatMessage(
   id: id,
   text: text,
   isMine: isMine,
   isRead: isRead,
+  photo: photo,
   sentAt: DateTime(2026, 12, 28, 9, 2),
 );
 

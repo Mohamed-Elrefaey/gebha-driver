@@ -203,12 +203,20 @@ import 'package:gebha_driver/features/notifications/presentation/view_model/push
     as _i90;
 import 'package:gebha_driver/features/notifications/presentation/view_model/unread_count_cubit.dart'
     as _i639;
+import 'package:gebha_driver/features/orders/data/repo/order_photos_data_source_imp.dart'
+    as _i780;
+import 'package:gebha_driver/features/orders/data/repo/order_photos_repo_imp.dart'
+    as _i946;
 import 'package:gebha_driver/features/orders/data/repo/orders_data_source_imp.dart'
     as _i97;
 import 'package:gebha_driver/features/orders/data/repo/orders_repo_imp.dart'
     as _i574;
+import 'package:gebha_driver/features/orders/domain/repo/order_photos_data_source_interface.dart'
+    as _i584;
+import 'package:gebha_driver/features/orders/domain/repo/order_photos_repo_interface.dart'
+    as _i942;
 import 'package:gebha_driver/features/orders/domain/repo/orders_data_source_interface.dart'
-    as _i946;
+    as _i947;
 import 'package:gebha_driver/features/orders/domain/repo/orders_repo_interface.dart'
     as _i615;
 import 'package:gebha_driver/features/orders/domain/use_case/accept_order_use_case.dart'
@@ -219,6 +227,8 @@ import 'package:gebha_driver/features/orders/domain/use_case/advance_order_use_c
     as _i171;
 import 'package:gebha_driver/features/orders/domain/use_case/confirm_delivery_use_case.dart'
     as _i128;
+import 'package:gebha_driver/features/orders/domain/use_case/get_order_photo_use_case.dart'
+    as _i1055;
 import 'package:gebha_driver/features/orders/domain/use_case/propose_item_change_use_case.dart'
     as _i429;
 import 'package:gebha_driver/features/orders/domain/use_case/report_locked_code_use_case.dart'
@@ -253,6 +263,8 @@ import 'package:gebha_driver/features/orders/presentation/view_model/order_photo
     as _i78;
 import 'package:gebha_driver/features/orders/presentation/view_model/orders_board_cubit.dart'
     as _i890;
+import 'package:gebha_driver/features/orders/presentation/view_model/saved_photo_cubit.dart'
+    as _i792;
 import 'package:gebha_driver/features/signup/data/repo/signup_data_source_imp.dart'
     as _i403;
 import 'package:gebha_driver/features/signup/data/repo/signup_photo_data_source_imp.dart'
@@ -402,11 +414,17 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i215.Session>(
       () => _i215.FirebaseSession(gh<_i59.FirebaseAuth>()),
     );
+    gh.lazySingleton<_i584.OrderPhotosDataSource>(
+      () => _i780.FirebaseOrderPhotosDataSource(gh<_i457.FirebaseStorage>()),
+    );
     gh.lazySingleton<_i963.SignupPhotoDataSource>(
       () => _i855.DeviceSignupPhotoDataSource(
         gh<_i105.PhotoCamera>(),
         gh<_i283.PhotoUploader>(),
       ),
+    );
+    gh.lazySingleton<_i942.OrderPhotosRepo>(
+      () => _i946.OrderPhotosRepoImpl(gh<_i584.OrderPhotosDataSource>()),
     );
     gh.lazySingleton<_i102.NotificationsRepo>(
       () => _i440.NotificationsRepoImpl(gh<_i37.NotificationsDataSource>()),
@@ -423,7 +441,7 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i893.WatchUnreadCountUseCase>(
       () => _i893.WatchUnreadCountUseCase(gh<_i102.NotificationsRepo>()),
     );
-    gh.lazySingleton<_i946.OrdersDataSource>(
+    gh.lazySingleton<_i947.OrdersDataSource>(
       () => _i97.FirebaseOrdersDataSource(
         gh<_i59.FirebaseAuth>(),
         gh<_i974.FirebaseFirestore>(),
@@ -469,6 +487,9 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i659.DeviceLocation>(),
         gh<_i975.TrackingDataSource>(),
       ),
+    );
+    gh.factory<_i1055.GetOrderPhotoUseCase>(
+      () => _i1055.GetOrderPhotoUseCase(gh<_i942.OrderPhotosRepo>()),
     );
     gh.factory<_i794.AccessCubit>(() => _i794.AccessCubit(gh<_i215.Session>()));
     gh.lazySingleton<_i397.PushRepo>(
@@ -643,7 +664,7 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i891.ErrandsCubit(gh<_i56.WatchOpenErrandsUseCase>()),
     );
     gh.lazySingleton<_i615.OrdersRepo>(
-      () => _i574.OrdersRepoImpl(gh<_i946.OrdersDataSource>()),
+      () => _i574.OrdersRepoImpl(gh<_i947.OrdersDataSource>()),
     );
     gh.factory<_i148.ResetPasswordCubit>(
       () => _i148.ResetPasswordCubit(gh<_i715.ResetPasswordUseCase>()),
@@ -698,6 +719,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i753.WithdrawItemChangeUseCase>(
       () => _i753.WithdrawItemChangeUseCase(gh<_i615.OrdersRepo>()),
+    );
+    gh.factory<_i792.SavedPhotoCubit>(
+      () => _i792.SavedPhotoCubit(gh<_i1055.GetOrderPhotoUseCase>()),
     );
     gh.factory<_i807.LoginCubit>(
       () => _i807.LoginCubit(gh<_i1021.StartLoginUseCase>()),

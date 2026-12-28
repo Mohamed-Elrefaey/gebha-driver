@@ -1,9 +1,11 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gebha_driver/core/di/service_locator.dart';
 import 'package:gebha_driver/core/routes/app_routes.dart';
 import 'package:gebha_driver/core/session/session.dart';
 import 'package:gebha_driver/core/widgets/app_toast.dart';
+import 'package:gebha_driver/core/widgets/full_screen_photo.dart';
 import 'package:gebha_driver/core/widgets/skeleton.dart';
 import 'package:gebha_driver/features/chat/data/model/chat_message_dto.dart';
 import 'package:gebha_driver/features/chat/data/repo/chat_outbox_imp.dart';
@@ -120,6 +122,35 @@ void main() {
     expect(find.byType(TextField), findsNothing);
     expect(find.text('جرّب تاني'), findsNothing);
     expect(find.text('الطلب خلص، فالمحادثة بقت للقراءة بس'), findsOneWidget);
+  });
+
+  testWidgets('a photo without words loads, and opens full screen', (
+    tester,
+  ) async {
+    const path = 'orders/1/chat/p1.jpg';
+    app.photos.error = 'فشل';
+    chat.messages = [chatMessage('a', '', photo: path)];
+    await openChat(tester);
+    expect(find.text('فشل'), findsOneWidget);
+
+    app.photos.error = null;
+    await tapText(tester, 'جرّب تاني');
+    expect(app.photos.loaded, [path, path]);
+    await tester.tap(find.bySemanticsLabel('كبّر صورة من المحادثة'));
+    await tester.pumpAndSettle();
+    expect(find.byType(FullScreenPhoto), findsOneWidget);
+  });
+
+  test('a message is read with and without a photo', () {
+    final data = {
+      'senderId': 'c',
+      'text': '',
+      'createdAt': Timestamp.fromMillisecondsSinceEpoch(0),
+    };
+    ChatMessage? read(Map<String, dynamic> data) =>
+        ChatMessageDto.fromMap('a', data, userId: 'd');
+    expect(read(data)?.photo, isNull);
+    expect(read({...data, 'photo': 'p.jpg'})?.photo, 'p.jpg');
   });
 
   test('the device keeps unsent messages', () async {

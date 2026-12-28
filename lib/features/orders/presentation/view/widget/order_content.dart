@@ -13,6 +13,7 @@ import 'package:gebha_driver/features/orders/presentation/view/widget/order_head
 import 'package:gebha_driver/features/orders/presentation/view/widget/order_items_section.dart';
 import 'package:gebha_driver/features/orders/presentation/view/widget/order_labels.dart';
 import 'package:gebha_driver/features/orders/presentation/view/widget/order_section.dart';
+import 'package:gebha_driver/features/orders/presentation/view/widget/saved_photo.dart';
 import 'package:gebha_driver/features/orders/presentation/view/widget/store_paid_banner.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -76,6 +77,11 @@ class OrderContent extends StatelessWidget {
                   OrderRow(label: 'رقم الأوردر عندهم', value: ltr(number)),
               ],
             ),
+            if (order.pickupPhoto case final path?)
+              OrderSection(
+                title: 'صورة من العميل',
+                children: [SavedPhoto(title: 'صورة العميل', path: path)],
+              ),
           ],
           OrderType.send => [
             if (order.pickupAddress case final address?)

@@ -31,6 +31,7 @@ class DriverOrder {
     this.billObjection,
     this.itemChange,
     this.billPhoto,
+    this.pickupPhoto,
   });
 
   final String id;
@@ -71,6 +72,9 @@ class DriverOrder {
 
   /// The Storage path of the bill's photo, once the bill was sent with one.
   final String? billPhoto;
+
+  /// The Storage path of the customer's photo of what to pick up.
+  final String? pickupPhoto;
 
   bool get hasPendingChange => itemChange?.status == ItemChangeStatus.pending;
 

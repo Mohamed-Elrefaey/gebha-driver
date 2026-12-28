@@ -6,15 +6,21 @@ class ChatMessage {
     required this.isMine,
     required this.isRead,
     required this.sentAt,
+    this.photo,
   });
 
   final String id;
+
+  /// Empty when there is only a [photo].
   final String text;
   final bool isMine;
 
   /// By the side that did not send it.
   final bool isRead;
   final DateTime sentAt;
+
+  /// Its path in Storage.
+  final String? photo;
 }
 
 /// A message that is still on this device only.

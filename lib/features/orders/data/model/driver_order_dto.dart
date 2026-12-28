@@ -43,6 +43,7 @@ abstract final class DriverOrderDto {
       billObjection: OrderFields.text(data['billObjection']),
       itemChange: _change(data['itemChange']),
       billPhoto: OrderFields.text(data['billPhoto']),
+      pickupPhoto: OrderFields.text(data['pickupPhoto']),
     );
   }
 

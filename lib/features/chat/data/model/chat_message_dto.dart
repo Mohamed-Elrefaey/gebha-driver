@@ -22,6 +22,10 @@ abstract final class ChatMessageDto {
         isMine: senderId == userId,
         isRead: data['readAt'] != null,
         sentAt: createdAt.toDate(),
+        photo: switch (data['photo']) {
+          final String path => path,
+          _ => null,
+        },
       );
     }
     log('Skipped unreadable message $id');

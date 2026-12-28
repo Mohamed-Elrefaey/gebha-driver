@@ -57,6 +57,7 @@ class ChatMessages extends StatelessWidget {
   Widget _sent(BuildContext context, ChatMessage message) => ChatBubble(
     key: ValueKey(message.id),
     text: message.text,
+    photo: message.photo,
     isMine: message.isMine,
     footer: Row(
       mainAxisSize: MainAxisSize.min,

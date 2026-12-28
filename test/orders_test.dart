@@ -214,6 +214,26 @@ void main() {
     expect(find.text('الإجمالي لسه ما اتحددش'), findsNothing);
   });
 
+  testWidgets("a pickup order shows the customer's photo", (tester) async {
+    const path = 'orders/1/pickup/p1.jpg';
+    app.orders.mine = {
+      '1': DriverOrderDto.fromMap('1', {
+        'number': 1,
+        'type': 'pickup',
+        'status': 'accepted',
+        'pickupPhoto': path,
+      })!,
+    };
+    await app.open(tester, access: AccountAccess.driver);
+    app.navigation.navigatorKey.currentState!.pushNamed(
+      AppRoutes.order,
+      arguments: '1',
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('صورة من العميل'), findsOneWidget);
+    expect(app.photos.loaded, [path]);
+  });
+
   group('accepting', () {
     Future<void> openWaiting(WidgetTester tester) async {
       app.orders.available = [waiting('1', pickup: near)];

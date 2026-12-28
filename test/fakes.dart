@@ -39,6 +39,7 @@ import 'fake_access.dart';
 import 'fake_chat.dart';
 import 'fake_errands.dart';
 import 'fake_orders.dart';
+import 'fake_saved_photos.dart';
 
 class FakeSession implements Session {
   @override
@@ -180,6 +181,7 @@ class DriverHarness {
     );
     registerErrands(errands);
     registerChat(orders, chat, chatOutbox);
+    registerSavedPhotos(photos);
     serviceLocator
       ..registerSingleton<Session>(session)
       ..registerSingleton(navigation)
@@ -224,6 +226,7 @@ class DriverHarness {
   final FakeErrandsRepo errands = FakeErrandsRepo();
   final FakeChatDataSource chat = FakeChatDataSource();
   final FakeChatOutbox chatOutbox = FakeChatOutbox();
+  final FakeOrderPhotosRepo photos = FakeOrderPhotosRepo();
   late ThemeModeCubit themeMode;
 
   /// Opens the app as [access] and waits for the splash.

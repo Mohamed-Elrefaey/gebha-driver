@@ -1,5 +1,6 @@
 import 'package:gebha_driver/core/theme/app_dimens.dart';
 import 'package:gebha_driver/core/theme/app_palette.dart';
+import 'package:gebha_driver/features/orders/presentation/view/widget/saved_photo.dart';
 import 'package:material_ui/material_ui.dart';
 
 class ChatBubble extends StatelessWidget {
@@ -8,10 +9,14 @@ class ChatBubble extends StatelessWidget {
     required this.text,
     required this.isMine,
     required this.footer,
+    this.photo,
   });
 
   final String text;
   final bool isMine;
+
+  /// Its path in Storage. Shown above the text, which may then be empty.
+  final String? photo;
 
   /// The time, or what happens to a message that was not sent yet.
   final Widget footer;
@@ -51,7 +56,15 @@ class ChatBubble extends StatelessWidget {
               children: [
                 Semantics(
                   label: isMine ? 'أنت' : 'العميل',
-                  child: Text(text, style: context.text.body),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    spacing: AppSpacing.xs,
+                    children: [
+                      if (photo case final path?)
+                        SavedPhoto(title: 'صورة من المحادثة', path: path),
+                      if (text.isNotEmpty) Text(text, style: context.text.body),
+                    ],
+                  ),
                 ),
                 footer,
               ],
