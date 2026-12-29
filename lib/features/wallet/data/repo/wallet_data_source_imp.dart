@@ -25,7 +25,9 @@ class FirebaseWalletDataSource implements WalletDataSource {
     return _firestore
         .collection('wallets')
         .doc(uid)
-        .snapshots()
+        .snapshots(includeMetadataChanges: true)
+        // Offline, a wallet that was never loaded looks like an empty one.
+        .where((snapshot) => snapshot.exists || !snapshot.metadata.isFromCache)
         .map((snapshot) => WalletDto.fromMap(snapshot.data()));
   }
 

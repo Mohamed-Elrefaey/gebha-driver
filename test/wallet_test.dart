@@ -44,6 +44,8 @@ void main() {
       300,
       scrollable: find.byType(Scrollable).hitTestable().first,
     );
+    await tester.drag(find.byType(ListView).first, const Offset(0, -300));
+    await tester.pumpAndSettle();
     await tapText(tester, 'كشف الحساب');
   }
 

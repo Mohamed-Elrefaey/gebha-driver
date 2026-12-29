@@ -32,7 +32,7 @@ class LedgerEntryCard extends StatelessWidget {
             LedgerType.errand => entry.title ?? '',
           }, style: context.text.heading),
           Text(time, style: context.text.caption),
-          OrderRow(label: 'أرباحك', value: formatPrice(entry.earned)),
+          OrderRow(label: 'مستحقاتك', value: formatPrice(entry.earned)),
           OrderRow(label: 'العمولة', value: formatPrice(entry.commission)),
           OrderRow(label: 'كاش حصّلته', value: formatPrice(entry.cash)),
         ],

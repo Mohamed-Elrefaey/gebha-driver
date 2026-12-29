@@ -10,6 +10,8 @@ class Wallet {
   /// Positive: the company owes the driver. Negative: the driver holds money
   /// that is the company's.
   final int balance;
+
+  /// Includes what the driver paid the shops, so it is not profit.
   final int earned;
   final int commission;
   final int cash;

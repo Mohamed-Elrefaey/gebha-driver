@@ -57,9 +57,13 @@ class WalletScreen extends StatelessWidget {
       OrderSection(
         title: 'الإجمالي',
         children: [
-          OrderRow(label: 'أرباحك', value: formatPrice(wallet.earned)),
+          OrderRow(label: 'مستحقاتك', value: formatPrice(wallet.earned)),
           OrderRow(label: 'العمولة', value: formatPrice(wallet.commission)),
           OrderRow(label: 'كاش حصّلته', value: formatPrice(wallet.cash)),
+          Text(
+            'مستحقاتك فيها تمن الحاجات اللي دفعته للمحلات.',
+            style: context.text.caption,
+          ),
         ],
       ),
       const SizedBox(height: AppSpacing.xl),
