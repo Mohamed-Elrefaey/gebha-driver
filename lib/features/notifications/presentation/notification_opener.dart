@@ -29,6 +29,11 @@ class NotificationOpener {
       RouteSettings(name: AppRoutes.chat, arguments: orderId),
     NotificationTarget(type: NotificationType.errand, :final errandId?) =>
       RouteSettings(name: AppRoutes.errand, arguments: errandId),
+    NotificationTarget(
+      type: NotificationType.availableOrder,
+      :final orderId?,
+    ) =>
+      RouteSettings(name: AppRoutes.availableOrder, arguments: orderId),
     NotificationTarget(type: NotificationType.order, :final orderId?) =>
       RouteSettings(name: AppRoutes.order, arguments: orderId),
     _ => const RouteSettings(name: AppRoutes.notifications),

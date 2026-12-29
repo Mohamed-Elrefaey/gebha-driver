@@ -5,6 +5,9 @@ enum NotificationType {
   chat,
   errand,
 
+  /// A new order that any driver can accept. Only in push messages.
+  availableOrder,
+
   /// The admin's answer to the driver's application.
   driverReview,
 }

@@ -20,7 +20,8 @@ abstract final class AppRoutes {
   static const String home = '/home';
   static const String notifications = '/notifications';
 
-  /// Opened with an `AvailableOrder`, the next three with the order's id.
+  /// Opened with an `AvailableOrder` from the list, or with the order's id from
+  /// a notification. The next three open with the order's id.
   static const String availableOrder = '/available-order';
   static const String order = '/order';
   static const String orderBill = '/order-bill';

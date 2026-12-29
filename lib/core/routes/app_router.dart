@@ -162,9 +162,16 @@ abstract final class AppRouter {
         BlocProvider(create: (_) => serviceLocator<AvailableOrderCubit>()),
         _orderActions,
       ],
-      child: _withArguments<AvailableOrder>(
+      child: _withArguments<Object>(
         context,
-        (order) => AvailableOrderScreen(order: order),
+        (order) => switch (order) {
+          AvailableOrder(:final id) => AvailableOrderScreen(
+            orderId: id,
+            order: order,
+          ),
+          final String id => AvailableOrderScreen(orderId: id),
+          _ => const _NotReadyPage(),
+        },
       ),
     ),
     AppRoutes.order: (context) => MultiBlocProvider(

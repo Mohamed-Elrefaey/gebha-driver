@@ -34,7 +34,8 @@ class NotificationCard extends StatelessWidget {
         child: _CardLayout(
           icon: IconTile(
             icon: switch (notification.target.type) {
-              NotificationType.order => AppIcons.box,
+              NotificationType.order ||
+              NotificationType.availableOrder => AppIcons.box,
               NotificationType.general => AppIcons.bell,
               NotificationType.chat => AppIcons.user,
               NotificationType.errand => AppIcons.tool,

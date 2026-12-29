@@ -8,11 +8,13 @@ import 'package:gebha_driver/core/widgets/app_banner.dart';
 import 'package:gebha_driver/core/widgets/app_card.dart';
 import 'package:gebha_driver/core/widgets/custom_button.dart';
 import 'package:gebha_driver/core/widgets/screen_header.dart';
+import 'package:gebha_driver/core/widgets/tab_status.dart';
 import 'package:gebha_driver/features/orders/domain/entities/available_order.dart';
 import 'package:gebha_driver/features/orders/domain/entities/order_type.dart';
 import 'package:gebha_driver/features/orders/presentation/view/widget/order_action_listener.dart';
 import 'package:gebha_driver/features/orders/presentation/view/widget/order_heading.dart';
 import 'package:gebha_driver/features/orders/presentation/view/widget/order_section.dart';
+import 'package:gebha_driver/features/orders/presentation/view/widget/order_skeletons.dart';
 import 'package:gebha_driver/features/orders/presentation/view/widget/store_paid_banner.dart';
 import 'package:gebha_driver/features/orders/presentation/view_model/available_order_cubit.dart';
 import 'package:gebha_driver/features/orders/presentation/view_model/order_action_cubit.dart';
@@ -20,29 +22,40 @@ import 'package:material_ui/material_ui.dart';
 
 /// The summary of an order, with the button to accept it.
 class AvailableOrderScreen extends StatefulWidget {
-  const AvailableOrderScreen({super.key, required this.order});
+  const AvailableOrderScreen({super.key, required this.orderId, this.order});
 
-  /// As it was in the list.
-  final AvailableOrder order;
+  final String orderId;
+
+  /// As it was in the list. Null when a notification opened the screen.
+  final AvailableOrder? order;
 
   @override
   State<AvailableOrderScreen> createState() => _AvailableOrderScreenState();
 }
 
 class _AvailableOrderScreenState extends State<AvailableOrderScreen> {
+  /// The last known one, which stays on the screen when it is not available any
+  /// more.
+  late AvailableOrder? _order = widget.order;
+
+  void _load() => context.read<AvailableOrderCubit>().load(widget.orderId);
+
   @override
   void initState() {
     super.initState();
-    context.read<AvailableOrderCubit>().load(widget.order.id);
+    _load();
   }
 
   @override
   Widget build(BuildContext context) {
     final action = context.watch<OrderActionCubit>().state;
-    final isMissing = switch (context.watch<AvailableOrderCubit>().state) {
+    final state = context.watch<AvailableOrderCubit>().state;
+    final isMissing = switch (state) {
       SuccessState(data: null) => true,
       _ => false,
     };
+    if (state case SuccessState(:final data?)) _order ??= data;
+    final order = _order;
     // Accepting it takes it off the list too, a moment before the answer.
     final isGone =
         isMissing && action is! LoadingState && action is! SuccessState;
@@ -50,7 +63,7 @@ class _AvailableOrderScreenState extends State<AvailableOrderScreen> {
       onDone: (_) => Navigator.pushReplacementNamed(
         context,
         AppRoutes.order,
-        arguments: widget.order.id,
+        arguments: widget.orderId,
       ),
       child: Scaffold(
         body: SafeArea(
@@ -60,25 +73,34 @@ class _AvailableOrderScreenState extends State<AvailableOrderScreen> {
               Expanded(
                 child: SingleChildScrollView(
                   padding: const EdgeInsets.all(AppSpacing.xl),
-                  child: _summary(context, widget.order),
+                  child: switch (state) {
+                    _ when order != null => _summary(context, order),
+                    ErrorState(:final error) => TabError(
+                      message: error,
+                      onRetry: _load,
+                    ),
+                    SuccessState() => null,
+                    _ => const OrderSkeleton(),
+                  },
                 ),
               ),
-              Padding(
-                padding: const EdgeInsets.all(AppSpacing.xl),
-                child: isGone
-                    ? const AppBanner(
-                        title: 'الطلب ده مبقاش متاح',
-                        message: 'سواق تاني قبله، أو العميل لغاه.',
-                        tone: BannerTone.warning,
-                      )
-                    : CustomButton(
-                        title: 'اقبل الطلب',
-                        isLoading: action is LoadingState,
-                        onTap: () => context.read<OrderActionCubit>().accept(
-                          widget.order.id,
+              if (order != null || isGone)
+                Padding(
+                  padding: const EdgeInsets.all(AppSpacing.xl),
+                  child: isGone
+                      ? const AppBanner(
+                          title: 'الطلب ده مبقاش متاح',
+                          message: 'سواق تاني قبله، أو العميل لغاه.',
+                          tone: BannerTone.warning,
+                        )
+                      : CustomButton(
+                          title: 'اقبل الطلب',
+                          isLoading: action is LoadingState,
+                          onTap: () => context.read<OrderActionCubit>().accept(
+                            widget.orderId,
+                          ),
                         ),
-                      ),
-              ),
+                ),
             ],
           ),
         ),

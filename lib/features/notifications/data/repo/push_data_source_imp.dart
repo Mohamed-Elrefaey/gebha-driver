@@ -51,6 +51,7 @@ class FirebasePushDataSource implements PushDataSource {
 
   @override
   Future<void> saveDevice(String token) => _device(token).set({
+    'app': AppNotificationDto.app,
     'platform': defaultTargetPlatform.name.toLowerCase(),
     'updatedAt': FieldValue.serverTimestamp(),
   });

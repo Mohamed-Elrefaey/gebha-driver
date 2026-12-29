@@ -5,6 +5,10 @@ import 'package:gebha_driver/features/notifications/domain/entities/app_notifica
 import 'package:gebha_driver/features/notifications/domain/entities/notification_target.dart';
 
 abstract final class AppNotificationDto {
+  /// This app's value in the field `app` of devices and notifications. The other
+  /// app has its own, because one account can use both.
+  static const String app = 'driver';
+
   /// Null for a notification this app version cannot read.
   ///
   /// The app writes only `readAt`, so [hasPendingWrites] means that it is being

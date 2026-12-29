@@ -22,8 +22,10 @@ class FirebaseNotificationsDataSource implements NotificationsDataSource {
   CollectionReference<Map<String, dynamic>> get _all =>
       _firestore.collection('notifications');
 
-  Query<Map<String, dynamic>> get _mine =>
-      _all.where('userId', isEqualTo: _auth.currentUser!.uid);
+  /// Leaves out the entries of the other app, and old ones without the field.
+  Query<Map<String, dynamic>> get _mine => _all
+      .where('userId', isEqualTo: _auth.currentUser!.uid)
+      .where('app', isEqualTo: AppNotificationDto.app);
 
   /// Finds only documents where `readAt` was written as null, not left out.
   Query<Map<String, dynamic>> get _unread =>
@@ -33,7 +35,7 @@ class FirebaseNotificationsDataSource implements NotificationsDataSource {
     'readAt': FieldValue.serverTimestamp(),
   };
 
-  /// Needs the index userId + createdAt.
+  /// Needs the index userId + app + createdAt.
   @override
   Stream<List<AppNotification>> watchNotifications() => _mine
       .orderBy('createdAt', descending: true)

@@ -14,6 +14,7 @@ import 'package:gebha_driver/features/access/presentation/view/screens/waiting_a
 import 'package:gebha_driver/features/app_section/view/app_section_screen.dart';
 import 'package:gebha_driver/features/auth/presentation/view/screens/login_screen.dart';
 import 'package:gebha_driver/features/notifications/data/model/app_notification_dto.dart';
+import 'package:gebha_driver/features/notifications/data/repo/notifications_data_source_imp.dart';
 import 'package:gebha_driver/features/notifications/data/repo/push_data_source_imp.dart';
 import 'package:gebha_driver/features/notifications/data/repo/push_repo_imp.dart';
 import 'package:gebha_driver/features/notifications/domain/entities/app_notification.dart';
@@ -93,6 +94,85 @@ class _FakeMessaging extends Fake implements FirebaseMessaging {
     if (isOffline) throw Exception('offline');
     _deleted++;
   }
+}
+
+class _FakeUser extends Fake implements User {
+  @override
+  String get uid => 'mona';
+}
+
+class _SignedInAuth extends Fake implements FirebaseAuth {
+  @override
+  User get currentUser => _FakeUser();
+}
+
+/// Answers every list with nothing, and keeps the filters and what is written.
+class _RecordingFirestore extends Fake implements FirebaseFirestore {
+  final Map<Object, Object?> filters = {};
+  final List<Map<String, dynamic>> written = [];
+
+  @override
+  CollectionReference<Map<String, dynamic>> collection(String path) =>
+      _RecordingCollection(this);
+}
+
+// ignore: subtype_of_sealed_class
+class _RecordingDocument extends Fake
+    implements DocumentReference<Map<String, dynamic>> {
+  _RecordingDocument(this._firestore);
+
+  final _RecordingFirestore _firestore;
+
+  @override
+  CollectionReference<Map<String, dynamic>> collection(String path) =>
+      _RecordingCollection(_firestore);
+  @override
+  Future<void> set(Map<String, dynamic> data, [SetOptions? options]) async =>
+      _firestore.written.add(data);
+}
+
+// ignore: subtype_of_sealed_class
+class _RecordingCollection extends Fake
+    implements CollectionReference<Map<String, dynamic>> {
+  _RecordingCollection(this._firestore);
+
+  final _RecordingFirestore _firestore;
+
+  @override
+  DocumentReference<Map<String, dynamic>> doc([String? path]) =>
+      _RecordingDocument(_firestore);
+
+  @override
+  Query<Map<String, dynamic>> where(
+    Object field, {
+    Object? isEqualTo,
+    Object? isNotEqualTo,
+    Object? isLessThan,
+    Object? isLessThanOrEqualTo,
+    Object? isGreaterThan,
+    Object? isGreaterThanOrEqualTo,
+    Object? arrayContains,
+    Iterable<Object?>? arrayContainsAny,
+    Iterable<Object?>? whereIn,
+    Iterable<Object?>? whereNotIn,
+    bool? isNull,
+  }) {
+    _firestore.filters[field] = isEqualTo;
+    return this;
+  }
+
+  @override
+  Query<Map<String, dynamic>> orderBy(
+    Object field, {
+    bool descending = false,
+  }) => this;
+  @override
+  Query<Map<String, dynamic>> limit(int limit) => this;
+  @override
+  Stream<QuerySnapshot<Map<String, dynamic>>> snapshots({
+    bool includeMetadataChanges = false,
+    ListenSource source = ListenSource.defaultSource,
+  }) => const Stream.empty();
 }
 
 void main() {
@@ -227,6 +307,10 @@ void main() {
     NotificationTarget(type: NotificationType.general): (
       AppRoutes.notifications,
       null,
+    ),
+    NotificationTarget(type: NotificationType.availableOrder, orderId: 'o3'): (
+      AppRoutes.availableOrder,
+      'o3',
     ),
     // Without its id there is nothing to open.
     NotificationTarget(type: NotificationType.order): (
@@ -427,6 +511,27 @@ void main() {
     expect(await source.wasPermissionAsked(), isTrue);
   });
 
+  test('the inbox and the device are only of the driver app', () async {
+    for (final watch in [
+      (FirebaseNotificationsDataSource source) => source.watchNotifications(),
+      (FirebaseNotificationsDataSource source) => source.watchUnreadCount(),
+    ]) {
+      final firestore = _RecordingFirestore();
+      await watch(FirebaseNotificationsDataSource(_SignedInAuth(), firestore))
+          .drain<void>();
+      expect(firestore.filters['userId'], 'mona');
+      expect(firestore.filters['app'], 'driver');
+    }
+
+    final firestore = _RecordingFirestore();
+    await FirebasePushDataSource(
+      _SignedInAuth(),
+      firestore,
+      _FakeMessaging(),
+    ).saveDevice('t1');
+    expect(firestore.written.single['app'], 'driver');
+  });
+
   test('the device follows its token until sign-out', () async {
     final source = _FakePushDataSource()..token = null;
     final repo = PushRepoImpl(source);
@@ -493,6 +598,12 @@ void main() {
       AppNotificationDto.targetFromMap({'type': 'driverReview'}).type,
       NotificationType.driverReview,
     );
+    final available = AppNotificationDto.targetFromMap({
+      'type': 'availableOrder',
+      'orderId': 'o1',
+    });
+    expect(available.type, NotificationType.availableOrder);
+    expect(available.orderId, 'o1');
     final unknown = AppNotificationDto.targetFromMap({
       'type': 'new',
       'orderId': '',

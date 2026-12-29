@@ -11,6 +11,7 @@ import 'package:gebha_driver/core/widgets/app_toast.dart';
 import 'package:gebha_driver/core/widgets/custom_button.dart';
 import 'package:gebha_driver/core/widgets/six_digit_field.dart';
 import 'package:gebha_driver/core/widgets/skeleton.dart';
+import 'package:gebha_driver/features/notifications/domain/entities/notification_target.dart';
 import 'package:gebha_driver/features/orders/data/model/available_order_dto.dart';
 import 'package:gebha_driver/features/orders/data/model/driver_order_dto.dart';
 import 'package:gebha_driver/features/orders/domain/entities/available_order.dart';
@@ -257,6 +258,59 @@ void main() {
       expect(find.text('منى'), findsOneWidget);
       expect(find.text('شارع سعد'), findsOneWidget);
       await endToast(tester);
+    });
+
+    Future<void> openFromPush(WidgetTester tester) async {
+      await app.open(tester, access: AccountAccess.driver);
+      app.push.tap(
+        const NotificationTarget(
+          type: NotificationType.availableOrder,
+          orderId: '1',
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byType(AvailableOrderScreen), findsOneWidget);
+    }
+
+    testWidgets('a push about a new order leads to accepting it', (
+      tester,
+    ) async {
+      app.orders.available = [waiting('1', pickup: near)];
+      await openFromPush(tester);
+      expect(find.text('محل 1'), findsOneWidget);
+      app.orders.onAction = (_) => app.orders.change(() {
+        app.orders
+          ..available = []
+          ..mine = {'1': accepted()};
+      });
+      await tapText(tester, 'اقبل الطلب');
+      expect(find.byType(OrderScreen), findsOneWidget);
+      await endToast(tester);
+    });
+
+    testWidgets('a push about an order that is gone says so', (tester) async {
+      await openFromPush(tester);
+      expect(find.text('الطلب ده مبقاش متاح'), findsOneWidget);
+      expect(find.text('اقبل الطلب'), findsNothing);
+    });
+
+    testWidgets('an order from a push loads again after an error', (
+      tester,
+    ) async {
+      app.orders
+        ..available = [waiting('1', pickup: near)]
+        ..listError = 'فشل';
+      await openFromPush(tester);
+      expect(find.text('اقبل الطلب'), findsNothing);
+      app.orders.listError = null;
+      await tester.tap(
+        find.descendant(
+          of: find.byType(AvailableOrderScreen),
+          matching: find.text('جرّب تاني'),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('اقبل الطلب'), findsOneWidget);
     });
 
     testWidgets('the driver who was late is told and stays', (tester) async {

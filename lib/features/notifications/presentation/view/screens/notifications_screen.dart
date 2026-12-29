@@ -34,6 +34,7 @@ enum _Filter {
       this == all ||
       switch (notification.target.type) {
         NotificationType.order ||
+        NotificationType.availableOrder ||
         NotificationType.chat ||
         NotificationType.errand => true,
         NotificationType.general || NotificationType.driverReview => false,
