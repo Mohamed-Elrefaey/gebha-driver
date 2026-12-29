@@ -88,7 +88,7 @@ AppError<T> toCallableError<T>(Object error, {String? fallback}) {
   );
 }
 
-/// The reasons are in `docs/functions.md`, worded for the driver.
+/// The reasons are in `docs/functions.md` of the gebha repo, worded for the driver.
 (String, AppErrorType)? _ofReason(
   Map<String, dynamic> details,
 ) => switch (details['reason']) {

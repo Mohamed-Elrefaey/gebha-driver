@@ -1,0 +1,45 @@
+# An unsigned iOS build, to try the app on an iPhone without a paid Apple
+# Developer account. A tool such as Sideloadly signs the .ipa with the owner's
+# own Apple ID while installing it. It cannot go to TestFlight or the App Store.
+#
+# Started by hand only, to save build minutes. The variable group `gebha` in
+# Codemagic holds CLOUDINARY_CLOUD and CLOUDINARY_PRESET, for the photos. They
+# are marked as secret there and never written here: this repo is public.
+
+workflows:
+  driver-ios:
+    name: Driver iPhone (unsigned ipa)
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      flutter: 3.50.3
+      xcode: latest
+      cocoapods: default
+      groups:
+        - gebha
+    scripts:
+      - name: Check the Firebase file
+        script: |
+          # An app without it opens on an error page only.
+          file=ios/config/prod/GoogleService-Info.plist
+          [ -f "$file" ] || { echo "$file is missing"; exit 1; }
+      - name: Get packages
+        script: flutter pub get
+      - name: Build
+        script: |
+          flutter build ios --release --no-codesign --flavor prod \
+            --build-number="$PROJECT_BUILD_NUMBER" \
+            --dart-define=CLOUDINARY_CLOUD="$CLOUDINARY_CLOUD" \
+            --dart-define=CLOUDINARY_PRESET="$CLOUDINARY_PRESET"
+      - name: Pack the app as an .ipa
+        script: |
+          set -e
+          app=build/ios/iphoneos/Runner.app
+          [ -f "$app/GoogleService-Info.plist" ] || { echo "The Firebase file was not copied"; exit 1; }
+          mkdir -p build/ipa/Payload
+          ditto "$app" build/ipa/Payload/Runner.app
+          cd build/ipa
+          zip -qry gebha-driver.ipa Payload
+          rm -r Payload
+    artifacts:
+      - build/ipa/*.ipa

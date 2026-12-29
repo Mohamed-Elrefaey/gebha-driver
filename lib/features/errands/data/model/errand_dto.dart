@@ -5,7 +5,7 @@ import 'package:gebha_driver/features/errands/domain/entities/errand.dart';
 import 'package:gebha_driver/features/errands/domain/entities/errand_contact.dart';
 import 'package:gebha_driver/features/errands/domain/entities/my_offer.dart';
 
-/// `errands/{id}`, its contact and its offers, as in `docs/schema.md`.
+/// `errands/{id}`, its contact and its offers, as in `docs/schema.md` of the gebha repo.
 abstract final class ErrandDto {
   /// Null for an errand this app version cannot read.
   static Errand? fromMap(String id, Map<String, dynamic> data) {

@@ -7,7 +7,7 @@ import 'package:http/http.dart' as http;
 import 'photo_uploader.dart';
 
 /// Keeps the photos while the project is tried out. Firebase Storage takes over
-/// with Blaze, see `docs/handoff.md`. Whoever has the link of a photo sees it.
+/// with Blaze, see `docs/handoff.md` of the gebha repo. Whoever has the link of a photo sees it.
 ///
 /// A photo's public id is its Storage path without `.jpg`, so moving the files
 /// changes no document.

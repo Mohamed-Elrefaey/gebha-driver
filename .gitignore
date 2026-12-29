@@ -46,3 +46,9 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# API keys, only on this machine
+/secrets/
+
+# Kotlin compiler sessions
+/android/.kotlin/
