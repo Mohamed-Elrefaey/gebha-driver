@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -25,8 +27,19 @@ abstract class RegisterModule {
   FirebaseFunctions get functions =>
       FirebaseFunctions.instanceFor(region: 'europe-west1');
 
+  /// iOS shows and plays a message while the app is open only when it is told to.
   @lazySingleton
-  FirebaseMessaging get messaging => FirebaseMessaging.instance;
+  FirebaseMessaging get messaging {
+    final messaging = FirebaseMessaging.instance;
+    unawaited(
+      messaging.setForegroundNotificationPresentationOptions(
+        alert: true,
+        badge: true,
+        sound: true,
+      ),
+    );
+    return messaging;
+  }
 
   /// Gives up on a lost connection after a while, so the user can try again.
   @lazySingleton
