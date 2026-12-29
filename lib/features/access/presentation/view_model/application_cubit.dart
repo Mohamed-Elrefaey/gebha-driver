@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:gebha_driver/core/l10n/app_texts.dart';
 import 'package:gebha_driver/core/networking/result_api.dart';
 import 'package:gebha_driver/core/session/session.dart';
 import 'package:gebha_driver/core/state/base_state.dart';
@@ -73,9 +74,7 @@ class ApplicationCubit extends Cubit<BaseState<DriverApplication>?> {
           return emit(ErrorState(messageError));
       }
     }
-    emit(
-      const ErrorState('اتوافق على حسابك بس لسه بيتفعّل، جرّب تاني بعد شوية'),
-    );
+    emit(ErrorState(texts.accountStillActivating));
   }
 
   Future<void> _onError(AppError<DriverApplication> error, int turn) async {

@@ -1,3 +1,4 @@
+import 'package:gebha_driver/core/l10n/l10n.dart';
 import 'package:gebha_driver/core/theme/app_dimens.dart';
 import 'package:gebha_driver/core/theme/app_palette.dart';
 import 'package:gebha_driver/core/widgets/app_card.dart';
@@ -10,7 +11,7 @@ class ReviewSteps extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const AppCard(
+    return AppCard(
       onTap: null,
       child: Column(
         spacing: AppSpacing.md,
@@ -18,20 +19,20 @@ class ReviewSteps extends StatelessWidget {
           _Step(
             icon: Icons.check_circle,
             tone: ChipTone.success,
-            title: 'استلمنا مستنداتك',
-            state: 'خلص',
+            title: context.l10n.reviewStepReceived,
+            state: context.l10n.reviewStepDone,
           ),
           _Step(
             icon: Icons.schedule,
             tone: ChipTone.warning,
-            title: 'مراجعة الفريق',
-            state: 'شغال دلوقتي',
+            title: context.l10n.reviewStepTeam,
+            state: context.l10n.reviewStepNow,
           ),
           _Step(
             icon: Icons.radio_button_unchecked,
             tone: ChipTone.neutral,
-            title: 'تفعيل الحساب',
-            state: 'بعد المراجعة',
+            title: context.l10n.reviewStepActivation,
+            state: context.l10n.reviewStepLater,
           ),
         ],
       ),

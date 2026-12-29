@@ -1,3 +1,4 @@
+import 'package:gebha_driver/core/l10n/l10n.dart';
 import 'package:gebha_driver/core/routes/app_routes.dart';
 import 'package:gebha_driver/core/theme/app_dimens.dart';
 import 'package:gebha_driver/core/theme/app_palette.dart';
@@ -21,14 +22,14 @@ class RejectedApplication extends StatelessWidget {
     return Column(
       spacing: AppSpacing.lg,
       children: [
-        const ScreenIntro(
-          title: 'مستنداتك محتاجة تعديل',
-          subtitle: 'الحساب مش هيتفعل لحد ما تصلحها',
+        ScreenIntro(
+          title: context.l10n.applicationRejectedTitle,
+          subtitle: context.l10n.applicationRejectedSubtitle,
         ),
         StatusCard(
           icon: Icons.error_outline,
           tone: ChipTone.danger,
-          title: 'مرفوض',
+          title: context.l10n.rejected,
           lines: [
             if (application.rejectionReason case final reason?)
               Text(
@@ -42,13 +43,19 @@ class RejectedApplication extends StatelessWidget {
           documents: {
             for (final kind in DocumentKind.values)
               if (rejected.contains(kind))
-                kind: const StatusChip(label: 'مرفوض', tone: ChipTone.danger)
+                kind: StatusChip(
+                  label: context.l10n.rejected,
+                  tone: ChipTone.danger,
+                )
               else if (application.documents.contains(kind))
-                kind: const StatusChip(label: 'مقبول', tone: ChipTone.success),
+                kind: StatusChip(
+                  label: context.l10n.documentAccepted,
+                  tone: ChipTone.success,
+                ),
           },
         ),
         CustomButton(
-          title: 'ارفع صورة تانية',
+          title: context.l10n.uploadAnotherPhoto,
           onTap: () => Navigator.pushNamed(context, AppRoutes.signup),
         ),
       ],

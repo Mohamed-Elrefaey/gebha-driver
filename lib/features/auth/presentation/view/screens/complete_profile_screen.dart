@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:gebha_driver/core/l10n/l10n.dart';
 import 'package:gebha_driver/core/widgets/app_banner.dart';
 import 'package:gebha_driver/core/widgets/app_toast.dart';
 import 'package:gebha_driver/core/routes/app_routes.dart';
@@ -81,7 +82,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
         body: SafeArea(
           child: Column(
             children: [
-              const ScreenHeader(title: 'إنشاء حساب'),
+              ScreenHeader(title: context.l10n.createAccountTitle),
               Expanded(
                 child: SingleChildScrollView(
                   padding: const EdgeInsets.fromLTRB(
@@ -97,24 +98,24 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                       spacing: AppSpacing.xl,
                       children: [
                         Text(
-                          'دقيقة واحدة وحسابك يبقى جاهز',
+                          context.l10n.createAccountSubtitle,
                           style: context.text.body.copyWith(
                             color: context.colors.inkSecondary,
                           ),
                         ),
                         TextFormFieldWidget(
                           controller: _nameController,
-                          title: 'الاسم',
-                          hintText: 'اسمك زي ما تحب نناديك بيه',
+                          title: context.l10n.name,
+                          hintText: context.l10n.nameHint,
                           keyboardType: TextInputType.name,
                           myValidator: (name) =>
                               name == null || name.trim().isEmpty
-                              ? 'اكتب اسمك'
+                              ? context.l10n.nameRequired
                               : null,
                         ),
                         TextFormFieldWidget(
                           controller: _phoneController,
-                          title: 'رقم الموبايل',
+                          title: context.l10n.phoneNumber,
                           hintText: '',
                           keyboardType: TextInputType.phone,
                           enabled: false,
@@ -125,13 +126,13 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                           spacing: AppSpacing.tight,
                           children: [
                             Text(
-                              'اعمل باسورد من ${SixDigitField.length} أرقام',
+                              context.l10n.choosePassword(SixDigitField.length),
                               style: context.text.captionBold,
                             ),
                             // Left visible, so a typo can't lock the user out.
                             SixDigitField(controller: _passwordController),
                             Text(
-                              'هتدخل بيه المرة الجاية بدل الكود',
+                              context.l10n.choosePasswordHint,
                               style: context.text.caption,
                             ),
                           ],
@@ -143,14 +144,14 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                           contentPadding: EdgeInsets.zero,
                           horizontalTitleGap: 0,
                           title: Text(
-                            'أوافق على الشروط وسياسة الخصوصية',
+                            context.l10n.agreeToTerms,
                             style: context.text.caption,
                           ),
                         ),
                         ValueListenableBuilder(
                           valueListenable: _passwordController,
                           builder: (context, password, _) => CustomButton(
-                            title: 'إنشاء الحساب',
+                            title: context.l10n.createAccount,
                             onTap:
                                 _acceptedTerms &&
                                     password.text.length == SixDigitField.length

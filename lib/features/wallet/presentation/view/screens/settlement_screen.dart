@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:gebha_driver/core/l10n/l10n.dart';
 import 'package:gebha_driver/core/state/base_state.dart';
 import 'package:gebha_driver/core/theme/app_dimens.dart';
 import 'package:gebha_driver/core/theme/app_palette.dart';
@@ -43,7 +44,7 @@ class _SettlementScreenState extends State<SettlementScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const ScreenHeader(title: 'تفاصيل التسوية'),
+            ScreenHeader(title: context.l10n.settlementTitle),
             Expanded(
               child:
                   BlocBuilder<
@@ -58,7 +59,7 @@ class _SettlementScreenState extends State<SettlementScreen> {
                           isLink: false,
                         ),
                         Text(
-                          'الحركات اللي اتحاسبت',
+                          context.l10n.settledEntries,
                           style: context.text.heading,
                         ),
                         ..._entries(context, state),
@@ -98,9 +99,9 @@ class _SettlementScreenState extends State<SettlementScreen> {
       ],
       SuccessState(:final data) => [
         if (data.items.isEmpty && !data.hasMore)
-          const EmptyState(
+          EmptyState(
             icon: AppIcons.receipt,
-            title: 'مفيش حركات في التسوية دي',
+            title: context.l10n.settlementEmpty,
           ),
         for (final entry in data.items)
           LedgerEntryCard(

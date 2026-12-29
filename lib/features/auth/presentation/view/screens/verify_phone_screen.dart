@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:gebha_driver/core/l10n/l10n.dart';
 import 'package:gebha_driver/core/widgets/app_toast.dart';
 import 'package:gebha_driver/core/routes/app_routes.dart';
 import 'package:gebha_driver/core/state/base_state.dart';
@@ -97,7 +98,7 @@ class _VerifyPhoneScreenState extends State<VerifyPhoneScreen> {
               _codeSent = data;
               _startTimer();
             });
-            AppToast.show(context, 'بعتنالك كود جديد');
+            AppToast.show(context, context.l10n.newCodeSent);
           case SignedIn(isNewUser: false) when widget.isPasswordReset:
             // The password screen stays below, to ask for another code.
             navigator.pushReplacementNamed(AppRoutes.resetPassword);
@@ -116,7 +117,7 @@ class _VerifyPhoneScreenState extends State<VerifyPhoneScreen> {
         body: SafeArea(
           child: Column(
             children: [
-              const ScreenHeader(title: 'تأكيد الموبايل'),
+              ScreenHeader(title: context.l10n.verifyPhoneTitle),
               Expanded(
                 child: CustomScrollView(
                   slivers: [
@@ -135,7 +136,10 @@ class _VerifyPhoneScreenState extends State<VerifyPhoneScreen> {
                             SizedBox(
                               width: double.infinity,
                               child: Text(
-                                'بعتنالك كود من ${SixDigitField.length} أرقام على $phone',
+                                context.l10n.codeSentTo(
+                                  SixDigitField.length,
+                                  phone,
+                                ),
                                 style: context.text.body.copyWith(
                                   color: context.colors.inkSecondary,
                                 ),
@@ -149,15 +153,16 @@ class _VerifyPhoneScreenState extends State<VerifyPhoneScreen> {
                             ),
                             if (_secondsLeft > 0)
                               Text(
-                                'تقدر تطلب كود جديد بعد '
-                                '00:${_secondsLeft.toString().padLeft(2, '0')}',
+                                context.l10n.resendCodeAfter(
+                                  '00:${_secondsLeft.toString().padLeft(2, '0')}',
+                                ),
                                 style: context.text.caption.copyWith(
                                   color: context.colors.inkTertiary,
                                 ),
                               )
                             else
                               CustomButton(
-                                title: 'ابعت كود جديد',
+                                title: context.l10n.resendCode,
                                 kind: ButtonKind.ghost,
                                 width: null,
                                 onTap: _resend,
@@ -165,7 +170,7 @@ class _VerifyPhoneScreenState extends State<VerifyPhoneScreen> {
                             ValueListenableBuilder(
                               valueListenable: _codeController,
                               builder: (context, code, _) => CustomButton(
-                                title: 'تأكيد',
+                                title: context.l10n.confirm,
                                 onTap: code.text.length == SixDigitField.length
                                     ? _verify
                                     : null,
@@ -173,15 +178,15 @@ class _VerifyPhoneScreenState extends State<VerifyPhoneScreen> {
                             ),
                             if (!widget.isPasswordReset)
                               CustomButton(
-                                title: 'غيّر الرقم',
+                                title: context.l10n.changeNumber,
                                 kind: ButtonKind.ghost,
                                 onTap: () => Navigator.pop(context),
                               ),
                             const Spacer(),
-                            const AppBanner(
+                            AppBanner(
                               tone: BannerTone.warning,
-                              title: 'الكود صالح 5 دقايق',
-                              message: 'عندك 5 محاولات بس، وبعدها هتحتاج تطلب كود جديد',
+                              title: context.l10n.codeValidityTitle,
+                              message: context.l10n.codeValidityMessage,
                             ),
                           ],
                         ),

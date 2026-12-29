@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../l10n/l10n.dart';
 import '../theme/app_dimens.dart';
 import '../theme/app_palette.dart';
 
@@ -23,7 +24,7 @@ class ScreenHeader extends StatelessWidget {
             SizedBox.square(
               dimension: AppSizes.touchTarget,
               child: IconButton(
-                tooltip: 'رجوع',
+                tooltip: context.l10n.back,
                 padding: EdgeInsets.zero,
                 style: IconButton.styleFrom(
                   tapTargetSize: MaterialTapTargetSize.shrinkWrap,
@@ -38,7 +39,7 @@ class ScreenHeader extends StatelessWidget {
                     shape: BoxShape.circle,
                     border: Border.all(color: context.colors.line),
                   ),
-                  // Mirrored in RTL, so it points right as in the design.
+                  // Mirrored in RTL, so it always points back.
                   child: Icon(
                     Icons.chevron_left,
                     color: context.colors.inkPrimary,

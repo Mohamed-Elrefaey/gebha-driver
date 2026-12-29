@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:gebha_driver/core/l10n/l10n.dart';
 import 'package:gebha_driver/core/widgets/app_banner.dart';
 import 'package:gebha_driver/core/widgets/app_toast.dart';
 import 'package:gebha_driver/core/state/base_state.dart';
@@ -31,7 +32,7 @@ class SignOutButton extends StatelessWidget {
     return BlocListener<SignOutCubit, BaseState<void>?>(
       listener: _onStateChanged,
       child: CustomButton(
-        title: 'تسجيل الخروج',
+        title: context.l10n.signOut,
         kind: ButtonKind.danger,
         onTap: context.read<SignOutCubit>().signOut,
       ),

@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:gebha_driver/core/l10n/l10n.dart';
 import 'package:gebha_driver/core/theme/app_dimens.dart';
 import 'package:gebha_driver/core/theme/app_palette.dart';
 import 'package:gebha_driver/core/utils/egyptian_phone.dart';
@@ -54,11 +55,11 @@ class _VehicleDocsStepState extends State<VehicleDocsStep> {
           .trim()
           .replaceAll(RegExp(r'\s+'), ' ');
 
-  static String? _validate(String? typed) {
+  String? _validate(String? typed) {
     final plate = _clean(typed);
-    if (plate.isEmpty) return 'اكتب رقم اللوحة';
+    if (plate.isEmpty) return context.l10n.plateRequired;
     if (!_platePattern.hasMatch(plate)) {
-      return 'اكتب رقم اللوحة زي ما هو، مثلاً أ ب ج 1234';
+      return context.l10n.plateInvalid;
     }
     return null;
   }
@@ -68,7 +69,8 @@ class _VehicleDocsStepState extends State<VehicleDocsStep> {
     final view = widget.view;
     final photos = context.read<SignupPhotosCubit>().photos;
     for (final document in widget.vehicle.documents) {
-      if (photoProblem(view, photos, document) case final problem?) {
+      if (photoProblem(context.l10n, view, photos, document)
+          case final problem?) {
         AppToast.show(context, problem, tone: BannerTone.warning);
         return;
       }
@@ -92,9 +94,11 @@ class _VehicleDocsStepState extends State<VehicleDocsStep> {
       key: _formKey,
       child: SignupStepLayout(
         view: view,
-        title: widget.vehicle.label,
-        subtitle: 'المطلوب: ${widget.vehicle.needs}',
-        nextTitle: 'كمّل للمراجعة',
+        title: widget.vehicle.label(context.l10n),
+        subtitle: context.l10n.requiredDocuments(
+          widget.vehicle.needs(context.l10n),
+        ),
+        nextTitle: context.l10n.continueToReview,
         onNext: _next,
         children: [
           for (final document in documents)
@@ -102,13 +106,13 @@ class _VehicleDocsStepState extends State<VehicleDocsStep> {
           if (_asksForPlate) ...[
             TextFormFieldWidget(
               controller: _plate,
-              title: 'رقم اللوحة',
-              hintText: 'مثلاً أ ب ج 1234',
+              title: context.l10n.plateNumber,
+              hintText: context.l10n.plateExample,
               myValidator: _validate,
             ),
-            const AppBanner(
-              title: 'رقم اللوحة هو أهم حاجة في الصورة',
-              message: 'لو الرقم مش مقروء، المراجعة هترجعلك',
+            AppBanner(
+              title: context.l10n.platePhotoTitle,
+              message: context.l10n.platePhotoMessage,
               tone: BannerTone.warning,
             ),
           ],
@@ -129,7 +133,7 @@ class _NothingMore extends StatelessWidget {
     final colors = context.colors;
     return SignupStepLayout(
       view: view,
-      nextTitle: 'كمّل للمراجعة',
+      nextTitle: context.l10n.continueToReview,
       onNext: context.read<SignupCubit>().next,
       children: [
         Center(
@@ -148,17 +152,17 @@ class _NothingMore extends StatelessWidget {
           ),
         ),
         Text(
-          'مفيش مستندات زيادة',
+          context.l10n.nothingMoreNeeded,
           style: context.text.heading,
           textAlign: TextAlign.center,
         ),
         Text(
-          'أنت اخترت سكوتر أو مشي، البطاقة وصورتك كفاية للتفعيل',
+          context.l10n.onFootMessage,
           style: context.text.caption,
           textAlign: TextAlign.center,
         ),
         SignupSection(
-          title: 'اللي اترفع',
+          title: context.l10n.uploadedSoFar,
           children: [
             for (final document in DriverDocument.personal)
               Row(
@@ -174,8 +178,10 @@ class _NothingMore extends StatelessWidget {
                   Expanded(
                     child: Text(
                       view.hasPhoto(document)
-                          ? document.labelFor(null)
-                          : '${document.labelFor(null)} · ناقصة',
+                          ? document.labelFor(context.l10n, null)
+                          : context.l10n.photoMissing(
+                              document.labelFor(context.l10n, null),
+                            ),
                       style: context.text.caption,
                     ),
                   ),
@@ -183,9 +189,9 @@ class _NothingMore extends StatelessWidget {
               ),
           ],
         ),
-        const AppBanner(
-          title: 'تقدر ترفع مستندات عربية بعدين',
-          message: 'ارجع واختار نوع تاني في أي وقت قبل ما تبعت طلبك',
+        AppBanner(
+          title: context.l10n.onFootChangeTitle,
+          message: context.l10n.onFootChangeMessage,
         ),
       ],
     );

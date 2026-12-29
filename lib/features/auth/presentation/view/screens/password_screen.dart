@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:gebha_driver/core/l10n/l10n.dart';
 import 'package:gebha_driver/core/widgets/app_banner.dart';
 import 'package:gebha_driver/core/widgets/app_toast.dart';
 import 'package:gebha_driver/core/routes/app_routes.dart';
@@ -90,7 +91,7 @@ class _PasswordScreenState extends State<PasswordScreen> {
         body: SafeArea(
           child: Column(
             children: [
-              const ScreenHeader(title: 'أهلاً بيك تاني'),
+              ScreenHeader(title: context.l10n.welcomeBack),
               Expanded(
                 child: SingleChildScrollView(
                   padding: const EdgeInsets.fromLTRB(
@@ -104,7 +105,7 @@ class _PasswordScreenState extends State<PasswordScreen> {
                     spacing: AppSpacing.xl,
                     children: [
                       Text(
-                        'اكتب الباسورد بتاع رقم $phone',
+                        context.l10n.enterPasswordOf(phone),
                         style: context.text.body.copyWith(
                           color: context.colors.inkSecondary,
                         ),
@@ -118,19 +119,19 @@ class _PasswordScreenState extends State<PasswordScreen> {
                       ValueListenableBuilder(
                         valueListenable: _passwordController,
                         builder: (context, password, _) => CustomButton(
-                          title: 'دخول',
+                          title: context.l10n.signIn,
                           onTap: password.text.length == SixDigitField.length
                               ? _submit
                               : null,
                         ),
                       ),
                       CustomButton(
-                        title: 'نسيت الباسورد؟',
+                        title: context.l10n.forgotPassword,
                         kind: ButtonKind.ghost,
                         onTap: _forgotPassword,
                       ),
                       CustomButton(
-                        title: 'غيّر الرقم',
+                        title: context.l10n.changeNumber,
                         kind: ButtonKind.ghost,
                         onTap: () => Navigator.pop(context),
                       ),

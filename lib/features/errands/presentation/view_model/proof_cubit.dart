@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:gebha_driver/core/l10n/app_texts.dart';
 import 'package:gebha_driver/core/networking/result_api.dart';
 import 'package:gebha_driver/core/state/base_state.dart';
 import 'package:gebha_driver/features/errands/domain/use_case/finish_errand_use_case.dart';
@@ -129,7 +130,7 @@ class ProofCubit extends Cubit<BaseState<ProofDraft>?> {
         ),
         Success() => ProofDraft(
           photo: photo,
-          error: 'الصورة موصلتش، اضغط تاني علشان نرفعها',
+          error: texts.errorProofNotReceived,
         ),
         AppError(:final messageError) => ProofDraft(
           photo: photo,

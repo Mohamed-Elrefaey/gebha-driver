@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:gebha_driver/core/l10n/l10n.dart';
 import 'package:gebha_driver/core/state/base_state.dart';
 import 'package:gebha_driver/core/theme/app_dimens.dart';
 import 'package:gebha_driver/core/theme/app_palette.dart';
@@ -51,7 +52,7 @@ class _ErrandProofScreenState extends State<ErrandProofScreen> {
     if (state case SuccessState(data: ProofDraft(isDone: true))) {
       AppToast.show(
         context,
-        'بعتنا للعميل إن الخدمة خلصت',
+        context.l10n.errandFinishedToast,
         tone: BannerTone.success,
       );
       Navigator.pop(context);
@@ -76,7 +77,7 @@ class _ErrandProofScreenState extends State<ErrandProofScreen> {
             body: SafeArea(
               child: Column(
                 children: [
-                  const ScreenHeader(title: 'إثبات التنفيذ'),
+                  ScreenHeader(title: context.l10n.errandProofTitle),
                   Expanded(
                     child: SingleChildScrollView(
                       padding: const EdgeInsets.all(AppSpacing.xl),
@@ -85,19 +86,19 @@ class _ErrandProofScreenState extends State<ErrandProofScreen> {
                         spacing: AppSpacing.card,
                         children: [
                           Text(
-                            'صوّر صورة واضحة تثبت إنك نفّذت الخدمة.',
+                            context.l10n.errandProofIntro,
                             style: context.text.body,
                           ),
                           if (draft == null)
                             CustomButton(
-                              title: 'صوّر إثبات التنفيذ',
+                              title: context.l10n.errandProofTake,
                               kind: ButtonKind.secondary,
                               onTap: cubit.takePhoto,
                             )
                           else ...[
                             _Preview(path: draft.photo),
                             CustomButton(
-                              title: 'استبدل الصورة',
+                              title: context.l10n.replacePhoto,
                               kind: ButtonKind.secondary,
                               onTap: isBusy ? null : cubit.takePhoto,
                             ),
@@ -106,8 +107,8 @@ class _ErrandProofScreenState extends State<ErrandProofScreen> {
                             InlineError(message: error),
                           TextFormFieldWidget(
                             controller: _note,
-                            title: 'ملاحظة للعميل (اختياري)',
-                            hintText: 'مثلاً: سلّمت الورق للأمن',
+                            title: context.l10n.noteToCustomer,
+                            hintText: context.l10n.errandProofNoteHint,
                             maxLines: 3,
                             enabled: !isBusy,
                             inputFormatters: [
@@ -118,7 +119,9 @@ class _ErrandProofScreenState extends State<ErrandProofScreen> {
                           if (draft?.progress case final progress?) ...[
                             LinearProgressIndicator(value: progress),
                             Text(
-                              'بنرفع الصورة ${(progress * 100).round()}%',
+                              context.l10n.uploadingPhotoPercent(
+                                (progress * 100).round(),
+                              ),
                               style: context.text.caption,
                             ),
                           ],
@@ -132,8 +135,8 @@ class _ErrandProofScreenState extends State<ErrandProofScreen> {
                     padding: const EdgeInsets.all(AppSpacing.xl),
                     child: CustomButton(
                       title: draft?.error == null
-                          ? 'ارفع الإثبات وأنهي الخدمة'
-                          : 'جرّب تاني',
+                          ? context.l10n.errandProofSend
+                          : context.l10n.tryAgain,
                       isLoading: isBusy,
                       onTap: draft == null ? null : _send,
                     ),
@@ -161,12 +164,15 @@ class _Preview extends StatelessWidget {
         File(path),
         height: 220,
         fit: BoxFit.cover,
-        semanticLabel: 'صورة إثبات التنفيذ',
+        semanticLabel: context.l10n.errandProofPhoto,
         errorBuilder: (context, _, _) => Container(
           height: 220,
           alignment: Alignment.center,
           color: context.colors.muted,
-          child: Text('مقدرناش نعرض الصورة', style: context.text.caption),
+          child: Text(
+            context.l10n.photoPreviewFailed,
+            style: context.text.caption,
+          ),
         ),
       ),
     );

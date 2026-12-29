@@ -1,10 +1,10 @@
 import 'package:flutter/services.dart';
+import 'package:gebha_driver/core/l10n/l10n.dart';
 import 'package:gebha_driver/core/theme/app_dimens.dart';
 import 'package:gebha_driver/core/theme/app_palette.dart';
 import 'package:material_ui/material_ui.dart';
 
 const int _maxLength = 500;
-const String _codeQuestion = 'وصلك الكود؟';
 
 class ChatComposer extends StatefulWidget {
   const ChatComposer({super.key, required this.onSend});
@@ -40,13 +40,13 @@ class _ChatComposerState extends State<ChatComposer> {
           Align(
             alignment: AlignmentDirectional.centerStart,
             child: ActionChip(
-              label: const Text(_codeQuestion),
-              onPressed: () => widget.onSend(_codeQuestion),
+              label: Text(context.l10n.chatCodeQuestion),
+              onPressed: () => widget.onSend(context.l10n.chatCodeQuestion),
             ),
           ),
           _field(context),
           Text(
-            'ممنوع تشارك رقم العميل مع حد',
+            context.l10n.chatPrivacyNote,
             style: context.text.micro,
             textAlign: TextAlign.center,
           ),
@@ -67,13 +67,13 @@ class _ChatComposerState extends State<ChatComposer> {
           maxLines: 4,
           keyboardType: TextInputType.multiline,
           inputFormatters: [LengthLimitingTextInputFormatter(_maxLength)],
-          decoration: const InputDecoration(hintText: 'اكتب رسالتك'),
+          decoration: InputDecoration(hintText: context.l10n.chatHint),
         ),
       ),
       ValueListenableBuilder(
         valueListenable: _text,
         builder: (context, value, _) => IconButton.filled(
-          tooltip: 'ابعت',
+          tooltip: context.l10n.send,
           style: IconButton.styleFrom(
             backgroundColor: context.colors.primary,
             foregroundColor: context.colors.onPrimary,

@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:gebha_driver/core/l10n/l10n.dart';
 import 'package:gebha_driver/core/state/base_state.dart';
 import 'package:gebha_driver/core/theme/app_dimens.dart';
 import 'package:gebha_driver/core/theme/app_palette.dart';
@@ -79,7 +80,7 @@ class _OrderBillScreenState extends State<OrderBillScreen> {
         body: SafeArea(
           child: Column(
             children: [
-              const ScreenHeader(title: 'فاتورة الطلب'),
+              ScreenHeader(title: context.l10n.billTitle),
               Expanded(
                 child: BlocBuilder<OrderCubit, BaseState<OrderView>?>(
                   builder: (context, state) => SingleChildScrollView(
@@ -123,62 +124,61 @@ class _OrderBillScreenState extends State<OrderBillScreen> {
         children: [
           if (order.billObjection case final objection?)
             AppBanner(
-              title: 'العميل اعترض على الحساب',
+              title: context.l10n.billObjectedTitle,
               message: objection,
               tone: BannerTone.danger,
             ),
           OrderItemsSection(items: view.items),
           PhotoBox(
             title: order.billPhoto == null
-                ? 'صوّر الفاتورة'
-                : 'صوّر فاتورة تانية',
+                ? context.l10n.billPhotoTake
+                : context.l10n.billPhotoTakeAnother,
             hint: order.billPhoto == null
-                ? 'خلّي الفاتورة واضحة والأرقام كلها ظاهرة'
-                : 'صورة الفاتورة وصلت. لو المبلغ بس اللي غلط، عدّله وابعت.',
+                ? context.l10n.billPhotoHint
+                : context.l10n.billPhotoReceived,
             photo: photo,
             error: cameraError,
             onTake: isSending || !order.canEditBill ? null : photos.take,
           ),
           TextFormFieldWidget(
             controller: _amount,
-            label: 'المبلغ اللي دفعته (ج.م)',
+            label: context.l10n.billAmount,
             hintText: switch (order.itemsTotal) {
-              final before? => 'كتبت قبل كده ${typedPrice(before)}',
-              null => 'مثلاً 185.50',
+              final before? => context.l10n.billAmountBefore(
+                typedPrice(before),
+              ),
+              null => context.l10n.billAmountHint,
             },
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
             myValidator: (typed) =>
-                _read(typed) == null ? 'اكتب المبلغ صح، زي 185.50' : null,
+                _read(typed) == null ? context.l10n.billAmountInvalid : null,
           ),
-          Text(
-            'اكتب المبلغ من الفاتورة نفسها، من غير التوصيل.',
-            style: context.text.caption,
-          ),
+          Text(context.l10n.billAmountNote, style: context.text.caption),
           if (budget != null)
             ListenableBuilder(
               listenable: _amount,
               builder: (context, _) => (_read(_amount.text) ?? 0) > budget
                   ? AppBanner(
-                      title: 'أكتر من ميزانية العميل',
-                      message:
-                          'ميزانيته ${formatPrice(budget)}. الطلب هيقف لحد ما '
-                          'يوافق.',
+                      title: context.l10n.overBudgetTitle,
+                      message: context.l10n.overBudgetMessage(
+                        formatPrice(budget),
+                      ),
                       tone: BannerTone.warning,
                     )
                   : AppBanner(
-                      title: 'ميزانية العميل',
+                      title: context.l10n.customerBudget,
                       message: formatPrice(budget),
                     ),
             ),
-          const AppBanner(
-            title: 'المبلغ هيتضاف لسعر التوصيل ويظهر للعميل',
-            message: 'لو المبلغ غلط، العميل بيعترض من شاشة الطلب.',
+          AppBanner(
+            title: context.l10n.billAddedTitle,
+            message: context.l10n.billAddedMessage,
             tone: BannerTone.warning,
           ),
           if (!hasPhoto)
-            Text('صوّر الفاتورة الأول', style: context.text.caption),
+            Text(context.l10n.billPhotoFirst, style: context.text.caption),
           CustomButton(
-            title: 'تأكيد الفاتورة',
+            title: context.l10n.confirmBill,
             isLoading: isSending,
             onTap: order.canEditBill && hasPhoto
                 ? () => _send(order.billPhoto)

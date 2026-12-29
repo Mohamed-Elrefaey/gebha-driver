@@ -17,7 +17,7 @@ class StartLoginUseCase {
   Future<ResultApi<LoginStep>> call(String phone) async {
     final phoneNumber = EgyptianPhone.toE164(phone);
     if (phoneNumber == null) {
-      return const AppError(EgyptianPhone.invalidMessage);
+      return AppError(EgyptianPhone.invalidMessage);
     }
     return switch (await _authRepo.isRegistered(phoneNumber)) {
       Success(data: true) => Success(PasswordRequired(phoneNumber)),

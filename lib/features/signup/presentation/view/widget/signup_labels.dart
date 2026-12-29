@@ -1,28 +1,29 @@
+import 'package:gebha_driver/core/l10n/l10n.dart';
 import 'package:gebha_driver/features/signup/domain/entities/driver_application.dart';
 import 'package:gebha_driver/features/signup/domain/entities/signup_view.dart';
 import 'package:material_ui/material_ui.dart';
 
 extension VehicleLabels on DriverVehicle {
-  String get label => switch (this) {
-    DriverVehicle.motorcycle => 'موتوسيكل',
-    DriverVehicle.car => 'عربية',
-    DriverVehicle.bicycle => 'عجلة',
-    DriverVehicle.onFoot => 'سكوتر أو مشي',
+  String label(AppLocalizations l10n) => switch (this) {
+    DriverVehicle.motorcycle => l10n.vehicleMotorcycle,
+    DriverVehicle.car => l10n.vehicleCar,
+    DriverVehicle.bicycle => l10n.vehicleBicycle,
+    DriverVehicle.onFoot => l10n.vehicleOnFoot,
   };
 
   /// With the article, after a noun.
-  String get definite => switch (this) {
-    DriverVehicle.motorcycle => 'الموتوسيكل',
-    DriverVehicle.car => 'العربية',
-    DriverVehicle.bicycle => 'العجلة',
-    DriverVehicle.onFoot => 'التوصيل',
+  String definite(AppLocalizations l10n) => switch (this) {
+    DriverVehicle.motorcycle => l10n.theMotorcycle,
+    DriverVehicle.car => l10n.theCar,
+    DriverVehicle.bicycle => l10n.theBicycle,
+    DriverVehicle.onFoot => l10n.theDelivery,
   };
 
-  String get needs => switch (this) {
-    DriverVehicle.motorcycle => 'رخصة + صورة الموتوسيكل ورقم اللوحة',
-    DriverVehicle.car => 'رخصة + صورة العربية ورقم اللوحة',
-    DriverVehicle.bicycle => 'صورة العجلة بس',
-    DriverVehicle.onFoot => 'مفيش مستندات زيادة',
+  String needs(AppLocalizations l10n) => switch (this) {
+    DriverVehicle.motorcycle => l10n.motorcycleNeeds,
+    DriverVehicle.car => l10n.carNeeds,
+    DriverVehicle.bicycle => l10n.bicycleNeeds,
+    DriverVehicle.onFoot => l10n.nothingMoreNeeded,
   };
 
   IconData get icon => switch (this) {
@@ -34,25 +35,27 @@ extension VehicleLabels on DriverVehicle {
 }
 
 extension DocumentLabels on DriverDocument {
-  String labelFor(DriverVehicle? vehicle) => switch (this) {
-    DriverDocument.idFront => 'وش البطاقة',
-    DriverDocument.idBack => 'ضهر البطاقة',
-    DriverDocument.selfie => 'صورة شخصية',
-    DriverDocument.license => 'الرخصة',
-    DriverDocument.vehiclePhoto => 'صورة ${(vehicle ?? .motorcycle).definite}',
-  };
+  String labelFor(AppLocalizations l10n, DriverVehicle? vehicle) =>
+      switch (this) {
+        DriverDocument.idFront => l10n.documentIdFront,
+        DriverDocument.idBack => l10n.documentIdBack,
+        DriverDocument.selfie => l10n.documentSelfie,
+        DriverDocument.license => l10n.documentLicense,
+        DriverDocument.vehiclePhoto => l10n.photoOfVehicle(
+          (vehicle ?? .motorcycle).definite(l10n),
+        ),
+      };
 
   /// What must show in the photo.
-  String hintFor(DriverVehicle? vehicle) => switch (this) {
-    DriverDocument.idFront => 'الاسم والرقم لازم يبانوا',
-    DriverDocument.idBack => 'الضهر لازم يبان كامل',
-    DriverDocument.selfie => 'من غير نظارة شمس أو كاب',
-    DriverDocument.license => 'صورة الرخصة سارية',
-    DriverDocument.vehiclePhoto =>
-      vehicle?.needsPlate ?? false
-          ? 'رقم اللوحة لازم يبان واضح'
-          : 'العجلة كلها باينة',
-  };
+  String hintFor(AppLocalizations l10n, DriverVehicle? vehicle) =>
+      switch (this) {
+        DriverDocument.idFront => l10n.idFrontHint,
+        DriverDocument.idBack => l10n.idBackHint,
+        DriverDocument.selfie => l10n.selfieHint,
+        DriverDocument.license => l10n.licenseHint,
+        DriverDocument.vehiclePhoto =>
+          vehicle?.needsPlate ?? false ? l10n.plateHint : l10n.bicycleHint,
+      };
 
   IconData get icon => switch (this) {
     DriverDocument.idFront || DriverDocument.idBack => Icons.badge_outlined,
@@ -63,14 +66,15 @@ extension DocumentLabels on DriverDocument {
 }
 
 extension SignupViewLabels on SignupView {
-  String get title => switch (step) {
-    SignupStep.details => 'تسجيل السواق',
-    SignupStep.idFront || SignupStep.idBack => 'صورة البطاقة',
-    SignupStep.selfie => 'صورة ليك',
-    SignupStep.vehicle => 'بتوصّل بإيه؟',
-    SignupStep.vehicleDocs =>
-      'مستندات ${(application.vehicle ?? .onFoot).definite}',
-    SignupStep.review => 'مراجعة وإرسال',
+  String title(AppLocalizations l10n) => switch (step) {
+    SignupStep.details => l10n.signupTitle,
+    SignupStep.idFront || SignupStep.idBack => l10n.signupIdTitle,
+    SignupStep.selfie => l10n.signupSelfieTitle,
+    SignupStep.vehicle => l10n.signupVehicleTitle,
+    SignupStep.vehicleDocs => l10n.vehicleDocuments(
+      (application.vehicle ?? .onFoot).definite(l10n),
+    ),
+    SignupStep.review => l10n.signupReviewTitle,
   };
 
   /// The number of the open step and how many there are, without the review.
@@ -91,14 +95,21 @@ extension SignupViewLabels on SignupView {
     return (number, 5);
   }
 
-  String get progressLabel {
-    if (step == SignupStep.review) return 'آخر خطوة';
+  String progressLabel(AppLocalizations l10n) {
+    if (step == SignupStep.review) return l10n.signupLastStep;
     final (number, count) = progress;
-    final part = switch (step) {
-      SignupStep.idFront => ' · الوش',
-      SignupStep.idBack => ' · الضهر',
-      _ => '',
+    return switch (step) {
+      SignupStep.idFront => l10n.signupStepOfSide(
+        number,
+        count,
+        l10n.signupSideFront,
+      ),
+      SignupStep.idBack => l10n.signupStepOfSide(
+        number,
+        count,
+        l10n.signupSideBack,
+      ),
+      _ => l10n.signupStep(number, count),
     };
-    return 'خطوة $number من $count$part';
   }
 }

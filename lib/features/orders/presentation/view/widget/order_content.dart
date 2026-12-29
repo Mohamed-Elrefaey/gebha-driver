@@ -1,3 +1,4 @@
+import 'package:gebha_driver/core/l10n/l10n.dart';
 import 'package:gebha_driver/core/theme/app_dimens.dart';
 import 'package:gebha_driver/core/theme/app_palette.dart';
 import 'package:gebha_driver/core/utils/egyptian_phone.dart';
@@ -39,18 +40,18 @@ class OrderContent extends StatelessWidget {
             type: order.type,
             number: order.number,
             trailing: StatusChip(
-              label: order.status.label,
+              label: order.status.label(context.l10n),
               tone: order.status.tone,
             ),
           ),
         ),
-        ?_closed(order),
-        ?_change(order),
-        ?_bill(order),
+        ?_closed(context, order),
+        ?_change(context, order),
+        ?_bill(context, order),
         ...switch (order.type) {
           OrderType.buy => [
             OrderSection(
-              title: 'المحلات بالترتيب',
+              title: context.l10n.shopsInOrder,
               children: [
                 for (final shop in order.shops)
                   OrderField(label: shop.name, value: shop.address),
@@ -67,7 +68,7 @@ class OrderContent extends StatelessWidget {
                 hasOutstandingFee: (order.outstandingFee ?? 0) > 0,
               ),
             OrderSection(
-              title: 'المحل',
+              title: context.l10n.shop,
               children: [
                 Text(
                   order.storeName ?? order.title ?? '',
@@ -76,19 +77,24 @@ class OrderContent extends StatelessWidget {
                 if (order.pickupAddress case final address?)
                   Text(address, style: context.text.body),
                 if (order.storeOrderNumber case final number?)
-                  OrderRow(label: 'رقم الأوردر عندهم', value: ltr(number)),
+                  OrderRow(
+                    label: context.l10n.storeOrderNumber,
+                    value: ltr(number),
+                  ),
               ],
             ),
             if (order.pickupPhoto case final path?)
               OrderSection(
-                title: 'صورة من العميل',
-                children: [SavedPhoto(title: 'صورة العميل', path: path)],
+                title: context.l10n.photoFromCustomer,
+                children: [
+                  SavedPhoto(title: context.l10n.customerPhoto, path: path),
+                ],
               ),
           ],
           OrderType.send => [
             if (order.pickupAddress case final address?)
               OrderSection(
-                title: 'الاستلام من',
+                title: context.l10n.pickUpAt,
                 children: [Text(address, style: context.text.body)],
               ),
           ],
@@ -96,12 +102,14 @@ class OrderContent extends StatelessWidget {
         },
         if (order.description case final description?)
           OrderSection(
-            title: order.type == OrderType.send ? 'الحاجة' : 'تفاصيل',
+            title: order.type == OrderType.send
+                ? context.l10n.parcel
+                : context.l10n.details,
             children: [Text(description, style: context.text.body)],
           ),
         if (order.note case final note?)
           OrderSection(
-            title: 'ملاحظة العميل',
+            title: context.l10n.customerNote,
             children: [Text(note, style: context.text.body)],
           ),
         _delivery(context, order),
@@ -110,73 +118,74 @@ class OrderContent extends StatelessWidget {
     );
   }
 
-  Widget? _closed(DriverOrder order) => switch (order.status) {
-    OrderStatus.cancelled => const AppBanner(
-      title: 'الطلب اتلغى',
-      message: 'ماتكمّلش فيه. لو الحاجة معاك كلّم الدعم.',
-      tone: BannerTone.danger,
-    ),
-    OrderStatus.delivered => const AppBanner(
-      title: 'الطلب اتسلّم',
-      message: 'خلصت الطلب ده، وتقدر تقبل غيره.',
-      tone: BannerTone.success,
-    ),
-    _ => null,
-  };
+  Widget? _closed(BuildContext context, DriverOrder order) =>
+      switch (order.status) {
+        OrderStatus.cancelled => AppBanner(
+          title: context.l10n.orderCancelledTitle,
+          message: context.l10n.orderCancelledMessage,
+          tone: BannerTone.danger,
+        ),
+        OrderStatus.delivered => AppBanner(
+          title: context.l10n.orderDeliveredTitle,
+          message: context.l10n.orderDeliveredMessage,
+          tone: BannerTone.success,
+        ),
+        _ => null,
+      };
 
-  Widget? _change(DriverOrder order) {
+  Widget? _change(BuildContext context, DriverOrder order) {
     final change = order.itemChange;
     if (change == null || order.status != OrderStatus.preparing) return null;
-    final swap = '«${change.name}» بدل «${change.oldName}»';
+    final swap = context.l10n.itemSwap(change.name, change.oldName);
     return switch (change.status) {
       ItemChangeStatus.pending => AppBanner(
-        title: 'مستنيين رد العميل',
-        message: 'اقترحت $swap. ماتشتريش البديل قبل ما يوافق.',
+        title: context.l10n.changePendingTitle,
+        message: context.l10n.changePendingMessage(swap),
         tone: BannerTone.warning,
       ),
       ItemChangeStatus.approved => AppBanner(
-        title: 'العميل وافق على البديل',
-        message: 'هات $swap.',
+        title: context.l10n.changeApprovedTitle,
+        message: context.l10n.changeApprovedMessage(swap),
         tone: BannerTone.success,
       ),
       ItemChangeStatus.refused => AppBanner(
-        title: 'الاقتراح مااتقبلش',
-        message: 'ماتجيبش $swap.',
+        title: context.l10n.changeRefusedTitle,
+        message: context.l10n.changeRefusedMessage(swap),
         tone: BannerTone.danger,
       ),
     };
   }
 
-  Widget? _bill(DriverOrder order) => !order.status.isOpen
+  Widget? _bill(BuildContext context, DriverOrder order) => !order.status.isOpen
       ? null
       : switch (order.billStatus) {
           null => null,
-          BillStatus.open => const AppBanner(
-            title: 'الحساب وصل للعميل',
-            message: 'تقدر تكمّل. لو اعترض هنقولك هنا.',
+          BillStatus.open => AppBanner(
+            title: context.l10n.billReceived,
+            message: context.l10n.billOpenMessage,
           ),
-          BillStatus.overBudget => const AppBanner(
-            title: 'الحساب زاد عن الميزانية',
-            message: 'الطلب واقف لحد ما العميل يوافق.',
+          BillStatus.overBudget => AppBanner(
+            title: context.l10n.billOverBudgetTitle,
+            message: context.l10n.billOverBudgetMessage,
             tone: BannerTone.warning,
           ),
-          BillStatus.approved => const AppBanner(
-            title: 'العميل وافق على الحساب',
-            message: 'الحساب ده نهائي.',
+          BillStatus.approved => AppBanner(
+            title: context.l10n.billApprovedTitle,
+            message: context.l10n.billApprovedMessage,
             tone: BannerTone.success,
           ),
           BillStatus.objected => AppBanner(
-            title: 'العميل اعترض على الحساب',
+            title: context.l10n.billObjectedTitle,
             message: [
               ?order.billObjection,
-              'عدّل الحساب، أو استنى لما يوافق عليه.',
+              context.l10n.billObjectedMessage,
             ].join('\n'),
             tone: BannerTone.danger,
           ),
         };
 
   Widget _delivery(BuildContext context, DriverOrder order) => OrderSection(
-    title: 'التوصيل إلى',
+    title: context.l10n.deliverTo,
     children: [
       if (order.recipientName ?? order.customerName case final name?)
         Text(name, style: context.text.bodyBold),
@@ -191,39 +200,39 @@ class OrderContent extends StatelessWidget {
   );
 
   Widget _money(BuildContext context, DriverOrder order) => OrderSection(
-    title: 'الفلوس',
+    title: context.l10n.money,
     children: [
       for (final (label, amount) in [
-        ('ميزانية العميل', order.budget),
-        ('تمن الحاجات', order.itemsTotal),
-        ('التوصيل', order.deliveryFee),
+        (context.l10n.customerBudget, order.budget),
+        (context.l10n.itemsPrice, order.itemsTotal),
+        (context.l10n.delivery, order.deliveryFee),
         // Hidden while the service is free.
-        ('رسوم الخدمة', order.serviceFee == 0 ? null : order.serviceFee),
+        (
+          context.l10n.serviceFee,
+          order.serviceFee == 0 ? null : order.serviceFee,
+        ),
       ])
         if (amount != null) OrderRow(label: label, value: formatPrice(amount)),
       if (order.outstandingFee case final owed? when owed > 0) ...[
-        OrderRow(label: 'رسم إلغاء قديم (للشركة)', value: formatPrice(owed)),
+        OrderRow(label: context.l10n.outstandingFee, value: formatPrice(owed)),
         if (order.status.isOpen)
-          Text(
-            'حصّله من العميل مع الحساب، وهو من حق الشركة مش ليك.',
-            style: context.text.caption,
-          ),
+          Text(context.l10n.outstandingFeeNote, style: context.text.caption),
       ],
       if (order.discount case final discount? when discount > 0) ...[
-        OrderRow(label: 'خصم للعميل', value: '- ${formatPrice(discount)}'),
-        Text(
-          'الخصم على الشركة مش عليك، وبيتحسبلك في محفظتك.',
-          style: context.text.caption,
+        OrderRow(
+          label: context.l10n.customerDiscount,
+          value: '- ${formatPrice(discount)}',
         ),
+        Text(context.l10n.customerDiscountNote, style: context.text.caption),
       ],
       if (order.total case final total?)
         OrderRow(
-          label: 'تحصّل من العميل',
+          label: context.l10n.collectFromCustomer,
           value: formatPrice(total),
           isBold: true,
         )
       else
-        Text('الإجمالي لسه ما اتحددش', style: context.text.caption),
+        Text(context.l10n.totalNotSet, style: context.text.caption),
     ],
   );
 }

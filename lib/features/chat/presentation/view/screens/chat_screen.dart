@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:gebha_driver/core/l10n/l10n.dart';
 import 'package:gebha_driver/core/state/base_state.dart';
 import 'package:gebha_driver/core/theme/app_dimens.dart';
 import 'package:gebha_driver/core/theme/app_palette.dart';
@@ -57,7 +58,7 @@ class _ChatScreenState extends State<ChatScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const ScreenHeader(title: 'محادثة الطلب'),
+            ScreenHeader(title: context.l10n.chatTitle),
             Expanded(
               child: BlocConsumer<ChatCubit, BaseState<ChatView>?>(
                 listener: (_, state) {
@@ -91,7 +92,7 @@ class _ChatScreenState extends State<ChatScreen> {
         if (chat.isOpen)
           ChatComposer(onSend: cubit.send)
         else
-          const _ReadOnlyNote('الطلب خلص، فالمحادثة بقت للقراءة بس'),
+          _ReadOnlyNote(context.l10n.chatReadOnly),
       ],
     );
   }
@@ -123,7 +124,7 @@ class _OrderBar extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
             ),
           Text(
-            'طلب ${ltr('#${chat.orderNumber}')}',
+            context.l10n.orderNumbered(ltr('#${chat.orderNumber}')),
             style: context.text.caption,
           ),
         ],

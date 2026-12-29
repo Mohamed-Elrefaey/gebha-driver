@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:developer';
 
 import 'package:firebase_core/firebase_core.dart';
+import 'package:gebha_driver/core/l10n/app_texts.dart';
 import 'package:gebha_driver/core/networking/result_api.dart';
 
 /// How long to wait for an operation that needs the server. Offline, Firestore
@@ -84,9 +85,9 @@ AppErrorType _typeOf(Object error) => switch (error) {
 };
 
 String _messageOf(AppErrorType type, String? fallback) => switch (type) {
-  AppErrorType.noInternet => 'مفيش اتصال بالإنترنت، اتأكد وجرّب تاني',
-  AppErrorType.timeout => 'السيرفر اتأخر في الرد، اتأكد من الإنترنت وجرّب تاني',
-  AppErrorType.unauthorized => 'مش مسموح لك بالعملية دي، سجّل دخولك تاني',
-  AppErrorType.badData => fallback ?? 'فيه مشكلة في البيانات، جرّب تاني',
-  AppErrorType.server => fallback ?? 'حصلت مشكلة عندنا، جرّب تاني',
+  AppErrorType.noInternet => texts.errorNoInternet,
+  AppErrorType.timeout => texts.errorTimeout,
+  AppErrorType.unauthorized => texts.errorUnauthorized,
+  AppErrorType.badData => fallback ?? texts.errorBadData,
+  AppErrorType.server => fallback ?? texts.errorServer,
 };

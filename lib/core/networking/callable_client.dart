@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:developer';
 
 import 'package:cloud_functions/cloud_functions.dart';
+import 'package:gebha_driver/core/l10n/app_texts.dart';
 import 'package:gebha_driver/core/networking/api_guard.dart';
 import 'package:gebha_driver/core/networking/result_api.dart';
 import 'package:gebha_driver/core/networking/trial_config.dart';
@@ -90,67 +91,44 @@ AppError<T> toCallableError<T>(Object error, {String? fallback}) {
     // `not-found` is a function that is not deployed. iOS reports a lost
     // connection as `unknown`.
     messageForCode: (code) => switch (code) {
-      'not-found' || 'internal' || 'unknown' || 'unimplemented' =>
-        'الخدمة مش متاحة دلوقتي، اتأكد من الإنترنت وجرّب كمان شوية',
-      'resource-exhausted' => 'طلبت كتير ورا بعض، استنى شوية وجرّب تاني',
+      'not-found' ||
+      'internal' ||
+      'unknown' ||
+      'unimplemented' => texts.errorServiceUnavailable,
+      'resource-exhausted' => texts.errorTooManyRequests,
       _ => null,
     },
   );
 }
 
 /// The reasons are in `docs/functions.md` of the gebha repo, worded for the driver.
-(String, AppErrorType)? _ofReason(
-  Map<String, dynamic> details,
-) => switch (details['reason']) {
-  'order-taken' => (
-    'سواق تاني سبقك وقبل الطلب ده، شوف طلب غيره',
-    AppErrorType.badData,
-  ),
-  'bill-pending' => (
-    'اكتب الحساب الأول، ولو محتاج موافقة استنى رد العميل',
-    AppErrorType.badData,
-  ),
-  'photo-missing' => (
-    'لازم صورة الفاتورة قبل التسليم، صوّرها من شاشة «عدّل الحساب»',
-    AppErrorType.badData,
-  ),
-  'application-incomplete' => (
-    'طلبك ناقص، كمّل البيانات والصور وابعته تاني',
-    AppErrorType.badData,
-  ),
-  'change-pending' => (
-    'استنى رد العميل على البديل، أو اسحب الاقتراح',
-    AppErrorType.badData,
-  ),
-  'change-replaced' => (
-    'الاقتراح ده اتغيّر، راجع آخر حاجة في الطلب',
-    AppErrorType.badData,
-  ),
-  'wrong-code' => (_wrongCode(details['attemptsLeft']), AppErrorType.badData),
-  'code-locked' => (
-    'الكود اتقفل بعد محاولات كتير، كلّم الدعم',
-    AppErrorType.unauthorized,
-  ),
-  'errand-changed' => (
-    'العميل عدّل الطلب، اقرا التفاصيل الجديدة وابعت عرضك تاني',
-    AppErrorType.badData,
-  ),
-  'errand-locked' => (
-    'الطلب ده اتقفل على التغيير، راجع آخر حالة',
-    AppErrorType.badData,
-  ),
-  'offer-closed' => ('العرض ده اتقفل ومبقاش متاح', AppErrorType.badData),
-  'wrong-status' => ('حالة الطلب اتغيّرت، راجع آخر حالة', AppErrorType.badData),
-  'invalid-input' => (
-    'فيه بيانات مش صحيحة، راجعها وجرّب تاني',
-    AppErrorType.badData,
-  ),
-  'not-allowed' => ('مش مسموح لك بالعملية دي', AppErrorType.unauthorized),
-  _ => null,
-};
+(String, AppErrorType)? _ofReason(Map<String, dynamic> details) =>
+    switch (details['reason']) {
+      'order-taken' => (texts.errorOrderTaken, AppErrorType.badData),
+      'bill-pending' => (texts.errorBillPending, AppErrorType.badData),
+      'photo-missing' => (texts.errorPhotoMissing, AppErrorType.badData),
+      'application-incomplete' => (
+        texts.errorApplicationIncomplete,
+        AppErrorType.badData,
+      ),
+      'change-pending' => (texts.errorChangePending, AppErrorType.badData),
+      'change-replaced' => (texts.errorChangeReplaced, AppErrorType.badData),
+      'wrong-code' => (
+        _wrongCode(details['attemptsLeft']),
+        AppErrorType.badData,
+      ),
+      'code-locked' => (texts.errorCodeLocked, AppErrorType.unauthorized),
+      'errand-changed' => (texts.errorErrandChanged, AppErrorType.badData),
+      'errand-locked' => (texts.errorErrandLocked, AppErrorType.badData),
+      'offer-closed' => (texts.errorOfferClosed, AppErrorType.badData),
+      'wrong-status' => (texts.errorWrongStatus, AppErrorType.badData),
+      'invalid-input' => (texts.errorInvalidInput, AppErrorType.badData),
+      'not-allowed' => (texts.errorNotAllowed, AppErrorType.unauthorized),
+      _ => null,
+    };
 
 String _wrongCode(Object? attemptsLeft) => switch (attemptsLeft) {
-  0 => 'الكود مش صحيح، والمحاولات خلصت. كلّم الدعم',
-  final int left => 'الكود مش صحيح، فاضل لك $left محاولات',
-  _ => 'الكود مش صحيح',
+  0 => texts.errorWrongCodeLast,
+  final int left => texts.errorWrongCodeTriesLeft(left),
+  _ => texts.errorWrongCode,
 };

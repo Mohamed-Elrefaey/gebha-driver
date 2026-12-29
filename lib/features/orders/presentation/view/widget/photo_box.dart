@@ -1,7 +1,9 @@
 import 'dart:io';
 
+import 'package:gebha_driver/core/l10n/l10n.dart';
 import 'package:gebha_driver/core/theme/app_dimens.dart';
 import 'package:gebha_driver/core/theme/app_palette.dart';
+import 'package:gebha_driver/core/utils/formatters.dart';
 import 'package:gebha_driver/core/widgets/app_card.dart';
 import 'package:gebha_driver/core/widgets/inline_error.dart';
 import 'package:gebha_driver/features/orders/domain/entities/order_photo.dart';
@@ -80,7 +82,7 @@ class PhotoBox extends StatelessWidget {
               // Small enough for the preview, so memory is not wasted.
               cacheHeight: 540,
               fit: BoxFit.cover,
-              semanticLabel: 'الصورة اللي صوّرتها',
+              semanticLabel: context.l10n.takenPhoto,
               errorBuilder: (context, _, _) => Container(
                 height: _previewHeight,
                 color: context.colors.muted,
@@ -91,7 +93,7 @@ class PhotoBox extends StatelessWidget {
           if (photo.progress case final progress?) ...[
             LinearProgressIndicator(value: progress),
             Text(
-              'بنرفع الصورة... \u2066${(progress * 100).round()}%\u2069',
+              context.l10n.uploadingPhoto(ltr('${(progress * 100).round()}%')),
               style: context.text.caption,
             ),
           ],
@@ -100,7 +102,7 @@ class PhotoBox extends StatelessWidget {
               minimumSize: const Size.fromHeight(AppSizes.touchTarget),
             ),
             onPressed: photo.isSending ? null : onTake,
-            child: const Text('استبدال الصورة'),
+            child: Text(context.l10n.changePhoto),
           ),
         ],
         if (photo?.error ?? error case final message?)

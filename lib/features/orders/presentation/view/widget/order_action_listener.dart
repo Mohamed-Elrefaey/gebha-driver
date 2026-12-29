@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:gebha_driver/core/l10n/l10n.dart';
 import 'package:gebha_driver/core/state/base_state.dart';
 import 'package:gebha_driver/core/widgets/app_banner.dart';
 import 'package:gebha_driver/core/widgets/app_toast.dart';
@@ -25,7 +26,7 @@ class OrderActionListener extends StatelessWidget {
           case SuccessState(data: OrderAction.codeRefused):
             break;
           case SuccessState(:final data):
-            final (message, tone) = _messageOf(data);
+            final (message, tone) = _messageOf(context.l10n, data);
             AppToast.show(context, message, tone: tone);
             onDone?.call(data);
         }
@@ -34,28 +35,21 @@ class OrderActionListener extends StatelessWidget {
     );
   }
 
-  static (String, BannerTone) _messageOf(OrderAction action) =>
-      switch (action) {
-        OrderAction.accepted => ('الطلب بقى معاك', BannerTone.success),
-        OrderAction.advanced => ('حالة الطلب اتغيّرت', BannerTone.success),
-        OrderAction.billSent => ('الحساب وصل للعميل', BannerTone.success),
-        OrderAction.billOverBudget => (
-          'الحساب زاد عن الميزانية، استنى موافقة العميل',
-          BannerTone.warning,
-        ),
-        OrderAction.changeProposed => (
-          'الاقتراح وصل للعميل، استنى ردّه',
-          BannerTone.info,
-        ),
-        OrderAction.changeWithdrawn => ('سحبت الاقتراح', BannerTone.info),
-        OrderAction.delivered => (
-          'الطلب اتسلّم، تسلم إيدك',
-          BannerTone.success,
-        ),
-        OrderAction.codeRefused => ('الكود مش صحيح', BannerTone.danger),
-        OrderAction.supportTold => (
-          'وصلت للدعم، وهيتواصلوا معاك',
-          BannerTone.success,
-        ),
-      };
+  static (String, BannerTone) _messageOf(
+    AppLocalizations l10n,
+    OrderAction action,
+  ) => switch (action) {
+    OrderAction.accepted => (l10n.orderAcceptedToast, BannerTone.success),
+    OrderAction.advanced => (l10n.orderAdvancedToast, BannerTone.success),
+    OrderAction.billSent => (l10n.billReceived, BannerTone.success),
+    OrderAction.billOverBudget => (
+      l10n.billOverBudgetToast,
+      BannerTone.warning,
+    ),
+    OrderAction.changeProposed => (l10n.changeProposedToast, BannerTone.info),
+    OrderAction.changeWithdrawn => (l10n.changeWithdrawnToast, BannerTone.info),
+    OrderAction.delivered => (l10n.orderDeliveredToast, BannerTone.success),
+    OrderAction.codeRefused => (l10n.errorWrongCode, BannerTone.danger),
+    OrderAction.supportTold => (l10n.supportToldToast, BannerTone.success),
+  };
 }

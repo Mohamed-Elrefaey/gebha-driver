@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gebha_driver/core/di/service_locator.dart';
+import 'package:gebha_driver/core/l10n/l10n.dart';
 import 'package:gebha_driver/core/routes/app_navigation.dart';
 import 'package:gebha_driver/core/routes/app_routes.dart';
 import 'package:gebha_driver/core/session/session.dart';
@@ -75,9 +76,9 @@ class WaitingApprovalScreen extends StatelessWidget {
                   SuccessState(:final data) => switch (data.status) {
                     ApplicationStatus.draft => EmptyState(
                       icon: AppIcons.user,
-                      title: 'كمّل بياناتك ومستنداتك',
-                      message: 'لما تبعتها هنراجعها ونفعّل حسابك ككابتن.',
-                      actionTitle: 'كمّل التسجيل',
+                      title: context.l10n.applicationDraftTitle,
+                      message: context.l10n.applicationDraftMessage,
+                      actionTitle: context.l10n.applicationDraftAction,
                       onAction: () =>
                           Navigator.pushNamed(context, AppRoutes.signup),
                     ),

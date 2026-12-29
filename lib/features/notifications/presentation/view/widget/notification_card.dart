@@ -1,3 +1,4 @@
+import 'package:gebha_driver/core/l10n/l10n.dart';
 import 'package:gebha_driver/core/theme/app_dimens.dart';
 import 'package:gebha_driver/core/theme/app_text_styles.dart';
 import 'package:gebha_driver/core/utils/formatters.dart';
@@ -28,7 +29,7 @@ class NotificationCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final isRead = notification.isRead;
     return Semantics(
-      value: isRead ? null : 'مش مقروء',
+      value: isRead ? null : context.l10n.unread,
       child: AppCard(
         onTap: onTap,
         child: _CardLayout(

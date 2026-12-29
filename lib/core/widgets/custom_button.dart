@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../l10n/l10n.dart';
 import '../theme/app_dimens.dart';
 import '../theme/app_palette.dart';
 
@@ -89,7 +90,7 @@ class _LoadingLabel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Semantics(
-      label: '$title، جاري التحميل',
+      label: context.l10n.buttonLoading(title),
       child: ExcludeSemantics(
         child: Stack(
           alignment: Alignment.center,

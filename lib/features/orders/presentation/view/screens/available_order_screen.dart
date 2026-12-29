@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:gebha_driver/core/l10n/l10n.dart';
 import 'package:gebha_driver/core/routes/app_routes.dart';
 import 'package:gebha_driver/core/state/base_state.dart';
 import 'package:gebha_driver/core/theme/app_dimens.dart';
@@ -69,7 +70,7 @@ class _AvailableOrderScreenState extends State<AvailableOrderScreen> {
         body: SafeArea(
           child: Column(
             children: [
-              const ScreenHeader(title: 'طلب متاح'),
+              ScreenHeader(title: context.l10n.availableOrderTitle),
               Expanded(
                 child: SingleChildScrollView(
                   padding: const EdgeInsets.all(AppSpacing.xl),
@@ -88,13 +89,13 @@ class _AvailableOrderScreenState extends State<AvailableOrderScreen> {
                 Padding(
                   padding: const EdgeInsets.all(AppSpacing.xl),
                   child: isGone
-                      ? const AppBanner(
-                          title: 'الطلب ده مبقاش متاح',
-                          message: 'سواق تاني قبله، أو العميل لغاه.',
+                      ? AppBanner(
+                          title: context.l10n.requestUnavailableTitle,
+                          message: context.l10n.orderGoneMessage,
                           tone: BannerTone.warning,
                         )
                       : CustomButton(
-                          title: 'اقبل الطلب',
+                          title: context.l10n.acceptOrder,
                           isLoading: action is LoadingState,
                           onTap: () => context.read<OrderActionCubit>().accept(
                             widget.orderId,
@@ -119,21 +120,24 @@ class _AvailableOrderScreenState extends State<AvailableOrderScreen> {
       ...switch (order.type) {
         OrderType.buy => [
           OrderSection(
-            title: 'هتشتري من',
+            title: context.l10n.buyFrom,
             children: [
               for (final shop in order.shops)
                 OrderField(label: shop.name, value: shop.address),
               if (order.itemCount case final count?)
-                OrderRow(label: 'عدد الأصناف', value: '$count'),
+                OrderRow(label: context.l10n.itemCount, value: '$count'),
               if (order.budget case final budget?)
-                OrderRow(label: 'ميزانية العميل', value: formatPrice(budget)),
+                OrderRow(
+                  label: context.l10n.customerBudget,
+                  value: formatPrice(budget),
+                ),
             ],
           ),
         ],
         OrderType.pickup => [
           if (order.isStorePaid) const StorePaidBanner(),
           OrderSection(
-            title: 'هتستلم من',
+            title: context.l10n.pickUpFrom,
             children: [
               if (order.title case final store?)
                 Text(store, style: context.text.bodyBold),
@@ -141,10 +145,10 @@ class _AvailableOrderScreenState extends State<AvailableOrderScreen> {
                 Text(address, style: context.text.body),
               if (!order.isStorePaid)
                 OrderRow(
-                  label: 'تمن الأوردر',
+                  label: context.l10n.storeOrderPrice,
                   value: switch (order.itemsTotal) {
                     final amount? => formatPrice(amount),
-                    null => 'مش معروف',
+                    null => context.l10n.unknown,
                   },
                 ),
             ],
@@ -153,22 +157,29 @@ class _AvailableOrderScreenState extends State<AvailableOrderScreen> {
         OrderType.send || OrderType.errand => [
           if (order.description case final description?)
             OrderSection(
-              title: 'هتوصّل',
+              title: context.l10n.youWillDeliver,
               children: [Text(description, style: context.text.body)],
             ),
         ],
       },
       OrderSection(
-        title: 'المشوار',
+        title: context.l10n.trip,
         children: [
           if (order.distanceMeters case final meters?)
-            OrderRow(label: 'المسافة', value: formatDistance(meters)),
+            OrderRow(
+              label: context.l10n.distance,
+              value: formatDistance(meters),
+            ),
           if (order.deliveryFee case final fee?)
-            OrderRow(label: 'التوصيل', value: formatPrice(fee), isBold: true),
+            OrderRow(
+              label: context.l10n.delivery,
+              value: formatPrice(fee),
+              isBold: true,
+            ),
         ],
       ),
       Text(
-        'اسم العميل والعنوان بالتفصيل هيظهروا بعد ما تقبل الطلب.',
+        context.l10n.customerHiddenUntilAccepted,
         style: context.text.caption,
       ),
     ],

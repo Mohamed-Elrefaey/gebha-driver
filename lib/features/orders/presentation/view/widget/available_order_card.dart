@@ -1,3 +1,4 @@
+import 'package:gebha_driver/core/l10n/l10n.dart';
 import 'package:gebha_driver/core/theme/app_dimens.dart';
 import 'package:gebha_driver/core/theme/app_palette.dart';
 import 'package:gebha_driver/core/utils/formatters.dart';
@@ -44,13 +45,19 @@ class AvailableOrderCard extends StatelessWidget {
           const Divider(),
           if (from != null && pickup != null)
             OrderRow(
-              label: 'بعيد عنك',
-              value: 'حوالي ${formatDistance(pickup.metersTo(from))}',
+              label: context.l10n.distanceFromYou,
+              value: context.l10n.aboutDistance(
+                formatDistance(pickup.metersTo(from)),
+              ),
             ),
           if (order.distanceMeters case final meters?)
-            OrderRow(label: 'المشوار', value: formatDistance(meters)),
+            OrderRow(label: context.l10n.trip, value: formatDistance(meters)),
           if (order.deliveryFee case final fee?)
-            OrderRow(label: 'التوصيل', value: formatPrice(fee), isBold: true),
+            OrderRow(
+              label: context.l10n.delivery,
+              value: formatPrice(fee),
+              isBold: true,
+            ),
         ],
       ),
     );

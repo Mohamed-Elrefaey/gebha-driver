@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:gebha_driver/core/l10n/l10n.dart';
 import 'package:gebha_driver/core/utils/egyptian_phone.dart';
 import 'package:gebha_driver/core/widgets/app_banner.dart';
 import 'package:gebha_driver/core/widgets/text_form_field_widget.dart';
@@ -41,12 +42,12 @@ class _DetailsStepState extends State<DetailsStep> {
   static String _clean(String? typed) =>
       (typed ?? '').trim().replaceAll(RegExp(r'\s+'), ' ');
 
-  static String? _validate(String? typed) {
+  String? _validate(String? typed) {
     final name = _clean(typed);
-    if (name.isEmpty) return 'اكتب اسمك زي ما هو في البطاقة';
-    if (!name.contains(' ')) return 'اكتب اسمك بالكامل، زي البطاقة';
-    if (!_letters.hasMatch(name)) return 'اكتب الاسم حروف بس';
-    if (name.length > _maxLength) return 'الاسم طويل زيادة';
+    if (name.isEmpty) return context.l10n.idNameRequired;
+    if (!name.contains(' ')) return context.l10n.idNameNotFull;
+    if (!_letters.hasMatch(name)) return context.l10n.idNameLettersOnly;
+    if (name.length > _maxLength) return context.l10n.idNameTooLong;
     return null;
   }
 
@@ -66,31 +67,29 @@ class _DetailsStepState extends State<DetailsStep> {
         children: [
           TextFormFieldWidget(
             controller: _name,
-            title: 'الاسم زي البطاقة',
-            hintText: 'اسمك بالكامل',
+            title: context.l10n.idName,
+            hintText: context.l10n.idNameHint,
             keyboardType: TextInputType.name,
             myValidator: _validate,
           ),
           TextFormFieldWidget(
             controller: _phone,
-            title: 'رقم الموبايل',
+            title: context.l10n.phoneNumber,
             hintText: '',
             keyboardType: TextInputType.phone,
             enabled: false,
             myValidator: (_) => null,
           ),
-          const AppBanner(
-            title: 'بعد كده هنطلب منك صور المستندات',
-            message:
-                'البطاقة من الوش والضهر، وصورة ليك. وكل ده بيتراجع من '
-                'الإدارة قبل التفعيل.',
+          AppBanner(
+            title: context.l10n.signupDocumentsTitle,
+            message: context.l10n.signupDocumentsMessage,
           ),
           SignupSection.lines(
-            title: 'اللي هتحتاجه في الخطوات الجاية',
-            lines: const [
-              'البطاقة من الوش والضهر',
-              'صورة شخصية، ومستندات نوع التوصيل',
-              'كله من الموبايل في 5 دقايق',
+            title: context.l10n.signupNeedsTitle,
+            lines: [
+              context.l10n.signupNeedsId,
+              context.l10n.signupNeedsSelfie,
+              context.l10n.signupNeedsTime,
             ],
           ),
         ],

@@ -2,6 +2,7 @@ import 'dart:typed_data';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gebha_driver/core/di/service_locator.dart';
+import 'package:gebha_driver/core/l10n/l10n.dart';
 import 'package:gebha_driver/core/state/base_state.dart';
 import 'package:gebha_driver/core/theme/app_dimens.dart';
 import 'package:gebha_driver/core/theme/app_palette.dart';
@@ -59,7 +60,7 @@ class _SavedPhotoState extends State<SavedPhoto>
     // Not a part of the text around it.
     container: true,
     button: true,
-    label: 'كبّر ${widget.title}',
+    label: context.l10n.enlargePhoto(widget.title),
     child: GestureDetector(
       onTap: () =>
           FullScreenPhoto.show(context, title: widget.title, image: image),

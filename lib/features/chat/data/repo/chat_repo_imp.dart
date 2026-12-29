@@ -1,3 +1,4 @@
+import 'package:gebha_driver/core/l10n/app_texts.dart';
 import 'package:gebha_driver/core/networking/api_guard.dart';
 import 'package:gebha_driver/core/networking/callable_client.dart';
 import 'package:gebha_driver/core/networking/firestore_stream.dart';
@@ -28,7 +29,7 @@ class ChatRepoImpl implements ChatRepo {
         await _outbox.add(orderId, message);
         await _remoteDataSource.sendMessage(orderId, message);
         await _outbox.remove(orderId, {message.id});
-      }, fallback: 'الرسالة ما اتبعتتش، جرّب تاني');
+      }, fallback: texts.errorSendMessage);
 
   @override
   Future<List<UnsentMessage>> getUnsent(String orderId) async => [
@@ -36,7 +37,7 @@ class ChatRepoImpl implements ChatRepo {
       UnsentMessage(
         id: message.id,
         text: message.text,
-        error: 'الرسالة دي ما اتبعتتش',
+        error: texts.messageNotSent,
       ),
   ];
 

@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:gebha_driver/core/l10n/l10n.dart';
 import 'package:gebha_driver/core/routes/app_routes.dart';
 import 'package:gebha_driver/core/theme/app_palette.dart';
 import 'package:gebha_driver/core/widgets/app_icon.dart';
@@ -31,17 +32,17 @@ class _ErrandsScreenState extends State<ErrandsScreen> {
       bottom: false,
       child: PagedList<ErrandsCubit, Errand>(
         header: [
-          Text('اقضي لي خدمة', style: context.text.title),
+          Text(context.l10n.errandsTitle, style: context.text.title),
           CustomButton(
-            title: 'عروضي',
+            title: context.l10n.myOffers,
             kind: ButtonKind.secondary,
             onTap: () => Navigator.pushNamed(context, AppRoutes.myOffers),
           ),
         ],
-        empty: const EmptyState(
+        empty: EmptyState(
           icon: AppIcons.tool,
-          title: 'مفيش طلبات خدمة دلوقتي',
-          message: 'أول ما عميل يطلب خدمة هتظهر هنا.',
+          title: context.l10n.errandsEmptyTitle,
+          message: context.l10n.errandsEmptyMessage,
         ),
         itemBuilder: (context, errand) => ErrandCard(
           errand: errand,

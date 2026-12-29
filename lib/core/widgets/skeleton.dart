@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../l10n/l10n.dart';
 import '../theme/app_dimens.dart';
 import '../theme/app_palette.dart';
 
@@ -40,7 +41,7 @@ class _SkeletonState extends State<Skeleton>
   @override
   Widget build(BuildContext context) {
     return Semantics(
-      label: 'جاري التحميل',
+      label: context.l10n.loading,
       child: ExcludeSemantics(
         child: IgnorePointer(
           child: _Shimmer(animation: _controller, child: widget.child),
@@ -79,11 +80,12 @@ class SkeletonBox extends StatelessWidget {
         context.dependOnInheritedWidgetOfExactType<_Shimmer>()?.animation ??
         kAlwaysDismissedAnimation;
     final colors = context.colors;
+    final isRtl = Directionality.of(context) == TextDirection.rtl;
     return AnimatedBuilder(
       animation: animation,
       builder: (context, _) {
-        // Moves right to left, the reading direction.
-        final x = 2 - 4 * animation.value;
+        // Moves in the reading direction.
+        final x = isRtl ? 2 - 4 * animation.value : 4 * animation.value - 2;
         return Container(
           width: width,
           height: height,

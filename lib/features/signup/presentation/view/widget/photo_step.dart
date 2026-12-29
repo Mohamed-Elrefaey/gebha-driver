@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:gebha_driver/core/l10n/l10n.dart';
 import 'package:gebha_driver/core/widgets/app_banner.dart';
 import 'package:gebha_driver/core/widgets/app_toast.dart';
 import 'package:gebha_driver/features/signup/domain/entities/driver_application.dart';
@@ -19,7 +20,8 @@ class PhotoStep extends StatelessWidget {
 
   void _next(BuildContext context) {
     final photos = context.read<SignupPhotosCubit>().photos;
-    if (photoProblem(view, photos, document) case final problem?) {
+    if (photoProblem(context.l10n, view, photos, document)
+        case final problem?) {
       AppToast.show(context, problem, tone: BannerTone.warning);
       return;
     }
@@ -31,38 +33,38 @@ class PhotoStep extends StatelessWidget {
     final isSelfie = document == DriverDocument.selfie;
     final (title, subtitle) = switch (document) {
       DriverDocument.selfie => (
-        'صوّر نفسك دلوقتي',
-        'عشان نتأكد إن اللي بيسجّل هو صاحب البطاقة',
+        context.l10n.selfieTitle,
+        context.l10n.selfieSubtitle,
       ),
       DriverDocument.idBack => (
-        'صوّر ضهر البطاقة',
-        'نفس الشروط، من غير ما تغطي حاجة',
+        context.l10n.idBackTitle,
+        context.l10n.idBackSubtitle,
       ),
-      _ => ('صوّر وش البطاقة', 'خليها واضحة ومفيش لمعة عليها'),
+      _ => (context.l10n.idFrontTitle, context.l10n.idFrontSubtitle),
     };
     final rules = switch (document) {
       DriverDocument.selfie => SignupSection.lines(
-        title: 'قواعد الصورة',
-        lines: const [
-          'وشك كله يبان، في مكان منوّر',
-          'مفيش فلاتر ولا صور قديمة',
-          'الصورة بتتراجع مع البطاقة',
+        title: context.l10n.selfieRulesTitle,
+        lines: [
+          context.l10n.selfieRuleFace,
+          context.l10n.selfieRuleFilters,
+          context.l10n.selfieRuleReview,
         ],
       ),
       DriverDocument.idBack => SignupSection.lines(
-        title: 'خد بالك',
-        lines: const [
-          'البطاقة لازم تكون سارية مش منتهية',
-          'مش بنقبل صورة شاشة أو نسخة مصوّرة',
-          'بياناتك بتتشفّر ومحدش بيشوفها غير المراجعة',
+        title: context.l10n.idBackRulesTitle,
+        lines: [
+          context.l10n.idBackRuleValid,
+          context.l10n.idBackRuleOriginal,
+          context.l10n.idBackRulePrivacy,
         ],
       ),
       _ => SignupSection.lines(
-        title: 'إزاي تصوّرها صح',
-        lines: const [
-          'حطها على سطح مستوي وإضاءة كويسة',
-          'ممنوع قص الأطراف أو تغطية رقم البطاقة',
-          'لو مش واضحة، هنطلب منك تعيدها',
+        title: context.l10n.idFrontRulesTitle,
+        lines: [
+          context.l10n.idFrontRuleSurface,
+          context.l10n.idFrontRuleEdges,
+          context.l10n.idFrontRuleRetake,
         ],
       ),
     };

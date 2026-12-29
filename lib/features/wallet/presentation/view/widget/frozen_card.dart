@@ -1,3 +1,4 @@
+import 'package:gebha_driver/core/l10n/l10n.dart';
 import 'package:gebha_driver/core/routes/app_routes.dart';
 import 'package:gebha_driver/core/theme/app_dimens.dart';
 import 'package:gebha_driver/core/theme/app_palette.dart';
@@ -21,19 +22,17 @@ class FrozenCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: AppSpacing.xs,
         children: [
-          Text('في حركات متجمّدة', style: context.text.heading),
+          Text(context.l10n.frozenCardTitle, style: context.text.heading),
           if (amount != 0)
             Text(
-              'من رصيدك ${formatPrice(amount.abs())} '
-              '${amount < 0 ? 'عليك' : 'ليك'} متجمّدين.',
+              amount < 0
+                  ? context.l10n.frozenOwed(formatPrice(-amount))
+                  : context.l10n.frozenDue(formatPrice(amount)),
               style: context.text.body,
             ),
+          Text(context.l10n.frozenCardNote, style: context.text.caption),
           Text(
-            'مش هتدخل في التسوية لحد ما الشركة تراجعها.',
-            style: context.text.caption,
-          ),
-          Text(
-            'شوفها وشوف السبب',
+            context.l10n.frozenCardAction,
             style: context.text.bodyBold.copyWith(
               color: context.colors.primary,
             ),

@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gebha_driver/core/di/service_locator.dart';
+import 'package:gebha_driver/core/l10n/l10n.dart';
 import 'package:gebha_driver/core/routes/app_navigation.dart';
 import 'package:gebha_driver/core/session/session.dart';
 import 'package:gebha_driver/core/state/base_state.dart';
@@ -32,7 +33,7 @@ class PendingApplication extends StatelessWidget {
       case ErrorState(:final error):
         AppToast.show(context, error, tone: BannerTone.danger);
       case SuccessState(data: AccountAccess.notDriver):
-        AppToast.show(context, 'الحساب لسه متوافقش عليه');
+        AppToast.show(context, context.l10n.accountNotApprovedYet);
       case SuccessState(:final data):
         serviceLocator<AppNavigation>().openStartOf(data);
     }
@@ -43,23 +44,23 @@ class PendingApplication extends StatelessWidget {
     return Column(
       spacing: AppSpacing.lg,
       children: [
-        const ScreenIntro(
-          title: 'حسابك قيد المراجعة',
-          subtitle: 'مستنداتك وصلت · هنبلغك أول ما نخلص',
+        ScreenIntro(
+          title: context.l10n.applicationPendingTitle,
+          subtitle: context.l10n.applicationPendingSubtitle,
         ),
         StatusCard(
           icon: Icons.schedule,
           tone: ChipTone.warning,
-          title: 'قيد المراجعة',
+          title: context.l10n.applicationPendingStatus,
           lines: [
             Text(
-              'المراجعة عادة بتاخد لحد 24 ساعة',
+              context.l10n.reviewUsuallyTakes,
               textAlign: TextAlign.center,
               style: context.text.caption,
             ),
             if (application.submittedAt case final time?)
               Text(
-                'اتبعت ${formatOrderTime(time)}',
+                context.l10n.applicationSentAt(formatOrderTime(time)),
                 textAlign: TextAlign.center,
                 style: context.text.caption,
               ),
@@ -70,13 +71,16 @@ class PendingApplication extends StatelessWidget {
           DocumentList(
             documents: {
               for (final kind in application.documents)
-                kind: const StatusChip(label: 'مرفوع', tone: ChipTone.brand),
+                kind: StatusChip(
+                  label: context.l10n.documentUploaded,
+                  tone: ChipTone.brand,
+                ),
             },
           ),
         BlocConsumer<AccessCubit, BaseState<AccountAccess>?>(
           listener: _onAccessChanged,
           builder: (context, state) => CustomButton(
-            title: 'اتأكد تاني',
+            title: context.l10n.checkAgain,
             kind: ButtonKind.secondary,
             isLoading: state is LoadingState,
             onTap: context.read<AccessCubit>().check,

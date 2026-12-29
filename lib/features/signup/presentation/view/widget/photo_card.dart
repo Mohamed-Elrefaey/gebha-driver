@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:gebha_driver/core/l10n/l10n.dart';
 import 'package:gebha_driver/core/theme/app_dimens.dart';
 import 'package:gebha_driver/core/theme/app_palette.dart';
 import 'package:gebha_driver/core/widgets/app_card.dart';
@@ -25,7 +26,7 @@ class PhotoCard extends StatelessWidget {
     final cubit = context.watch<SignupPhotosCubit>();
     final photo = cubit.photos[document];
     final vehicle = view.application.vehicle;
-    final label = document.labelFor(vehicle);
+    final label = document.labelFor(context.l10n, vehicle);
     final isAccepted = !view.application.canEdit(document);
     final isDone =
         view.hasPhoto(document) &&
@@ -53,12 +54,12 @@ class PhotoCard extends StatelessWidget {
           ),
           Text(
             switch (isDone) {
-              _ when isAccepted => 'مقبولة، مش محتاجة تتصور تاني',
+              _ when isAccepted => context.l10n.photoAccepted,
               // Nobody but the reviewers can read an uploaded document.
               true when photo?.filePath == null =>
-                'اتصورت، ومبنعرضهاش تاني عشان خصوصيتك',
-              true => 'اتصورت',
-              false => document.hintFor(vehicle),
+                context.l10n.photoTakenHidden,
+              true => context.l10n.photoTaken,
+              false => document.hintFor(context.l10n, vehicle),
             },
             style: context.text.caption,
             textAlign: TextAlign.center,
@@ -76,8 +77,8 @@ class PhotoCard extends StatelessWidget {
             if (!isAccepted)
               CustomButton(
                 title: isDone || photo?.filePath != null
-                    ? 'صوّر تاني'
-                    : 'افتح الكاميرا',
+                    ? context.l10n.takePhotoAgain
+                    : context.l10n.openCamera,
                 kind: isDone ? ButtonKind.secondary : ButtonKind.primary,
                 onTap: take,
               ),
@@ -158,7 +159,7 @@ class _UploadProgress extends StatelessWidget {
       spacing: AppSpacing.tight,
       children: [
         Text(
-          'بنرفع الصورة ${(progress * 100).round()}%',
+          context.l10n.uploadingPhotoPercent((progress * 100).round()),
           style: context.text.captionBold,
         ),
         ExcludeSemantics(
@@ -176,16 +177,17 @@ class _UploadProgress extends StatelessWidget {
 
 /// Why the driver cannot go on with the photo of [document], or null.
 String? photoProblem(
+  AppLocalizations l10n,
   SignupView view,
   Map<DriverDocument, PhotoUpload> photos,
   DriverDocument document,
 ) {
   final photo = photos[document];
-  final label = document.labelFor(view.application.vehicle);
-  if (photo?.isUploading ?? false) return 'استنى لحد ما $label تترفع';
+  final label = document.labelFor(l10n, view.application.vehicle);
+  if (photo?.isUploading ?? false) return l10n.photoStillUploading(label);
   // The one before it, if any, is not the one the driver chose.
   if (photo?.filePath != null && photo?.error != null) {
-    return '$label متترفعتش، جرّب تاني';
+    return l10n.photoNotUploaded(label);
   }
-  return view.hasPhoto(document) ? null : 'محتاجين $label الأول';
+  return view.hasPhoto(document) ? null : l10n.photoNeededFirst(label);
 }

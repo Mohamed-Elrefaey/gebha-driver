@@ -1,3 +1,4 @@
+import 'package:gebha_driver/core/l10n/l10n.dart';
 import 'package:gebha_driver/core/routes/app_routes.dart';
 import 'package:gebha_driver/core/theme/app_dimens.dart';
 import 'package:gebha_driver/core/theme/app_palette.dart';
@@ -47,31 +48,45 @@ class LedgerEntryCard extends StatelessWidget {
         spacing: AppSpacing.tight,
         children: [
           Text(switch (entry.type) {
-            LedgerType.order => 'طلب ${ltr('#${entry.orderNumber}')}',
+            LedgerType.order => context.l10n.orderNumbered(
+              ltr('#${entry.orderNumber}'),
+            ),
             LedgerType.errand => entry.title ?? '',
-            LedgerType.settlement => 'تسوية أسبوع',
-            LedgerType.correction => 'تصحيح في الرصيد',
+            LedgerType.settlement => context.l10n.weekSettlement,
+            LedgerType.correction => context.l10n.balanceCorrection,
           }, style: context.text.heading),
           Text(time, style: context.text.caption),
           ...switch (entry.type) {
             LedgerType.settlement => _settlement(context),
             LedgerType.correction => _correction(context),
             LedgerType.order || LedgerType.errand => [
-              OrderRow(label: 'مستحقاتك', value: formatPrice(entry.earned)),
-              OrderRow(label: 'العمولة', value: formatPrice(entry.commission)),
-              OrderRow(label: 'كاش حصّلته', value: formatPrice(entry.cash)),
+              OrderRow(
+                label: context.l10n.earned,
+                value: formatPrice(entry.earned),
+              ),
+              OrderRow(
+                label: context.l10n.commission,
+                value: formatPrice(entry.commission),
+              ),
+              OrderRow(
+                label: context.l10n.cashCollected,
+                value: formatPrice(entry.cash),
+              ),
             ],
           },
           if (frozenReason case final reason?) ...[
-            const Align(
+            Align(
               alignment: AlignmentDirectional.centerStart,
-              child: StatusChip(label: 'متجمّد', tone: ChipTone.warning),
+              child: StatusChip(
+                label: context.l10n.frozen,
+                tone: ChipTone.warning,
+              ),
             ),
             if (reason.isNotEmpty)
               Text(
                 entry.type == LedgerType.correction
-                    ? 'سبب التجميد: $reason'
-                    : 'السبب: $reason',
+                    ? context.l10n.freezeReason(reason)
+                    : context.l10n.reasonOf(reason),
                 style: context.text.body,
               ),
           ],
@@ -83,12 +98,12 @@ class LedgerEntryCard extends StatelessWidget {
   List<Widget> _correction(BuildContext context) => [
     Text(
       entry.amount > 0
-          ? 'لصالحك: اتضاف لرصيدك ${formatPrice(entry.amount)}'
-          : 'عليك: اتخصم من رصيدك ${formatPrice(-entry.amount)}',
+          ? context.l10n.correctionAdded(formatPrice(entry.amount))
+          : context.l10n.correctionTaken(formatPrice(-entry.amount)),
       style: context.text.bodyBold,
     ),
     if (entry.reason case final reason?)
-      Text('سبب التصحيح: $reason', style: context.text.body),
+      Text(context.l10n.correctionReason(reason), style: context.text.body),
   ];
 
   List<Widget> _settlement(BuildContext context) {
@@ -96,17 +111,20 @@ class LedgerEntryCard extends StatelessWidget {
     final end = DateTime(week.year, week.month, week.day + 6);
     String date(DateTime day) => ltr('${day.day}/${day.month}/${day.year}');
     return [
-      Text('من ${date(week)} لـ ${date(end)}', style: context.text.body),
+      Text(
+        context.l10n.dateRange(date(week), date(end)),
+        style: context.text.body,
+      ),
       Text(switch (entry.amount) {
-        > 0 => 'إنت دفعت للشركة ${formatPrice(entry.amount)}',
-        < 0 => 'الشركة دفعتلك ${formatPrice(-entry.amount)}',
-        _ => 'مكانش في فلوس مستحقة على حد',
+        > 0 => context.l10n.settlementYouPaid(formatPrice(entry.amount)),
+        < 0 => context.l10n.settlementCompanyPaid(formatPrice(-entry.amount)),
+        _ => context.l10n.settlementNothingOwed,
       }, style: context.text.bodyBold),
       if (entry.paymentReference case final reference?)
-        OrderField(label: 'رقم العملية', value: ltr(reference)),
+        OrderField(label: context.l10n.paymentReference, value: ltr(reference)),
       if (isLink)
         Text(
-          'شوف حركات التسوية',
+          context.l10n.seeSettlementEntries,
           style: context.text.bodyBold.copyWith(color: context.colors.primary),
         ),
     ];

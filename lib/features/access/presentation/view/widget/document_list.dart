@@ -1,3 +1,4 @@
+import 'package:gebha_driver/core/l10n/l10n.dart';
 import 'package:gebha_driver/core/theme/app_dimens.dart';
 import 'package:gebha_driver/core/theme/app_palette.dart';
 import 'package:gebha_driver/core/widgets/app_card.dart';
@@ -11,13 +12,14 @@ class DocumentList extends StatelessWidget {
 
   final Map<DocumentKind, StatusChip> documents;
 
-  static String _label(DocumentKind kind) => switch (kind) {
-    DocumentKind.idFront => 'وش البطاقة',
-    DocumentKind.idBack => 'ضهر البطاقة',
-    DocumentKind.selfie => 'صورة شخصية',
-    DocumentKind.license => 'الرخصة',
-    DocumentKind.vehiclePhoto => 'صورة المركبة',
-  };
+  static String _label(AppLocalizations l10n, DocumentKind kind) =>
+      switch (kind) {
+        DocumentKind.idFront => l10n.documentIdFront,
+        DocumentKind.idBack => l10n.documentIdBack,
+        DocumentKind.selfie => l10n.documentSelfie,
+        DocumentKind.license => l10n.documentLicense,
+        DocumentKind.vehiclePhoto => l10n.documentVehiclePhoto,
+      };
 
   @override
   Widget build(BuildContext context) {
@@ -27,12 +29,17 @@ class DocumentList extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         spacing: AppSpacing.md,
         children: [
-          Text('مستنداتك', style: context.text.heading),
+          Text(context.l10n.yourDocuments, style: context.text.heading),
           for (final MapEntry(key: kind, value: chip) in documents.entries)
             Row(
               spacing: AppSpacing.sm,
               children: [
-                Expanded(child: Text(_label(kind), style: context.text.body)),
+                Expanded(
+                  child: Text(
+                    _label(context.l10n, kind),
+                    style: context.text.body,
+                  ),
+                ),
                 chip,
               ],
             ),

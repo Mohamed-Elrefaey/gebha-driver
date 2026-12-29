@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:gebha_driver/core/l10n/l10n.dart';
 import 'package:gebha_driver/core/routes/app_routes.dart';
 import 'package:gebha_driver/core/state/base_state.dart';
 import 'package:gebha_driver/core/widgets/app_banner.dart';
@@ -67,7 +68,7 @@ class _SignupScreenState extends State<SignupScreen> {
         context.read<SignupCubit>().report(data);
         AppToast.show(
           context,
-          'فيه حاجات ناقصة، كمّلها وابعت تاني',
+          context.l10n.signupIncomplete,
           tone: BannerTone.danger,
         );
     }
@@ -111,7 +112,10 @@ class _SignupScreenState extends State<SignupScreen> {
               body: SafeArea(
                 child: Column(
                   children: [
-                    ScreenHeader(title: view?.title ?? 'تسجيل السواق'),
+                    ScreenHeader(
+                      title:
+                          view?.title(context.l10n) ?? context.l10n.signupTitle,
+                    ),
                     if (view != null) SignupProgress(view: view),
                     Expanded(
                       child: switch (state) {

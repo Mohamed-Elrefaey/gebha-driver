@@ -1,3 +1,4 @@
+import 'package:gebha_driver/core/l10n/l10n.dart';
 import 'package:gebha_driver/core/theme/app_dimens.dart';
 import 'package:gebha_driver/core/theme/app_palette.dart';
 import 'package:gebha_driver/core/utils/formatters.dart';
@@ -18,7 +19,7 @@ class OrderItemsSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return OrderSection(
-      title: 'الأصناف',
+      title: context.l10n.items,
       children: [
         for (final item in items)
           Row(
@@ -43,7 +44,7 @@ class OrderItemsSection extends StatelessWidget {
               ),
               if (onChange case final onChange?)
                 CustomButton(
-                  title: 'اقترح بديل',
+                  title: context.l10n.suggestReplacement,
                   kind: ButtonKind.ghost,
                   width: null,
                   onTap: () => onChange(item),

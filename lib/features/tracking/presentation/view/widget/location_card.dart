@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:gebha_driver/core/l10n/l10n.dart';
 import 'package:gebha_driver/core/state/base_state.dart';
 import 'package:gebha_driver/core/theme/app_dimens.dart';
 import 'package:gebha_driver/core/widgets/app_banner.dart';
@@ -28,23 +29,21 @@ class LocationCard extends StatelessWidget {
         spacing: AppSpacing.sm,
         children: [
           if (hasOpenOrder)
-            const AppBanner(
-              title: 'خلّي العميل يشوف مكانك',
-              message:
-                  'العميل بيتابعك على الخريطة لحد ما الطلب يوصل. بنبعت مكانك '
-                  'والتطبيق مفتوح بس، وبنوقف أول ما الطلب يخلص.',
+            AppBanner(
+              title: context.l10n.locationForCustomerTitle,
+              message: context.l10n.locationForCustomerMessage,
               tone: BannerTone.warning,
             )
           else
-            const AppBanner(
-              title: 'شوف الأقرب ليك الأول',
-              message: 'محتاجين مكانك علشان نرتّب لك الطلبات من الأقرب للأبعد.',
+            AppBanner(
+              title: context.l10n.locationForOrdersTitle,
+              message: context.l10n.locationForOrdersMessage,
             ),
           CustomButton(
             title: switch (access) {
-              LocationAccess.deniedForever => 'افتح إعدادات التطبيق',
-              LocationAccess.turnedOff => 'شغّل الموقع في الموبايل',
-              _ => 'اسمح بالموقع',
+              LocationAccess.deniedForever => context.l10n.openAppSettings,
+              LocationAccess.turnedOff => context.l10n.turnOnLocation,
+              _ => context.l10n.allowLocation,
             },
             kind: ButtonKind.secondary,
             onTap: context.read<LocationCubit>().allow,

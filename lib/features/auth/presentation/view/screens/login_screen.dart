@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:gebha_driver/core/l10n/l10n.dart';
 import 'package:gebha_driver/core/widgets/app_toast.dart';
 import 'package:gebha_driver/core/routes/app_routes.dart';
 import 'package:gebha_driver/core/state/base_state.dart';
@@ -86,12 +87,12 @@ class _LoginScreenState extends State<LoginScreen> {
                         const SizedBox(height: AppSpacing.screenTop),
                         const AppLogo(),
                         const SizedBox(height: AppSpacing.md),
-                        Text('جبها كابتن', style: context.text.title),
+                        Text(context.l10n.appName, style: context.text.title),
                         const SizedBox(height: AppSpacing.section),
                         if (widget.notice case final notice?) ...[
                           AppBanner(
                             tone: BannerTone.warning,
-                            title: 'اتسجّل خروجك',
+                            title: context.l10n.signedOutTitle,
                             message: notice,
                           ),
                           const SizedBox(height: AppSpacing.xl),
@@ -99,7 +100,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         SizedBox(
                           width: double.infinity,
                           child: Text(
-                            'أهلاً بيك',
+                            context.l10n.welcome,
                             style: context.text.bodyBold,
                           ),
                         ),
@@ -107,7 +108,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         SizedBox(
                           width: double.infinity,
                           child: Text(
-                            'اكتب رقم موبايلك عشان تدخل أو تعمل حساب جديد',
+                            context.l10n.loginSubtitle,
                             style: context.text.caption,
                           ),
                         ),
@@ -118,16 +119,19 @@ class _LoginScreenState extends State<LoginScreen> {
                           keyboardType: TextInputType.phone,
                           inputFormatters: [EgyptianPhone.inputFormatter],
                           hintText: '01XXXXXXXXX',
-                          title: 'رقم الموبايل',
+                          title: context.l10n.phoneNumber,
                         ),
                         const SizedBox(height: AppSpacing.section),
-                        CustomButton(title: 'كمّل', onTap: _submit),
+                        CustomButton(
+                          title: context.l10n.continueAction,
+                          onTap: _submit,
+                        ),
                         const Spacer(),
                         TextButton(
                           onPressed: () =>
                               Navigator.pushNamed(context, AppRoutes.terms),
                           child: Text(
-                            'بالمتابعة إنت موافق على الشروط وسياسة الخصوصية',
+                            context.l10n.continueMeansAgreement,
                             textAlign: TextAlign.center,
                             style: context.text.micro,
                           ),

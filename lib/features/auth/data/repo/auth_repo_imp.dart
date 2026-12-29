@@ -1,5 +1,6 @@
 import 'package:injectable/injectable.dart';
 
+import 'package:gebha_driver/core/l10n/app_texts.dart';
 import 'package:gebha_driver/core/networking/result_api.dart';
 
 import 'package:gebha_driver/core/networking/api_guard.dart';
@@ -20,7 +21,7 @@ class AuthRepoImpl implements AuthRepo {
   Future<ResultApi<bool>> isRegistered(String phoneNumber) => _guard(
     'isRegistered',
     () => _dataSource.isRegistered(phoneNumber),
-    fallback: 'حصلت مشكلة، جرّب تاني',
+    fallback: texts.errorTryAgain,
   );
 
   @override
@@ -33,7 +34,7 @@ class AuthRepoImpl implements AuthRepo {
       phoneNumber: phoneNumber,
       password: password,
     ),
-    fallback: 'مقدرناش ندخّلك، جرّب تاني',
+    fallback: texts.errorSignIn,
   );
 
   @override
@@ -43,7 +44,7 @@ class AuthRepoImpl implements AuthRepo {
   }) => _guard(
     'sendCode',
     () => _dataSource.sendCode(phoneNumber, resendToken: resendToken),
-    fallback: 'مقدرناش نبعت الكود، جرّب تاني',
+    fallback: texts.errorSendCode,
   );
 
   @override
@@ -56,7 +57,7 @@ class AuthRepoImpl implements AuthRepo {
       verificationId: verificationId,
       smsCode: smsCode,
     ),
-    fallback: 'مقدرناش نأكد الكود، جرّب تاني',
+    fallback: texts.errorVerifyCode,
   );
 
   @override
@@ -66,14 +67,14 @@ class AuthRepoImpl implements AuthRepo {
   }) => _guard(
     'completeProfile',
     () => _dataSource.completeProfile(name: name, password: password),
-    fallback: 'مقدرناش نحفظ بياناتك، جرّب تاني',
+    fallback: texts.errorSaveData,
   );
 
   @override
   Future<ResultApi<void>> resetPassword(String password) => _guard(
     'resetPassword',
     () => _dataSource.resetPassword(password),
-    fallback: 'مقدرناش نغيّر الباسورد، جرّب تاني',
+    fallback: texts.errorChangePassword,
   );
 
   Future<ResultApi<T>> _guard<T>(
@@ -88,13 +89,13 @@ class AuthRepoImpl implements AuthRepo {
   );
 
   String? _messageFor(String code) => switch (code) {
-    'invalid-phone-number' => 'رقم الموبايل مش صحيح',
-    'invalid-verification-code' => 'الكود مش صحيح، راجعه وجرّب تاني',
-    'wrong-password' || 'invalid-credential' => 'الباسورد مش صحيح، جرّب تاني',
-    'session-expired' || 'code-expired' => 'الكود انتهى، اطلب كود جديد',
-    'too-many-requests' => 'حاولت كتير، استنى شوية وجرّب تاني',
-    'requires-recent-login' => 'عدّى وقت كتير، ارجع واطلب كود جديد',
-    'user-disabled' => 'الحساب ده موقوف',
+    'invalid-phone-number' => texts.phoneInvalid,
+    'invalid-verification-code' => texts.errorWrongSmsCode,
+    'wrong-password' || 'invalid-credential' => texts.errorWrongPassword,
+    'session-expired' || 'code-expired' => texts.errorCodeExpired,
+    'too-many-requests' => texts.errorTooManyTries,
+    'requires-recent-login' => texts.errorRecentLoginNeeded,
+    'user-disabled' => texts.accountDisabled,
     _ => null,
   };
 }

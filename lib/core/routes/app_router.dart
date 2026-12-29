@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gebha_driver/core/di/service_locator.dart';
+import 'package:gebha_driver/core/l10n/l10n.dart';
 import 'package:gebha_driver/core/routes/app_routes.dart';
 import 'package:gebha_driver/core/session/session.dart';
 import 'package:gebha_driver/features/access/presentation/view/screens/waiting_approval_screen.dart';
@@ -315,6 +316,6 @@ class _NotReadyPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(),
-    body: const Center(child: Text('الصفحة دي لسه مش جاهزة')),
+    body: Center(child: Text(context.l10n.pageNotReady)),
   );
 }

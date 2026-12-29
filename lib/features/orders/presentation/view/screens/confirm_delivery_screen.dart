@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:gebha_driver/core/l10n/l10n.dart';
 import 'package:gebha_driver/core/state/base_state.dart';
 import 'package:gebha_driver/core/theme/app_dimens.dart';
 import 'package:gebha_driver/core/theme/app_palette.dart';
@@ -76,7 +77,7 @@ class _ConfirmDeliveryScreenState extends State<ConfirmDeliveryScreen> {
         body: SafeArea(
           child: Column(
             children: [
-              const ScreenHeader(title: 'تسليم الطلب'),
+              ScreenHeader(title: context.l10n.deliverOrderTitle),
               Expanded(
                 child: SingleChildScrollView(
                   padding: const EdgeInsets.all(AppSpacing.xl),
@@ -85,8 +86,7 @@ class _ConfirmDeliveryScreenState extends State<ConfirmDeliveryScreen> {
                     spacing: AppSpacing.xl,
                     children: [
                       Text(
-                        'سلّم الطلب وحصّل الفلوس الأول، وبعدها اطلب كود التسليم '
-                        'من اللي بيستلم. الكود 6 أرقام.',
+                        context.l10n.deliverOrderIntro,
                         style: context.text.body,
                       ),
                       _proof(context, photo, cameraError),
@@ -96,20 +96,19 @@ class _ConfirmDeliveryScreenState extends State<ConfirmDeliveryScreen> {
                         enabled: !isLoading && !isLocked,
                         errorText: switch (attemptsLeft) {
                           null || 0 => null,
-                          final left => 'الكود مش صحيح، فاضل لك $left محاولات',
+                          final left => context.l10n.errorWrongCodeTriesLeft(
+                            left,
+                          ),
                         },
                       ),
                       if (isLocked) ...[
-                        const AppBanner(
-                          title: 'الكود اتقفل',
-                          message:
-                              'المحاولات خلصت. دوس «بلّغ الدعم» وهما هيراجعوا '
-                              'الطلب ويأكّدوا التسليم. ماتمشيش من غير ما تتفق '
-                              'معاهم.',
+                        AppBanner(
+                          title: context.l10n.codeLockedTitle,
+                          message: context.l10n.codeLockedMessage,
                           tone: BannerTone.danger,
                         ),
                         CustomButton(
-                          title: 'بلّغ الدعم',
+                          title: context.l10n.tellSupport,
                           isLoading: isLoading,
                           onTap: switch (actions.state) {
                             SuccessState(data: OrderAction.supportTold) => null,
@@ -120,7 +119,7 @@ class _ConfirmDeliveryScreenState extends State<ConfirmDeliveryScreen> {
                         ListenableBuilder(
                           listenable: _code,
                           builder: (context, _) => CustomButton(
-                            title: 'أكّد التسليم',
+                            title: context.l10n.confirmDelivery,
                             isLoading: isLoading,
                             onTap:
                                 _code.text.length == SixDigitField.length &&
@@ -147,8 +146,8 @@ class _ConfirmDeliveryScreenState extends State<ConfirmDeliveryScreen> {
       spacing: AppSpacing.sm,
       children: [
         PhotoBox(
-          title: 'صوّر إثبات التسليم (اختياري)',
-          hint: 'صورة واضحة للحاجة وهي بتتسلّم',
+          title: context.l10n.deliveryProofTake,
+          hint: context.l10n.deliveryProofHint,
           photo: photo,
           error: cameraError,
           onTake: _takeProof,
@@ -157,10 +156,10 @@ class _ConfirmDeliveryScreenState extends State<ConfirmDeliveryScreen> {
               : () => photos.sendProof(widget.orderId),
         ),
         if (photo != null && photo.isSent)
-          Text('صورة الإثبات اتضافت للطلب', style: context.text.caption)
+          Text(context.l10n.deliveryProofAdded, style: context.text.caption)
         else if (photo != null && !photo.isSending && photo.error == null)
           CustomButton(
-            title: 'ارفع الصورة',
+            title: context.l10n.uploadPhoto,
             kind: ButtonKind.secondary,
             onTap: () => photos.sendProof(widget.orderId),
           ),

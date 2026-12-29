@@ -1,9 +1,12 @@
+import 'package:gebha_driver/core/l10n/app_texts.dart';
+
 /// [piasters] in pounds, such as `205 ج.م` or `20.50 ج.م`.
-String formatPrice(int piasters) => '\u2066${typedPrice(piasters)}\u2069 ج.م';
+String formatPrice(int piasters) =>
+    texts.priceInPounds(ltr(typedPrice(piasters)));
 
 /// Such as `النهاردة 12:41`, `امبارح 9:12` or `28/12/2026 6:30`.
 String formatOrderTime(DateTime time, {DateTime? now}) =>
-    '${formatDay(time, now: now)} ${formatTime(time)}';
+    texts.dayAndTime(formatDay(time, now: now), formatTime(time));
 
 /// Such as `النهاردة`, `امبارح` or `28/12/2026`.
 String formatDay(DateTime time, {DateTime? now}) {
@@ -14,8 +17,8 @@ String formatDay(DateTime time, {DateTime? now}) {
     today.day,
   ).difference(DateTime.utc(time.year, time.month, time.day)).inDays;
   return switch (days) {
-    0 => 'النهاردة',
-    1 => 'امبارح',
+    0 => texts.today,
+    1 => texts.yesterday,
     _ => '\u2066${time.day}/${time.month}/${time.year}\u2069',
   };
 }
@@ -24,7 +27,8 @@ String formatDay(DateTime time, {DateTime? now}) {
 String formatTime(DateTime time) {
   final hour = time.hour % 12 == 0 ? 12 : time.hour % 12;
   final minute = time.minute.toString().padLeft(2, '0');
-  return '\u2066$hour:$minute\u2069 ${time.hour < 12 ? 'ص' : 'م'}';
+  final digits = ltr('$hour:$minute');
+  return time.hour < 12 ? texts.timeMorning(digits) : texts.timeEvening(digits);
 }
 
 /// The amount typed in pounds, such as `20.5`, in piasters. Null when it is
@@ -51,5 +55,5 @@ String ltr(String text) => '\u2066$text\u2069';
 
 /// Such as `450 متر` or `3.2 كم`.
 String formatDistance(num meters) => meters < 950
-    ? '${ltr('${(meters / 50).round() * 50}')} متر'
-    : '${ltr((meters / 1000).toStringAsFixed(1))} كم';
+    ? texts.distanceInMeters(ltr('${(meters / 50).round() * 50}'))
+    : texts.distanceInKilometers(ltr((meters / 1000).toStringAsFixed(1)));

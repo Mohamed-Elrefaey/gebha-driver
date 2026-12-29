@@ -1,3 +1,4 @@
+import 'package:gebha_driver/core/l10n/app_texts.dart';
 import 'package:gebha_driver/core/networking/result_api.dart';
 import 'package:gebha_driver/core/networking/api_guard.dart';
 import 'package:gebha_driver/core/networking/firestore_stream.dart';
@@ -35,7 +36,7 @@ class NotificationsRepoImpl implements NotificationsRepo {
   ) => guardApi(
     operation,
     write,
-    fallback: 'مقدرناش نسجّل القراءة، جرّب تاني',
+    fallback: texts.errorMarkRead,
     timeout: serverTimeout,
   );
 }

@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:gebha_driver/core/l10n/l10n.dart';
 import 'package:gebha_driver/core/routes/app_routes.dart';
 import 'package:gebha_driver/core/state/base_state.dart';
 import 'package:gebha_driver/core/theme/app_dimens.dart';
@@ -60,7 +61,7 @@ class _OrderScreenState extends State<OrderScreen> {
           child: BlocBuilder<OrderCubit, BaseState<OrderView>?>(
             builder: (context, state) => Column(
               children: [
-                const ScreenHeader(title: 'تفاصيل الطلب'),
+                ScreenHeader(title: context.l10n.orderDetailsTitle),
                 Expanded(
                   child: SingleChildScrollView(
                     padding: const EdgeInsets.all(AppSpacing.xl),
@@ -106,7 +107,9 @@ class _OrderScreenState extends State<OrderScreen> {
       spacing: AppSpacing.md,
       children: [
         AppIcon(AppIcons.user, color: context.colors.primary),
-        Expanded(child: Text('محادثة العميل', style: context.text.bodyBold)),
+        Expanded(
+          child: Text(context.l10n.customerChat, style: context.text.bodyBold),
+        ),
         // Mirrored in RTL.
         Icon(Icons.chevron_right, color: context.colors.inkTertiary),
       ],
@@ -132,14 +135,16 @@ class _OrderScreenState extends State<OrderScreen> {
       children: [
         if (change != null && order.hasPendingChange)
           CustomButton(
-            title: 'اسحب الاقتراح',
+            title: context.l10n.withdrawSuggestion,
             kind: ButtonKind.secondary,
             isLoading: isLoading,
             onTap: () => cubit.withdrawItemChange(order.id, change.id),
           ),
         if (order.canEditBill)
           CustomButton(
-            title: order.billStatus == null ? 'اكتب الحساب' : 'عدّل الحساب',
+            title: order.billStatus == null
+                ? context.l10n.enterBill
+                : context.l10n.editBill,
             kind: order.billAllowsDelivery
                 ? ButtonKind.secondary
                 : ButtonKind.primary,
@@ -147,15 +152,15 @@ class _OrderScreenState extends State<OrderScreen> {
           ),
         switch (order.status) {
           OrderStatus.accepted => next(
-            order.type.startLabel,
+            order.type.startLabel(context.l10n),
             OrderStatus.preparing,
           ),
           OrderStatus.preparing => next(
-            order.type.leaveLabel,
+            order.type.leaveLabel(context.l10n),
             OrderStatus.onTheWay,
           ),
           OrderStatus.onTheWay => CustomButton(
-            title: 'سلّم بكود العميل',
+            title: context.l10n.deliverWithCode,
             onTap: order.billAllowsDelivery
                 ? () => _open(AppRoutes.confirmDelivery)
                 : null,

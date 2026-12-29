@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:gebha_driver/core/l10n/l10n.dart';
 import 'package:gebha_driver/core/widgets/app_toast.dart';
 import 'package:gebha_driver/core/widgets/app_banner.dart';
 import 'package:gebha_driver/core/state/base_state.dart';
@@ -24,11 +25,13 @@ import 'package:gebha_driver/features/notifications/presentation/view_model/unre
 
 /// There is no money filter, because no notification is about money yet.
 enum _Filter {
-  all('الكل'),
-  orders('الطلبات');
+  all,
+  orders;
 
-  const _Filter(this.label);
-  final String label;
+  String label(AppLocalizations l10n) => switch (this) {
+    all => l10n.all,
+    orders => l10n.filterOrders,
+  };
 
   bool matches(AppNotification notification) =>
       this == all ||
@@ -74,7 +77,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       body: SafeArea(
         child: Column(
           children: [
-            const ScreenHeader(title: 'الإشعارات'),
+            ScreenHeader(title: context.l10n.notifications),
             Expanded(
               child:
                   BlocBuilder<
@@ -119,7 +122,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
         children: [
           for (final filter in _Filter.values)
             ChoiceChip(
-              label: Text(filter.label),
+              label: Text(filter.label(context.l10n)),
               selected: filter == _filter,
               showCheckmark: false,
               onSelected: (_) => setState(() => _filter = filter),
@@ -134,7 +137,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
             ? Align(
                 alignment: AlignmentDirectional.centerEnd,
                 child: CustomButton(
-                  title: 'قراءة الكل',
+                  title: context.l10n.markAllRead,
                   kind: ButtonKind.ghost,
                   width: null,
                   onTap: _isMarkingAll ? null : _markAllRead,
@@ -158,7 +161,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     ];
   }
 
-  static String _dayLabel(DateTime time) {
+  String _dayLabel(DateTime time) {
     final now = DateTime.now();
     final days = DateTime.utc(
       now.year,
@@ -166,9 +169,9 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       now.day,
     ).difference(DateTime.utc(time.year, time.month, time.day)).inDays;
     return switch (days) {
-      <= 0 => 'النهاردة',
-      1 => 'امبارح',
-      _ => 'قبل كده',
+      <= 0 => context.l10n.today,
+      1 => context.l10n.yesterday,
+      _ => context.l10n.earlier,
     };
   }
 }
@@ -209,9 +212,12 @@ class _Empty extends StatelessWidget {
             backgroundColor: context.colors.muted,
             child: AppIcon(AppIcons.bell, color: context.colors.inkTertiary),
           ),
-          Text('مفيش إشعارات لسه', style: context.text.heading),
           Text(
-            'أي جديد في شغلك هيظهر هنا',
+            context.l10n.notificationsEmptyTitle,
+            style: context.text.heading,
+          ),
+          Text(
+            context.l10n.notificationsEmptyMessage,
             textAlign: TextAlign.center,
             style: context.text.caption,
           ),

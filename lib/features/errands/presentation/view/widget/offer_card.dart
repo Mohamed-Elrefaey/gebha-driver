@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gebha_driver/core/di/service_locator.dart';
+import 'package:gebha_driver/core/l10n/l10n.dart';
 import 'package:gebha_driver/core/state/base_state.dart';
 import 'package:gebha_driver/core/theme/app_dimens.dart';
 import 'package:gebha_driver/core/theme/app_palette.dart';
@@ -47,7 +48,7 @@ class OfferCard extends StatelessWidget {
       SuccessState(:final data) => data,
       _ => null,
     };
-    final (label, tone) = offerState(offer, errand);
+    final (label, tone) = offerState(context.l10n, offer, errand);
     return [
       switch (state) {
         null || LoadingState() => const Skeleton(
@@ -58,13 +59,16 @@ class OfferCard extends StatelessWidget {
           onRetry: () => context.read<OfferErrandCubit>().load(offer.errandId),
         ),
         SuccessState() => Text(
-          errand?.title ?? 'طلب مبقاش متاح',
+          errand?.title ?? context.l10n.requestUnavailable,
           style: context.text.bodyBold,
         ),
       },
       if (errand != null)
         Text(areaAndTime(errand), style: context.text.caption),
-      Text('عرضك ${formatPrice(offer.price)}', style: context.text.heading),
+      Text(
+        context.l10n.yourOfferPrice(formatPrice(offer.price)),
+        style: context.text.heading,
+      ),
       StatusChip(label: label, tone: tone),
       if (offer.status == OfferStatus.accepted &&
           errand?.status == ErrandStatus.awaitingPayment &&

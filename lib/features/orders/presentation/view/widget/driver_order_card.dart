@@ -1,3 +1,4 @@
+import 'package:gebha_driver/core/l10n/l10n.dart';
 import 'package:gebha_driver/core/theme/app_dimens.dart';
 import 'package:gebha_driver/core/theme/app_palette.dart';
 import 'package:gebha_driver/core/widgets/app_card.dart';
@@ -27,13 +28,13 @@ class DriverOrderCard extends StatelessWidget {
             type: order.type,
             number: order.number,
             trailing: StatusChip(
-              label: order.status.label,
+              label: order.status.label(context.l10n),
               tone: order.status.tone,
             ),
           ),
           if (address != null)
             Text(
-              'التوصيل إلى: $address',
+              context.l10n.deliverToAddress(address),
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
               style: context.text.caption,

@@ -1,3 +1,4 @@
+import 'package:gebha_driver/core/l10n/l10n.dart';
 import 'package:gebha_driver/core/theme/app_dimens.dart';
 import 'package:gebha_driver/core/theme/app_palette.dart';
 import 'package:gebha_driver/core/utils/formatters.dart';
@@ -26,11 +27,8 @@ class ChatMessages extends StatelessWidget {
         child: SingleChildScrollView(
           child: EmptyState(
             icon: AppIcons.user,
-            title: 'مفيش رسايل لسه',
-            message: isOpen
-                ? 'اكتب للعميل أي حاجة تخص الطلب. أرقام الموبايل بتتخفي '
-                      'علشان خصوصيتكم.'
-                : null,
+            title: context.l10n.chatEmptyTitle,
+            message: isOpen ? context.l10n.chatEmptyMessage : null,
           ),
         ),
       );
@@ -38,7 +36,7 @@ class ChatMessages extends StatelessWidget {
     final bubbles = [
       if (messages.length >= maxChatMessages)
         Text(
-          'دي آخر $maxChatMessages رسالة',
+          context.l10n.chatNewestOnly(maxChatMessages),
           style: context.text.micro,
           textAlign: TextAlign.center,
         ),
@@ -73,7 +71,9 @@ class ChatMessages extends StatelessWidget {
           Icon(
             message.isRead ? Icons.done_all : Icons.done,
             size: AppSizes.statusIcon,
-            semanticLabel: message.isRead ? 'اتقرت' : 'اتبعتت',
+            semanticLabel: message.isRead
+                ? context.l10n.messageRead
+                : context.l10n.messageSent,
             color: message.isRead
                 ? context.colors.primary
                 : context.colors.inkTertiary,
@@ -87,7 +87,7 @@ class ChatMessages extends StatelessWidget {
     text: message.text,
     isMine: true,
     footer: switch (message.error) {
-      null => Text('بتتبعت...', style: context.text.micro),
+      null => Text(context.l10n.messageSending, style: context.text.micro),
       // The button is below the error, because a bubble is narrow.
       final error => Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -100,7 +100,7 @@ class ChatMessages extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
               ),
               onPressed: () => onRetry(message),
-              child: const Text('جرّب تاني'),
+              child: Text(context.l10n.tryAgain),
             ),
         ],
       ),

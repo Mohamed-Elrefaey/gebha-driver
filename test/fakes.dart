@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gebha_driver/core/di/service_locator.dart';
+import 'package:gebha_driver/core/l10n/locale_cubit.dart';
 import 'package:gebha_driver/core/networking/result_api.dart';
 import 'package:gebha_driver/core/routes/app_navigation.dart';
 import 'package:gebha_driver/core/session/session.dart';
@@ -231,15 +232,17 @@ class DriverHarness {
   final FakeChatOutbox chatOutbox = FakeChatOutbox();
   final FakeOrderPhotosRepo photos = FakeOrderPhotosRepo();
   late ThemeModeCubit themeMode;
+  late LocaleCubit locale;
 
   /// Opens the app as [access] and waits for the splash.
   Future<void> open(
     WidgetTester tester, {
     AccountAccess access = AccountAccess.signedOut,
     ThemeMode theme = ThemeMode.light,
+    Locale language = LocaleCubit.arabic,
   }) async {
     session.access = access;
-    await start(tester, theme: theme);
+    await start(tester, theme: theme, language: language);
     await tester.pump(const Duration(seconds: 2));
     await tester.pumpAndSettle();
   }
@@ -247,12 +250,21 @@ class DriverHarness {
   Future<void> start(
     WidgetTester tester, {
     ThemeMode theme = ThemeMode.light,
+    Locale language = LocaleCubit.arabic,
   }) async {
-    SharedPreferences.setMockInitialValues({});
+    SharedPreferences.setMockInitialValues({'locale': language.languageCode});
     themeMode = await ThemeModeCubit.load(fallback: theme);
     addTearDown(themeMode.close);
+    locale = await LocaleCubit.load();
+    addTearDown(locale.close);
     await tester.pumpWidget(
-      BlocProvider.value(value: themeMode, child: const GebhaDriver()),
+      MultiBlocProvider(
+        providers: [
+          BlocProvider.value(value: themeMode),
+          BlocProvider.value(value: locale),
+        ],
+        child: const GebhaDriver(),
+      ),
     );
   }
 }

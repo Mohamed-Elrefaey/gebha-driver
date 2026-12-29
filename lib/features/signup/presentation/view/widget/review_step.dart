@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:gebha_driver/core/l10n/l10n.dart';
 import 'package:gebha_driver/core/theme/app_dimens.dart';
 import 'package:gebha_driver/core/theme/app_palette.dart';
 import 'package:gebha_driver/core/utils/egyptian_phone.dart';
@@ -26,7 +27,8 @@ class ReviewStep extends StatelessWidget {
     final photos = context.read<SignupPhotosCubit>().photos;
     for (final document in view.application.neededDocuments) {
       if (!view.application.canEdit(document)) continue;
-      if (photoProblem(view, photos, document) case final problem?) {
+      if (photoProblem(context.l10n, view, photos, document)
+          case final problem?) {
         return problem;
       }
     }
@@ -36,7 +38,7 @@ class ReviewStep extends StatelessWidget {
   void _send(BuildContext context) {
     final problem = view.missing.isEmpty
         ? _photoProblem(context)
-        : 'كمّل الحاجات الناقصة الأول';
+        : context.l10n.reviewMissingFirst;
     if (problem != null) {
       AppToast.show(context, problem, tone: BannerTone.warning);
       return;
@@ -62,38 +64,46 @@ class ReviewStep extends StatelessWidget {
 
     return SignupStepLayout(
       view: view,
-      title: missing.isEmpty ? 'كل حاجة جاهزة' : 'لسه فيه حاجات ناقصة',
+      title: missing.isEmpty
+          ? context.l10n.reviewReadyTitle
+          : context.l10n.reviewMissingTitle,
       subtitle: missing.isEmpty
-          ? 'بص على بياناتك قبل ما تبعتها للإدارة'
-          : 'دوس على كل حاجة ناقصة عشان تكمّلها',
-      nextTitle: 'ابعت للتفعيل',
+          ? context.l10n.reviewReadySubtitle
+          : context.l10n.reviewMissingSubtitle,
+      nextTitle: context.l10n.sendForActivation,
       hasBack: false,
       onNext: () => _send(context),
       children: [
         SignupSection(
-          title: 'بياناتك',
+          title: context.l10n.termsDataTitle,
           children: [
-            detail(ApplicationItem.name, 'الاسم', application.name),
+            detail(ApplicationItem.name, context.l10n.name, application.name),
             _Row(
-              label: 'الموبايل',
+              label: context.l10n.mobile,
               value: EgyptianPhone.toDisplay(application.phone),
             ),
-            detail(ApplicationItem.vehicle, 'نوع التوصيل', vehicle?.label),
+            detail(
+              ApplicationItem.vehicle,
+              context.l10n.deliveryMethod,
+              vehicle?.label(context.l10n),
+            ),
             if (vehicle?.needsPlate ?? false)
               detail(
                 ApplicationItem.plateNumber,
-                'رقم اللوحة',
+                context.l10n.plateNumber,
                 application.plateNumber,
               ),
           ],
         ),
         SignupSection(
-          title: 'المستندات',
+          title: context.l10n.documents,
           children: [
             for (final document in application.neededDocuments)
               _Row(
-                label: document.labelFor(vehicle),
-                value: application.canEdit(document) ? 'اتصورت' : 'مقبولة',
+                label: document.labelFor(context.l10n, vehicle),
+                value: application.canEdit(document)
+                    ? context.l10n.photoTaken
+                    : context.l10n.photoAcceptedShort,
                 isMissing: missing.contains(ApplicationItem.of(document)),
                 isDocument: true,
                 onTap: application.canEdit(document)
@@ -105,17 +115,17 @@ class ReviewStep extends StatelessWidget {
           ],
         ),
         SignupSection.lines(
-          title: 'بعد الإرسال',
-          lines: const [
-            'الإدارة بتراجع بياناتك ومستنداتك',
-            'المراجعة بتاخد لحد 24 ساعة',
-            'هيجيلك إشعار على الموبايل بالنتيجة',
-            'لو في مستند ناقص، هنقولك ترفعه تاني',
+          title: context.l10n.afterSendingTitle,
+          lines: [
+            context.l10n.afterSendingReview,
+            context.l10n.afterSendingTime,
+            context.l10n.afterSendingNotice,
+            context.l10n.afterSendingMissing,
           ],
         ),
-        const AppBanner(
-          title: 'مش هتستلم طلبات قبل التفعيل',
-          message: 'أول ما الإدارة توافق، الطلبات هتظهر لك على طول',
+        AppBanner(
+          title: context.l10n.noOrdersYetTitle,
+          message: context.l10n.noOrdersYetMessage,
         ),
       ],
     );
@@ -157,7 +167,7 @@ class _Row extends StatelessWidget {
             Expanded(child: Text(label, style: context.text.caption)),
             Expanded(
               child: Text(
-                isMissing ? 'ناقص' : value ?? '',
+                isMissing ? context.l10n.missing : value ?? '',
                 textAlign: TextAlign.end,
                 style: context.text.captionBold.copyWith(
                   color: isMissing ? colors.danger : null,

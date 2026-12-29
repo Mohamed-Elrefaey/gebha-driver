@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:gebha_driver/core/l10n/l10n.dart';
 import 'package:gebha_driver/core/routes/app_routes.dart';
 import 'package:gebha_driver/core/state/base_state.dart';
 import 'package:gebha_driver/core/theme/app_dimens.dart';
@@ -70,11 +71,11 @@ class _OrdersBoardScreenState extends State<OrdersBoardScreen> {
             ),
             children: switch (state) {
               null || LoadingState() => [
-                const _Title('المتاح'),
+                _Title(context.l10n.tabAvailable),
                 const OrdersBoardSkeleton(),
               ],
               ErrorState(:final error) => [
-                const _Title('المتاح'),
+                _Title(context.l10n.tabAvailable),
                 TabError(
                   message: error,
                   onRetry: context.read<OrdersBoardCubit>().load,
@@ -96,7 +97,7 @@ class _OrdersBoardScreenState extends State<OrdersBoardScreen> {
     return [
       LocationCard(hasOpenOrder: board.mine.isNotEmpty),
       if (board.mine.isNotEmpty) ...[
-        const _Title('شغّال عليه'),
+        _Title(context.l10n.workingOn),
         for (final order in board.mine)
           _Spaced(
             key: ValueKey('mine ${order.id}'),
@@ -111,12 +112,12 @@ class _OrdersBoardScreenState extends State<OrdersBoardScreen> {
           ),
         const SizedBox(height: AppSpacing.md),
       ],
-      const _Title('المتاح'),
+      _Title(context.l10n.tabAvailable),
       if (board.available.isEmpty)
-        const EmptyState(
+        EmptyState(
           icon: AppIcons.box,
-          title: 'مفيش طلبات دلوقتي',
-          message: 'أول ما ييجي طلب جديد هيظهر هنا لوحده.',
+          title: context.l10n.ordersEmptyTitle,
+          message: context.l10n.ordersEmptyMessage,
         )
       else
         for (final order in sortByNearness(board.available, place))

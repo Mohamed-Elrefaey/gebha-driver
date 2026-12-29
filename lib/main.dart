@@ -4,6 +4,8 @@ import 'dart:developer';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gebha_driver/core/di/service_locator.dart';
+import 'package:gebha_driver/core/l10n/l10n.dart';
+import 'package:gebha_driver/core/l10n/locale_cubit.dart';
 import 'package:gebha_driver/core/routes/app_navigation.dart';
 import 'package:gebha_driver/core/routes/app_router.dart';
 import 'package:gebha_driver/core/routes/app_routes.dart';
@@ -19,17 +21,28 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   final themeMode = await ThemeModeCubit.load();
+  final locale = await LocaleCubit.load();
   try {
     await Firebase.initializeApp();
   } catch (error, stackTrace) {
     log('Firebase did not start', error: error, stackTrace: stackTrace);
-    return runApp(MissingConfigApp(themeMode: themeMode.state));
+    return runApp(
+      MissingConfigApp(themeMode: themeMode.state, locale: locale.state),
+    );
   }
   configureDependencies();
   final trial = serviceLocator<TrialConfig>();
   unawaited(trial.wake());
   AppLifecycleListener(onResume: trial.wake);
-  runApp(BlocProvider.value(value: themeMode, child: const GebhaDriver()));
+  runApp(
+    MultiBlocProvider(
+      providers: [
+        BlocProvider.value(value: themeMode),
+        BlocProvider.value(value: locale),
+      ],
+      child: const GebhaDriver(),
+    ),
+  );
 }
 
 class GebhaDriver extends StatefulWidget {
@@ -90,14 +103,15 @@ class _GebhaDriverState extends State<GebhaDriver> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'جبها كابتن',
+      onGenerateTitle: (context) => context.l10n.appName,
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
       themeMode: context.watch<ThemeModeCubit>().state,
-      // The app is Arabic only, so every route and dialog is laid out RTL.
-      builder: (context, child) =>
-          Directionality(textDirection: TextDirection.rtl, child: child!),
+      // Every route and dialog is laid out in the direction of the language.
+      locale: context.watch<LocaleCubit>().state,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       navigatorKey: _navigation.navigatorKey,
       initialRoute: widget.initialRoute,
       onGenerateRoute: AppRouter.onGenerateRoute,

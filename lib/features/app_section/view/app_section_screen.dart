@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:gebha_driver/core/l10n/l10n.dart';
 import 'package:gebha_driver/core/routes/app_routes.dart';
 import 'package:gebha_driver/core/theme/app_dimens.dart';
 import 'package:gebha_driver/core/theme/app_palette.dart';
@@ -13,11 +14,11 @@ import 'package:gebha_driver/features/wallet/presentation/view/screens/wallet_sc
 import 'package:material_ui/material_ui.dart';
 
 extension on AppTab {
-  String get label => switch (this) {
-    AppTab.available => 'المتاح',
-    AppTab.errands => 'الإيرند',
-    AppTab.wallet => 'المحفظة',
-    AppTab.account => 'حسابي',
+  String label(AppLocalizations l10n) => switch (this) {
+    AppTab.available => l10n.tabAvailable,
+    AppTab.errands => l10n.tabErrands,
+    AppTab.wallet => l10n.tabWallet,
+    AppTab.account => l10n.tabAccount,
   };
 
   AppIcons get icon => switch (this) {
@@ -77,7 +78,7 @@ class _AppSectionScreenState extends State<AppSectionScreen> {
             bottomNavigationBar: FloatingTabBar(
               tabs: [
                 for (final tab in AppTab.values)
-                  (icon: tab.icon, label: tab.label),
+                  (icon: tab.icon, label: tab.label(context.l10n)),
               ],
               current: current.index,
               onSelect: (index) => cubit.open(AppTab.values[index]),
@@ -111,11 +112,13 @@ class _TopBar extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Expanded(child: Text('جبها كابتن', style: context.text.captionBold)),
+          Expanded(
+            child: Text(context.l10n.appName, style: context.text.captionBold),
+          ),
           SizedBox.square(
             dimension: AppSizes.touchTarget,
             child: IconButton(
-              tooltip: 'الإشعارات',
+              tooltip: context.l10n.notifications,
               padding: EdgeInsets.zero,
               style: IconButton.styleFrom(
                 backgroundColor: context.colors.surface,

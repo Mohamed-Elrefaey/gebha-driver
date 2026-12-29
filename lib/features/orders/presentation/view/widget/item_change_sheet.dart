@@ -1,4 +1,5 @@
 import 'package:flutter/services.dart';
+import 'package:gebha_driver/core/l10n/l10n.dart';
 import 'package:gebha_driver/core/theme/app_dimens.dart';
 import 'package:gebha_driver/core/theme/app_palette.dart';
 import 'package:gebha_driver/core/utils/egyptian_phone.dart';
@@ -19,7 +20,7 @@ Future<ItemProposal?> askForItemChange(
   required OrderItem item,
 }) => AppBottomSheet.show<ItemProposal>(
   context,
-  title: 'بديل لـ ${item.name}',
+  title: context.l10n.replacementFor(item.name),
   builder: (_) => _ItemChangeForm(orderId: orderId, item: item),
 );
 
@@ -88,47 +89,45 @@ class _ItemChangeFormState extends State<_ItemChangeForm> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: AppSpacing.md,
       children: [
-        Text(
-          'الصنف مش هيتغيّر غير لما العميل يوافق.',
-          style: context.text.caption,
-        ),
+        Text(context.l10n.itemChangeIntro, style: context.text.caption),
         TextFormFieldWidget(
           controller: _name,
-          label: 'الصنف',
-          hintText: 'اسم البديل',
+          label: context.l10n.item,
+          hintText: context.l10n.replacementNameHint,
           inputFormatters: [LengthLimitingTextInputFormatter(_maxName)],
-          myValidator: (value) =>
-              (value?.trim() ?? '').isEmpty ? 'اكتب اسم الصنف' : null,
+          myValidator: (value) => (value?.trim() ?? '').isEmpty
+              ? context.l10n.itemNameRequired
+              : null,
         ),
         TextFormFieldWidget(
           controller: _quantity,
-          label: 'الكمية',
+          label: context.l10n.quantity,
           hintText: '1',
           keyboardType: TextInputType.number,
           myValidator: (value) => _readQuantity(value) == null
-              ? 'اكتب كمية من 1 لـ $_maxQuantity'
+              ? context.l10n.quantityInvalid(_maxQuantity)
               : null,
         ),
         TextFormFieldWidget(
           controller: _price,
-          label: 'السعر كله بالجنيه (اختياري)',
-          hintText: 'مثلاً 25',
+          label: context.l10n.totalPriceInPounds,
+          hintText: context.l10n.itemPriceHint,
           keyboardType: const TextInputType.numberWithOptions(decimal: true),
           myValidator: (value) {
             final typed = _digits(value);
             return typed.isEmpty || (parsePrice(typed) ?? 0) > 0
                 ? null
-                : 'اكتب السعر صح، أو سيبه فاضي';
+                : context.l10n.itemPriceInvalid;
           },
         ),
         TextFormFieldWidget(
           controller: _note,
-          label: 'ملاحظة للعميل (اختياري)',
-          hintText: 'مثلاً: النوع اللي طلبته خلص',
+          label: context.l10n.noteToCustomer,
+          hintText: context.l10n.itemNoteHint,
           inputFormatters: [LengthLimitingTextInputFormatter(_maxNote)],
           myValidator: (_) => null,
         ),
-        CustomButton(title: 'ابعت للعميل', onTap: _send),
+        CustomButton(title: context.l10n.sendToCustomer, onTap: _send),
       ],
     ),
   );

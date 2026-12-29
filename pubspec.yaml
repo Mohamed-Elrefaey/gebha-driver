@@ -9,6 +9,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  intl: ^0.20.2
   material_ui: ^1.1.0
   cloud_firestore: ^7.3.0
   cloud_functions: ^7.2.0
@@ -33,6 +34,8 @@ dev_dependencies:
   injectable_generator: ^3.1.4
 
 flutter:
+  # Writes lib/l10n/app_localizations*.dart from the ARB files.
+  generate: true
   # The flavor used when --flavor is not given.
   default-flavor: prod
   uses-material-design: true

@@ -1,0 +1,1927 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Arabic (`ar`).
+class AppLocalizationsAr extends AppLocalizations {
+  AppLocalizationsAr([String locale = 'ar']) : super(locale);
+
+  @override
+  String get errorNoInternet => 'مفيش اتصال بالإنترنت، اتأكد وجرّب تاني';
+
+  @override
+  String get errorTimeout =>
+      'السيرفر اتأخر في الرد، اتأكد من الإنترنت وجرّب تاني';
+
+  @override
+  String get errorUnauthorized => 'مش مسموح لك بالعملية دي، سجّل دخولك تاني';
+
+  @override
+  String get errorBadData => 'فيه مشكلة في البيانات، جرّب تاني';
+
+  @override
+  String get errorServer => 'حصلت مشكلة عندنا، جرّب تاني';
+
+  @override
+  String get errorServiceUnavailable =>
+      'الخدمة مش متاحة دلوقتي، اتأكد من الإنترنت وجرّب كمان شوية';
+
+  @override
+  String get errorTooManyRequests => 'طلبت كتير ورا بعض، استنى شوية وجرّب تاني';
+
+  @override
+  String get errorOrderTaken => 'سواق تاني سبقك وقبل الطلب ده، شوف طلب غيره';
+
+  @override
+  String get errorBillPending =>
+      'اكتب الحساب الأول، ولو محتاج موافقة استنى رد العميل';
+
+  @override
+  String get errorPhotoMissing =>
+      'لازم صورة الفاتورة قبل التسليم، صوّرها من شاشة «عدّل الحساب»';
+
+  @override
+  String get errorApplicationIncomplete =>
+      'طلبك ناقص، كمّل البيانات والصور وابعته تاني';
+
+  @override
+  String get errorChangePending =>
+      'استنى رد العميل على البديل، أو اسحب الاقتراح';
+
+  @override
+  String get errorChangeReplaced =>
+      'الاقتراح ده اتغيّر، راجع آخر حاجة في الطلب';
+
+  @override
+  String get errorCodeLocked => 'الكود اتقفل بعد محاولات كتير، كلّم الدعم';
+
+  @override
+  String get errorErrandChanged =>
+      'العميل عدّل الطلب، اقرا التفاصيل الجديدة وابعت عرضك تاني';
+
+  @override
+  String get errorErrandLocked => 'الطلب ده اتقفل على التغيير، راجع آخر حالة';
+
+  @override
+  String get errorOfferClosed => 'العرض ده اتقفل ومبقاش متاح';
+
+  @override
+  String get errorWrongStatus => 'حالة الطلب اتغيّرت، راجع آخر حالة';
+
+  @override
+  String get errorInvalidInput => 'فيه بيانات مش صحيحة، راجعها وجرّب تاني';
+
+  @override
+  String get errorNotAllowed => 'مش مسموح لك بالعملية دي';
+
+  @override
+  String get errorWrongCodeLast => 'الكود مش صحيح، والمحاولات خلصت. كلّم الدعم';
+
+  @override
+  String errorWrongCodeTriesLeft(int left) {
+    return 'الكود مش صحيح، فاضل لك $left محاولات';
+  }
+
+  @override
+  String get errorWrongCode => 'الكود مش صحيح';
+
+  @override
+  String get errorLoadData => 'مقدرناش نحمّل بياناتك، جرّب تاني';
+
+  @override
+  String get pageNotReady => 'الصفحة دي لسه مش جاهزة';
+
+  @override
+  String get sessionExpired => 'جلستك انتهت، سجّل دخولك تاني';
+
+  @override
+  String get accountDisabled => 'الحساب ده موقوف';
+
+  @override
+  String get errorSignOut => 'مقدرناش نسجّل خروجك، جرّب تاني';
+
+  @override
+  String get loadingMessage => 'جاري التحميل...';
+
+  @override
+  String get phoneInvalid => 'رقم الموبايل مش صحيح';
+
+  @override
+  String get phoneRequired => 'اكتب رقم موبيلك';
+
+  @override
+  String get phoneWrongPrefix => 'الرقم لازم يبدأ بـ 010 أو 011 أو 012 أو 015';
+
+  @override
+  String phoneTooLong(int length) {
+    return 'رقم الموبايل مينفعش يزيد عن $length رقم';
+  }
+
+  @override
+  String get today => 'النهاردة';
+
+  @override
+  String get yesterday => 'امبارح';
+
+  @override
+  String distanceInMeters(String distance) {
+    return '$distance متر';
+  }
+
+  @override
+  String distanceInKilometers(String distance) {
+    return '$distance كم';
+  }
+
+  @override
+  String buttonLoading(String title) {
+    return '$title، جاري التحميل';
+  }
+
+  @override
+  String get close => 'اقفل';
+
+  @override
+  String get tryAgain => 'جرّب تاني';
+
+  @override
+  String get back => 'رجوع';
+
+  @override
+  String get loading => 'جاري التحميل';
+
+  @override
+  String get somethingWentWrong => 'حصلت مشكلة';
+
+  @override
+  String get applicationDraftTitle => 'كمّل بياناتك ومستنداتك';
+
+  @override
+  String get applicationDraftMessage =>
+      'لما تبعتها هنراجعها ونفعّل حسابك ككابتن.';
+
+  @override
+  String get applicationDraftAction => 'كمّل التسجيل';
+
+  @override
+  String get documentIdFront => 'وش البطاقة';
+
+  @override
+  String get documentIdBack => 'ضهر البطاقة';
+
+  @override
+  String get documentSelfie => 'صورة شخصية';
+
+  @override
+  String get documentLicense => 'الرخصة';
+
+  @override
+  String get documentVehiclePhoto => 'صورة المركبة';
+
+  @override
+  String get yourDocuments => 'مستنداتك';
+
+  @override
+  String get accountNotApprovedYet => 'الحساب لسه متوافقش عليه';
+
+  @override
+  String get applicationPendingTitle => 'حسابك قيد المراجعة';
+
+  @override
+  String get applicationPendingSubtitle => 'مستنداتك وصلت · هنبلغك أول ما نخلص';
+
+  @override
+  String get applicationPendingStatus => 'قيد المراجعة';
+
+  @override
+  String get reviewUsuallyTakes => 'المراجعة عادة بتاخد لحد 24 ساعة';
+
+  @override
+  String applicationSentAt(String time) {
+    return 'اتبعت $time';
+  }
+
+  @override
+  String get documentUploaded => 'مرفوع';
+
+  @override
+  String get checkAgain => 'اتأكد تاني';
+
+  @override
+  String get applicationRejectedTitle => 'مستنداتك محتاجة تعديل';
+
+  @override
+  String get applicationRejectedSubtitle => 'الحساب مش هيتفعل لحد ما تصلحها';
+
+  @override
+  String get rejected => 'مرفوض';
+
+  @override
+  String get documentAccepted => 'مقبول';
+
+  @override
+  String get uploadAnotherPhoto => 'ارفع صورة تانية';
+
+  @override
+  String get reviewStepReceived => 'استلمنا مستنداتك';
+
+  @override
+  String get reviewStepDone => 'خلص';
+
+  @override
+  String get reviewStepTeam => 'مراجعة الفريق';
+
+  @override
+  String get reviewStepNow => 'شغال دلوقتي';
+
+  @override
+  String get reviewStepActivation => 'تفعيل الحساب';
+
+  @override
+  String get reviewStepLater => 'بعد المراجعة';
+
+  @override
+  String get accountStillActivating =>
+      'اتوافق على حسابك بس لسه بيتفعّل، جرّب تاني بعد شوية';
+
+  @override
+  String get errorSignInToSeeAccount => 'سجّل دخولك تاني عشان تشوف حسابك';
+
+  @override
+  String get tabAccount => 'حسابي';
+
+  @override
+  String get appearance => 'شكل التطبيق';
+
+  @override
+  String get themeLight => 'فاتح';
+
+  @override
+  String get themeDark => 'غامق';
+
+  @override
+  String get themeSystem => 'زي الموبايل';
+
+  @override
+  String get tabAvailable => 'المتاح';
+
+  @override
+  String get tabErrands => 'الإيرند';
+
+  @override
+  String get tabWallet => 'المحفظة';
+
+  @override
+  String get appName => 'جبها كابتن';
+
+  @override
+  String get notifications => 'الإشعارات';
+
+  @override
+  String get errorTryAgain => 'حصلت مشكلة، جرّب تاني';
+
+  @override
+  String get errorSignIn => 'مقدرناش ندخّلك، جرّب تاني';
+
+  @override
+  String get errorSendCode => 'مقدرناش نبعت الكود، جرّب تاني';
+
+  @override
+  String get errorVerifyCode => 'مقدرناش نأكد الكود، جرّب تاني';
+
+  @override
+  String get errorSaveData => 'مقدرناش نحفظ بياناتك، جرّب تاني';
+
+  @override
+  String get errorChangePassword => 'مقدرناش نغيّر الباسورد، جرّب تاني';
+
+  @override
+  String get errorWrongSmsCode => 'الكود مش صحيح، راجعه وجرّب تاني';
+
+  @override
+  String get errorWrongPassword => 'الباسورد مش صحيح، جرّب تاني';
+
+  @override
+  String get errorCodeExpired => 'الكود انتهى، اطلب كود جديد';
+
+  @override
+  String get errorTooManyTries => 'حاولت كتير، استنى شوية وجرّب تاني';
+
+  @override
+  String get errorRecentLoginNeeded => 'عدّى وقت كتير، ارجع واطلب كود جديد';
+
+  @override
+  String get createAccountTitle => 'إنشاء حساب';
+
+  @override
+  String get createAccountSubtitle => 'دقيقة واحدة وحسابك يبقى جاهز';
+
+  @override
+  String get name => 'الاسم';
+
+  @override
+  String get nameHint => 'اسمك زي ما تحب نناديك بيه';
+
+  @override
+  String get nameRequired => 'اكتب اسمك';
+
+  @override
+  String get phoneNumber => 'رقم الموبايل';
+
+  @override
+  String choosePassword(int digits) {
+    return 'اعمل باسورد من $digits أرقام';
+  }
+
+  @override
+  String get choosePasswordHint => 'هتدخل بيه المرة الجاية بدل الكود';
+
+  @override
+  String get agreeToTerms => 'أوافق على الشروط وسياسة الخصوصية';
+
+  @override
+  String get createAccount => 'إنشاء الحساب';
+
+  @override
+  String get signedOutTitle => 'اتسجّل خروجك';
+
+  @override
+  String get welcome => 'أهلاً بيك';
+
+  @override
+  String get loginSubtitle => 'اكتب رقم موبايلك عشان تدخل أو تعمل حساب جديد';
+
+  @override
+  String get continueAction => 'كمّل';
+
+  @override
+  String get continueMeansAgreement =>
+      'بالمتابعة إنت موافق على الشروط وسياسة الخصوصية';
+
+  @override
+  String get welcomeBack => 'أهلاً بيك تاني';
+
+  @override
+  String enterPasswordOf(String phone) {
+    return 'اكتب الباسورد بتاع رقم $phone';
+  }
+
+  @override
+  String get signIn => 'دخول';
+
+  @override
+  String get forgotPassword => 'نسيت الباسورد؟';
+
+  @override
+  String get changeNumber => 'غيّر الرقم';
+
+  @override
+  String get newPasswordTitle => 'باسورد جديد';
+
+  @override
+  String newPasswordSubtitle(int digits) {
+    return 'اكتب باسورد جديد من $digits أرقام، هتدخل بيه المرة الجاية';
+  }
+
+  @override
+  String get saveAndSignIn => 'احفظ وادخل';
+
+  @override
+  String get termsDataTitle => 'بياناتك';
+
+  @override
+  String get termsDataBody =>
+      'بنحفظ الاسم والموبايل والعناوين وتفاصيل الطلبات. تقدر تطلب حذف حسابك من الإعدادات.';
+
+  @override
+  String get termsPriceTitle => 'السعر قبل التأكيد';
+
+  @override
+  String get termsPriceBody =>
+      'السعر النهائي بيظهر قبل ما تأكد، وبيتحسب بمسافة الطريق كله، بدون رسوم انتظار.';
+
+  @override
+  String get termsPaymentTitle => 'الدفع';
+
+  @override
+  String get termsPaymentBody =>
+      'كاش للسواق عند التسليم. خدمة «اقضي لي خدمة» بتتدفع كاش لما الخدمة تخلص.';
+
+  @override
+  String get termsCancellationTitle => 'الإلغاء';
+
+  @override
+  String get termsCancellationBody =>
+      'مجاني قبل قبول السواق. بعد القبول مجاني دقيقتين، وبعدها رسم بقيمة الحد الأدنى.';
+
+  @override
+  String get termsCodeTitle => 'كود التسليم';
+
+  @override
+  String get termsCodeBody =>
+      'الكود بيظهر عندك أنت بس، وبتسلّمه للسواق بعد ما يوصّل الطلب.';
+
+  @override
+  String get termsAndPrivacy => 'الشروط والخصوصية';
+
+  @override
+  String get terms => 'الشروط';
+
+  @override
+  String get privacy => 'الخصوصية';
+
+  @override
+  String get agreeAndContinue => 'موافق وكمّل';
+
+  @override
+  String get newCodeSent => 'بعتنالك كود جديد';
+
+  @override
+  String get verifyPhoneTitle => 'تأكيد الموبايل';
+
+  @override
+  String codeSentTo(int digits, String phone) {
+    return 'بعتنالك كود من $digits أرقام على $phone';
+  }
+
+  @override
+  String resendCodeAfter(String time) {
+    return 'تقدر تطلب كود جديد بعد $time';
+  }
+
+  @override
+  String get resendCode => 'ابعت كود جديد';
+
+  @override
+  String get confirm => 'تأكيد';
+
+  @override
+  String get codeValidityTitle => 'الكود صالح 5 دقايق';
+
+  @override
+  String get codeValidityMessage =>
+      'عندك 5 محاولات بس، وبعدها هتحتاج تطلب كود جديد';
+
+  @override
+  String get signOut => 'تسجيل الخروج';
+
+  @override
+  String get errorSendMessage => 'الرسالة ما اتبعتتش، جرّب تاني';
+
+  @override
+  String get messageNotSent => 'الرسالة دي ما اتبعتتش';
+
+  @override
+  String get chatTitle => 'محادثة الطلب';
+
+  @override
+  String get chatReadOnly => 'الطلب خلص، فالمحادثة بقت للقراءة بس';
+
+  @override
+  String orderNumbered(String number) {
+    return 'طلب $number';
+  }
+
+  @override
+  String get you => 'أنت';
+
+  @override
+  String get customer => 'العميل';
+
+  @override
+  String get chatPhoto => 'صورة من المحادثة';
+
+  @override
+  String get chatCodeQuestion => 'وصلك الكود؟';
+
+  @override
+  String get chatPrivacyNote => 'ممنوع تشارك رقم العميل مع حد';
+
+  @override
+  String get chatHint => 'اكتب رسالتك';
+
+  @override
+  String get send => 'ابعت';
+
+  @override
+  String get chatEmptyTitle => 'مفيش رسايل لسه';
+
+  @override
+  String get chatEmptyMessage =>
+      'اكتب للعميل أي حاجة تخص الطلب. أرقام الموبايل بتتخفي علشان خصوصيتكم.';
+
+  @override
+  String chatNewestOnly(int count) {
+    return 'دي آخر $count رسالة';
+  }
+
+  @override
+  String get messageRead => 'اتقرت';
+
+  @override
+  String get messageSent => 'اتبعتت';
+
+  @override
+  String get messageSending => 'بتتبعت...';
+
+  @override
+  String get errorMakeOffer => 'مقدرناش نبعت العرض، جرّب تاني';
+
+  @override
+  String get errorWithdrawOffer => 'مقدرناش نسحب العرض، جرّب تاني';
+
+  @override
+  String get errorStartErrand => 'مقدرناش نبدأ الخدمة، جرّب تاني';
+
+  @override
+  String get errorFinishErrand => 'مقدرناش ننهي الخدمة، جرّب تاني';
+
+  @override
+  String get errorOpenCamera =>
+      'مقدرناش نفتح الكاميرا، اتأكد إنك سمحت للتطبيق يستخدمها';
+
+  @override
+  String get errorUploadPhoto => 'مقدرناش نرفع الصورة، جرّب تاني';
+
+  @override
+  String get errorReadClock => 'مقدرناش نعرف الوقت الفاضل';
+
+  @override
+  String get errandFinishedToast => 'بعتنا للعميل إن الخدمة خلصت';
+
+  @override
+  String get errandProofTitle => 'إثبات التنفيذ';
+
+  @override
+  String get errandProofIntro => 'صوّر صورة واضحة تثبت إنك نفّذت الخدمة.';
+
+  @override
+  String get errandProofTake => 'صوّر إثبات التنفيذ';
+
+  @override
+  String get replacePhoto => 'استبدل الصورة';
+
+  @override
+  String get noteToCustomer => 'ملاحظة للعميل (اختياري)';
+
+  @override
+  String get errandProofNoteHint => 'مثلاً: سلّمت الورق للأمن';
+
+  @override
+  String uploadingPhotoPercent(int percent) {
+    return 'بنرفع الصورة $percent%';
+  }
+
+  @override
+  String get errandProofSend => 'ارفع الإثبات وأنهي الخدمة';
+
+  @override
+  String get errandProofPhoto => 'صورة إثبات التنفيذ';
+
+  @override
+  String get photoPreviewFailed => 'مقدرناش نعرض الصورة';
+
+  @override
+  String get withdrawOfferQuestion => 'تسحب عرضك؟';
+
+  @override
+  String get withdrawOfferConfirm => 'أيوه، اسحبه';
+
+  @override
+  String get offerSentToast => 'عرضك وصل للعميل';
+
+  @override
+  String get offerWithdrawn => 'سحبت عرضك';
+
+  @override
+  String get errandStartedToast => 'بدأت الخدمة';
+
+  @override
+  String get errandDetailsTitle => 'تفاصيل الخدمة';
+
+  @override
+  String get changeOffer => 'غيّر عرضك';
+
+  @override
+  String get withdrawOffer => 'اسحب عرضك';
+
+  @override
+  String acceptForPrice(String price) {
+    return 'اقبل بـ $price';
+  }
+
+  @override
+  String get sendAnotherOffer => 'ابعت عرض تاني';
+
+  @override
+  String get startErrand => 'ابدأ الخدمة';
+
+  @override
+  String get finishErrand => 'خلصت الخدمة';
+
+  @override
+  String get errandsTitle => 'اقضي لي خدمة';
+
+  @override
+  String get myOffers => 'عروضي';
+
+  @override
+  String get errandsEmptyTitle => 'مفيش طلبات خدمة دلوقتي';
+
+  @override
+  String get errandsEmptyMessage => 'أول ما عميل يطلب خدمة هتظهر هنا.';
+
+  @override
+  String get myOffersEmptyTitle => 'لسه ما بعتش عروض';
+
+  @override
+  String get myOffersEmptyMessage => 'العروض اللي تبعتها هتلاقيها هنا بحالتها.';
+
+  @override
+  String get requestUnavailableTitle => 'الطلب ده مبقاش متاح';
+
+  @override
+  String get errandGoneMessage => 'العميل اختار حد تاني، أو الطلب اتقفل.';
+
+  @override
+  String get loadingCustomer => 'بنجيب بيانات العميل…';
+
+  @override
+  String get errandOpenTitle => 'مفتوح، مستني عروض';
+
+  @override
+  String get errandOpenMessage =>
+      'العنوان ورقم العميل بيظهروا للسواق اللي العميل يختاره بس.';
+
+  @override
+  String get offerAccepted => 'العميل قبل عرضك';
+
+  @override
+  String errandAcceptedMessage(String amount) {
+    return 'هتاخد $amount كاش من العميل لما الخدمة تخلص. ابدأ لما تكون جاهز.';
+  }
+
+  @override
+  String get errandInProgress => 'الخدمة شغالة';
+
+  @override
+  String errandInProgressCashMessage(String amount) {
+    return 'لما تخلص، صوّر إثبات التنفيذ وخد $amount كاش من العميل.';
+  }
+
+  @override
+  String get errandFinishedTitle => 'مستنيين تأكيد العميل';
+
+  @override
+  String errandFinishedCashMessage(String amount) {
+    return 'بعت إن الخدمة خلصت. خد $amount كاش من العميل، وهو هيأكد من عنده.';
+  }
+
+  @override
+  String get errandCompletedTitle => 'الخدمة خلصت';
+
+  @override
+  String errandCompletedCashMessage(String amount) {
+    return 'العميل أكّد إن الخدمة خلصت ودفع $amount كاش.';
+  }
+
+  @override
+  String get errandAwaitingPaymentTitle => 'العميل قبل عرضك، ومستنيين الدفع';
+
+  @override
+  String get errandAwaitingPaymentMessage =>
+      'متبدأش دلوقتي: لسه مفيش فلوس محجوزة. الدفع جوه التطبيق لسه مش متاح، ولو الوقت خلص من غير دفع الطلب بيتقفل.';
+
+  @override
+  String get errandPaidTitle => 'الدفع اتأكد';
+
+  @override
+  String errandPaidMessage(String amount) {
+    return '$amount محجوزة لحد ما الخدمة تخلص. ابدأ لما تكون جاهز.';
+  }
+
+  @override
+  String errandInProgressHeldMessage(String amount) {
+    return 'لما تخلص، صوّر إثبات التنفيذ. $amount محجوزة.';
+  }
+
+  @override
+  String errandFinishedHeldMessage(String amount) {
+    return 'بعت إن الخدمة خلصت. $amount لسه محجوزة لحد ما العميل يأكد.';
+  }
+
+  @override
+  String errandCompletedHeldMessage(String amount) {
+    return 'العميل أكّد، ومبلغ الخدمة $amount. المحفظة وتحويل الفلوس لسه مش متاحين في التطبيق.';
+  }
+
+  @override
+  String get requestClosed => 'الطلب اتقفل';
+
+  @override
+  String get customerPrice => 'سعر العميل';
+
+  @override
+  String get agreedPrice => 'السعر المتفق عليه';
+
+  @override
+  String offersOpenUntil(String time) {
+    return 'العروض مفتوحة لحد $time';
+  }
+
+  @override
+  String yourNoteToCustomer(String note) {
+    return 'ملاحظتك للعميل: $note';
+  }
+
+  @override
+  String get yourOffer => 'عرضك';
+
+  @override
+  String get customerPhoneCopied => 'نسخنا رقم العميل';
+
+  @override
+  String get copyNumber => 'انسخ الرقم';
+
+  @override
+  String get offerPending => 'مستني رد العميل';
+
+  @override
+  String get offerRejected => 'العميل اختار عرض تاني';
+
+  @override
+  String get offerUnpaid => 'العميل ما دفعش في الوقت';
+
+  @override
+  String get offerExpired => 'العرض انتهى';
+
+  @override
+  String get offerAwaitingPayment => 'مستني الدفع';
+
+  @override
+  String get offerChosen => 'اختارك، تقدر تبدأ';
+
+  @override
+  String get offerPaid => 'اتأكد، تقدر تبدأ';
+
+  @override
+  String get offerAwaitingConfirmation => 'مستني تأكيد العميل';
+
+  @override
+  String get offerDone => 'خلصت';
+
+  @override
+  String get closedUnpaid => 'العميل ما دفعش في الوقت، فالطلب اتقفل.';
+
+  @override
+  String get closedByCustomer => 'العميل لغى الطلب.';
+
+  @override
+  String get closedByAdmin => 'الإدارة لغت الطلب.';
+
+  @override
+  String get closedNoAcceptance => 'وقت الطلب خلص من غير ما العميل يختار.';
+
+  @override
+  String get closedOther => 'الطلب ده اتقفل.';
+
+  @override
+  String get requestUnavailable => 'طلب مبقاش متاح';
+
+  @override
+  String yourOfferPrice(String price) {
+    return 'عرضك $price';
+  }
+
+  @override
+  String get offerHowItWorks =>
+      'العميل بيشوف عرضك مع باقي العروض. لو قبله تقدر تبدأ على طول، وهيدفعلك كاش لما الخدمة تخلص.';
+
+  @override
+  String get confirmOffer => 'تأكيد العرض';
+
+  @override
+  String get sameAsCustomerPrice => 'بنفس سعر العميل';
+
+  @override
+  String get sendOffer => 'ابعت العرض';
+
+  @override
+  String customerPriceOf(String price) {
+    return 'سعر العميل $price';
+  }
+
+  @override
+  String get yourOfferInPounds => 'عرضك (ج.م)';
+
+  @override
+  String get offerPriceHint => 'مثلاً 150';
+
+  @override
+  String get offerPriceInvalid => 'اكتب سعر أكبر من صفر';
+
+  @override
+  String get offerNoteHint => 'مثلاً: محتاج وقت أطول';
+
+  @override
+  String get customerDecides => 'العميل هو اللي بيختار';
+
+  @override
+  String get showMore => 'اعرض كمان';
+
+  @override
+  String paymentTimeLeft(String time) {
+    return 'فاضل للعميل $time على الدفع';
+  }
+
+  @override
+  String get paymentTimeOver => 'وقت الدفع خلص، والطلب بيتقفل';
+
+  @override
+  String get errorProofNotReceived => 'الصورة موصلتش، اضغط تاني علشان نرفعها';
+
+  @override
+  String get errorMarkRead => 'مقدرناش نسجّل القراءة، جرّب تاني';
+
+  @override
+  String get errorSetUpNotifications => 'مقدرناش نظبط الإشعارات، جرّب تاني';
+
+  @override
+  String get markAllRead => 'قراءة الكل';
+
+  @override
+  String get earlier => 'قبل كده';
+
+  @override
+  String get notificationsEmptyTitle => 'مفيش إشعارات لسه';
+
+  @override
+  String get notificationsEmptyMessage => 'أي جديد في شغلك هيظهر هنا';
+
+  @override
+  String get unread => 'مش مقروء';
+
+  @override
+  String get pushEnableLater =>
+      'تقدر تفعّل الإشعارات في أي وقت من إعدادات الموبايل';
+
+  @override
+  String get pushOffTitle => 'الإشعارات مقفولة';
+
+  @override
+  String get pushOffMessage =>
+      'فعّلها عشان توصلك رسايل العملاء وأخبار الإيرند أول بأول';
+
+  @override
+  String get pushEnable => 'فعّل الإشعارات';
+
+  @override
+  String get errorLoadPhoto => 'مقدرناش نحمّل الصورة، جرّب تاني';
+
+  @override
+  String get errorOrderNotFound => 'مش لاقيين الطلب ده';
+
+  @override
+  String get errorAcceptOrder => 'مقدرناش نقبل الطلب، جرّب تاني';
+
+  @override
+  String get errorAdvanceOrder => 'مقدرناش نغيّر حالة الطلب، جرّب تاني';
+
+  @override
+  String get errorSubmitBill => 'مقدرناش نبعت الحساب، جرّب تاني';
+
+  @override
+  String get errorProposeChange => 'مقدرناش نبعت الاقتراح، جرّب تاني';
+
+  @override
+  String get errorWithdrawChange => 'مقدرناش نسحب الاقتراح، جرّب تاني';
+
+  @override
+  String get errorConfirmDelivery => 'مقدرناش نأكّد التسليم، جرّب تاني';
+
+  @override
+  String get errorAddProof => 'مقدرناش نضيف الصورة للطلب، جرّب تاني';
+
+  @override
+  String get errorTellSupport => 'مقدرناش نبلّغ الدعم، جرّب تاني';
+
+  @override
+  String get errorCameraNotOpened =>
+      'الكاميرا مافتحتش، اتأكد إنك سامح للتطبيق يستخدمها';
+
+  @override
+  String get errorPhotoNotUploaded => 'الصورة مااترفعتش، جرّب تاني';
+
+  @override
+  String get availableOrderTitle => 'طلب متاح';
+
+  @override
+  String get orderGoneMessage => 'سواق تاني قبله، أو العميل لغاه.';
+
+  @override
+  String get acceptOrder => 'اقبل الطلب';
+
+  @override
+  String get buyFrom => 'هتشتري من';
+
+  @override
+  String get itemCount => 'عدد الأصناف';
+
+  @override
+  String get customerBudget => 'ميزانية العميل';
+
+  @override
+  String get pickUpFrom => 'هتستلم من';
+
+  @override
+  String get storeOrderPrice => 'تمن الأوردر';
+
+  @override
+  String get unknown => 'مش معروف';
+
+  @override
+  String get youWillDeliver => 'هتوصّل';
+
+  @override
+  String get trip => 'المشوار';
+
+  @override
+  String get distance => 'المسافة';
+
+  @override
+  String get delivery => 'التوصيل';
+
+  @override
+  String get customerHiddenUntilAccepted =>
+      'اسم العميل والعنوان بالتفصيل هيظهروا بعد ما تقبل الطلب.';
+
+  @override
+  String get deliverOrderTitle => 'تسليم الطلب';
+
+  @override
+  String get deliverOrderIntro =>
+      'سلّم الطلب وحصّل الفلوس الأول، وبعدها اطلب كود التسليم من اللي بيستلم. الكود 6 أرقام.';
+
+  @override
+  String get codeLockedTitle => 'الكود اتقفل';
+
+  @override
+  String get codeLockedMessage =>
+      'المحاولات خلصت. دوس «بلّغ الدعم» وهما هيراجعوا الطلب ويأكّدوا التسليم. ماتمشيش من غير ما تتفق معاهم.';
+
+  @override
+  String get tellSupport => 'بلّغ الدعم';
+
+  @override
+  String get confirmDelivery => 'أكّد التسليم';
+
+  @override
+  String get deliveryProofTake => 'صوّر إثبات التسليم (اختياري)';
+
+  @override
+  String get deliveryProofHint => 'صورة واضحة للحاجة وهي بتتسلّم';
+
+  @override
+  String get deliveryProofAdded => 'صورة الإثبات اتضافت للطلب';
+
+  @override
+  String get uploadPhoto => 'ارفع الصورة';
+
+  @override
+  String get billTitle => 'فاتورة الطلب';
+
+  @override
+  String get billObjectedTitle => 'العميل اعترض على الحساب';
+
+  @override
+  String get billPhotoTake => 'صوّر الفاتورة';
+
+  @override
+  String get billPhotoTakeAnother => 'صوّر فاتورة تانية';
+
+  @override
+  String get billPhotoHint => 'خلّي الفاتورة واضحة والأرقام كلها ظاهرة';
+
+  @override
+  String get billPhotoReceived =>
+      'صورة الفاتورة وصلت. لو المبلغ بس اللي غلط، عدّله وابعت.';
+
+  @override
+  String get billAmount => 'المبلغ اللي دفعته (ج.م)';
+
+  @override
+  String billAmountBefore(String amount) {
+    return 'كتبت قبل كده $amount';
+  }
+
+  @override
+  String get billAmountHint => 'مثلاً 185.50';
+
+  @override
+  String get billAmountInvalid => 'اكتب المبلغ صح، زي 185.50';
+
+  @override
+  String get billAmountNote => 'اكتب المبلغ من الفاتورة نفسها، من غير التوصيل.';
+
+  @override
+  String get overBudgetTitle => 'أكتر من ميزانية العميل';
+
+  @override
+  String overBudgetMessage(String budget) {
+    return 'ميزانيته $budget. الطلب هيقف لحد ما يوافق.';
+  }
+
+  @override
+  String get billAddedTitle => 'المبلغ هيتضاف لسعر التوصيل ويظهر للعميل';
+
+  @override
+  String get billAddedMessage => 'لو المبلغ غلط، العميل بيعترض من شاشة الطلب.';
+
+  @override
+  String get billPhotoFirst => 'صوّر الفاتورة الأول';
+
+  @override
+  String get confirmBill => 'تأكيد الفاتورة';
+
+  @override
+  String get orderDetailsTitle => 'تفاصيل الطلب';
+
+  @override
+  String get customerChat => 'محادثة العميل';
+
+  @override
+  String get withdrawSuggestion => 'اسحب الاقتراح';
+
+  @override
+  String get enterBill => 'اكتب الحساب';
+
+  @override
+  String get editBill => 'عدّل الحساب';
+
+  @override
+  String get deliverWithCode => 'سلّم بكود العميل';
+
+  @override
+  String get workingOn => 'شغّال عليه';
+
+  @override
+  String get ordersEmptyTitle => 'مفيش طلبات دلوقتي';
+
+  @override
+  String get ordersEmptyMessage => 'أول ما ييجي طلب جديد هيظهر هنا لوحده.';
+
+  @override
+  String get distanceFromYou => 'بعيد عنك';
+
+  @override
+  String aboutDistance(String distance) {
+    return 'حوالي $distance';
+  }
+
+  @override
+  String deliverToAddress(String address) {
+    return 'التوصيل إلى: $address';
+  }
+
+  @override
+  String replacementFor(String item) {
+    return 'بديل لـ $item';
+  }
+
+  @override
+  String get itemChangeIntro => 'الصنف مش هيتغيّر غير لما العميل يوافق.';
+
+  @override
+  String get item => 'الصنف';
+
+  @override
+  String get replacementNameHint => 'اسم البديل';
+
+  @override
+  String get itemNameRequired => 'اكتب اسم الصنف';
+
+  @override
+  String get quantity => 'الكمية';
+
+  @override
+  String quantityInvalid(int max) {
+    return 'اكتب كمية من 1 لـ $max';
+  }
+
+  @override
+  String get totalPriceInPounds => 'السعر كله بالجنيه (اختياري)';
+
+  @override
+  String get itemPriceHint => 'مثلاً 25';
+
+  @override
+  String get itemPriceInvalid => 'اكتب السعر صح، أو سيبه فاضي';
+
+  @override
+  String get itemNoteHint => 'مثلاً: النوع اللي طلبته خلص';
+
+  @override
+  String get sendToCustomer => 'ابعت للعميل';
+
+  @override
+  String get orderAcceptedToast => 'الطلب بقى معاك';
+
+  @override
+  String get orderAdvancedToast => 'حالة الطلب اتغيّرت';
+
+  @override
+  String get billReceived => 'الحساب وصل للعميل';
+
+  @override
+  String get billOverBudgetToast =>
+      'الحساب زاد عن الميزانية، استنى موافقة العميل';
+
+  @override
+  String get changeProposedToast => 'الاقتراح وصل للعميل، استنى ردّه';
+
+  @override
+  String get changeWithdrawnToast => 'سحبت الاقتراح';
+
+  @override
+  String get orderDeliveredToast => 'الطلب اتسلّم، تسلم إيدك';
+
+  @override
+  String get supportToldToast => 'وصلت للدعم، وهيتواصلوا معاك';
+
+  @override
+  String get shopsInOrder => 'المحلات بالترتيب';
+
+  @override
+  String get shop => 'المحل';
+
+  @override
+  String get storeOrderNumber => 'رقم الأوردر عندهم';
+
+  @override
+  String get photoFromCustomer => 'صورة من العميل';
+
+  @override
+  String get customerPhoto => 'صورة العميل';
+
+  @override
+  String get pickUpAt => 'الاستلام من';
+
+  @override
+  String get parcel => 'الحاجة';
+
+  @override
+  String get details => 'تفاصيل';
+
+  @override
+  String get customerNote => 'ملاحظة العميل';
+
+  @override
+  String get orderCancelledTitle => 'الطلب اتلغى';
+
+  @override
+  String get orderCancelledMessage =>
+      'ماتكمّلش فيه. لو الحاجة معاك كلّم الدعم.';
+
+  @override
+  String get orderDeliveredTitle => 'الطلب اتسلّم';
+
+  @override
+  String get orderDeliveredMessage => 'خلصت الطلب ده، وتقدر تقبل غيره.';
+
+  @override
+  String itemSwap(String newName, String oldName) {
+    return '«$newName» بدل «$oldName»';
+  }
+
+  @override
+  String get changePendingTitle => 'مستنيين رد العميل';
+
+  @override
+  String changePendingMessage(String swap) {
+    return 'اقترحت $swap. ماتشتريش البديل قبل ما يوافق.';
+  }
+
+  @override
+  String get changeApprovedTitle => 'العميل وافق على البديل';
+
+  @override
+  String changeApprovedMessage(String swap) {
+    return 'هات $swap.';
+  }
+
+  @override
+  String get changeRefusedTitle => 'الاقتراح مااتقبلش';
+
+  @override
+  String changeRefusedMessage(String swap) {
+    return 'ماتجيبش $swap.';
+  }
+
+  @override
+  String get billOpenMessage => 'تقدر تكمّل. لو اعترض هنقولك هنا.';
+
+  @override
+  String get billOverBudgetTitle => 'الحساب زاد عن الميزانية';
+
+  @override
+  String get billOverBudgetMessage => 'الطلب واقف لحد ما العميل يوافق.';
+
+  @override
+  String get billApprovedTitle => 'العميل وافق على الحساب';
+
+  @override
+  String get billApprovedMessage => 'الحساب ده نهائي.';
+
+  @override
+  String get billObjectedMessage => 'عدّل الحساب، أو استنى لما يوافق عليه.';
+
+  @override
+  String get deliverTo => 'التوصيل إلى';
+
+  @override
+  String get money => 'الفلوس';
+
+  @override
+  String get itemsPrice => 'تمن الحاجات';
+
+  @override
+  String get serviceFee => 'رسوم الخدمة';
+
+  @override
+  String get outstandingFee => 'رسم إلغاء قديم (للشركة)';
+
+  @override
+  String get outstandingFeeNote =>
+      'حصّله من العميل مع الحساب، وهو من حق الشركة مش ليك.';
+
+  @override
+  String get customerDiscount => 'خصم للعميل';
+
+  @override
+  String get customerDiscountNote =>
+      'الخصم على الشركة مش عليك، وبيتحسبلك في محفظتك.';
+
+  @override
+  String get collectFromCustomer => 'تحصّل من العميل';
+
+  @override
+  String get totalNotSet => 'الإجمالي لسه ما اتحددش';
+
+  @override
+  String get items => 'الأصناف';
+
+  @override
+  String get suggestReplacement => 'اقترح بديل';
+
+  @override
+  String get orderTypeBuy => 'شراء حاجات';
+
+  @override
+  String get orderTypePickup => 'استلام أوردر';
+
+  @override
+  String get orderTypeSend => 'توصيل حاجة';
+
+  @override
+  String get orderTypeErrand => 'إيرند';
+
+  @override
+  String get startBuying => 'ابدأ الشراء';
+
+  @override
+  String get startPickup => 'رايح أستلم الأوردر';
+
+  @override
+  String get startSend => 'رايح أستلم الحاجة';
+
+  @override
+  String get startTask => 'ابدأ المهمة';
+
+  @override
+  String get leaveAfterBuying => 'اشتريت كله، رايح للعميل';
+
+  @override
+  String get leaveAfterPickup => 'استلمت الأوردر، رايح للعميل';
+
+  @override
+  String get leaveAfterSend => 'استلمت الحاجة، رايح للمستلم';
+
+  @override
+  String get goingToCustomer => 'رايح للعميل';
+
+  @override
+  String get statusAccepted => 'قبلته';
+
+  @override
+  String get statusPreparing => 'بيتجهّز';
+
+  @override
+  String get statusOnTheWay => 'في الطريق';
+
+  @override
+  String get statusDelivered => 'اتسلّم';
+
+  @override
+  String get statusCancelled => 'اتلغى';
+
+  @override
+  String get takenPhoto => 'الصورة اللي صوّرتها';
+
+  @override
+  String get changePhoto => 'استبدال الصورة';
+
+  @override
+  String enlargePhoto(String title) {
+    return 'كبّر $title';
+  }
+
+  @override
+  String get storePaidTitle => 'الحساب مدفوع، متدفعش حاجة للمحل';
+
+  @override
+  String get storePaidWithFeeMessage =>
+      'هتحصّل من العميل رسوم التوصيل ورسم الإلغاء القديم بس.';
+
+  @override
+  String get storePaidMessage => 'هتحصّل من العميل رسوم التوصيل بس.';
+
+  @override
+  String get errorCameraPermission =>
+      'الكاميرا مفتحتش. اتأكد من إعدادات الموبايل إنك سامح للتطبيق بيها';
+
+  @override
+  String get errorPhotoUploadFailed => 'الصورة متترفعتش، جرّب تاني';
+
+  @override
+  String get errorSubmitApplication => 'مقدرناش نبعت طلبك، جرّب تاني';
+
+  @override
+  String get signupIncomplete => 'فيه حاجات ناقصة، كمّلها وابعت تاني';
+
+  @override
+  String get signupTitle => 'تسجيل السواق';
+
+  @override
+  String get idNameRequired => 'اكتب اسمك زي ما هو في البطاقة';
+
+  @override
+  String get idNameNotFull => 'اكتب اسمك بالكامل، زي البطاقة';
+
+  @override
+  String get idNameLettersOnly => 'اكتب الاسم حروف بس';
+
+  @override
+  String get idNameTooLong => 'الاسم طويل زيادة';
+
+  @override
+  String get idName => 'الاسم زي البطاقة';
+
+  @override
+  String get idNameHint => 'اسمك بالكامل';
+
+  @override
+  String get signupDocumentsTitle => 'بعد كده هنطلب منك صور المستندات';
+
+  @override
+  String get signupDocumentsMessage =>
+      'البطاقة من الوش والضهر، وصورة ليك. وكل ده بيتراجع من الإدارة قبل التفعيل.';
+
+  @override
+  String get signupNeedsTitle => 'اللي هتحتاجه في الخطوات الجاية';
+
+  @override
+  String get signupNeedsId => 'البطاقة من الوش والضهر';
+
+  @override
+  String get signupNeedsSelfie => 'صورة شخصية، ومستندات نوع التوصيل';
+
+  @override
+  String get signupNeedsTime => 'كله من الموبايل في 5 دقايق';
+
+  @override
+  String get photoAccepted => 'مقبولة، مش محتاجة تتصور تاني';
+
+  @override
+  String get photoTakenHidden => 'اتصورت، ومبنعرضهاش تاني عشان خصوصيتك';
+
+  @override
+  String get photoTaken => 'اتصورت';
+
+  @override
+  String get takePhotoAgain => 'صوّر تاني';
+
+  @override
+  String get openCamera => 'افتح الكاميرا';
+
+  @override
+  String photoStillUploading(String photo) {
+    return 'استنى لحد ما $photo تترفع';
+  }
+
+  @override
+  String photoNotUploaded(String photo) {
+    return '$photo متترفعتش، جرّب تاني';
+  }
+
+  @override
+  String photoNeededFirst(String photo) {
+    return 'محتاجين $photo الأول';
+  }
+
+  @override
+  String get selfieTitle => 'صوّر نفسك دلوقتي';
+
+  @override
+  String get selfieSubtitle => 'عشان نتأكد إن اللي بيسجّل هو صاحب البطاقة';
+
+  @override
+  String get idBackTitle => 'صوّر ضهر البطاقة';
+
+  @override
+  String get idBackSubtitle => 'نفس الشروط، من غير ما تغطي حاجة';
+
+  @override
+  String get idFrontTitle => 'صوّر وش البطاقة';
+
+  @override
+  String get idFrontSubtitle => 'خليها واضحة ومفيش لمعة عليها';
+
+  @override
+  String get selfieRulesTitle => 'قواعد الصورة';
+
+  @override
+  String get selfieRuleFace => 'وشك كله يبان، في مكان منوّر';
+
+  @override
+  String get selfieRuleFilters => 'مفيش فلاتر ولا صور قديمة';
+
+  @override
+  String get selfieRuleReview => 'الصورة بتتراجع مع البطاقة';
+
+  @override
+  String get idBackRulesTitle => 'خد بالك';
+
+  @override
+  String get idBackRuleValid => 'البطاقة لازم تكون سارية مش منتهية';
+
+  @override
+  String get idBackRuleOriginal => 'مش بنقبل صورة شاشة أو نسخة مصوّرة';
+
+  @override
+  String get idBackRulePrivacy => 'بياناتك بتتشفّر ومحدش بيشوفها غير المراجعة';
+
+  @override
+  String get idFrontRulesTitle => 'إزاي تصوّرها صح';
+
+  @override
+  String get idFrontRuleSurface => 'حطها على سطح مستوي وإضاءة كويسة';
+
+  @override
+  String get idFrontRuleEdges => 'ممنوع قص الأطراف أو تغطية رقم البطاقة';
+
+  @override
+  String get idFrontRuleRetake => 'لو مش واضحة، هنطلب منك تعيدها';
+
+  @override
+  String get reviewMissingFirst => 'كمّل الحاجات الناقصة الأول';
+
+  @override
+  String get reviewReadyTitle => 'كل حاجة جاهزة';
+
+  @override
+  String get reviewMissingTitle => 'لسه فيه حاجات ناقصة';
+
+  @override
+  String get reviewReadySubtitle => 'بص على بياناتك قبل ما تبعتها للإدارة';
+
+  @override
+  String get reviewMissingSubtitle => 'دوس على كل حاجة ناقصة عشان تكمّلها';
+
+  @override
+  String get sendForActivation => 'ابعت للتفعيل';
+
+  @override
+  String get mobile => 'الموبايل';
+
+  @override
+  String get deliveryMethod => 'نوع التوصيل';
+
+  @override
+  String get plateNumber => 'رقم اللوحة';
+
+  @override
+  String get documents => 'المستندات';
+
+  @override
+  String get photoAcceptedShort => 'مقبولة';
+
+  @override
+  String get afterSendingTitle => 'بعد الإرسال';
+
+  @override
+  String get afterSendingReview => 'الإدارة بتراجع بياناتك ومستنداتك';
+
+  @override
+  String get afterSendingTime => 'المراجعة بتاخد لحد 24 ساعة';
+
+  @override
+  String get afterSendingNotice => 'هيجيلك إشعار على الموبايل بالنتيجة';
+
+  @override
+  String get afterSendingMissing => 'لو في مستند ناقص، هنقولك ترفعه تاني';
+
+  @override
+  String get noOrdersYetTitle => 'مش هتستلم طلبات قبل التفعيل';
+
+  @override
+  String get noOrdersYetMessage =>
+      'أول ما الإدارة توافق، الطلبات هتظهر لك على طول';
+
+  @override
+  String get missing => 'ناقص';
+
+  @override
+  String get vehicleMotorcycle => 'موتوسيكل';
+
+  @override
+  String get vehicleCar => 'عربية';
+
+  @override
+  String get vehicleBicycle => 'عجلة';
+
+  @override
+  String get vehicleOnFoot => 'سكوتر أو مشي';
+
+  @override
+  String get theMotorcycle => 'الموتوسيكل';
+
+  @override
+  String get theCar => 'العربية';
+
+  @override
+  String get theBicycle => 'العجلة';
+
+  @override
+  String get theDelivery => 'التوصيل';
+
+  @override
+  String get motorcycleNeeds => 'رخصة + صورة الموتوسيكل ورقم اللوحة';
+
+  @override
+  String get carNeeds => 'رخصة + صورة العربية ورقم اللوحة';
+
+  @override
+  String get bicycleNeeds => 'صورة العجلة بس';
+
+  @override
+  String get nothingMoreNeeded => 'مفيش مستندات زيادة';
+
+  @override
+  String photoOfVehicle(String vehicle) {
+    return 'صورة $vehicle';
+  }
+
+  @override
+  String get idFrontHint => 'الاسم والرقم لازم يبانوا';
+
+  @override
+  String get idBackHint => 'الضهر لازم يبان كامل';
+
+  @override
+  String get selfieHint => 'من غير نظارة شمس أو كاب';
+
+  @override
+  String get licenseHint => 'صورة الرخصة سارية';
+
+  @override
+  String get plateHint => 'رقم اللوحة لازم يبان واضح';
+
+  @override
+  String get bicycleHint => 'العجلة كلها باينة';
+
+  @override
+  String get signupIdTitle => 'صورة البطاقة';
+
+  @override
+  String get signupSelfieTitle => 'صورة ليك';
+
+  @override
+  String get signupVehicleTitle => 'بتوصّل بإيه؟';
+
+  @override
+  String vehicleDocuments(String vehicle) {
+    return 'مستندات $vehicle';
+  }
+
+  @override
+  String get signupReviewTitle => 'مراجعة وإرسال';
+
+  @override
+  String get signupLastStep => 'آخر خطوة';
+
+  @override
+  String get next => 'التالي';
+
+  @override
+  String get retakePhotosTitle => 'محتاجين منك تصوّر تاني';
+
+  @override
+  String get plateRequired => 'اكتب رقم اللوحة';
+
+  @override
+  String get plateInvalid => 'اكتب رقم اللوحة زي ما هو، مثلاً أ ب ج 1234';
+
+  @override
+  String requiredDocuments(String documents) {
+    return 'المطلوب: $documents';
+  }
+
+  @override
+  String get continueToReview => 'كمّل للمراجعة';
+
+  @override
+  String get plateExample => 'مثلاً أ ب ج 1234';
+
+  @override
+  String get platePhotoTitle => 'رقم اللوحة هو أهم حاجة في الصورة';
+
+  @override
+  String get platePhotoMessage => 'لو الرقم مش مقروء، المراجعة هترجعلك';
+
+  @override
+  String get onFootMessage =>
+      'أنت اخترت سكوتر أو مشي، البطاقة وصورتك كفاية للتفعيل';
+
+  @override
+  String get uploadedSoFar => 'اللي اترفع';
+
+  @override
+  String photoMissing(String photo) {
+    return '$photo · ناقصة';
+  }
+
+  @override
+  String get onFootChangeTitle => 'تقدر ترفع مستندات عربية بعدين';
+
+  @override
+  String get onFootChangeMessage =>
+      'ارجع واختار نوع تاني في أي وقت قبل ما تبعت طلبك';
+
+  @override
+  String get vehicleRequired => 'اختار بتوصّل بإيه الأول';
+
+  @override
+  String get waitForPhoto => 'استنى لحد ما الصورة تترفع';
+
+  @override
+  String get chooseVehicle => 'اختار نوع التوصيل';
+
+  @override
+  String get chooseVehicleSubtitle =>
+      'المستندات اللي هنطلبها بتتغير حسب اختيارك';
+
+  @override
+  String get vehicleChangeTitle => 'ممكن تغيّر نوع التوصيل قبل ما تبعت';
+
+  @override
+  String get vehicleChangeMessage => 'بس لازم ترفع مستندات النوع الجديد';
+
+  @override
+  String get locationForCustomerTitle => 'خلّي العميل يشوف مكانك';
+
+  @override
+  String get locationForCustomerMessage =>
+      'العميل بيتابعك على الخريطة لحد ما الطلب يوصل. بنبعت مكانك والتطبيق مفتوح بس، وبنوقف أول ما الطلب يخلص.';
+
+  @override
+  String get locationForOrdersTitle => 'شوف الأقرب ليك الأول';
+
+  @override
+  String get locationForOrdersMessage =>
+      'محتاجين مكانك علشان نرتّب لك الطلبات من الأقرب للأبعد.';
+
+  @override
+  String get openAppSettings => 'افتح إعدادات التطبيق';
+
+  @override
+  String get turnOnLocation => 'شغّل الموقع في الموبايل';
+
+  @override
+  String get allowLocation => 'اسمح بالموقع';
+
+  @override
+  String get frozenTitle => 'الحركات المتجمّدة';
+
+  @override
+  String get frozenEmpty => 'مفيش حركات متجمّدة';
+
+  @override
+  String get settlementTitle => 'تفاصيل التسوية';
+
+  @override
+  String get settledEntries => 'الحركات اللي اتحاسبت';
+
+  @override
+  String get settlementEmpty => 'مفيش حركات في التسوية دي';
+
+  @override
+  String get thisWeek => 'الأسبوع ده';
+
+  @override
+  String get thisMonth => 'الشهر ده';
+
+  @override
+  String get all => 'الكل';
+
+  @override
+  String get statement => 'كشف الحساب';
+
+  @override
+  String get statementEmpty => 'مفيش حركات في المدة دي';
+
+  @override
+  String get walletAllTime => 'إجمالي كل شغلك';
+
+  @override
+  String get earned => 'مستحقاتك';
+
+  @override
+  String get commission => 'العمولة';
+
+  @override
+  String get cashCollected => 'كاش حصّلته';
+
+  @override
+  String get earnedNote => 'مستحقاتك فيها تمن الحاجات اللي دفعته للمحلات.';
+
+  @override
+  String get walletAllTimeNote =>
+      'دي أرقام من أول ما اشتغلت، ورصيدك بيتغيّر كمان بالتسويات.';
+
+  @override
+  String get newestEntries => 'آخر الحركات';
+
+  @override
+  String get walletEmptyTitle => 'مفيش حركات لسه';
+
+  @override
+  String get walletEmptyMessage => 'أول ما تخلّص طلب أو خدمة هيظهر حسابها هنا.';
+
+  @override
+  String get balanceOwedTitle => 'عليك للشركة';
+
+  @override
+  String get balanceOwedMessage => 'دي فلوس للشركة معاك، لسه ما اتسوّتش.';
+
+  @override
+  String get balanceDueTitle => 'ليك عند الشركة';
+
+  @override
+  String get balanceDueMessage => 'دي فلوس الشركة لسه هتدهالك.';
+
+  @override
+  String get balanceZeroTitle => 'حسابك خالص';
+
+  @override
+  String get balanceZeroMessage => 'مفيش فلوس عليك ولا ليك.';
+
+  @override
+  String get frozenCardTitle => 'في حركات متجمّدة';
+
+  @override
+  String get frozenCardNote => 'مش هتدخل في التسوية لحد ما الشركة تراجعها.';
+
+  @override
+  String get frozenCardAction => 'شوفها وشوف السبب';
+
+  @override
+  String get weekSettlement => 'تسوية أسبوع';
+
+  @override
+  String get balanceCorrection => 'تصحيح في الرصيد';
+
+  @override
+  String get frozen => 'متجمّد';
+
+  @override
+  String freezeReason(String reason) {
+    return 'سبب التجميد: $reason';
+  }
+
+  @override
+  String reasonOf(String reason) {
+    return 'السبب: $reason';
+  }
+
+  @override
+  String correctionAdded(String amount) {
+    return 'لصالحك: اتضاف لرصيدك $amount';
+  }
+
+  @override
+  String correctionTaken(String amount) {
+    return 'عليك: اتخصم من رصيدك $amount';
+  }
+
+  @override
+  String correctionReason(String reason) {
+    return 'سبب التصحيح: $reason';
+  }
+
+  @override
+  String dateRange(String start, String end) {
+    return 'من $start لـ $end';
+  }
+
+  @override
+  String settlementYouPaid(String amount) {
+    return 'إنت دفعت للشركة $amount';
+  }
+
+  @override
+  String settlementCompanyPaid(String amount) {
+    return 'الشركة دفعتلك $amount';
+  }
+
+  @override
+  String get settlementNothingOwed => 'مكانش في فلوس مستحقة على حد';
+
+  @override
+  String get paymentReference => 'رقم العملية';
+
+  @override
+  String get seeSettlementEntries => 'شوف حركات التسوية';
+
+  @override
+  String get missingConfigTitle => 'النسخة دي ناقصها إعدادات Firebase';
+
+  @override
+  String get missingConfigMessage =>
+      'مش هينفع تسجّل دخولك منها. نزّل نسخة تانية أو كلّم اللي بعتهالك.';
+
+  @override
+  String priceInPounds(String amount) {
+    return '$amount ج.م';
+  }
+
+  @override
+  String timeMorning(String time) {
+    return '$time ص';
+  }
+
+  @override
+  String timeEvening(String time) {
+    return '$time م';
+  }
+
+  @override
+  String dayAndTime(String day, String time) {
+    return '$day $time';
+  }
+
+  @override
+  String uploadingPhoto(String percent) {
+    return 'بنرفع الصورة... $percent';
+  }
+
+  @override
+  String frozenOwed(String amount) {
+    return 'من رصيدك $amount عليك متجمّدين.';
+  }
+
+  @override
+  String frozenDue(String amount) {
+    return 'من رصيدك $amount ليك متجمّدين.';
+  }
+
+  @override
+  String get signupSideFront => 'الوش';
+
+  @override
+  String get signupSideBack => 'الضهر';
+
+  @override
+  String signupStep(int number, int count) {
+    return 'خطوة $number من $count';
+  }
+
+  @override
+  String signupStepOfSide(int number, int count, String side) {
+    return 'خطوة $number من $count · $side';
+  }
+
+  @override
+  String get filterOrders => 'الطلبات';
+
+  @override
+  String get language => 'اللغة';
+
+  @override
+  String get languageArabic => 'العربية';
+
+  @override
+  String get languageEnglish => 'English';
+}

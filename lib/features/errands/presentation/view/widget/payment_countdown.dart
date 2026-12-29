@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:gebha_driver/core/l10n/l10n.dart';
 import 'package:gebha_driver/core/state/base_state.dart';
 import 'package:gebha_driver/core/theme/app_palette.dart';
 import 'package:gebha_driver/core/theme/app_text_styles.dart';
@@ -74,8 +75,8 @@ class _PaymentCountdownState extends State<PaymentCountdown> {
 
   Widget _timeLeft(BuildContext context, Duration left) => Text(
     left > Duration.zero
-        ? 'فاضل للعميل ${_format(left)} على الدفع'
-        : 'وقت الدفع خلص، والطلب بيتقفل',
+        ? context.l10n.paymentTimeLeft(_format(left))
+        : context.l10n.paymentTimeOver,
     style: context.text.bodyBold.copyWith(color: context.colors.warning),
   );
 }

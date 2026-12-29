@@ -1,4 +1,5 @@
 import 'package:flutter/services.dart';
+import 'package:gebha_driver/core/l10n/l10n.dart';
 import 'package:gebha_driver/core/theme/app_dimens.dart';
 import 'package:gebha_driver/core/theme/app_palette.dart';
 import 'package:gebha_driver/core/utils/formatters.dart';
@@ -10,17 +11,13 @@ import 'package:gebha_driver/features/errands/domain/entities/errand.dart';
 import 'package:gebha_driver/features/errands/domain/entities/my_offer.dart';
 import 'package:material_ui/material_ui.dart';
 
-const String _howItWorks =
-    'العميل بيشوف عرضك مع باقي العروض. لو قبله تقدر تبدأ على طول، '
-    'وهيدفعلك كاش لما الخدمة تخلص.';
-
 /// Confirms an offer at the posted price. Null when the driver goes back.
 ///
 /// The offer keeps the revision that was on the screen when the sheet opened.
 Future<OfferForm?> confirmPostedPrice(BuildContext context, Errand errand) =>
     AppBottomSheet.show<OfferForm>(
       context,
-      title: 'تأكيد العرض',
+      title: context.l10n.confirmOffer,
       builder: (context) => Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -28,9 +25,12 @@ Future<OfferForm?> confirmPostedPrice(BuildContext context, Errand errand) =>
         children: [
           Text(errand.title, style: context.text.bodyBold),
           Text(formatPrice(errand.price), style: context.text.title),
-          const AppBanner(title: 'بنفس سعر العميل', message: _howItWorks),
+          AppBanner(
+            title: context.l10n.sameAsCustomerPrice,
+            message: context.l10n.offerHowItWorks,
+          ),
           CustomButton(
-            title: 'ابعت العرض',
+            title: context.l10n.sendOffer,
             onTap: () => Navigator.pop(
               context,
               OfferForm(
@@ -51,7 +51,7 @@ Future<OfferForm?> askForOffer(
   MyOffer? old,
 }) => AppBottomSheet.show<OfferForm>(
   context,
-  title: old == null ? 'ابعت عرض تاني' : 'غيّر عرضك',
+  title: old == null ? context.l10n.sendAnotherOffer : context.l10n.changeOffer,
   builder: (_) => _OfferForm(errand: errand, old: old),
 );
 
@@ -103,35 +103,35 @@ class _OfferFormState extends State<_OfferForm> {
         spacing: AppSpacing.md,
         children: [
           Text(
-            'سعر العميل ${formatPrice(widget.errand.price)}',
+            context.l10n.customerPriceOf(formatPrice(widget.errand.price)),
             style: context.text.caption,
           ),
           TextFormFieldWidget(
             controller: _price,
-            title: 'عرضك (ج.م)',
-            hintText: 'مثلاً 150',
+            title: context.l10n.yourOfferInPounds,
+            hintText: context.l10n.offerPriceHint,
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
             inputFormatters: [
               FilteringTextInputFormatter.allow(RegExp(r'[\d.]')),
             ],
             myValidator: (value) => (parsePrice(value ?? '') ?? 0) > 0
                 ? null
-                : 'اكتب سعر أكبر من صفر',
+                : context.l10n.offerPriceInvalid,
           ),
           TextFormFieldWidget(
             controller: _note,
-            title: 'ملاحظة للعميل (اختياري)',
-            hintText: 'مثلاً: محتاج وقت أطول',
+            title: context.l10n.noteToCustomer,
+            hintText: context.l10n.offerNoteHint,
             maxLines: 3,
             inputFormatters: [LengthLimitingTextInputFormatter(500)],
             myValidator: (_) => null,
           ),
-          const AppBanner(
-            title: 'العميل هو اللي بيختار',
-            message: _howItWorks,
+          AppBanner(
+            title: context.l10n.customerDecides,
+            message: context.l10n.offerHowItWorks,
             tone: BannerTone.warning,
           ),
-          CustomButton(title: 'ابعت العرض', onTap: _send),
+          CustomButton(title: context.l10n.sendOffer, onTap: _send),
         ],
       ),
     );

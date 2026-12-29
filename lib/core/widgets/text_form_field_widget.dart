@@ -45,6 +45,7 @@ class _TextFormFieldWidgetState extends State<TextFormFieldWidget> {
     // Digit groups such as "0100 123 4567" get reordered in an RTL field.
     final isPhone = widget.keyboardType == TextInputType.phone;
     final direction = isPhone ? TextDirection.ltr : null;
+    final isRtl = Directionality.of(context) == TextDirection.rtl;
 
     // FormField instead of TextFormField, so the error text lines up with the
     // field edge as in the design. Material indents its own error text.
@@ -68,7 +69,7 @@ class _TextFormFieldWidgetState extends State<TextFormFieldWidget> {
             obscureText: _obscureText,
             maxLines: widget.maxLines,
             textDirection: direction,
-            textAlign: isPhone ? TextAlign.right : TextAlign.start,
+            textAlign: isPhone && isRtl ? TextAlign.right : TextAlign.start,
             decoration: InputDecoration(
               hintText: widget.hintText,
               hintTextDirection: direction,

@@ -1,3 +1,4 @@
+import 'package:gebha_driver/core/l10n/l10n.dart';
 import 'package:gebha_driver/core/utils/formatters.dart';
 import 'package:gebha_driver/core/widgets/status_chip.dart';
 import 'package:gebha_driver/features/errands/domain/entities/errand.dart';
@@ -10,34 +11,38 @@ String areaAndTime(Errand errand) => [
 ].join(' · ');
 
 /// Where an offer stands. [errand] is null when the driver cannot read it.
-(String, ChipTone) offerState(MyOffer offer, Errand? errand) =>
-    switch (offer.status) {
-      OfferStatus.pending => ('مستني رد العميل', ChipTone.warning),
-      OfferStatus.rejected => ('العميل اختار عرض تاني', ChipTone.danger),
-      OfferStatus.withdrawn => ('سحبت عرضك', ChipTone.neutral),
-      OfferStatus.expired => (
-        errand?.closeReason == ErrandCloseReason.unpaid
-            ? 'العميل ما دفعش في الوقت'
-            : 'العرض انتهى',
-        ChipTone.neutral,
-      ),
-      OfferStatus.accepted => switch (errand?.status) {
-        ErrandStatus.awaitingPayment => ('مستني الدفع', ChipTone.brand),
-        ErrandStatus.accepted => ('اختارك، تقدر تبدأ', ChipTone.success),
-        ErrandStatus.paid => ('اتأكد، تقدر تبدأ', ChipTone.success),
-        ErrandStatus.inProgress => ('الخدمة شغالة', ChipTone.success),
-        ErrandStatus.finished => ('مستني تأكيد العميل', ChipTone.warning),
-        ErrandStatus.completed => ('خلصت', ChipTone.success),
-        ErrandStatus.cancelled ||
-        ErrandStatus.expired => ('الطلب اتقفل', ChipTone.neutral),
-        ErrandStatus.open || null => ('العميل قبل عرضك', ChipTone.brand),
-      },
-    };
-
-String closedReason(Errand errand) => switch (errand.closeReason) {
-  ErrandCloseReason.unpaid => 'العميل ما دفعش في الوقت، فالطلب اتقفل.',
-  ErrandCloseReason.customer => 'العميل لغى الطلب.',
-  ErrandCloseReason.admin => 'الإدارة لغت الطلب.',
-  ErrandCloseReason.noAcceptance => 'وقت الطلب خلص من غير ما العميل يختار.',
-  null => 'الطلب ده اتقفل.',
+(String, ChipTone) offerState(
+  AppLocalizations l10n,
+  MyOffer offer,
+  Errand? errand,
+) => switch (offer.status) {
+  OfferStatus.pending => (l10n.offerPending, ChipTone.warning),
+  OfferStatus.rejected => (l10n.offerRejected, ChipTone.danger),
+  OfferStatus.withdrawn => (l10n.offerWithdrawn, ChipTone.neutral),
+  OfferStatus.expired => (
+    errand?.closeReason == ErrandCloseReason.unpaid
+        ? l10n.offerUnpaid
+        : l10n.offerExpired,
+    ChipTone.neutral,
+  ),
+  OfferStatus.accepted => switch (errand?.status) {
+    ErrandStatus.awaitingPayment => (l10n.offerAwaitingPayment, ChipTone.brand),
+    ErrandStatus.accepted => (l10n.offerChosen, ChipTone.success),
+    ErrandStatus.paid => (l10n.offerPaid, ChipTone.success),
+    ErrandStatus.inProgress => (l10n.errandInProgress, ChipTone.success),
+    ErrandStatus.finished => (l10n.offerAwaitingConfirmation, ChipTone.warning),
+    ErrandStatus.completed => (l10n.offerDone, ChipTone.success),
+    ErrandStatus.cancelled ||
+    ErrandStatus.expired => (l10n.requestClosed, ChipTone.neutral),
+    ErrandStatus.open || null => (l10n.offerAccepted, ChipTone.brand),
+  },
 };
+
+String closedReason(AppLocalizations l10n, Errand errand) =>
+    switch (errand.closeReason) {
+      ErrandCloseReason.unpaid => l10n.closedUnpaid,
+      ErrandCloseReason.customer => l10n.closedByCustomer,
+      ErrandCloseReason.admin => l10n.closedByAdmin,
+      ErrandCloseReason.noAcceptance => l10n.closedNoAcceptance,
+      null => l10n.closedOther,
+    };

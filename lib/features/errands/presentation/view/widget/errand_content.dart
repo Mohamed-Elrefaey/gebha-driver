@@ -1,4 +1,5 @@
 import 'package:flutter/services.dart';
+import 'package:gebha_driver/core/l10n/l10n.dart';
 import 'package:gebha_driver/core/theme/app_dimens.dart';
 import 'package:gebha_driver/core/theme/app_palette.dart';
 import 'package:gebha_driver/core/utils/formatters.dart';
@@ -36,9 +37,9 @@ class ErrandContent extends StatelessWidget {
       spacing: AppSpacing.card,
       children: [
         if (errand == null) ...[
-          const AppBanner(
-            title: 'الطلب ده مبقاش متاح',
-            message: 'العميل اختار حد تاني، أو الطلب اتقفل.',
+          AppBanner(
+            title: context.l10n.requestUnavailableTitle,
+            message: context.l10n.errandGoneMessage,
             tone: BannerTone.warning,
           ),
           if (offer != null) _OfferSummary(offer: offer, errand: null),
@@ -50,7 +51,7 @@ class ErrandContent extends StatelessWidget {
             else if (view.contactError case final error?)
               InlineError(message: error, onRetry: onRetryContact)
             else
-              Text('بنجيب بيانات العميل…', style: context.text.caption),
+              Text(context.l10n.loadingCustomer, style: context.text.caption),
           _RequestCard(errand: errand),
           if (errand.status == ErrandStatus.open && offer != null)
             _OfferSummary(offer: offer, errand: errand),
@@ -70,60 +71,58 @@ class _StatusBanner extends StatelessWidget {
     final amount = formatPrice(errand.amount ?? errand.price);
     final (title, message, tone) = switch (errand.status) {
       ErrandStatus.open => (
-        'مفتوح، مستني عروض',
-        'العنوان ورقم العميل بيظهروا للسواق اللي العميل يختاره بس.',
+        context.l10n.errandOpenTitle,
+        context.l10n.errandOpenMessage,
         BannerTone.info,
       ),
       ErrandStatus.accepted => (
-        'العميل قبل عرضك',
-        'هتاخد $amount كاش من العميل لما الخدمة تخلص. ابدأ لما تكون جاهز.',
+        context.l10n.offerAccepted,
+        context.l10n.errandAcceptedMessage(amount),
         BannerTone.success,
       ),
       ErrandStatus.inProgress when errand.isCash => (
-        'الخدمة شغالة',
-        'لما تخلص، صوّر إثبات التنفيذ وخد $amount كاش من العميل.',
+        context.l10n.errandInProgress,
+        context.l10n.errandInProgressCashMessage(amount),
         BannerTone.info,
       ),
       ErrandStatus.finished when errand.isCash => (
-        'مستنيين تأكيد العميل',
-        'بعت إن الخدمة خلصت. خد $amount كاش من العميل، وهو هيأكد من عنده.',
+        context.l10n.errandFinishedTitle,
+        context.l10n.errandFinishedCashMessage(amount),
         BannerTone.warning,
       ),
       ErrandStatus.completed when errand.isCash => (
-        'الخدمة خلصت',
-        'العميل أكّد إن الخدمة خلصت ودفع $amount كاش.',
+        context.l10n.errandCompletedTitle,
+        context.l10n.errandCompletedCashMessage(amount),
         BannerTone.success,
       ),
       ErrandStatus.awaitingPayment => (
-        'العميل قبل عرضك، ومستنيين الدفع',
-        'متبدأش دلوقتي: لسه مفيش فلوس محجوزة. الدفع جوه التطبيق لسه مش '
-            'متاح، ولو الوقت خلص من غير دفع الطلب بيتقفل.',
+        context.l10n.errandAwaitingPaymentTitle,
+        context.l10n.errandAwaitingPaymentMessage,
         BannerTone.warning,
       ),
       ErrandStatus.paid => (
-        'الدفع اتأكد',
-        '$amount محجوزة لحد ما الخدمة تخلص. ابدأ لما تكون جاهز.',
+        context.l10n.errandPaidTitle,
+        context.l10n.errandPaidMessage(amount),
         BannerTone.success,
       ),
       ErrandStatus.inProgress => (
-        'الخدمة شغالة',
-        'لما تخلص، صوّر إثبات التنفيذ. $amount محجوزة.',
+        context.l10n.errandInProgress,
+        context.l10n.errandInProgressHeldMessage(amount),
         BannerTone.info,
       ),
       ErrandStatus.finished => (
-        'مستنيين تأكيد العميل',
-        'بعت إن الخدمة خلصت. $amount لسه محجوزة لحد ما العميل يأكد.',
+        context.l10n.errandFinishedTitle,
+        context.l10n.errandFinishedHeldMessage(amount),
         BannerTone.warning,
       ),
       ErrandStatus.completed => (
-        'الخدمة خلصت',
-        'العميل أكّد، ومبلغ الخدمة $amount. المحفظة وتحويل الفلوس لسه مش '
-            'متاحين في التطبيق.',
+        context.l10n.errandCompletedTitle,
+        context.l10n.errandCompletedHeldMessage(amount),
         BannerTone.success,
       ),
       ErrandStatus.expired || ErrandStatus.cancelled => (
-        'الطلب اتقفل',
-        closedReason(errand),
+        context.l10n.requestClosed,
+        closedReason(context.l10n, errand),
         BannerTone.danger,
       ),
     };
@@ -158,7 +157,9 @@ class _RequestCard extends StatelessWidget {
           Text(errand.description, style: context.text.body),
           const Divider(),
           Text(
-            errand.amount == null ? 'سعر العميل' : 'السعر المتفق عليه',
+            errand.amount == null
+                ? context.l10n.customerPrice
+                : context.l10n.agreedPrice,
             style: context.text.caption,
           ),
           Text(
@@ -167,11 +168,14 @@ class _RequestCard extends StatelessWidget {
           ),
           if (errand.status == ErrandStatus.open && errand.expiresAt != null)
             Text(
-              'العروض مفتوحة لحد ${formatOrderTime(errand.expiresAt!)}',
+              context.l10n.offersOpenUntil(formatOrderTime(errand.expiresAt!)),
               style: context.text.caption,
             ),
           if (errand.proofNote case final note?)
-            Text('ملاحظتك للعميل: $note', style: context.text.caption),
+            Text(
+              context.l10n.yourNoteToCustomer(note),
+              style: context.text.caption,
+            ),
         ],
       ),
     );
@@ -186,14 +190,14 @@ class _OfferSummary extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final (label, tone) = offerState(offer, errand);
+    final (label, tone) = offerState(context.l10n, offer, errand);
     return AppCard(
       onTap: null,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         spacing: AppSpacing.tight,
         children: [
-          Text('عرضك', style: context.text.captionBold),
+          Text(context.l10n.yourOffer, style: context.text.captionBold),
           Text(formatPrice(offer.price), style: context.text.heading),
           if (offer.note case final note?)
             Text(note, style: context.text.caption),
@@ -212,7 +216,11 @@ class _ContactCard extends StatelessWidget {
   Future<void> _copyPhone(BuildContext context) async {
     await Clipboard.setData(ClipboardData(text: contact.localPhone));
     if (!context.mounted) return;
-    AppToast.show(context, 'نسخنا رقم العميل', tone: BannerTone.success);
+    AppToast.show(
+      context,
+      context.l10n.customerPhoneCopied,
+      tone: BannerTone.success,
+    );
   }
 
   @override
@@ -223,12 +231,12 @@ class _ContactCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: AppSpacing.sm,
         children: [
-          Text('العميل', style: context.text.captionBold),
+          Text(context.l10n.customer, style: context.text.captionBold),
           Text(contact.name, style: context.text.heading),
           Text(ltr(contact.localPhone), style: context.text.bodyBold),
           Text(contact.address, style: context.text.body),
           CustomButton(
-            title: 'انسخ الرقم',
+            title: context.l10n.copyNumber,
             kind: ButtonKind.secondary,
             onTap: () => _copyPhone(context),
           ),

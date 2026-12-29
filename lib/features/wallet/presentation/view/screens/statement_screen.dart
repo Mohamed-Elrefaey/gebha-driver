@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:gebha_driver/core/l10n/l10n.dart';
 import 'package:gebha_driver/core/state/base_state.dart';
 import 'package:gebha_driver/core/theme/app_dimens.dart';
 import 'package:gebha_driver/core/theme/app_palette.dart';
@@ -19,11 +20,11 @@ import 'package:gebha_driver/features/wallet/presentation/view_model/statement_c
 import 'package:material_ui/material_ui.dart';
 
 extension on StatementPeriod {
-  String get label => switch (this) {
-    StatementPeriod.today => 'النهاردة',
-    StatementPeriod.week => 'الأسبوع ده',
-    StatementPeriod.month => 'الشهر ده',
-    StatementPeriod.all => 'الكل',
+  String label(AppLocalizations l10n) => switch (this) {
+    StatementPeriod.today => l10n.today,
+    StatementPeriod.week => l10n.thisWeek,
+    StatementPeriod.month => l10n.thisMonth,
+    StatementPeriod.all => l10n.all,
   };
 }
 
@@ -45,7 +46,7 @@ class _StatementScreenState extends State<StatementScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const ScreenHeader(title: 'كشف الحساب'),
+            ScreenHeader(title: context.l10n.statement),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xl),
               child: Wrap(
@@ -53,7 +54,7 @@ class _StatementScreenState extends State<StatementScreen> {
                 children: [
                   for (final period in StatementPeriod.values)
                     ChoiceChip(
-                      label: Text(period.label),
+                      label: Text(period.label(context.l10n)),
                       selected: period == cubit.period,
                       onSelected: (_) {
                         if (period == cubit.period) return;
@@ -98,9 +99,9 @@ class _StatementScreenState extends State<StatementScreen> {
       ],
       SuccessState(:final data) => [
         if (data.items.isEmpty && !data.hasMore)
-          const EmptyState(
+          EmptyState(
             icon: AppIcons.receipt,
-            title: 'مفيش حركات في المدة دي',
+            title: context.l10n.statementEmpty,
           ),
         ..._byDay(context, data.items, reasons),
         if (data.moreError case final error?)

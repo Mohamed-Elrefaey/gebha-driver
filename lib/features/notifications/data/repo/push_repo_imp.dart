@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:developer';
 
+import 'package:gebha_driver/core/l10n/app_texts.dart';
 import 'package:gebha_driver/core/networking/result_api.dart';
 import 'package:gebha_driver/core/networking/api_guard.dart';
 import 'package:injectable/injectable.dart';
@@ -114,7 +115,7 @@ class PushRepoImpl implements PushRepo {
   }) => guardApi(
     operation,
     action,
-    fallback: 'مقدرناش نظبط الإشعارات، جرّب تاني',
+    fallback: texts.errorSetUpNotifications,
     timeout: timeout,
   );
 }

@@ -1,0 +1,1047 @@
+{
+  "@@locale": "ar",
+  "errorNoInternet": "مفيش اتصال بالإنترنت، اتأكد وجرّب تاني",
+  "errorTimeout": "السيرفر اتأخر في الرد، اتأكد من الإنترنت وجرّب تاني",
+  "errorUnauthorized": "مش مسموح لك بالعملية دي، سجّل دخولك تاني",
+  "errorBadData": "فيه مشكلة في البيانات، جرّب تاني",
+  "errorServer": "حصلت مشكلة عندنا، جرّب تاني",
+  "errorServiceUnavailable": "الخدمة مش متاحة دلوقتي، اتأكد من الإنترنت وجرّب كمان شوية",
+  "errorTooManyRequests": "طلبت كتير ورا بعض، استنى شوية وجرّب تاني",
+  "errorOrderTaken": "سواق تاني سبقك وقبل الطلب ده، شوف طلب غيره",
+  "errorBillPending": "اكتب الحساب الأول، ولو محتاج موافقة استنى رد العميل",
+  "errorPhotoMissing": "لازم صورة الفاتورة قبل التسليم، صوّرها من شاشة «عدّل الحساب»",
+  "errorApplicationIncomplete": "طلبك ناقص، كمّل البيانات والصور وابعته تاني",
+  "errorChangePending": "استنى رد العميل على البديل، أو اسحب الاقتراح",
+  "errorChangeReplaced": "الاقتراح ده اتغيّر، راجع آخر حاجة في الطلب",
+  "errorCodeLocked": "الكود اتقفل بعد محاولات كتير، كلّم الدعم",
+  "errorErrandChanged": "العميل عدّل الطلب، اقرا التفاصيل الجديدة وابعت عرضك تاني",
+  "errorErrandLocked": "الطلب ده اتقفل على التغيير، راجع آخر حالة",
+  "errorOfferClosed": "العرض ده اتقفل ومبقاش متاح",
+  "errorWrongStatus": "حالة الطلب اتغيّرت، راجع آخر حالة",
+  "errorInvalidInput": "فيه بيانات مش صحيحة، راجعها وجرّب تاني",
+  "errorNotAllowed": "مش مسموح لك بالعملية دي",
+  "errorWrongCodeLast": "الكود مش صحيح، والمحاولات خلصت. كلّم الدعم",
+  "errorWrongCodeTriesLeft": "الكود مش صحيح، فاضل لك {left} محاولات",
+  "@errorWrongCodeTriesLeft": {
+    "placeholders": {
+      "left": {
+        "type": "int"
+      }
+    }
+  },
+  "errorWrongCode": "الكود مش صحيح",
+  "errorLoadData": "مقدرناش نحمّل بياناتك، جرّب تاني",
+  "pageNotReady": "الصفحة دي لسه مش جاهزة",
+  "sessionExpired": "جلستك انتهت، سجّل دخولك تاني",
+  "accountDisabled": "الحساب ده موقوف",
+  "errorSignOut": "مقدرناش نسجّل خروجك، جرّب تاني",
+  "loadingMessage": "جاري التحميل...",
+  "phoneInvalid": "رقم الموبايل مش صحيح",
+  "phoneRequired": "اكتب رقم موبيلك",
+  "phoneWrongPrefix": "الرقم لازم يبدأ بـ 010 أو 011 أو 012 أو 015",
+  "phoneTooLong": "رقم الموبايل مينفعش يزيد عن {length} رقم",
+  "@phoneTooLong": {
+    "placeholders": {
+      "length": {
+        "type": "int"
+      }
+    }
+  },
+  "today": "النهاردة",
+  "yesterday": "امبارح",
+  "distanceInMeters": "{distance} متر",
+  "@distanceInMeters": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "distanceInKilometers": "{distance} كم",
+  "@distanceInKilometers": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "buttonLoading": "{title}، جاري التحميل",
+  "@buttonLoading": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "close": "اقفل",
+  "tryAgain": "جرّب تاني",
+  "back": "رجوع",
+  "loading": "جاري التحميل",
+  "somethingWentWrong": "حصلت مشكلة",
+  "applicationDraftTitle": "كمّل بياناتك ومستنداتك",
+  "applicationDraftMessage": "لما تبعتها هنراجعها ونفعّل حسابك ككابتن.",
+  "applicationDraftAction": "كمّل التسجيل",
+  "documentIdFront": "وش البطاقة",
+  "documentIdBack": "ضهر البطاقة",
+  "documentSelfie": "صورة شخصية",
+  "documentLicense": "الرخصة",
+  "documentVehiclePhoto": "صورة المركبة",
+  "yourDocuments": "مستنداتك",
+  "accountNotApprovedYet": "الحساب لسه متوافقش عليه",
+  "applicationPendingTitle": "حسابك قيد المراجعة",
+  "applicationPendingSubtitle": "مستنداتك وصلت · هنبلغك أول ما نخلص",
+  "applicationPendingStatus": "قيد المراجعة",
+  "reviewUsuallyTakes": "المراجعة عادة بتاخد لحد 24 ساعة",
+  "applicationSentAt": "اتبعت {time}",
+  "@applicationSentAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "documentUploaded": "مرفوع",
+  "checkAgain": "اتأكد تاني",
+  "applicationRejectedTitle": "مستنداتك محتاجة تعديل",
+  "applicationRejectedSubtitle": "الحساب مش هيتفعل لحد ما تصلحها",
+  "rejected": "مرفوض",
+  "documentAccepted": "مقبول",
+  "uploadAnotherPhoto": "ارفع صورة تانية",
+  "reviewStepReceived": "استلمنا مستنداتك",
+  "reviewStepDone": "خلص",
+  "reviewStepTeam": "مراجعة الفريق",
+  "reviewStepNow": "شغال دلوقتي",
+  "reviewStepActivation": "تفعيل الحساب",
+  "reviewStepLater": "بعد المراجعة",
+  "accountStillActivating": "اتوافق على حسابك بس لسه بيتفعّل، جرّب تاني بعد شوية",
+  "errorSignInToSeeAccount": "سجّل دخولك تاني عشان تشوف حسابك",
+  "tabAccount": "حسابي",
+  "appearance": "شكل التطبيق",
+  "themeLight": "فاتح",
+  "themeDark": "غامق",
+  "themeSystem": "زي الموبايل",
+  "tabAvailable": "المتاح",
+  "tabErrands": "الإيرند",
+  "tabWallet": "المحفظة",
+  "appName": "جبها كابتن",
+  "notifications": "الإشعارات",
+  "errorTryAgain": "حصلت مشكلة، جرّب تاني",
+  "errorSignIn": "مقدرناش ندخّلك، جرّب تاني",
+  "errorSendCode": "مقدرناش نبعت الكود، جرّب تاني",
+  "errorVerifyCode": "مقدرناش نأكد الكود، جرّب تاني",
+  "errorSaveData": "مقدرناش نحفظ بياناتك، جرّب تاني",
+  "errorChangePassword": "مقدرناش نغيّر الباسورد، جرّب تاني",
+  "errorWrongSmsCode": "الكود مش صحيح، راجعه وجرّب تاني",
+  "errorWrongPassword": "الباسورد مش صحيح، جرّب تاني",
+  "errorCodeExpired": "الكود انتهى، اطلب كود جديد",
+  "errorTooManyTries": "حاولت كتير، استنى شوية وجرّب تاني",
+  "errorRecentLoginNeeded": "عدّى وقت كتير، ارجع واطلب كود جديد",
+  "createAccountTitle": "إنشاء حساب",
+  "createAccountSubtitle": "دقيقة واحدة وحسابك يبقى جاهز",
+  "name": "الاسم",
+  "nameHint": "اسمك زي ما تحب نناديك بيه",
+  "nameRequired": "اكتب اسمك",
+  "phoneNumber": "رقم الموبايل",
+  "choosePassword": "اعمل باسورد من {digits} أرقام",
+  "@choosePassword": {
+    "placeholders": {
+      "digits": {
+        "type": "int"
+      }
+    }
+  },
+  "choosePasswordHint": "هتدخل بيه المرة الجاية بدل الكود",
+  "agreeToTerms": "أوافق على الشروط وسياسة الخصوصية",
+  "createAccount": "إنشاء الحساب",
+  "signedOutTitle": "اتسجّل خروجك",
+  "welcome": "أهلاً بيك",
+  "loginSubtitle": "اكتب رقم موبايلك عشان تدخل أو تعمل حساب جديد",
+  "continueAction": "كمّل",
+  "continueMeansAgreement": "بالمتابعة إنت موافق على الشروط وسياسة الخصوصية",
+  "welcomeBack": "أهلاً بيك تاني",
+  "enterPasswordOf": "اكتب الباسورد بتاع رقم {phone}",
+  "@enterPasswordOf": {
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "signIn": "دخول",
+  "forgotPassword": "نسيت الباسورد؟",
+  "changeNumber": "غيّر الرقم",
+  "newPasswordTitle": "باسورد جديد",
+  "newPasswordSubtitle": "اكتب باسورد جديد من {digits} أرقام، هتدخل بيه المرة الجاية",
+  "@newPasswordSubtitle": {
+    "placeholders": {
+      "digits": {
+        "type": "int"
+      }
+    }
+  },
+  "saveAndSignIn": "احفظ وادخل",
+  "termsDataTitle": "بياناتك",
+  "termsDataBody": "بنحفظ الاسم والموبايل والعناوين وتفاصيل الطلبات. تقدر تطلب حذف حسابك من الإعدادات.",
+  "termsPriceTitle": "السعر قبل التأكيد",
+  "termsPriceBody": "السعر النهائي بيظهر قبل ما تأكد، وبيتحسب بمسافة الطريق كله، بدون رسوم انتظار.",
+  "termsPaymentTitle": "الدفع",
+  "termsPaymentBody": "كاش للسواق عند التسليم. خدمة «اقضي لي خدمة» بتتدفع كاش لما الخدمة تخلص.",
+  "termsCancellationTitle": "الإلغاء",
+  "termsCancellationBody": "مجاني قبل قبول السواق. بعد القبول مجاني دقيقتين، وبعدها رسم بقيمة الحد الأدنى.",
+  "termsCodeTitle": "كود التسليم",
+  "termsCodeBody": "الكود بيظهر عندك أنت بس، وبتسلّمه للسواق بعد ما يوصّل الطلب.",
+  "termsAndPrivacy": "الشروط والخصوصية",
+  "terms": "الشروط",
+  "privacy": "الخصوصية",
+  "agreeAndContinue": "موافق وكمّل",
+  "newCodeSent": "بعتنالك كود جديد",
+  "verifyPhoneTitle": "تأكيد الموبايل",
+  "codeSentTo": "بعتنالك كود من {digits} أرقام على {phone}",
+  "@codeSentTo": {
+    "placeholders": {
+      "digits": {
+        "type": "int"
+      },
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "resendCodeAfter": "تقدر تطلب كود جديد بعد {time}",
+  "@resendCodeAfter": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "resendCode": "ابعت كود جديد",
+  "confirm": "تأكيد",
+  "codeValidityTitle": "الكود صالح 5 دقايق",
+  "codeValidityMessage": "عندك 5 محاولات بس، وبعدها هتحتاج تطلب كود جديد",
+  "signOut": "تسجيل الخروج",
+  "errorSendMessage": "الرسالة ما اتبعتتش، جرّب تاني",
+  "messageNotSent": "الرسالة دي ما اتبعتتش",
+  "chatTitle": "محادثة الطلب",
+  "chatReadOnly": "الطلب خلص، فالمحادثة بقت للقراءة بس",
+  "orderNumbered": "طلب {number}",
+  "@orderNumbered": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "you": "أنت",
+  "customer": "العميل",
+  "chatPhoto": "صورة من المحادثة",
+  "chatCodeQuestion": "وصلك الكود؟",
+  "chatPrivacyNote": "ممنوع تشارك رقم العميل مع حد",
+  "chatHint": "اكتب رسالتك",
+  "send": "ابعت",
+  "chatEmptyTitle": "مفيش رسايل لسه",
+  "chatEmptyMessage": "اكتب للعميل أي حاجة تخص الطلب. أرقام الموبايل بتتخفي علشان خصوصيتكم.",
+  "chatNewestOnly": "دي آخر {count} رسالة",
+  "@chatNewestOnly": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "messageRead": "اتقرت",
+  "messageSent": "اتبعتت",
+  "messageSending": "بتتبعت...",
+  "errorMakeOffer": "مقدرناش نبعت العرض، جرّب تاني",
+  "errorWithdrawOffer": "مقدرناش نسحب العرض، جرّب تاني",
+  "errorStartErrand": "مقدرناش نبدأ الخدمة، جرّب تاني",
+  "errorFinishErrand": "مقدرناش ننهي الخدمة، جرّب تاني",
+  "errorOpenCamera": "مقدرناش نفتح الكاميرا، اتأكد إنك سمحت للتطبيق يستخدمها",
+  "errorUploadPhoto": "مقدرناش نرفع الصورة، جرّب تاني",
+  "errorReadClock": "مقدرناش نعرف الوقت الفاضل",
+  "errandFinishedToast": "بعتنا للعميل إن الخدمة خلصت",
+  "errandProofTitle": "إثبات التنفيذ",
+  "errandProofIntro": "صوّر صورة واضحة تثبت إنك نفّذت الخدمة.",
+  "errandProofTake": "صوّر إثبات التنفيذ",
+  "replacePhoto": "استبدل الصورة",
+  "noteToCustomer": "ملاحظة للعميل (اختياري)",
+  "errandProofNoteHint": "مثلاً: سلّمت الورق للأمن",
+  "uploadingPhotoPercent": "بنرفع الصورة {percent}%",
+  "@uploadingPhotoPercent": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "errandProofSend": "ارفع الإثبات وأنهي الخدمة",
+  "errandProofPhoto": "صورة إثبات التنفيذ",
+  "photoPreviewFailed": "مقدرناش نعرض الصورة",
+  "withdrawOfferQuestion": "تسحب عرضك؟",
+  "withdrawOfferConfirm": "أيوه، اسحبه",
+  "offerSentToast": "عرضك وصل للعميل",
+  "offerWithdrawn": "سحبت عرضك",
+  "errandStartedToast": "بدأت الخدمة",
+  "errandDetailsTitle": "تفاصيل الخدمة",
+  "changeOffer": "غيّر عرضك",
+  "withdrawOffer": "اسحب عرضك",
+  "acceptForPrice": "اقبل بـ {price}",
+  "@acceptForPrice": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "sendAnotherOffer": "ابعت عرض تاني",
+  "startErrand": "ابدأ الخدمة",
+  "finishErrand": "خلصت الخدمة",
+  "errandsTitle": "اقضي لي خدمة",
+  "myOffers": "عروضي",
+  "errandsEmptyTitle": "مفيش طلبات خدمة دلوقتي",
+  "errandsEmptyMessage": "أول ما عميل يطلب خدمة هتظهر هنا.",
+  "myOffersEmptyTitle": "لسه ما بعتش عروض",
+  "myOffersEmptyMessage": "العروض اللي تبعتها هتلاقيها هنا بحالتها.",
+  "requestUnavailableTitle": "الطلب ده مبقاش متاح",
+  "errandGoneMessage": "العميل اختار حد تاني، أو الطلب اتقفل.",
+  "loadingCustomer": "بنجيب بيانات العميل…",
+  "errandOpenTitle": "مفتوح، مستني عروض",
+  "errandOpenMessage": "العنوان ورقم العميل بيظهروا للسواق اللي العميل يختاره بس.",
+  "offerAccepted": "العميل قبل عرضك",
+  "errandAcceptedMessage": "هتاخد {amount} كاش من العميل لما الخدمة تخلص. ابدأ لما تكون جاهز.",
+  "@errandAcceptedMessage": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "errandInProgress": "الخدمة شغالة",
+  "errandInProgressCashMessage": "لما تخلص، صوّر إثبات التنفيذ وخد {amount} كاش من العميل.",
+  "@errandInProgressCashMessage": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "errandFinishedTitle": "مستنيين تأكيد العميل",
+  "errandFinishedCashMessage": "بعت إن الخدمة خلصت. خد {amount} كاش من العميل، وهو هيأكد من عنده.",
+  "@errandFinishedCashMessage": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "errandCompletedTitle": "الخدمة خلصت",
+  "errandCompletedCashMessage": "العميل أكّد إن الخدمة خلصت ودفع {amount} كاش.",
+  "@errandCompletedCashMessage": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "errandAwaitingPaymentTitle": "العميل قبل عرضك، ومستنيين الدفع",
+  "errandAwaitingPaymentMessage": "متبدأش دلوقتي: لسه مفيش فلوس محجوزة. الدفع جوه التطبيق لسه مش متاح، ولو الوقت خلص من غير دفع الطلب بيتقفل.",
+  "errandPaidTitle": "الدفع اتأكد",
+  "errandPaidMessage": "{amount} محجوزة لحد ما الخدمة تخلص. ابدأ لما تكون جاهز.",
+  "@errandPaidMessage": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "errandInProgressHeldMessage": "لما تخلص، صوّر إثبات التنفيذ. {amount} محجوزة.",
+  "@errandInProgressHeldMessage": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "errandFinishedHeldMessage": "بعت إن الخدمة خلصت. {amount} لسه محجوزة لحد ما العميل يأكد.",
+  "@errandFinishedHeldMessage": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "errandCompletedHeldMessage": "العميل أكّد، ومبلغ الخدمة {amount}. المحفظة وتحويل الفلوس لسه مش متاحين في التطبيق.",
+  "@errandCompletedHeldMessage": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "requestClosed": "الطلب اتقفل",
+  "customerPrice": "سعر العميل",
+  "agreedPrice": "السعر المتفق عليه",
+  "offersOpenUntil": "العروض مفتوحة لحد {time}",
+  "@offersOpenUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "yourNoteToCustomer": "ملاحظتك للعميل: {note}",
+  "@yourNoteToCustomer": {
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "yourOffer": "عرضك",
+  "customerPhoneCopied": "نسخنا رقم العميل",
+  "copyNumber": "انسخ الرقم",
+  "offerPending": "مستني رد العميل",
+  "offerRejected": "العميل اختار عرض تاني",
+  "offerUnpaid": "العميل ما دفعش في الوقت",
+  "offerExpired": "العرض انتهى",
+  "offerAwaitingPayment": "مستني الدفع",
+  "offerChosen": "اختارك، تقدر تبدأ",
+  "offerPaid": "اتأكد، تقدر تبدأ",
+  "offerAwaitingConfirmation": "مستني تأكيد العميل",
+  "offerDone": "خلصت",
+  "closedUnpaid": "العميل ما دفعش في الوقت، فالطلب اتقفل.",
+  "closedByCustomer": "العميل لغى الطلب.",
+  "closedByAdmin": "الإدارة لغت الطلب.",
+  "closedNoAcceptance": "وقت الطلب خلص من غير ما العميل يختار.",
+  "closedOther": "الطلب ده اتقفل.",
+  "requestUnavailable": "طلب مبقاش متاح",
+  "yourOfferPrice": "عرضك {price}",
+  "@yourOfferPrice": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "offerHowItWorks": "العميل بيشوف عرضك مع باقي العروض. لو قبله تقدر تبدأ على طول، وهيدفعلك كاش لما الخدمة تخلص.",
+  "confirmOffer": "تأكيد العرض",
+  "sameAsCustomerPrice": "بنفس سعر العميل",
+  "sendOffer": "ابعت العرض",
+  "customerPriceOf": "سعر العميل {price}",
+  "@customerPriceOf": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "yourOfferInPounds": "عرضك (ج.م)",
+  "offerPriceHint": "مثلاً 150",
+  "offerPriceInvalid": "اكتب سعر أكبر من صفر",
+  "offerNoteHint": "مثلاً: محتاج وقت أطول",
+  "customerDecides": "العميل هو اللي بيختار",
+  "showMore": "اعرض كمان",
+  "paymentTimeLeft": "فاضل للعميل {time} على الدفع",
+  "@paymentTimeLeft": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "paymentTimeOver": "وقت الدفع خلص، والطلب بيتقفل",
+  "errorProofNotReceived": "الصورة موصلتش، اضغط تاني علشان نرفعها",
+  "errorMarkRead": "مقدرناش نسجّل القراءة، جرّب تاني",
+  "errorSetUpNotifications": "مقدرناش نظبط الإشعارات، جرّب تاني",
+  "markAllRead": "قراءة الكل",
+  "earlier": "قبل كده",
+  "notificationsEmptyTitle": "مفيش إشعارات لسه",
+  "notificationsEmptyMessage": "أي جديد في شغلك هيظهر هنا",
+  "unread": "مش مقروء",
+  "pushEnableLater": "تقدر تفعّل الإشعارات في أي وقت من إعدادات الموبايل",
+  "pushOffTitle": "الإشعارات مقفولة",
+  "pushOffMessage": "فعّلها عشان توصلك رسايل العملاء وأخبار الإيرند أول بأول",
+  "pushEnable": "فعّل الإشعارات",
+  "errorLoadPhoto": "مقدرناش نحمّل الصورة، جرّب تاني",
+  "errorOrderNotFound": "مش لاقيين الطلب ده",
+  "errorAcceptOrder": "مقدرناش نقبل الطلب، جرّب تاني",
+  "errorAdvanceOrder": "مقدرناش نغيّر حالة الطلب، جرّب تاني",
+  "errorSubmitBill": "مقدرناش نبعت الحساب، جرّب تاني",
+  "errorProposeChange": "مقدرناش نبعت الاقتراح، جرّب تاني",
+  "errorWithdrawChange": "مقدرناش نسحب الاقتراح، جرّب تاني",
+  "errorConfirmDelivery": "مقدرناش نأكّد التسليم، جرّب تاني",
+  "errorAddProof": "مقدرناش نضيف الصورة للطلب، جرّب تاني",
+  "errorTellSupport": "مقدرناش نبلّغ الدعم، جرّب تاني",
+  "errorCameraNotOpened": "الكاميرا مافتحتش، اتأكد إنك سامح للتطبيق يستخدمها",
+  "errorPhotoNotUploaded": "الصورة مااترفعتش، جرّب تاني",
+  "availableOrderTitle": "طلب متاح",
+  "orderGoneMessage": "سواق تاني قبله، أو العميل لغاه.",
+  "acceptOrder": "اقبل الطلب",
+  "buyFrom": "هتشتري من",
+  "itemCount": "عدد الأصناف",
+  "customerBudget": "ميزانية العميل",
+  "pickUpFrom": "هتستلم من",
+  "storeOrderPrice": "تمن الأوردر",
+  "unknown": "مش معروف",
+  "youWillDeliver": "هتوصّل",
+  "trip": "المشوار",
+  "distance": "المسافة",
+  "delivery": "التوصيل",
+  "customerHiddenUntilAccepted": "اسم العميل والعنوان بالتفصيل هيظهروا بعد ما تقبل الطلب.",
+  "deliverOrderTitle": "تسليم الطلب",
+  "deliverOrderIntro": "سلّم الطلب وحصّل الفلوس الأول، وبعدها اطلب كود التسليم من اللي بيستلم. الكود 6 أرقام.",
+  "codeLockedTitle": "الكود اتقفل",
+  "codeLockedMessage": "المحاولات خلصت. دوس «بلّغ الدعم» وهما هيراجعوا الطلب ويأكّدوا التسليم. ماتمشيش من غير ما تتفق معاهم.",
+  "tellSupport": "بلّغ الدعم",
+  "confirmDelivery": "أكّد التسليم",
+  "deliveryProofTake": "صوّر إثبات التسليم (اختياري)",
+  "deliveryProofHint": "صورة واضحة للحاجة وهي بتتسلّم",
+  "deliveryProofAdded": "صورة الإثبات اتضافت للطلب",
+  "uploadPhoto": "ارفع الصورة",
+  "billTitle": "فاتورة الطلب",
+  "billObjectedTitle": "العميل اعترض على الحساب",
+  "billPhotoTake": "صوّر الفاتورة",
+  "billPhotoTakeAnother": "صوّر فاتورة تانية",
+  "billPhotoHint": "خلّي الفاتورة واضحة والأرقام كلها ظاهرة",
+  "billPhotoReceived": "صورة الفاتورة وصلت. لو المبلغ بس اللي غلط، عدّله وابعت.",
+  "billAmount": "المبلغ اللي دفعته (ج.م)",
+  "billAmountBefore": "كتبت قبل كده {amount}",
+  "@billAmountBefore": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "billAmountHint": "مثلاً 185.50",
+  "billAmountInvalid": "اكتب المبلغ صح، زي 185.50",
+  "billAmountNote": "اكتب المبلغ من الفاتورة نفسها، من غير التوصيل.",
+  "overBudgetTitle": "أكتر من ميزانية العميل",
+  "overBudgetMessage": "ميزانيته {budget}. الطلب هيقف لحد ما يوافق.",
+  "@overBudgetMessage": {
+    "placeholders": {
+      "budget": {
+        "type": "String"
+      }
+    }
+  },
+  "billAddedTitle": "المبلغ هيتضاف لسعر التوصيل ويظهر للعميل",
+  "billAddedMessage": "لو المبلغ غلط، العميل بيعترض من شاشة الطلب.",
+  "billPhotoFirst": "صوّر الفاتورة الأول",
+  "confirmBill": "تأكيد الفاتورة",
+  "orderDetailsTitle": "تفاصيل الطلب",
+  "customerChat": "محادثة العميل",
+  "withdrawSuggestion": "اسحب الاقتراح",
+  "enterBill": "اكتب الحساب",
+  "editBill": "عدّل الحساب",
+  "deliverWithCode": "سلّم بكود العميل",
+  "workingOn": "شغّال عليه",
+  "ordersEmptyTitle": "مفيش طلبات دلوقتي",
+  "ordersEmptyMessage": "أول ما ييجي طلب جديد هيظهر هنا لوحده.",
+  "distanceFromYou": "بعيد عنك",
+  "aboutDistance": "حوالي {distance}",
+  "@aboutDistance": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "deliverToAddress": "التوصيل إلى: {address}",
+  "@deliverToAddress": {
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "replacementFor": "بديل لـ {item}",
+  "@replacementFor": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "itemChangeIntro": "الصنف مش هيتغيّر غير لما العميل يوافق.",
+  "item": "الصنف",
+  "replacementNameHint": "اسم البديل",
+  "itemNameRequired": "اكتب اسم الصنف",
+  "quantity": "الكمية",
+  "quantityInvalid": "اكتب كمية من 1 لـ {max}",
+  "@quantityInvalid": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "totalPriceInPounds": "السعر كله بالجنيه (اختياري)",
+  "itemPriceHint": "مثلاً 25",
+  "itemPriceInvalid": "اكتب السعر صح، أو سيبه فاضي",
+  "itemNoteHint": "مثلاً: النوع اللي طلبته خلص",
+  "sendToCustomer": "ابعت للعميل",
+  "orderAcceptedToast": "الطلب بقى معاك",
+  "orderAdvancedToast": "حالة الطلب اتغيّرت",
+  "billReceived": "الحساب وصل للعميل",
+  "billOverBudgetToast": "الحساب زاد عن الميزانية، استنى موافقة العميل",
+  "changeProposedToast": "الاقتراح وصل للعميل، استنى ردّه",
+  "changeWithdrawnToast": "سحبت الاقتراح",
+  "orderDeliveredToast": "الطلب اتسلّم، تسلم إيدك",
+  "supportToldToast": "وصلت للدعم، وهيتواصلوا معاك",
+  "shopsInOrder": "المحلات بالترتيب",
+  "shop": "المحل",
+  "storeOrderNumber": "رقم الأوردر عندهم",
+  "photoFromCustomer": "صورة من العميل",
+  "customerPhoto": "صورة العميل",
+  "pickUpAt": "الاستلام من",
+  "parcel": "الحاجة",
+  "details": "تفاصيل",
+  "customerNote": "ملاحظة العميل",
+  "orderCancelledTitle": "الطلب اتلغى",
+  "orderCancelledMessage": "ماتكمّلش فيه. لو الحاجة معاك كلّم الدعم.",
+  "orderDeliveredTitle": "الطلب اتسلّم",
+  "orderDeliveredMessage": "خلصت الطلب ده، وتقدر تقبل غيره.",
+  "itemSwap": "«{newName}» بدل «{oldName}»",
+  "@itemSwap": {
+    "placeholders": {
+      "newName": {
+        "type": "String"
+      },
+      "oldName": {
+        "type": "String"
+      }
+    }
+  },
+  "changePendingTitle": "مستنيين رد العميل",
+  "changePendingMessage": "اقترحت {swap}. ماتشتريش البديل قبل ما يوافق.",
+  "@changePendingMessage": {
+    "placeholders": {
+      "swap": {
+        "type": "String"
+      }
+    }
+  },
+  "changeApprovedTitle": "العميل وافق على البديل",
+  "changeApprovedMessage": "هات {swap}.",
+  "@changeApprovedMessage": {
+    "placeholders": {
+      "swap": {
+        "type": "String"
+      }
+    }
+  },
+  "changeRefusedTitle": "الاقتراح مااتقبلش",
+  "changeRefusedMessage": "ماتجيبش {swap}.",
+  "@changeRefusedMessage": {
+    "placeholders": {
+      "swap": {
+        "type": "String"
+      }
+    }
+  },
+  "billOpenMessage": "تقدر تكمّل. لو اعترض هنقولك هنا.",
+  "billOverBudgetTitle": "الحساب زاد عن الميزانية",
+  "billOverBudgetMessage": "الطلب واقف لحد ما العميل يوافق.",
+  "billApprovedTitle": "العميل وافق على الحساب",
+  "billApprovedMessage": "الحساب ده نهائي.",
+  "billObjectedMessage": "عدّل الحساب، أو استنى لما يوافق عليه.",
+  "deliverTo": "التوصيل إلى",
+  "money": "الفلوس",
+  "itemsPrice": "تمن الحاجات",
+  "serviceFee": "رسوم الخدمة",
+  "outstandingFee": "رسم إلغاء قديم (للشركة)",
+  "outstandingFeeNote": "حصّله من العميل مع الحساب، وهو من حق الشركة مش ليك.",
+  "customerDiscount": "خصم للعميل",
+  "customerDiscountNote": "الخصم على الشركة مش عليك، وبيتحسبلك في محفظتك.",
+  "collectFromCustomer": "تحصّل من العميل",
+  "totalNotSet": "الإجمالي لسه ما اتحددش",
+  "items": "الأصناف",
+  "suggestReplacement": "اقترح بديل",
+  "orderTypeBuy": "شراء حاجات",
+  "orderTypePickup": "استلام أوردر",
+  "orderTypeSend": "توصيل حاجة",
+  "orderTypeErrand": "إيرند",
+  "startBuying": "ابدأ الشراء",
+  "startPickup": "رايح أستلم الأوردر",
+  "startSend": "رايح أستلم الحاجة",
+  "startTask": "ابدأ المهمة",
+  "leaveAfterBuying": "اشتريت كله، رايح للعميل",
+  "leaveAfterPickup": "استلمت الأوردر، رايح للعميل",
+  "leaveAfterSend": "استلمت الحاجة، رايح للمستلم",
+  "goingToCustomer": "رايح للعميل",
+  "statusAccepted": "قبلته",
+  "statusPreparing": "بيتجهّز",
+  "statusOnTheWay": "في الطريق",
+  "statusDelivered": "اتسلّم",
+  "statusCancelled": "اتلغى",
+  "takenPhoto": "الصورة اللي صوّرتها",
+  "changePhoto": "استبدال الصورة",
+  "enlargePhoto": "كبّر {title}",
+  "@enlargePhoto": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "storePaidTitle": "الحساب مدفوع، متدفعش حاجة للمحل",
+  "storePaidWithFeeMessage": "هتحصّل من العميل رسوم التوصيل ورسم الإلغاء القديم بس.",
+  "storePaidMessage": "هتحصّل من العميل رسوم التوصيل بس.",
+  "errorCameraPermission": "الكاميرا مفتحتش. اتأكد من إعدادات الموبايل إنك سامح للتطبيق بيها",
+  "errorPhotoUploadFailed": "الصورة متترفعتش، جرّب تاني",
+  "errorSubmitApplication": "مقدرناش نبعت طلبك، جرّب تاني",
+  "signupIncomplete": "فيه حاجات ناقصة، كمّلها وابعت تاني",
+  "signupTitle": "تسجيل السواق",
+  "idNameRequired": "اكتب اسمك زي ما هو في البطاقة",
+  "idNameNotFull": "اكتب اسمك بالكامل، زي البطاقة",
+  "idNameLettersOnly": "اكتب الاسم حروف بس",
+  "idNameTooLong": "الاسم طويل زيادة",
+  "idName": "الاسم زي البطاقة",
+  "idNameHint": "اسمك بالكامل",
+  "signupDocumentsTitle": "بعد كده هنطلب منك صور المستندات",
+  "signupDocumentsMessage": "البطاقة من الوش والضهر، وصورة ليك. وكل ده بيتراجع من الإدارة قبل التفعيل.",
+  "signupNeedsTitle": "اللي هتحتاجه في الخطوات الجاية",
+  "signupNeedsId": "البطاقة من الوش والضهر",
+  "signupNeedsSelfie": "صورة شخصية، ومستندات نوع التوصيل",
+  "signupNeedsTime": "كله من الموبايل في 5 دقايق",
+  "photoAccepted": "مقبولة، مش محتاجة تتصور تاني",
+  "photoTakenHidden": "اتصورت، ومبنعرضهاش تاني عشان خصوصيتك",
+  "photoTaken": "اتصورت",
+  "takePhotoAgain": "صوّر تاني",
+  "openCamera": "افتح الكاميرا",
+  "photoStillUploading": "استنى لحد ما {photo} تترفع",
+  "@photoStillUploading": {
+    "placeholders": {
+      "photo": {
+        "type": "String"
+      }
+    }
+  },
+  "photoNotUploaded": "{photo} متترفعتش، جرّب تاني",
+  "@photoNotUploaded": {
+    "placeholders": {
+      "photo": {
+        "type": "String"
+      }
+    }
+  },
+  "photoNeededFirst": "محتاجين {photo} الأول",
+  "@photoNeededFirst": {
+    "placeholders": {
+      "photo": {
+        "type": "String"
+      }
+    }
+  },
+  "selfieTitle": "صوّر نفسك دلوقتي",
+  "selfieSubtitle": "عشان نتأكد إن اللي بيسجّل هو صاحب البطاقة",
+  "idBackTitle": "صوّر ضهر البطاقة",
+  "idBackSubtitle": "نفس الشروط، من غير ما تغطي حاجة",
+  "idFrontTitle": "صوّر وش البطاقة",
+  "idFrontSubtitle": "خليها واضحة ومفيش لمعة عليها",
+  "selfieRulesTitle": "قواعد الصورة",
+  "selfieRuleFace": "وشك كله يبان، في مكان منوّر",
+  "selfieRuleFilters": "مفيش فلاتر ولا صور قديمة",
+  "selfieRuleReview": "الصورة بتتراجع مع البطاقة",
+  "idBackRulesTitle": "خد بالك",
+  "idBackRuleValid": "البطاقة لازم تكون سارية مش منتهية",
+  "idBackRuleOriginal": "مش بنقبل صورة شاشة أو نسخة مصوّرة",
+  "idBackRulePrivacy": "بياناتك بتتشفّر ومحدش بيشوفها غير المراجعة",
+  "idFrontRulesTitle": "إزاي تصوّرها صح",
+  "idFrontRuleSurface": "حطها على سطح مستوي وإضاءة كويسة",
+  "idFrontRuleEdges": "ممنوع قص الأطراف أو تغطية رقم البطاقة",
+  "idFrontRuleRetake": "لو مش واضحة، هنطلب منك تعيدها",
+  "reviewMissingFirst": "كمّل الحاجات الناقصة الأول",
+  "reviewReadyTitle": "كل حاجة جاهزة",
+  "reviewMissingTitle": "لسه فيه حاجات ناقصة",
+  "reviewReadySubtitle": "بص على بياناتك قبل ما تبعتها للإدارة",
+  "reviewMissingSubtitle": "دوس على كل حاجة ناقصة عشان تكمّلها",
+  "sendForActivation": "ابعت للتفعيل",
+  "mobile": "الموبايل",
+  "deliveryMethod": "نوع التوصيل",
+  "plateNumber": "رقم اللوحة",
+  "documents": "المستندات",
+  "photoAcceptedShort": "مقبولة",
+  "afterSendingTitle": "بعد الإرسال",
+  "afterSendingReview": "الإدارة بتراجع بياناتك ومستنداتك",
+  "afterSendingTime": "المراجعة بتاخد لحد 24 ساعة",
+  "afterSendingNotice": "هيجيلك إشعار على الموبايل بالنتيجة",
+  "afterSendingMissing": "لو في مستند ناقص، هنقولك ترفعه تاني",
+  "noOrdersYetTitle": "مش هتستلم طلبات قبل التفعيل",
+  "noOrdersYetMessage": "أول ما الإدارة توافق، الطلبات هتظهر لك على طول",
+  "missing": "ناقص",
+  "vehicleMotorcycle": "موتوسيكل",
+  "vehicleCar": "عربية",
+  "vehicleBicycle": "عجلة",
+  "vehicleOnFoot": "سكوتر أو مشي",
+  "theMotorcycle": "الموتوسيكل",
+  "theCar": "العربية",
+  "theBicycle": "العجلة",
+  "theDelivery": "التوصيل",
+  "motorcycleNeeds": "رخصة + صورة الموتوسيكل ورقم اللوحة",
+  "carNeeds": "رخصة + صورة العربية ورقم اللوحة",
+  "bicycleNeeds": "صورة العجلة بس",
+  "nothingMoreNeeded": "مفيش مستندات زيادة",
+  "photoOfVehicle": "صورة {vehicle}",
+  "@photoOfVehicle": {
+    "placeholders": {
+      "vehicle": {
+        "type": "String"
+      }
+    }
+  },
+  "idFrontHint": "الاسم والرقم لازم يبانوا",
+  "idBackHint": "الضهر لازم يبان كامل",
+  "selfieHint": "من غير نظارة شمس أو كاب",
+  "licenseHint": "صورة الرخصة سارية",
+  "plateHint": "رقم اللوحة لازم يبان واضح",
+  "bicycleHint": "العجلة كلها باينة",
+  "signupIdTitle": "صورة البطاقة",
+  "signupSelfieTitle": "صورة ليك",
+  "signupVehicleTitle": "بتوصّل بإيه؟",
+  "vehicleDocuments": "مستندات {vehicle}",
+  "@vehicleDocuments": {
+    "placeholders": {
+      "vehicle": {
+        "type": "String"
+      }
+    }
+  },
+  "signupReviewTitle": "مراجعة وإرسال",
+  "signupLastStep": "آخر خطوة",
+  "next": "التالي",
+  "retakePhotosTitle": "محتاجين منك تصوّر تاني",
+  "plateRequired": "اكتب رقم اللوحة",
+  "plateInvalid": "اكتب رقم اللوحة زي ما هو، مثلاً أ ب ج 1234",
+  "requiredDocuments": "المطلوب: {documents}",
+  "@requiredDocuments": {
+    "placeholders": {
+      "documents": {
+        "type": "String"
+      }
+    }
+  },
+  "continueToReview": "كمّل للمراجعة",
+  "plateExample": "مثلاً أ ب ج 1234",
+  "platePhotoTitle": "رقم اللوحة هو أهم حاجة في الصورة",
+  "platePhotoMessage": "لو الرقم مش مقروء، المراجعة هترجعلك",
+  "onFootMessage": "أنت اخترت سكوتر أو مشي، البطاقة وصورتك كفاية للتفعيل",
+  "uploadedSoFar": "اللي اترفع",
+  "photoMissing": "{photo} · ناقصة",
+  "@photoMissing": {
+    "placeholders": {
+      "photo": {
+        "type": "String"
+      }
+    }
+  },
+  "onFootChangeTitle": "تقدر ترفع مستندات عربية بعدين",
+  "onFootChangeMessage": "ارجع واختار نوع تاني في أي وقت قبل ما تبعت طلبك",
+  "vehicleRequired": "اختار بتوصّل بإيه الأول",
+  "waitForPhoto": "استنى لحد ما الصورة تترفع",
+  "chooseVehicle": "اختار نوع التوصيل",
+  "chooseVehicleSubtitle": "المستندات اللي هنطلبها بتتغير حسب اختيارك",
+  "vehicleChangeTitle": "ممكن تغيّر نوع التوصيل قبل ما تبعت",
+  "vehicleChangeMessage": "بس لازم ترفع مستندات النوع الجديد",
+  "locationForCustomerTitle": "خلّي العميل يشوف مكانك",
+  "locationForCustomerMessage": "العميل بيتابعك على الخريطة لحد ما الطلب يوصل. بنبعت مكانك والتطبيق مفتوح بس، وبنوقف أول ما الطلب يخلص.",
+  "locationForOrdersTitle": "شوف الأقرب ليك الأول",
+  "locationForOrdersMessage": "محتاجين مكانك علشان نرتّب لك الطلبات من الأقرب للأبعد.",
+  "openAppSettings": "افتح إعدادات التطبيق",
+  "turnOnLocation": "شغّل الموقع في الموبايل",
+  "allowLocation": "اسمح بالموقع",
+  "frozenTitle": "الحركات المتجمّدة",
+  "frozenEmpty": "مفيش حركات متجمّدة",
+  "settlementTitle": "تفاصيل التسوية",
+  "settledEntries": "الحركات اللي اتحاسبت",
+  "settlementEmpty": "مفيش حركات في التسوية دي",
+  "thisWeek": "الأسبوع ده",
+  "thisMonth": "الشهر ده",
+  "all": "الكل",
+  "statement": "كشف الحساب",
+  "statementEmpty": "مفيش حركات في المدة دي",
+  "walletAllTime": "إجمالي كل شغلك",
+  "earned": "مستحقاتك",
+  "commission": "العمولة",
+  "cashCollected": "كاش حصّلته",
+  "earnedNote": "مستحقاتك فيها تمن الحاجات اللي دفعته للمحلات.",
+  "walletAllTimeNote": "دي أرقام من أول ما اشتغلت، ورصيدك بيتغيّر كمان بالتسويات.",
+  "newestEntries": "آخر الحركات",
+  "walletEmptyTitle": "مفيش حركات لسه",
+  "walletEmptyMessage": "أول ما تخلّص طلب أو خدمة هيظهر حسابها هنا.",
+  "balanceOwedTitle": "عليك للشركة",
+  "balanceOwedMessage": "دي فلوس للشركة معاك، لسه ما اتسوّتش.",
+  "balanceDueTitle": "ليك عند الشركة",
+  "balanceDueMessage": "دي فلوس الشركة لسه هتدهالك.",
+  "balanceZeroTitle": "حسابك خالص",
+  "balanceZeroMessage": "مفيش فلوس عليك ولا ليك.",
+  "frozenCardTitle": "في حركات متجمّدة",
+  "frozenCardNote": "مش هتدخل في التسوية لحد ما الشركة تراجعها.",
+  "frozenCardAction": "شوفها وشوف السبب",
+  "weekSettlement": "تسوية أسبوع",
+  "balanceCorrection": "تصحيح في الرصيد",
+  "frozen": "متجمّد",
+  "freezeReason": "سبب التجميد: {reason}",
+  "@freezeReason": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "reasonOf": "السبب: {reason}",
+  "@reasonOf": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "correctionAdded": "لصالحك: اتضاف لرصيدك {amount}",
+  "@correctionAdded": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "correctionTaken": "عليك: اتخصم من رصيدك {amount}",
+  "@correctionTaken": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "correctionReason": "سبب التصحيح: {reason}",
+  "@correctionReason": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "dateRange": "من {start} لـ {end}",
+  "@dateRange": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "settlementYouPaid": "إنت دفعت للشركة {amount}",
+  "@settlementYouPaid": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "settlementCompanyPaid": "الشركة دفعتلك {amount}",
+  "@settlementCompanyPaid": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "settlementNothingOwed": "مكانش في فلوس مستحقة على حد",
+  "paymentReference": "رقم العملية",
+  "seeSettlementEntries": "شوف حركات التسوية",
+  "missingConfigTitle": "النسخة دي ناقصها إعدادات Firebase",
+  "missingConfigMessage": "مش هينفع تسجّل دخولك منها. نزّل نسخة تانية أو كلّم اللي بعتهالك.",
+  "priceInPounds": "{amount} ج.م",
+  "@priceInPounds": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "timeMorning": "{time} ص",
+  "@timeMorning": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "timeEvening": "{time} م",
+  "@timeEvening": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "dayAndTime": "{day} {time}",
+  "@dayAndTime": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "uploadingPhoto": "بنرفع الصورة... {percent}",
+  "@uploadingPhoto": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "frozenOwed": "من رصيدك {amount} عليك متجمّدين.",
+  "@frozenOwed": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "frozenDue": "من رصيدك {amount} ليك متجمّدين.",
+  "@frozenDue": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "signupSideFront": "الوش",
+  "signupSideBack": "الضهر",
+  "signupStep": "خطوة {number} من {count}",
+  "@signupStep": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "signupStepOfSide": "خطوة {number} من {count} · {side}",
+  "@signupStepOfSide": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      },
+      "side": {
+        "type": "String"
+      }
+    }
+  },
+  "filterOrders": "الطلبات",
+  "language": "اللغة",
+  "languageArabic": "العربية",
+  "languageEnglish": "English"
+}

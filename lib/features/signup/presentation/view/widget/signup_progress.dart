@@ -1,3 +1,4 @@
+import 'package:gebha_driver/core/l10n/l10n.dart';
 import 'package:gebha_driver/core/theme/app_dimens.dart';
 import 'package:gebha_driver/core/theme/app_palette.dart';
 import 'package:gebha_driver/features/signup/domain/entities/signup_view.dart';
@@ -20,7 +21,7 @@ class SignupProgress extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: AppSpacing.sm,
         children: [
-          Text(view.progressLabel, style: context.text.caption),
+          Text(view.progressLabel(context.l10n), style: context.text.caption),
           // The text above says the same.
           ExcludeSemantics(
             child: LinearProgressIndicator(

@@ -1,3 +1,4 @@
+import 'package:gebha_driver/core/l10n/app_texts.dart';
 import 'package:gebha_driver/core/networking/firestore_stream.dart';
 import 'package:gebha_driver/core/networking/result_api.dart';
 import 'package:gebha_driver/features/account/domain/entities/driver_profile.dart';
@@ -18,7 +19,7 @@ class AccountRepoImpl implements AccountRepo {
       .map(
         (result) => switch (result) {
           Success(data: final profile?) => Success(profile),
-          Success() => const AppError('سجّل دخولك تاني عشان تشوف حسابك'),
+          Success() => AppError(texts.errorSignInToSeeAccount),
           AppError(:final messageError, :final type) => AppError(
             messageError,
             type: type,

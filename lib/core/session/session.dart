@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:developer';
 
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:gebha_driver/core/l10n/app_texts.dart';
 import 'package:gebha_driver/core/networking/api_guard.dart';
 import 'package:gebha_driver/core/networking/result_api.dart';
 import 'package:injectable/injectable.dart';
@@ -41,9 +42,6 @@ abstract interface class Session {
 class FirebaseSession implements Session {
   FirebaseSession(this._auth);
 
-  static const String _expiredMessage = 'جلستك انتهت، سجّل دخولك تاني';
-  static const String _disabledMessage = 'الحساب ده موقوف';
-
   final FirebaseAuth _auth;
 
   /// Kept with its user, so that nobody gets the role of the account before.
@@ -72,7 +70,7 @@ class FirebaseSession implements Session {
     await for (final user in _auth.authStateChanges()) {
       if (user == null && wasSignedIn) {
         // On iOS Firebase can sign out by itself, before [refresh] fails.
-        if (!_isSigningOut) endMessage ??= _expiredMessage;
+        if (!_isSigningOut) endMessage ??= texts.sessionExpired;
         _isSigningOut = false;
         yield null;
       }
@@ -126,8 +124,8 @@ class FirebaseSession implements Session {
       if (!endedCodes.contains(error.code)) rethrow;
       log('session ended: ${error.code}');
       endMessage = error.code == 'user-disabled'
-          ? _disabledMessage
-          : _expiredMessage;
+          ? texts.accountDisabled
+          : texts.sessionExpired;
       await _auth.signOut();
     }
   }
@@ -139,7 +137,7 @@ class FirebaseSession implements Session {
     final result = await guardApi(
       'signOut',
       _auth.signOut,
-      fallback: 'مقدرناش نسجّل خروجك، جرّب تاني',
+      fallback: texts.errorSignOut,
     );
     if (result is AppError) _isSigningOut = false;
     return result;

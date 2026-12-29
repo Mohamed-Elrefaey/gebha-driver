@@ -1,3 +1,4 @@
+import 'package:gebha_driver/core/l10n/app_texts.dart';
 import 'package:gebha_driver/core/networking/api_guard.dart';
 import 'package:gebha_driver/core/networking/callable_client.dart';
 import 'package:gebha_driver/core/networking/firestore_stream.dart';
@@ -37,7 +38,7 @@ class OrdersRepoImpl implements OrdersRepo {
       .map(
         (result) => switch (result) {
           Success(data: final order?) => Success(order),
-          Success() => const AppError('مش لاقيين الطلب ده'),
+          Success() => AppError(texts.errorOrderNotFound),
           AppError(:final messageError, :final type) => AppError(
             messageError,
             type: type,
@@ -53,7 +54,7 @@ class OrdersRepoImpl implements OrdersRepo {
   Future<ResultApi<void>> accept(String orderId) => guardCallable(
     'acceptOrder',
     () => _dataSource.accept(orderId),
-    fallback: 'مقدرناش نقبل الطلب، جرّب تاني',
+    fallback: texts.errorAcceptOrder,
   );
 
   @override
@@ -61,7 +62,7 @@ class OrdersRepoImpl implements OrdersRepo {
       guardCallable(
         'advanceOrder',
         () => _dataSource.advance(orderId, status),
-        fallback: 'مقدرناش نغيّر حالة الطلب، جرّب تاني',
+        fallback: texts.errorAdvanceOrder,
       );
 
   @override
@@ -72,7 +73,7 @@ class OrdersRepoImpl implements OrdersRepo {
   ) => guardCallable(
     'submitBill',
     () => _dataSource.submitBill(orderId, itemsTotal, photo),
-    fallback: 'مقدرناش نبعت الحساب، جرّب تاني',
+    fallback: texts.errorSubmitBill,
   );
 
   @override
@@ -80,7 +81,7 @@ class OrdersRepoImpl implements OrdersRepo {
       guardCallable(
         'proposeItemChange',
         () => _dataSource.proposeItemChange(proposal),
-        fallback: 'مقدرناش نبعت الاقتراح، جرّب تاني',
+        fallback: texts.errorProposeChange,
       );
 
   @override
@@ -88,7 +89,7 @@ class OrdersRepoImpl implements OrdersRepo {
       guardCallable(
         'withdrawItemChange',
         () => _dataSource.withdrawItemChange(orderId, changeId),
-        fallback: 'مقدرناش نسحب الاقتراح، جرّب تاني',
+        fallback: texts.errorWithdrawChange,
       );
 
   @override
@@ -96,7 +97,7 @@ class OrdersRepoImpl implements OrdersRepo {
       guardCallable(
         'confirmDelivery',
         () => _dataSource.confirmDelivery(orderId, code),
-        fallback: 'مقدرناش نأكّد التسليم، جرّب تاني',
+        fallback: texts.errorConfirmDelivery,
       );
 
   @override
@@ -104,18 +105,17 @@ class OrdersRepoImpl implements OrdersRepo {
       guardCallable(
         'addDeliveryProof',
         () => _dataSource.addDeliveryProof(orderId, photo),
-        fallback: 'مقدرناش نضيف الصورة للطلب، جرّب تاني',
+        fallback: texts.errorAddProof,
       );
 
   @override
   Future<ResultApi<void>> reportLockedCode(String orderId) => guardCallable(
     'reportLockedCode',
     () => _dataSource.reportLockedCode(orderId),
-    fallback: 'مقدرناش نبلّغ الدعم، جرّب تاني',
+    fallback: texts.errorTellSupport,
   );
 
-  static const String _cameraError =
-      'الكاميرا مافتحتش، اتأكد إنك سامح للتطبيق يستخدمها';
+  static String get _cameraError => texts.errorCameraNotOpened;
 
   @override
   Future<ResultApi<String?>> takePhoto() =>
@@ -137,6 +137,6 @@ class OrdersRepoImpl implements OrdersRepo {
   }) => guardApi(
     'uploadPhoto',
     () => _dataSource.uploadPhoto(orderId, kind, file, onProgress: onProgress),
-    fallback: 'الصورة مااترفعتش، جرّب تاني',
+    fallback: texts.errorPhotoNotUploaded,
   );
 }

@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:gebha_driver/core/l10n/l10n.dart';
 import 'package:gebha_driver/core/widgets/app_toast.dart';
 import 'package:gebha_driver/core/state/base_state.dart';
 import 'package:gebha_driver/core/theme/app_dimens.dart';
@@ -26,10 +27,7 @@ class _PushPermissionBannerState extends State<PushPermissionBanner> {
     if (!mounted) return;
     setState(() => _wasAsked = true);
     if (cubit.state case SuccessState(data: true)) return;
-    AppToast.show(
-      context,
-      'تقدر تفعّل الإشعارات في أي وقت من إعدادات الموبايل',
-    );
+    AppToast.show(context, context.l10n.pushEnableLater);
   }
 
   @override
@@ -43,13 +41,12 @@ class _PushPermissionBannerState extends State<PushPermissionBanner> {
           child: Column(
             spacing: AppSpacing.sm,
             children: [
-              const AppBanner(
-                title: 'الإشعارات مقفولة',
-                message:
-                    'فعّلها عشان توصلك رسايل العملاء وأخبار الإيرند أول بأول',
+              AppBanner(
+                title: context.l10n.pushOffTitle,
+                message: context.l10n.pushOffMessage,
               ),
               CustomButton(
-                title: 'فعّل الإشعارات',
+                title: context.l10n.pushEnable,
                 kind: ButtonKind.secondary,
                 onTap: _ask,
               ),

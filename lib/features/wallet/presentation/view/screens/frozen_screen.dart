@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:gebha_driver/core/l10n/l10n.dart';
 import 'package:gebha_driver/core/state/base_state.dart';
 import 'package:gebha_driver/core/theme/app_dimens.dart';
 import 'package:gebha_driver/core/utils/formatters.dart';
@@ -24,7 +25,7 @@ class FrozenScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const ScreenHeader(title: 'الحركات المتجمّدة'),
+            ScreenHeader(title: context.l10n.frozenTitle),
             Expanded(
               child: BlocBuilder<FrozenCubit, BaseState<List<LedgerEntry>>?>(
                 builder: (context, state) => ListView(
@@ -42,9 +43,9 @@ class FrozenScreen extends StatelessWidget {
                       ),
                     ],
                     SuccessState(data: []) => [
-                      const EmptyState(
+                      EmptyState(
                         icon: AppIcons.receipt,
-                        title: 'مفيش حركات متجمّدة',
+                        title: context.l10n.frozenEmpty,
                       ),
                     ],
                     SuccessState(:final data) => [

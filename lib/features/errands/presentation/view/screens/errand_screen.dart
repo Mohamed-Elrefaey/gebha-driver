@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:gebha_driver/core/l10n/l10n.dart';
 import 'package:gebha_driver/core/routes/app_routes.dart';
 import 'package:gebha_driver/core/state/base_state.dart';
 import 'package:gebha_driver/core/theme/app_dimens.dart';
@@ -46,9 +47,9 @@ class _ErrandScreenState extends State<ErrandScreen> {
   Future<void> _withdraw() async {
     final sure = await AppBottomSheet.show<bool>(
       context,
-      title: 'تسحب عرضك؟',
+      title: context.l10n.withdrawOfferQuestion,
       builder: (context) => CustomButton(
-        title: 'أيوه، اسحبه',
+        title: context.l10n.withdrawOfferConfirm,
         kind: ButtonKind.danger,
         onTap: () => Navigator.pop(context, true),
       ),
@@ -65,9 +66,9 @@ class _ErrandScreenState extends State<ErrandScreen> {
         AppToast.show(context, error, tone: BannerTone.danger);
       case SuccessState(:final data):
         AppToast.show(context, switch (data) {
-          ErrandAction.offered => 'عرضك وصل للعميل',
-          ErrandAction.withdrawn => 'سحبت عرضك',
-          ErrandAction.started => 'بدأت الخدمة',
+          ErrandAction.offered => context.l10n.offerSentToast,
+          ErrandAction.withdrawn => context.l10n.offerWithdrawn,
+          ErrandAction.started => context.l10n.errandStartedToast,
         }, tone: BannerTone.success);
     }
   }
@@ -81,7 +82,7 @@ class _ErrandScreenState extends State<ErrandScreen> {
           child: BlocBuilder<ErrandCubit, BaseState<ErrandView>?>(
             builder: (context, state) => Column(
               children: [
-                const ScreenHeader(title: 'تفاصيل الخدمة'),
+                ScreenHeader(title: context.l10n.errandDetailsTitle),
                 Expanded(
                   child: SingleChildScrollView(
                     padding: const EdgeInsets.all(AppSpacing.xl),
@@ -116,38 +117,38 @@ class _ErrandScreenState extends State<ErrandScreen> {
     final buttons = switch (errand.status) {
       ErrandStatus.open when offer?.status == OfferStatus.pending => [
         CustomButton(
-          title: 'غيّر عرضك',
+          title: context.l10n.changeOffer,
           isLoading: isLoading,
           onTap: () => _offer(askForOffer(context, errand, old: offer)),
         ),
         CustomButton(
-          title: 'اسحب عرضك',
+          title: context.l10n.withdrawOffer,
           kind: ButtonKind.danger,
           onTap: isLoading ? null : _withdraw,
         ),
       ],
       ErrandStatus.open => [
         CustomButton(
-          title: 'اقبل بـ ${formatPrice(errand.price)}',
+          title: context.l10n.acceptForPrice(formatPrice(errand.price)),
           isLoading: isLoading,
           onTap: () => _offer(confirmPostedPrice(context, errand)),
         ),
         CustomButton(
-          title: 'ابعت عرض تاني',
+          title: context.l10n.sendAnotherOffer,
           kind: ButtonKind.secondary,
           onTap: isLoading ? null : () => _offer(askForOffer(context, errand)),
         ),
       ],
       ErrandStatus.accepted || ErrandStatus.paid => [
         CustomButton(
-          title: 'ابدأ الخدمة',
+          title: context.l10n.startErrand,
           isLoading: isLoading,
           onTap: () => context.read<ErrandActionCubit>().start(widget.errandId),
         ),
       ],
       ErrandStatus.inProgress => [
         CustomButton(
-          title: 'خلصت الخدمة',
+          title: context.l10n.finishErrand,
           onTap: () => Navigator.pushNamed(
             context,
             AppRoutes.errandProof,

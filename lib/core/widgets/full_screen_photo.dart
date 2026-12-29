@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../l10n/l10n.dart';
 import '../theme/app_dimens.dart';
 import '../theme/app_palette.dart';
 
@@ -34,7 +35,7 @@ class FullScreenPhoto extends StatelessWidget {
               children: [
                 Expanded(child: Text(title, style: context.text.heading)),
                 IconButton(
-                  tooltip: 'اقفل',
+                  tooltip: context.l10n.close,
                   onPressed: () => Navigator.pop(context),
                   icon: const Icon(Icons.close),
                 ),

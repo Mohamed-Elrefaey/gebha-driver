@@ -1,3 +1,4 @@
+import 'package:gebha_driver/core/l10n/l10n.dart';
 import 'package:gebha_driver/core/theme/app_dimens.dart';
 import 'package:gebha_driver/core/theme/app_palette.dart';
 import 'package:gebha_driver/core/utils/formatters.dart';
@@ -16,16 +17,20 @@ class BalanceCard extends StatelessWidget {
     final colors = context.colors;
     final (meaning, explanation, color) = switch (wallet.balance) {
       < 0 => (
-        'عليك للشركة',
-        'دي فلوس للشركة معاك، لسه ما اتسوّتش.',
+        context.l10n.balanceOwedTitle,
+        context.l10n.balanceOwedMessage,
         colors.warningSoft,
       ),
       > 0 => (
-        'ليك عند الشركة',
-        'دي فلوس الشركة لسه هتدهالك.',
+        context.l10n.balanceDueTitle,
+        context.l10n.balanceDueMessage,
         colors.successSoft,
       ),
-      _ => ('حسابك خالص', 'مفيش فلوس عليك ولا ليك.', colors.surface),
+      _ => (
+        context.l10n.balanceZeroTitle,
+        context.l10n.balanceZeroMessage,
+        colors.surface,
+      ),
     };
     return AppCard(
       onTap: null,

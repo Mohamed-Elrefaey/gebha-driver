@@ -1,3 +1,4 @@
+import 'package:gebha_driver/core/l10n/l10n.dart';
 import 'package:gebha_driver/core/widgets/app_banner.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -10,10 +11,10 @@ class StorePaidBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => AppBanner(
-    title: 'الحساب مدفوع، متدفعش حاجة للمحل',
+    title: context.l10n.storePaidTitle,
     message: hasOutstandingFee
-        ? 'هتحصّل من العميل رسوم التوصيل ورسم الإلغاء القديم بس.'
-        : 'هتحصّل من العميل رسوم التوصيل بس.',
+        ? context.l10n.storePaidWithFeeMessage
+        : context.l10n.storePaidMessage,
     tone: BannerTone.success,
   );
 }

@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:gebha_driver/core/l10n/l10n.dart';
 import 'package:gebha_driver/core/theme/app_dimens.dart';
 import 'package:gebha_driver/core/theme/app_palette.dart';
 import 'package:gebha_driver/core/widgets/app_banner.dart';
@@ -29,7 +30,7 @@ class _VehicleStepState extends State<VehicleStep> {
         AppToast.show(context, message, tone: BannerTone.warning);
 
     final chosen = _chosen;
-    if (chosen == null) return warn('اختار بتوصّل بإيه الأول');
+    if (chosen == null) return warn(context.l10n.vehicleRequired);
     if (chosen == widget.view.application.vehicle) {
       return context.read<SignupCubit>().next();
     }
@@ -39,7 +40,7 @@ class _VehicleStepState extends State<VehicleStep> {
           photo.key.step == SignupStep.vehicleDocs && photo.value.isUploading,
     );
     // It would come back after its vehicle was changed.
-    if (isUploading) return warn('استنى لحد ما الصورة تترفع');
+    if (isUploading) return warn(context.l10n.waitForPhoto);
     photos.forgetVehicle();
     context.read<SaveDraftCubit>().saveVehicle(chosen);
   }
@@ -48,8 +49,8 @@ class _VehicleStepState extends State<VehicleStep> {
   Widget build(BuildContext context) {
     return SignupStepLayout(
       view: widget.view,
-      title: 'اختار نوع التوصيل',
-      subtitle: 'المستندات اللي هنطلبها بتتغير حسب اختيارك',
+      title: context.l10n.chooseVehicle,
+      subtitle: context.l10n.chooseVehicleSubtitle,
       onNext: _next,
       children: [
         for (final vehicle in DriverVehicle.values)
@@ -58,9 +59,9 @@ class _VehicleStepState extends State<VehicleStep> {
             isChosen: vehicle == _chosen,
             onTap: () => setState(() => _chosen = vehicle),
           ),
-        const AppBanner(
-          title: 'ممكن تغيّر نوع التوصيل قبل ما تبعت',
-          message: 'بس لازم ترفع مستندات النوع الجديد',
+        AppBanner(
+          title: context.l10n.vehicleChangeTitle,
+          message: context.l10n.vehicleChangeMessage,
           tone: BannerTone.warning,
         ),
       ],
@@ -108,10 +109,13 @@ class _VehicleCard extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        vehicle.label,
+                        vehicle.label(context.l10n),
                         style: context.text.bodyBold.copyWith(color: ink),
                       ),
-                      Text(vehicle.needs, style: context.text.caption),
+                      Text(
+                        vehicle.needs(context.l10n),
+                        style: context.text.caption,
+                      ),
                     ],
                   ),
                 ),

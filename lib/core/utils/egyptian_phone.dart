@@ -1,8 +1,9 @@
 import 'package:flutter/services.dart';
+import 'package:gebha_driver/core/l10n/app_texts.dart';
 
 abstract final class EgyptianPhone {
   static const int length = 11;
-  static const String invalidMessage = 'رقم الموبايل مش صحيح';
+  static String get invalidMessage => texts.phoneInvalid;
 
   static final RegExp _separators = RegExp(r'[\s\-()\u200e\u200f]');
   static final RegExp _mobile = RegExp(r'^(?:\+20|0020|20|0)(1[0125]\d{8})$');
@@ -31,13 +32,13 @@ abstract final class EgyptianPhone {
   }
 
   static String? validate(String? value) {
-    if (value == null || value.trim().isEmpty) return 'اكتب رقم موبيلك';
+    if (value == null || value.trim().isEmpty) return texts.phoneRequired;
     if (toE164(value) != null) return null;
     if (!_prefix.hasMatch(_clean(value))) {
-      return 'الرقم لازم يبدأ بـ 010 أو 011 أو 012 أو 015';
+      return texts.phoneWrongPrefix;
     }
     if (_digitCount(value) > length) {
-      return 'رقم الموبايل مينفعش يزيد عن $length رقم';
+      return texts.phoneTooLong(length);
     }
     return invalidMessage;
   }

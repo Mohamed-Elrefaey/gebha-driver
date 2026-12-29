@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:gebha_driver/core/l10n/l10n.dart';
 import 'package:gebha_driver/core/state/base_state.dart';
 import 'package:gebha_driver/core/theme/app_dimens.dart';
 import 'package:gebha_driver/core/widgets/custom_button.dart';
@@ -38,7 +39,7 @@ class PagedList<C extends LivePagesCubit<T>, T> extends StatelessWidget {
               InlineError(message: error, onRetry: cubit.loadMore)
             else if (data.hasMore || data.isLoadingMore)
               CustomButton(
-                title: 'اعرض كمان',
+                title: context.l10n.showMore,
                 kind: ButtonKind.secondary,
                 isLoading: data.isLoadingMore,
                 onTap: cubit.loadMore,

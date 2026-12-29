@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../l10n/l10n.dart';
 import '../theme/app_dimens.dart';
 import '../theme/app_palette.dart';
 
@@ -37,7 +38,7 @@ class InlineError extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
               ),
               onPressed: onRetry,
-              child: const Text('جرّب تاني'),
+              child: Text(context.l10n.tryAgain),
             ),
         ],
       ),

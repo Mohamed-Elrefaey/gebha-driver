@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:gebha_driver/core/l10n/l10n.dart';
 import 'package:gebha_driver/core/state/base_state.dart';
 import 'package:gebha_driver/core/theme/app_dimens.dart';
 import 'package:gebha_driver/core/theme/app_palette.dart';
@@ -19,7 +20,7 @@ class SignupStepLayout extends StatelessWidget {
     required this.children,
     this.title,
     this.subtitle,
-    this.nextTitle = 'التالي',
+    this.nextTitle,
     this.hasBack = true,
   });
 
@@ -28,7 +29,9 @@ class SignupStepLayout extends StatelessWidget {
   final List<Widget> children;
   final String? title;
   final String? subtitle;
-  final String nextTitle;
+
+  /// "Next" when it is null.
+  final String? nextTitle;
 
   /// Never shown on the first step.
   final bool hasBack;
@@ -50,7 +53,7 @@ class SignupStepLayout extends StatelessWidget {
               children: [
                 if (view.application.isRejected && rejection != null)
                   AppBanner(
-                    title: 'محتاجين منك تصوّر تاني',
+                    title: context.l10n.retakePhotosTitle,
                     message: rejection.reason,
                     tone: BannerTone.danger,
                   ),
@@ -92,7 +95,7 @@ class SignupStepLayout extends StatelessWidget {
                 Expanded(
                   flex: 2,
                   child: CustomButton(
-                    title: nextTitle,
+                    title: nextTitle ?? context.l10n.next,
                     isLoading: isBusy,
                     onTap: onNext,
                   ),
@@ -100,7 +103,7 @@ class SignupStepLayout extends StatelessWidget {
                 if (hasBack && view.step != view.steps.first)
                   Expanded(
                     child: CustomButton(
-                      title: 'رجوع',
+                      title: context.l10n.back,
                       kind: ButtonKind.secondary,
                       onTap: isBusy ? null : context.read<SignupCubit>().back,
                     ),

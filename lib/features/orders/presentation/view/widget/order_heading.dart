@@ -1,3 +1,4 @@
+import 'package:gebha_driver/core/l10n/l10n.dart';
 import 'package:gebha_driver/core/theme/app_dimens.dart';
 import 'package:gebha_driver/core/theme/app_palette.dart';
 import 'package:gebha_driver/core/utils/formatters.dart';
@@ -35,7 +36,7 @@ class OrderHeading extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(type.title, style: context.text.bodyBold),
+              Text(type.title(context.l10n), style: context.text.bodyBold),
               Text(ltr('#$number'), style: context.text.caption),
             ],
           ),

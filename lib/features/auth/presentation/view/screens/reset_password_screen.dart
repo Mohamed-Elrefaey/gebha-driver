@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:gebha_driver/core/l10n/l10n.dart';
 import 'package:gebha_driver/core/widgets/app_banner.dart';
 import 'package:gebha_driver/core/widgets/app_toast.dart';
 import 'package:gebha_driver/core/routes/app_routes.dart';
@@ -58,7 +59,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
         body: SafeArea(
           child: Column(
             children: [
-              const ScreenHeader(title: 'باسورد جديد'),
+              ScreenHeader(title: context.l10n.newPasswordTitle),
               Expanded(
                 child: SingleChildScrollView(
                   padding: const EdgeInsets.fromLTRB(
@@ -72,8 +73,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                     spacing: AppSpacing.xl,
                     children: [
                       Text(
-                        'اكتب باسورد جديد من ${SixDigitField.length} أرقام، '
-                        'هتدخل بيه المرة الجاية',
+                        context.l10n.newPasswordSubtitle(SixDigitField.length),
                         style: context.text.body.copyWith(
                           color: context.colors.inkSecondary,
                         ),
@@ -86,7 +86,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                       ValueListenableBuilder(
                         valueListenable: _passwordController,
                         builder: (context, password, _) => CustomButton(
-                          title: 'احفظ وادخل',
+                          title: context.l10n.saveAndSignIn,
                           onTap: password.text.length == SixDigitField.length
                               ? _submit
                               : null,

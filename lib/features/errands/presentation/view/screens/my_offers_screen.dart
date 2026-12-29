@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:gebha_driver/core/l10n/l10n.dart';
 import 'package:gebha_driver/core/routes/app_routes.dart';
 import 'package:gebha_driver/core/widgets/app_icon.dart';
 import 'package:gebha_driver/core/widgets/empty_state.dart';
@@ -29,14 +30,14 @@ class _MyOffersScreenState extends State<MyOffersScreen> {
       body: SafeArea(
         child: Column(
           children: [
-            const ScreenHeader(title: 'عروضي'),
+            ScreenHeader(title: context.l10n.myOffers),
             Expanded(
               child: PagedList<MyOffersCubit, MyOffer>(
                 header: const [],
-                empty: const EmptyState(
+                empty: EmptyState(
                   icon: AppIcons.tool,
-                  title: 'لسه ما بعتش عروض',
-                  message: 'العروض اللي تبعتها هتلاقيها هنا بحالتها.',
+                  title: context.l10n.myOffersEmptyTitle,
+                  message: context.l10n.myOffersEmptyMessage,
                 ),
                 itemBuilder: (context, offer) => OfferCard(
                   offer: offer,

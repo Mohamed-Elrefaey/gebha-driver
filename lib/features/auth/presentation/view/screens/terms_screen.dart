@@ -1,3 +1,4 @@
+import 'package:gebha_driver/core/l10n/l10n.dart';
 import 'package:gebha_driver/core/theme/app_dimens.dart';
 import 'package:gebha_driver/core/theme/app_palette.dart';
 import 'package:gebha_driver/core/widgets/custom_button.dart';
@@ -18,49 +19,30 @@ class TermsScreen extends StatefulWidget {
 }
 
 class _TermsScreenState extends State<TermsScreen> {
-  static const _Clause _userData = (
-    title: 'بياناتك',
-    body:
-        'بنحفظ الاسم والموبايل والعناوين وتفاصيل الطلبات. '
-        'تقدر تطلب حذف حسابك من الإعدادات.',
-  );
+  static List<_Clause> _privacyOf(AppLocalizations l10n) => [
+    (title: l10n.termsDataTitle, body: l10n.termsDataBody),
+  ];
 
-  static const List<_Clause> _terms = [
-    (
-      title: 'السعر قبل التأكيد',
-      body:
-          'السعر النهائي بيظهر قبل ما تأكد، وبيتحسب بمسافة الطريق كله، '
-          'بدون رسوم انتظار.',
-    ),
-    (
-      title: 'الدفع',
-      body:
-          'كاش للسواق عند التسليم. خدمة «اقضي لي خدمة» بتتدفع كاش لما '
-          'الخدمة تخلص.',
-    ),
-    (
-      title: 'الإلغاء',
-      body:
-          'مجاني قبل قبول السواق. بعد القبول مجاني دقيقتين، وبعدها رسم '
-          'بقيمة الحد الأدنى.',
-    ),
-    (
-      title: 'كود التسليم',
-      body: 'الكود بيظهر عندك أنت بس، وبتسلّمه للسواق بعد ما يوصّل الطلب.',
-    ),
-    _userData,
+  static List<_Clause> _termsOf(AppLocalizations l10n) => [
+    (title: l10n.termsPriceTitle, body: l10n.termsPriceBody),
+    (title: l10n.termsPaymentTitle, body: l10n.termsPaymentBody),
+    (title: l10n.termsCancellationTitle, body: l10n.termsCancellationBody),
+    (title: l10n.termsCodeTitle, body: l10n.termsCodeBody),
+    ..._privacyOf(l10n),
   ];
 
   bool _showPrivacy = false;
 
   @override
   Widget build(BuildContext context) {
-    final clauses = _showPrivacy ? const [_userData] : _terms;
+    final clauses = _showPrivacy
+        ? _privacyOf(context.l10n)
+        : _termsOf(context.l10n);
     return Scaffold(
       body: SafeArea(
         child: Column(
           children: [
-            const ScreenHeader(title: 'الشروط والخصوصية'),
+            ScreenHeader(title: context.l10n.termsAndPrivacy),
             Padding(
               padding: const EdgeInsets.fromLTRB(
                 AppSpacing.xl,
@@ -77,12 +59,12 @@ class _TermsScreenState extends State<TermsScreen> {
                 child: Row(
                   children: [
                     _Tab(
-                      label: 'الشروط',
+                      label: context.l10n.terms,
                       isSelected: !_showPrivacy,
                       onTap: () => setState(() => _showPrivacy = false),
                     ),
                     _Tab(
-                      label: 'الخصوصية',
+                      label: context.l10n.privacy,
                       isSelected: _showPrivacy,
                       onTap: () => setState(() => _showPrivacy = true),
                     ),
@@ -111,7 +93,7 @@ class _TermsScreenState extends State<TermsScreen> {
                   AppSpacing.lg,
                 ),
                 child: CustomButton(
-                  title: 'موافق وكمّل',
+                  title: context.l10n.agreeAndContinue,
                   onTap: () => Navigator.pop(context, true),
                 ),
               ),

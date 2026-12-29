@@ -1,3 +1,4 @@
+import 'package:gebha_driver/core/l10n/app_texts.dart';
 import 'package:gebha_driver/core/networking/api_guard.dart';
 import 'package:gebha_driver/core/networking/callable_client.dart';
 import 'package:gebha_driver/core/networking/firestore_stream.dart';
@@ -41,7 +42,7 @@ class SignupRepoImpl implements SignupRepo {
   ) => guardApi(
     operation,
     action,
-    fallback: 'مقدرناش نحفظ بياناتك، جرّب تاني',
+    fallback: texts.errorSaveData,
     timeout: serverTimeout,
   );
 
@@ -49,8 +50,7 @@ class SignupRepoImpl implements SignupRepo {
   Future<ResultApi<String?>> takePhoto(DriverDocument document) => guardApi(
     'takePhoto',
     () => _photos.take(_dataSource.userId, document),
-    fallback:
-        'الكاميرا مفتحتش. اتأكد من إعدادات الموبايل إنك سامح للتطبيق بيها',
+    fallback: texts.errorCameraPermission,
   );
 
   @override
@@ -70,7 +70,7 @@ class SignupRepoImpl implements SignupRepo {
       onProgress: onProgress,
     );
     await _dataSource.saveDocument(document, path).timeout(serverTimeout);
-  }, fallback: 'الصورة متترفعتش، جرّب تاني');
+  }, fallback: texts.errorPhotoUploadFailed);
 
   @override
   Future<ResultApi<Set<ApplicationItem>>> submit() =>
@@ -83,7 +83,7 @@ class SignupRepoImpl implements SignupRepo {
           if (missing.isEmpty) rethrow;
           return missing;
         }
-      }, fallback: 'مقدرناش نبعت طلبك، جرّب تاني');
+      }, fallback: texts.errorSubmitApplication);
 
   static Set<ApplicationItem> _missingIn(Map<String, dynamic>? details) =>
       switch (details) {

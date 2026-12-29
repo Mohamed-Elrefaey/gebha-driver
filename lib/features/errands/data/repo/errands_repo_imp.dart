@@ -1,3 +1,4 @@
+import 'package:gebha_driver/core/l10n/app_texts.dart';
 import 'package:gebha_driver/core/networking/api_guard.dart';
 import 'package:gebha_driver/core/networking/callable_client.dart';
 import 'package:gebha_driver/core/networking/firestore_stream.dart';
@@ -41,21 +42,21 @@ class ErrandsRepoImpl implements ErrandsRepo {
   Future<ResultApi<void>> makeOffer(OfferForm form) => guardCallable(
     'makeOffer',
     () => _dataSource.makeOffer(form),
-    fallback: 'مقدرناش نبعت العرض، جرّب تاني',
+    fallback: texts.errorMakeOffer,
   );
 
   @override
   Future<ResultApi<void>> withdrawOffer(String errandId) => guardCallable(
     'withdrawOffer',
     () => _dataSource.withdrawOffer(errandId),
-    fallback: 'مقدرناش نسحب العرض، جرّب تاني',
+    fallback: texts.errorWithdrawOffer,
   );
 
   @override
   Future<ResultApi<void>> start(String errandId) => guardCallable(
     'startErrand',
     () => _dataSource.start(errandId),
-    fallback: 'مقدرناش نبدأ الخدمة، جرّب تاني',
+    fallback: texts.errorStartErrand,
   );
 
   @override
@@ -66,11 +67,10 @@ class ErrandsRepoImpl implements ErrandsRepo {
   }) => guardCallable(
     'finishErrand',
     () => _dataSource.finish(errandId, photo: photo, note: note),
-    fallback: 'مقدرناش ننهي الخدمة، جرّب تاني',
+    fallback: texts.errorFinishErrand,
   );
 
-  static const String _cameraError =
-      'مقدرناش نفتح الكاميرا، اتأكد إنك سمحت للتطبيق يستخدمها';
+  static String get _cameraError => texts.errorOpenCamera;
 
   @override
   Future<ResultApi<String?>> takePhoto() async =>
@@ -86,7 +86,7 @@ class ErrandsRepoImpl implements ErrandsRepo {
     Future<String?> Function() action,
   ) async {
     final result = await guardApi(operation, action);
-    return result is AppError<String?> ? const AppError(_cameraError) : result;
+    return result is AppError<String?> ? AppError(_cameraError) : result;
   }
 
   @override
@@ -97,13 +97,13 @@ class ErrandsRepoImpl implements ErrandsRepo {
   }) => guardApi(
     'uploadErrandProof',
     () => _dataSource.uploadProof(errandId, filePath, onProgress: onProgress),
-    fallback: 'مقدرناش نرفع الصورة، جرّب تاني',
+    fallback: texts.errorUploadPhoto,
   );
 
   @override
   Future<ResultApi<ServerClock>> readClock() => guardCallable(
     'readServerClock',
     _dataSource.readClock,
-    fallback: 'مقدرناش نعرف الوقت الفاضل',
+    fallback: texts.errorReadClock,
   );
 }

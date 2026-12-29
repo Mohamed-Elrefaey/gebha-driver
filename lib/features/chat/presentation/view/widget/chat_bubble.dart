@@ -1,3 +1,4 @@
+import 'package:gebha_driver/core/l10n/l10n.dart';
 import 'package:gebha_driver/core/theme/app_dimens.dart';
 import 'package:gebha_driver/core/theme/app_palette.dart';
 import 'package:gebha_driver/features/orders/presentation/view/widget/saved_photo.dart';
@@ -55,13 +56,13 @@ class ChatBubble extends StatelessWidget {
               spacing: AppSpacing.xxs,
               children: [
                 Semantics(
-                  label: isMine ? 'أنت' : 'العميل',
+                  label: isMine ? context.l10n.you : context.l10n.customer,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     spacing: AppSpacing.xs,
                     children: [
                       if (photo case final path?)
-                        SavedPhoto(title: 'صورة من المحادثة', path: path),
+                        SavedPhoto(title: context.l10n.chatPhoto, path: path),
                       if (text.isNotEmpty) Text(text, style: context.text.body),
                     ],
                   ),

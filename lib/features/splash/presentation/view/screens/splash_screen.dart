@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:gebha_driver/core/l10n/l10n.dart';
 import 'package:gebha_driver/core/routes/app_routes.dart';
 import 'package:gebha_driver/core/session/session.dart';
 import 'package:gebha_driver/core/state/base_state.dart';
@@ -59,7 +60,7 @@ class _SplashScreenState extends State<SplashScreen> {
                 const AppLogo(),
                 const SizedBox(height: AppSpacing.lg),
                 Text(
-                  'جبها كابتن',
+                  context.l10n.appName,
                   style: context.text.display.copyWith(fontSize: 40),
                 ),
                 BlocConsumer<AccessCubit, BaseState<AccountAccess>?>(
