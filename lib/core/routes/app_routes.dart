@@ -41,6 +41,9 @@ abstract final class AppRoutes {
   /// The frozen jobs of the wallet.
   static const String frozen = '/frozen';
 
+  /// Opened with the settlement's entry in the statement.
+  static const String settlement = '/settlement';
+
   /// The first screen of an account.
   static String startOf(AccountAccess access) => switch (access) {
     AccountAccess.signedOut => login,

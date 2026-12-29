@@ -64,11 +64,35 @@ class FirebaseWalletDataSource implements WalletDataSource {
         isGreaterThanOrEqualTo: Timestamp.fromDate(from),
       );
     }
-    var ordered = query.orderBy('createdAt', descending: true);
-    if (after != null) {
-      ordered = ordered.startAfter([Timestamp.fromDate(after)]);
-    }
-    return ordered.limit(pageSize).snapshots().map((snapshot) {
+    return _page(query.orderBy('createdAt', descending: true), after);
+  }
+
+  @override
+  Stream<LivePage<LedgerEntry>> watchSettled(
+    String settlementId, {
+    DateTime? after,
+  }) {
+    final uid = _auth.currentUser?.uid;
+    if (uid == null) return Stream.value(const LivePage(items: []));
+    // The status and this order let Firestore join two of its indexes.
+    final query = _firestore
+        .collection('ledgerStates')
+        .where('walletId', isEqualTo: uid)
+        .where('status', isEqualTo: 'inSettlement')
+        .where('settlementId', isEqualTo: settlementId)
+        .orderBy('createdAt');
+    return _page(query, after);
+  }
+
+  /// A page of [query], which is sorted by `createdAt`.
+  Stream<LivePage<LedgerEntry>> _page(
+    Query<Map<String, dynamic>> query,
+    DateTime? after,
+  ) {
+    final page = after == null
+        ? query
+        : query.startAfter([Timestamp.fromDate(after)]);
+    return page.limit(pageSize).snapshots().map((snapshot) {
       final docs = snapshot.docs;
       final last = docs.isEmpty ? null : docs.last.data()['createdAt'];
       return LivePage(

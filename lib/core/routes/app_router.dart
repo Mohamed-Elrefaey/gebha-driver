@@ -55,9 +55,12 @@ import 'package:gebha_driver/features/signup/presentation/view_model/signup_phot
 import 'package:gebha_driver/features/signup/presentation/view_model/submit_application_cubit.dart';
 import 'package:gebha_driver/features/tracking/presentation/view_model/location_cubit.dart';
 import 'package:gebha_driver/features/splash/presentation/view/screens/splash_screen.dart';
+import 'package:gebha_driver/features/wallet/domain/entities/ledger_entry.dart';
 import 'package:gebha_driver/features/wallet/presentation/view/screens/frozen_screen.dart';
+import 'package:gebha_driver/features/wallet/presentation/view/screens/settlement_screen.dart';
 import 'package:gebha_driver/features/wallet/presentation/view/screens/statement_screen.dart';
 import 'package:gebha_driver/features/wallet/presentation/view_model/frozen_cubit.dart';
+import 'package:gebha_driver/features/wallet/presentation/view_model/settlement_cubit.dart';
 import 'package:gebha_driver/features/wallet/presentation/view_model/statement_cubit.dart';
 import 'package:gebha_driver/features/wallet/presentation/view_model/wallet_cubit.dart';
 import 'package:material_ui/material_ui.dart';
@@ -241,6 +244,13 @@ abstract final class AppRouter {
     AppRoutes.frozen: (_) => BlocProvider(
       create: (_) => serviceLocator<FrozenCubit>()..load(),
       child: const FrozenScreen(),
+    ),
+    AppRoutes.settlement: (context) => BlocProvider(
+      create: (_) => serviceLocator<SettlementCubit>(),
+      child: _withArguments<LedgerEntry>(
+        context,
+        (settlement) => SettlementScreen(settlement: settlement),
+      ),
     ),
     AppRoutes.myOffers: (_) => MultiBlocProvider(
       providers: [

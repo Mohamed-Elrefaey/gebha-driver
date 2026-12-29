@@ -17,6 +17,7 @@ import 'package:gebha_driver/features/wallet/domain/entities/ledger_entry.dart';
 import 'package:gebha_driver/features/wallet/domain/entities/statement_period.dart';
 import 'package:gebha_driver/features/wallet/domain/entities/wallet.dart';
 import 'package:gebha_driver/features/wallet/presentation/view/screens/frozen_screen.dart';
+import 'package:gebha_driver/features/wallet/presentation/view/screens/settlement_screen.dart';
 import 'package:gebha_driver/features/wallet/presentation/view/screens/statement_screen.dart';
 import 'package:gebha_driver/features/wallet/presentation/view/widget/ledger_entry_card.dart';
 import 'package:material_ui/material_ui.dart';
@@ -282,6 +283,19 @@ void main() {
         await tester.pumpAndSettle();
       }
       expect(tester.takeException(), isNull);
+
+      app.wallet.settled['s'] = [orderEntry('b', number: 123456)];
+      app.navigation.navigatorKey.currentState!.pushNamed(
+        AppRoutes.settlement,
+        arguments: app.wallet.entries[1],
+      );
+      await tester.pumpAndSettle();
+      expect(find.byType(SettlementScreen), findsOneWidget);
+      for (var i = 0; i < 4; i++) {
+        await tester.dragFrom(const Offset(160, 450), const Offset(0, -300));
+        await tester.pumpAndSettle();
+      }
+      expect(tester.takeException(), isNull);
     });
   }
 
@@ -358,7 +372,9 @@ void main() {
     expect(LedgerEntryDto.fromMap('bad', {...data}..remove('amount')), isNull);
   });
 
-  testWidgets('a settlement says who paid, and opens nothing', (tester) async {
+  testWidgets('a settlement says who paid, and opens what it paid', (
+    tester,
+  ) async {
     tester.view.physicalSize = const Size(400, 3000);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -387,9 +403,49 @@ void main() {
     // The week with nothing to pay has no reference line.
     expect(inStatement(find.text('رقم العملية')), findsNWidgets(2));
     expect(inStatement(find.text('مستحقاتك')), findsNothing);
+
+    final start = DateTime(2026, 12, 20);
+    app.wallet
+      ..settledError = 'فشل'
+      ..settled['s1'] = [
+        for (var i = 1; i <= 25; i++)
+          orderEntry(
+            '$i',
+            number: i,
+            at: start.add(Duration(minutes: i)),
+          ),
+      ]
+      ..settled['s2'] = [correctionEntry('c', reason: null)];
+    Finder inDetails(Finder finder) =>
+        find.descendant(of: find.byType(SettlementScreen), matching: finder);
     await tester.tap(inStatement(find.text(ltr('IP-1'))));
     await tester.pumpAndSettle();
-    expect(find.byType(StatementScreen), findsOneWidget);
+    expect(inDetails(find.text(ltr('IP-1'))), findsOneWidget);
+    // It is already open here.
+    expect(inDetails(find.text('شوف حركات التسوية')), findsNothing);
+    expect(inDetails(find.text('فشل')), findsOneWidget);
+    app.wallet.settledError = null;
+    await tapText(tester, 'جرّب تاني');
+    expect(inDetails(find.text('طلب ${ltr('#1')}')), findsOneWidget);
+
+    // The second page comes on scroll.
+    await tester.scrollUntilVisible(
+      inDetails(find.text('طلب ${ltr('#25')}')),
+      500,
+      scrollable: inDetails(find.byType(Scrollable)).first,
+    );
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+
+    await tester.tap(inStatement(find.text(ltr('IP-2'))));
+    await tester.pumpAndSettle();
+    expect(inDetails(find.text('تصحيح في الرصيد')), findsOneWidget);
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+
+    await tester.tap(inStatement(find.text('مكانش في فلوس مستحقة على حد')));
+    await tester.pumpAndSettle();
+    expect(inDetails(find.text('مفيش حركات في التسوية دي')), findsOneWidget);
   });
 
   testWidgets('frozen jobs show even when they add up to nothing', (

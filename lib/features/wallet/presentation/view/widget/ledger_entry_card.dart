@@ -8,14 +8,15 @@ import 'package:gebha_driver/features/orders/presentation/view/widget/order_sect
 import 'package:gebha_driver/features/wallet/domain/entities/ledger_entry.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// One entry. A job opens its order or errand; a settlement or a correction
-/// opens nothing, as drivers cannot read more than what is shown here.
+/// One entry. A job opens its order or errand, and a settlement what it paid. A
+/// correction opens nothing, as there is no more than what is shown here.
 class LedgerEntryCard extends StatelessWidget {
   const LedgerEntryCard({
     super.key,
     required this.entry,
     required this.time,
     this.frozenReason,
+    this.isLink = true,
   });
 
   final LedgerEntry entry;
@@ -26,18 +27,21 @@ class LedgerEntryCard extends StatelessWidget {
   /// Why the entry is frozen. Null when it is not.
   final String? frozenReason;
 
+  /// False on the entry's own screen.
+  final bool isLink;
+
   @override
   Widget build(BuildContext context) {
-    final route = switch (entry.type) {
-      LedgerType.order => AppRoutes.order,
-      LedgerType.errand => AppRoutes.errand,
-      LedgerType.settlement || LedgerType.correction => null,
+    final (route, Object argument) = switch (entry.type) {
+      LedgerType.order => (AppRoutes.order, entry.sourceId),
+      LedgerType.errand => (AppRoutes.errand, entry.sourceId),
+      LedgerType.settlement => (AppRoutes.settlement, entry),
+      LedgerType.correction => (null, entry),
     };
     return AppCard(
-      onTap: route == null
+      onTap: route == null || !isLink
           ? null
-          : () =>
-                Navigator.pushNamed(context, route, arguments: entry.sourceId),
+          : () => Navigator.pushNamed(context, route, arguments: argument),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: AppSpacing.tight,
@@ -100,6 +104,11 @@ class LedgerEntryCard extends StatelessWidget {
       }, style: context.text.bodyBold),
       if (entry.paymentReference case final reference?)
         OrderField(label: 'رقم العملية', value: ltr(reference)),
+      if (isLink)
+        Text(
+          'شوف حركات التسوية',
+          style: context.text.bodyBold.copyWith(color: context.colors.primary),
+        ),
     ];
   }
 }

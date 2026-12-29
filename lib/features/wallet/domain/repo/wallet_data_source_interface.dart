@@ -11,4 +11,10 @@ abstract interface class WalletDataSource {
 
   /// The entries since [from], the newest first, a page after [after].
   Stream<LivePage<LedgerEntry>> watchLedger({DateTime? from, DateTime? after});
+
+  /// What a closed settlement paid, the oldest first, a page after [after].
+  Stream<LivePage<LedgerEntry>> watchSettled(
+    String settlementId, {
+    DateTime? after,
+  });
 }

@@ -17,4 +17,10 @@ abstract interface class WalletRepo {
     DateTime? from,
     DateTime? after,
   });
+
+  /// What a closed settlement paid, the oldest first, a page after [after].
+  Stream<ResultApi<LivePage<LedgerEntry>>> watchSettled(
+    String settlementId, {
+    DateTime? after,
+  });
 }

@@ -8,8 +8,10 @@ import 'package:gebha_driver/features/wallet/domain/entities/wallet.dart';
 import 'package:gebha_driver/features/wallet/domain/repo/wallet_repo_interface.dart';
 import 'package:gebha_driver/features/wallet/domain/use_case/watch_frozen_use_case.dart';
 import 'package:gebha_driver/features/wallet/domain/use_case/watch_ledger_use_case.dart';
+import 'package:gebha_driver/features/wallet/domain/use_case/watch_settled_use_case.dart';
 import 'package:gebha_driver/features/wallet/domain/use_case/watch_wallet_use_case.dart';
 import 'package:gebha_driver/features/wallet/presentation/view_model/frozen_cubit.dart';
+import 'package:gebha_driver/features/wallet/presentation/view_model/settlement_cubit.dart';
 import 'package:gebha_driver/features/wallet/presentation/view_model/statement_cubit.dart';
 import 'package:gebha_driver/features/wallet/presentation/view_model/wallet_cubit.dart';
 
@@ -95,6 +97,10 @@ class FakeWalletRepo implements WalletRepo {
 
   int pageSize = 20;
 
+  /// What each settlement paid, by its id, the oldest first.
+  final Map<String, List<LedgerEntry>> settled = {};
+  String? settledError;
+
   /// The start of the period of every query.
   final List<DateTime?> asked = [];
 
@@ -134,6 +140,27 @@ class FakeWalletRepo implements WalletRepo {
       ),
     );
   }
+
+  @override
+  Stream<ResultApi<LivePage<LedgerEntry>>> watchSettled(
+    String settlementId, {
+    DateTime? after,
+  }) {
+    if (settledError case final error?) return Stream.value(AppError(error));
+    final page = (settled[settlementId] ?? const [])
+        .where((e) => after == null || e.createdAt.isAfter(after))
+        .take(pageSize)
+        .toList();
+    return Stream.value(
+      Success(
+        LivePage(
+          items: page,
+          lastAt: page.lastOrNull?.createdAt,
+          isFull: page.length == pageSize,
+        ),
+      ),
+    );
+  }
 }
 
 void registerWallet(FakeWalletRepo wallet) {
@@ -146,5 +173,6 @@ void registerWallet(FakeWalletRepo wallet) {
       ),
     )
     ..registerFactory(() => FrozenCubit(WatchFrozenUseCase(wallet)))
+    ..registerFactory(() => SettlementCubit(WatchSettledUseCase(wallet)))
     ..registerFactory(() => StatementCubit(WatchLedgerUseCase(wallet)));
 }

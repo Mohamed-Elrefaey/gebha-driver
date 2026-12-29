@@ -28,4 +28,12 @@ class WalletRepoImpl implements WalletRepo {
   }) => _dataSource
       .watchLedger(from: from, after: after)
       .toResults('watchLedger');
+
+  @override
+  Stream<ResultApi<LivePage<LedgerEntry>>> watchSettled(
+    String settlementId, {
+    DateTime? after,
+  }) => _dataSource
+      .watchSettled(settlementId, after: after)
+      .toResults('watchSettled');
 }

@@ -12,6 +12,7 @@ import 'package:gebha_driver/features/errands/presentation/view_model/live_pages
 import 'package:gebha_driver/features/wallet/domain/entities/ledger_entry.dart';
 import 'package:gebha_driver/features/wallet/domain/entities/statement_period.dart';
 import 'package:gebha_driver/features/wallet/presentation/view/widget/ledger_entry_card.dart';
+import 'package:gebha_driver/features/wallet/presentation/view/widget/next_page.dart';
 import 'package:gebha_driver/features/wallet/presentation/view/widget/wallet_skeletons.dart';
 import 'package:gebha_driver/features/wallet/presentation/view_model/frozen_cubit.dart';
 import 'package:gebha_driver/features/wallet/presentation/view_model/statement_cubit.dart';
@@ -106,7 +107,7 @@ class _StatementScreenState extends State<StatementScreen> {
           InlineError(message: error, onRetry: cubit.loadMore)
         else if (data.hasMore || data.isLoadingMore)
           // A new one for every page, so each asks once for the next.
-          _NextPage(key: ValueKey(data.items.length), load: cubit.loadMore),
+          NextPage(key: ValueKey(data.items.length), load: cubit.loadMore),
       ],
     };
     return ListView.builder(
@@ -142,28 +143,4 @@ class _StatementScreenState extends State<StatementScreen> {
       ],
     ];
   }
-}
-
-/// Reads the next page when the list is scrolled near its end.
-class _NextPage extends StatefulWidget {
-  const _NextPage({super.key, required this.load});
-
-  final VoidCallback load;
-
-  @override
-  State<_NextPage> createState() => _NextPageState();
-}
-
-class _NextPageState extends State<_NextPage> {
-  @override
-  void initState() {
-    super.initState();
-    // The list builds this only near the screen.
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) widget.load();
-    });
-  }
-
-  @override
-  Widget build(BuildContext context) => const StatementSkeleton(count: 1);
 }

@@ -282,7 +282,7 @@ import 'package:gebha_driver/features/signup/domain/use_case/save_name_use_case.
 import 'package:gebha_driver/features/signup/domain/use_case/save_plate_number_use_case.dart'
     as _i900;
 import 'package:gebha_driver/features/signup/domain/use_case/save_step_use_case.dart'
-    as _i113;
+    as _i114;
 import 'package:gebha_driver/features/signup/domain/use_case/save_vehicle_use_case.dart'
     as _i926;
 import 'package:gebha_driver/features/signup/domain/use_case/submit_application_use_case.dart'
@@ -339,10 +339,14 @@ import 'package:gebha_driver/features/wallet/domain/use_case/watch_frozen_use_ca
     as _i85;
 import 'package:gebha_driver/features/wallet/domain/use_case/watch_ledger_use_case.dart'
     as _i578;
+import 'package:gebha_driver/features/wallet/domain/use_case/watch_settled_use_case.dart'
+    as _i322;
 import 'package:gebha_driver/features/wallet/domain/use_case/watch_wallet_use_case.dart'
     as _i126;
 import 'package:gebha_driver/features/wallet/presentation/view_model/frozen_cubit.dart'
     as _i43;
+import 'package:gebha_driver/features/wallet/presentation/view_model/settlement_cubit.dart'
+    as _i113;
 import 'package:gebha_driver/features/wallet/presentation/view_model/statement_cubit.dart'
     as _i184;
 import 'package:gebha_driver/features/wallet/presentation/view_model/wallet_cubit.dart'
@@ -512,6 +516,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i578.WatchLedgerUseCase>(
       () => _i578.WatchLedgerUseCase(gh<_i384.WalletRepo>()),
     );
+    gh.factory<_i322.WatchSettledUseCase>(
+      () => _i322.WatchSettledUseCase(gh<_i384.WalletRepo>()),
+    );
     gh.factory<_i126.WatchWalletUseCase>(
       () => _i126.WatchWalletUseCase(gh<_i384.WalletRepo>()),
     );
@@ -647,6 +654,9 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i295.MarkNotificationReadUseCase>(),
         gh<_i784.MarkAllReadUseCase>(),
       ),
+    );
+    gh.factory<_i113.SettlementCubit>(
+      () => _i113.SettlementCubit(gh<_i322.WatchSettledUseCase>()),
     );
     gh.factory<_i551.NotificationOpener>(
       () => _i551.NotificationOpener(
@@ -868,8 +878,8 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i900.SavePlateNumberUseCase>(
       () => _i900.SavePlateNumberUseCase(gh<_i495.SignupRepo>()),
     );
-    gh.factory<_i113.SaveStepUseCase>(
-      () => _i113.SaveStepUseCase(gh<_i495.SignupRepo>()),
+    gh.factory<_i114.SaveStepUseCase>(
+      () => _i114.SaveStepUseCase(gh<_i495.SignupRepo>()),
     );
     gh.factory<_i926.SaveVehicleUseCase>(
       () => _i926.SaveVehicleUseCase(gh<_i495.SignupRepo>()),
@@ -931,7 +941,7 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i289.SignupCubit>(
       () => _i289.SignupCubit(
         gh<_i738.WatchApplicationUseCase>(),
-        gh<_i113.SaveStepUseCase>(),
+        gh<_i114.SaveStepUseCase>(),
       ),
     );
     return this;
