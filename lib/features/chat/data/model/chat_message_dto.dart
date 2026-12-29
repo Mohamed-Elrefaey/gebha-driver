@@ -2,6 +2,7 @@ import 'dart:developer';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 
+import 'package:gebha_driver/core/constants/backend_names.dart';
 import 'package:gebha_driver/features/chat/domain/entities/chat_message.dart';
 
 abstract final class ChatMessageDto {
@@ -12,17 +13,17 @@ abstract final class ChatMessageDto {
     required String userId,
   }) {
     if (data case {
-      'senderId': final String senderId,
-      'text': final String text,
-      'createdAt': final Timestamp createdAt,
+      FirestoreFields.senderId: final String senderId,
+      FirestoreFields.text: final String text,
+      FirestoreFields.createdAt: final Timestamp createdAt,
     }) {
       return ChatMessage(
         id: id,
         text: text,
         isMine: senderId == userId,
-        isRead: data['readAt'] != null,
+        isRead: data[FirestoreFields.readAt] != null,
         sentAt: createdAt.toDate(),
-        photo: switch (data['photo']) {
+        photo: switch (data[FirestoreFields.photo]) {
           final String path => path,
           _ => null,
         },

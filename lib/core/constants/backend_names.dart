@@ -1,0 +1,141 @@
+/// The names the server, the rules and the apps agree on. Changing a value here
+/// breaks the data that is already stored.
+library;
+
+abstract final class FirestoreCollections {
+  static const String registeredPhones = 'registered_phones';
+  static const String users = 'users';
+  static const String devices = 'devices';
+  static const String drivers = 'drivers';
+  static const String availableOrders = 'availableOrders';
+  static const String orders = 'orders';
+  static const String items = 'items';
+  static const String messages = 'messages';
+  static const String errands = 'errands';
+  static const String offers = 'offers';
+  static const String private = 'private';
+  static const String notifications = 'notifications';
+  static const String wallets = 'wallets';
+  static const String ledger = 'ledger';
+  static const String ledgerStates = 'ledgerStates';
+}
+
+/// Paths and ids of documents that always have the same place.
+abstract final class FirestorePaths {
+  static const String trialSettings = 'appConfig/trial';
+
+  /// In `errands/{id}/private`.
+  static const String contactDocument = 'contact';
+
+  static String driverPosition(String orderId) =>
+      'orders/$orderId/tracking/driver';
+}
+
+abstract final class FirestoreFields {
+  static const String address = 'address';
+  static const String amount = 'amount';
+  static const String app = 'app';
+  static const String area = 'area';
+  static const String balance = 'balance';
+  static const String billObjection = 'billObjection';
+  static const String billPhoto = 'billPhoto';
+  static const String billStatus = 'billStatus';
+  static const String body = 'body';
+  static const String budget = 'budget';
+  static const String cash = 'cash';
+  static const String closeReason = 'closeReason';
+  static const String cloudinaryCloud = 'cloudinaryCloud';
+  static const String cloudinaryPreset = 'cloudinaryPreset';
+  static const String commission = 'commission';
+  static const String costMode = 'costMode';
+  static const String createdAt = 'createdAt';
+  static const String customerName = 'customerName';
+  static const String deliveryAddress = 'deliveryAddress';
+  static const String deliveryFee = 'deliveryFee';
+  static const String description = 'description';
+  static const String discount = 'discount';
+  static const String distanceMeters = 'distanceMeters';
+  static const String documents = 'documents';
+  static const String driverId = 'driverId';
+  static const String earned = 'earned';
+  static const String errandId = 'errandId';
+  static const String expiresAt = 'expiresAt';
+  static const String frozen = 'frozen';
+  static const String frozenAt = 'frozenAt';
+  static const String functionsUrl = 'functionsUrl';
+  static const String heading = 'heading';
+  static const String id = 'id';
+  static const String itemChange = 'itemChange';
+  static const String itemCount = 'itemCount';
+  static const String itemsTotal = 'itemsTotal';
+  static const String location = 'location';
+  static const String name = 'name';
+  static const String note = 'note';
+  static const String notificationId = 'notificationId';
+  static const String number = 'number';
+  static const String oldName = 'oldName';
+  static const String orderId = 'orderId';
+  static const String orderNumber = 'orderNumber';
+  static const String outstandingFee = 'outstandingFee';
+  static const String path = 'path';
+  static const String payment = 'payment';
+  static const String paymentDueAt = 'paymentDueAt';
+  static const String paymentReference = 'paymentReference';
+  static const String phone = 'phone';
+  static const String photo = 'photo';
+  static const String pickupAddress = 'pickupAddress';
+  static const String pickupLocation = 'pickupLocation';
+  static const String pickupPhoto = 'pickupPhoto';
+  static const String place = 'place';
+  static const String plateNumber = 'plateNumber';
+  static const String platform = 'platform';
+  static const String price = 'price';
+  static const String proofNote = 'proofNote';
+  static const String quantity = 'quantity';
+  static const String readAt = 'readAt';
+  static const String reason = 'reason';
+  static const String recipientName = 'recipientName';
+  static const String recipientPhone = 'recipientPhone';
+  static const String registeredAt = 'registeredAt';
+  static const String rejection = 'rejection';
+  static const String reviewedAt = 'reviewedAt';
+  static const String revision = 'revision';
+  static const String senderId = 'senderId';
+  static const String serviceFee = 'serviceFee';
+  static const String settlementId = 'settlementId';
+  static const String shops = 'shops';
+  static const String status = 'status';
+  static const String step = 'step';
+  static const String storeName = 'storeName';
+  static const String storeOrderNumber = 'storeOrderNumber';
+  static const String submittedAt = 'submittedAt';
+  static const String termsAcceptedAt = 'termsAcceptedAt';
+  static const String text = 'text';
+  static const String title = 'title';
+  static const String total = 'total';
+  static const String type = 'type';
+  static const String updatedAt = 'updatedAt';
+  static const String uploadedAt = 'uploadedAt';
+  static const String userId = 'userId';
+  static const String vehicle = 'vehicle';
+  static const String walletId = 'walletId';
+  static const String weekStart = 'weekStart';
+}
+
+/// Where the photos are kept. The rules check these paths.
+abstract final class StoragePaths {
+  static String driverDocument(
+    String userId, {
+    required String document,
+    required String name,
+  }) => 'drivers/$userId/$document/$name.jpg';
+
+  static String orderPhoto(
+    String orderId, {
+    required String kind,
+    required String name,
+  }) => 'orders/$orderId/$kind/$name.jpg';
+
+  static String errandProof(String errandId, {required String name}) =>
+      'errands/$errandId/proof/$name.jpg';
+}

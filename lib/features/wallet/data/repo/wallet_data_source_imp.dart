@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:gebha_driver/core/constants/backend_names.dart';
 import 'package:gebha_driver/features/errands/domain/entities/live_page.dart';
 import 'package:gebha_driver/features/wallet/data/model/ledger_entry_dto.dart';
 import 'package:gebha_driver/features/wallet/data/model/wallet_dto.dart';
@@ -24,7 +25,7 @@ class FirebaseWalletDataSource implements WalletDataSource {
     final uid = _auth.currentUser?.uid;
     if (uid == null) return Stream.value(const Wallet());
     return _firestore
-        .collection('wallets')
+        .collection(FirestoreCollections.wallets)
         .doc(uid)
         .snapshots(includeMetadataChanges: true)
         // Offline, a wallet that was never loaded looks like an empty one.
@@ -37,10 +38,10 @@ class FirebaseWalletDataSource implements WalletDataSource {
     final uid = _auth.currentUser?.uid;
     if (uid == null) return Stream.value(const []);
     return _firestore
-        .collection('ledgerStates')
-        .where('walletId', isEqualTo: uid)
-        .where('status', isEqualTo: 'frozen')
-        .orderBy('createdAt', descending: true)
+        .collection(FirestoreCollections.ledgerStates)
+        .where(FirestoreFields.walletId, isEqualTo: uid)
+        .where(FirestoreFields.status, isEqualTo: 'frozen')
+        .orderBy(FirestoreFields.createdAt, descending: true)
         .limit(frozenLimit)
         .snapshots()
         .map(
@@ -56,15 +57,18 @@ class FirebaseWalletDataSource implements WalletDataSource {
     final uid = _auth.currentUser?.uid;
     if (uid == null) return Stream.value(const LivePage(items: []));
     var query = _firestore
-        .collection('ledger')
-        .where('walletId', isEqualTo: uid);
+        .collection(FirestoreCollections.ledger)
+        .where(FirestoreFields.walletId, isEqualTo: uid);
     if (from != null) {
       query = query.where(
-        'createdAt',
+        FirestoreFields.createdAt,
         isGreaterThanOrEqualTo: Timestamp.fromDate(from),
       );
     }
-    return _page(query.orderBy('createdAt', descending: true), after);
+    return _page(
+      query.orderBy(FirestoreFields.createdAt, descending: true),
+      after,
+    );
   }
 
   @override
@@ -76,11 +80,11 @@ class FirebaseWalletDataSource implements WalletDataSource {
     if (uid == null) return Stream.value(const LivePage(items: []));
     // The status and this order let Firestore join two of its indexes.
     final query = _firestore
-        .collection('ledgerStates')
-        .where('walletId', isEqualTo: uid)
-        .where('status', isEqualTo: 'inSettlement')
-        .where('settlementId', isEqualTo: settlementId)
-        .orderBy('createdAt');
+        .collection(FirestoreCollections.ledgerStates)
+        .where(FirestoreFields.walletId, isEqualTo: uid)
+        .where(FirestoreFields.status, isEqualTo: 'inSettlement')
+        .where(FirestoreFields.settlementId, isEqualTo: settlementId)
+        .orderBy(FirestoreFields.createdAt);
     return _page(query, after);
   }
 
@@ -94,7 +98,9 @@ class FirebaseWalletDataSource implements WalletDataSource {
         : query.startAfter([Timestamp.fromDate(after)]);
     return page.limit(pageSize).snapshots().map((snapshot) {
       final docs = snapshot.docs;
-      final last = docs.isEmpty ? null : docs.last.data()['createdAt'];
+      final last = docs.isEmpty
+          ? null
+          : docs.last.data()[FirestoreFields.createdAt];
       return LivePage(
         items: [
           for (final doc in docs) ?LedgerEntryDto.fromMap(doc.id, doc.data()),

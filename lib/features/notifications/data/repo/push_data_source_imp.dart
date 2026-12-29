@@ -2,6 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
+import 'package:gebha_driver/core/constants/backend_names.dart';
 import 'package:injectable/injectable.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -24,9 +25,9 @@ class FirebasePushDataSource implements PushDataSource {
   static const String _askedKey = 'push_permission_asked';
 
   DocumentReference<Map<String, dynamic>> _device(String token) => _firestore
-      .collection('users')
+      .collection(FirestoreCollections.users)
       .doc(_auth.currentUser!.uid)
-      .collection('devices')
+      .collection(FirestoreCollections.devices)
       .doc(token);
 
   @override
@@ -51,9 +52,9 @@ class FirebasePushDataSource implements PushDataSource {
 
   @override
   Future<void> saveDevice(String token) => _device(token).set({
-    'app': AppNotificationDto.app,
-    'platform': defaultTargetPlatform.name.toLowerCase(),
-    'updatedAt': FieldValue.serverTimestamp(),
+    FirestoreFields.app: AppNotificationDto.app,
+    FirestoreFields.platform: defaultTargetPlatform.name.toLowerCase(),
+    FirestoreFields.updatedAt: FieldValue.serverTimestamp(),
   });
 
   @override

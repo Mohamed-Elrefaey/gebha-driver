@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:gebha_driver/core/constants/backend_names.dart';
 import 'package:gebha_driver/features/account/data/model/driver_profile_dto.dart';
 import 'package:gebha_driver/features/account/domain/entities/driver_profile.dart';
 import 'package:gebha_driver/features/account/domain/repo/account_data_source_interface.dart';
@@ -17,7 +18,7 @@ class FirebaseAccountDataSource implements AccountDataSource {
     final user = _auth.currentUser;
     if (user == null) return Stream.value(null);
     return _firestore
-        .collection('users')
+        .collection(FirestoreCollections.users)
         .doc(user.uid)
         .snapshots()
         .map(

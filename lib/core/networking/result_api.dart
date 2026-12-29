@@ -19,7 +19,7 @@ enum AppErrorType {
 }
 
 class AppError<T> extends ResultApi<T> {
-  /// In Arabic, ready to show to the user.
+  /// In the app's language, ready to show to the user.
   final String messageError;
   final AppErrorType type;
   const AppError(this.messageError, {this.type = AppErrorType.server});

@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:gebha_driver/core/constants/backend_names.dart';
 import 'package:injectable/injectable.dart';
 
 import 'package:gebha_driver/features/notifications/data/model/app_notification_dto.dart';
@@ -20,25 +21,25 @@ class FirebaseNotificationsDataSource implements NotificationsDataSource {
   static const int _batchSize = 100;
 
   CollectionReference<Map<String, dynamic>> get _all =>
-      _firestore.collection('notifications');
+      _firestore.collection(FirestoreCollections.notifications);
 
   /// Leaves out the entries of the other app, and old ones without the field.
   Query<Map<String, dynamic>> get _mine => _all
-      .where('userId', isEqualTo: _auth.currentUser!.uid)
-      .where('app', isEqualTo: AppNotificationDto.app);
+      .where(FirestoreFields.userId, isEqualTo: _auth.currentUser!.uid)
+      .where(FirestoreFields.app, isEqualTo: AppNotificationDto.app);
 
   /// Finds only documents where `readAt` was written as null, not left out.
   Query<Map<String, dynamic>> get _unread =>
-      _mine.where('readAt', isNull: true);
+      _mine.where(FirestoreFields.readAt, isNull: true);
 
   static Map<String, Object> get _read => {
-    'readAt': FieldValue.serverTimestamp(),
+    FirestoreFields.readAt: FieldValue.serverTimestamp(),
   };
 
   /// Needs the index userId + app + createdAt.
   @override
   Stream<List<AppNotification>> watchNotifications() => _mine
-      .orderBy('createdAt', descending: true)
+      .orderBy(FirestoreFields.createdAt, descending: true)
       .limit(_maxShown)
       .snapshots(includeMetadataChanges: true)
       .map(

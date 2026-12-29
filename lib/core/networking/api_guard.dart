@@ -33,7 +33,7 @@ Future<ResultApi<T>> guardApi<T>(
   }
 }
 
-/// The only place that decides an error's type and Arabic message.
+/// The only place that decides an error's type and message.
 ///
 /// [messageForCode] can word a Firebase code for one feature. [fallback]
 /// replaces the general message of bad data and server errors.

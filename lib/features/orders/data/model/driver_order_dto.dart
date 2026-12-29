@@ -1,5 +1,6 @@
 import 'dart:developer';
 
+import 'package:gebha_driver/core/constants/backend_names.dart';
 import 'package:gebha_driver/features/orders/data/model/order_fields.dart';
 import 'package:gebha_driver/features/orders/domain/entities/driver_order.dart';
 import 'package:gebha_driver/features/orders/domain/entities/item_change.dart';
@@ -10,9 +11,9 @@ import 'package:gebha_driver/features/orders/domain/entities/order_type.dart';
 abstract final class DriverOrderDto {
   /// Null for an order this app version cannot read.
   static DriverOrder? fromMap(String id, Map<String, dynamic> data) {
-    final type = OrderType.values.asNameMap()[data['type']];
-    final status = OrderStatus.values.asNameMap()[data['status']];
-    final number = data['number'];
+    final type = OrderType.values.asNameMap()[data[FirestoreFields.type]];
+    final status = OrderStatus.values.asNameMap()[data[FirestoreFields.status]];
+    final number = data[FirestoreFields.number];
     if (type == null || status == null || number is! int) {
       log('Skipped unreadable order $id');
       return null;
@@ -22,40 +23,43 @@ abstract final class DriverOrderDto {
       number: number,
       type: type,
       status: status,
-      title: OrderFields.text(data['title']),
-      customerName: OrderFields.text(data['customerName']),
-      description: OrderFields.text(data['description']),
-      note: OrderFields.text(data['note']),
-      pickupAddress: OrderFields.text(data['pickupAddress']),
-      deliveryAddress: OrderFields.text(data['deliveryAddress']),
-      shops: OrderFields.shops(data['shops']),
-      storeName: OrderFields.text(data['storeName']),
-      storeOrderNumber: OrderFields.text(data['storeOrderNumber']),
-      recipientName: OrderFields.text(data['recipientName']),
-      recipientPhone: OrderFields.text(data['recipientPhone']),
-      budget: OrderFields.amount(data['budget']),
-      itemsTotal: OrderFields.amount(data['itemsTotal']),
-      isStorePaid: data['costMode'] == 'paid',
-      deliveryFee: OrderFields.amount(data['deliveryFee']),
-      serviceFee: OrderFields.amount(data['serviceFee']),
-      outstandingFee: OrderFields.amount(data['outstandingFee']),
-      discount: OrderFields.amount(data['discount']),
-      total: OrderFields.amount(data['total']),
-      billStatus: BillStatus.values.asNameMap()[data['billStatus']],
-      billObjection: OrderFields.text(data['billObjection']),
-      itemChange: _change(data['itemChange']),
-      billPhoto: OrderFields.text(data['billPhoto']),
-      pickupPhoto: OrderFields.text(data['pickupPhoto']),
+      title: OrderFields.text(data[FirestoreFields.title]),
+      customerName: OrderFields.text(data[FirestoreFields.customerName]),
+      description: OrderFields.text(data[FirestoreFields.description]),
+      note: OrderFields.text(data[FirestoreFields.note]),
+      pickupAddress: OrderFields.text(data[FirestoreFields.pickupAddress]),
+      deliveryAddress: OrderFields.text(data[FirestoreFields.deliveryAddress]),
+      shops: OrderFields.shops(data[FirestoreFields.shops]),
+      storeName: OrderFields.text(data[FirestoreFields.storeName]),
+      storeOrderNumber: OrderFields.text(
+        data[FirestoreFields.storeOrderNumber],
+      ),
+      recipientName: OrderFields.text(data[FirestoreFields.recipientName]),
+      recipientPhone: OrderFields.text(data[FirestoreFields.recipientPhone]),
+      budget: OrderFields.amount(data[FirestoreFields.budget]),
+      itemsTotal: OrderFields.amount(data[FirestoreFields.itemsTotal]),
+      isStorePaid: data[FirestoreFields.costMode] == 'paid',
+      deliveryFee: OrderFields.amount(data[FirestoreFields.deliveryFee]),
+      serviceFee: OrderFields.amount(data[FirestoreFields.serviceFee]),
+      outstandingFee: OrderFields.amount(data[FirestoreFields.outstandingFee]),
+      discount: OrderFields.amount(data[FirestoreFields.discount]),
+      total: OrderFields.amount(data[FirestoreFields.total]),
+      billStatus: BillStatus.values
+          .asNameMap()[data[FirestoreFields.billStatus]],
+      billObjection: OrderFields.text(data[FirestoreFields.billObjection]),
+      itemChange: _change(data[FirestoreFields.itemChange]),
+      billPhoto: OrderFields.text(data[FirestoreFields.billPhoto]),
+      pickupPhoto: OrderFields.text(data[FirestoreFields.pickupPhoto]),
     );
   }
 
   static ItemChange? _change(Object? value) {
     if (value case {
-      'id': final String id,
-      'oldName': final String oldName,
-      'name': final String name,
-      'quantity': final int quantity,
-      'status': final String statusName,
+      FirestoreFields.id: final String id,
+      FirestoreFields.oldName: final String oldName,
+      FirestoreFields.name: final String name,
+      FirestoreFields.quantity: final int quantity,
+      FirestoreFields.status: final String statusName,
     }) {
       final status = ItemChangeStatus.values.asNameMap()[statusName];
       if (status == null) return null;
@@ -64,8 +68,8 @@ abstract final class DriverOrderDto {
         oldName: oldName,
         name: name,
         quantity: quantity,
-        price: OrderFields.amount(value['price']),
-        note: OrderFields.text(value['note']),
+        price: OrderFields.amount(value[FirestoreFields.price]),
+        note: OrderFields.text(value[FirestoreFields.note]),
         status: status,
       );
     }
@@ -74,14 +78,17 @@ abstract final class DriverOrderDto {
 
   static OrderItem? itemFromMap(String id, Map<String, dynamic> data) =>
       switch (data) {
-        {'name': final String name, 'quantity': final int quantity} =>
+        {
+          FirestoreFields.name: final String name,
+          FirestoreFields.quantity: final int quantity,
+        } =>
           OrderItem(
             id: id,
             name: name,
             quantity: quantity,
-            price: OrderFields.amount(data['price']),
-            place: OrderFields.text(data['place']),
-            note: OrderFields.text(data['note']),
+            price: OrderFields.amount(data[FirestoreFields.price]),
+            place: OrderFields.text(data[FirestoreFields.place]),
+            note: OrderFields.text(data[FirestoreFields.note]),
           ),
         _ => null,
       };

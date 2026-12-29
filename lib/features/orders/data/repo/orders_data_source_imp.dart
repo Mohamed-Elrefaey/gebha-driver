@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:gebha_driver/core/constants/backend_names.dart';
 import 'package:gebha_driver/core/networking/callable_client.dart';
 import 'package:gebha_driver/core/photos/photo_camera.dart';
 import 'package:gebha_driver/core/photos/photo_uploader.dart';
@@ -35,13 +36,13 @@ class FirebaseOrdersDataSource implements OrdersDataSource {
   final PhotoUploader _uploader;
 
   CollectionReference<Map<String, dynamic>> get _available =>
-      _firestore.collection('availableOrders');
+      _firestore.collection(FirestoreCollections.availableOrders);
   CollectionReference<Map<String, dynamic>> get _orders =>
-      _firestore.collection('orders');
+      _firestore.collection(FirestoreCollections.orders);
 
   @override
   Stream<List<AvailableOrder>> watchAvailable() => _available
-      .orderBy('createdAt')
+      .orderBy(FirestoreFields.createdAt)
       .limit(_pageSize)
       .snapshots()
       .map(
@@ -63,9 +64,9 @@ class FirebaseOrdersDataSource implements OrdersDataSource {
     final uid = _auth.currentUser?.uid;
     if (uid == null) return Stream.value(const []);
     return _orders
-        .where('driverId', isEqualTo: uid)
+        .where(FirestoreFields.driverId, isEqualTo: uid)
         .where(
-          'status',
+          FirestoreFields.status,
           whereIn: [
             for (final status in OrderStatus.values)
               if (status.isOpen) status.name,
@@ -91,7 +92,7 @@ class FirebaseOrdersDataSource implements OrdersDataSource {
   @override
   Stream<List<OrderItem>> watchItems(String orderId) => _orders
       .doc(orderId)
-      .collection('items')
+      .collection(FirestoreCollections.items)
       .snapshots()
       .map(
         (snapshot) => [
@@ -189,7 +190,11 @@ class FirebaseOrdersDataSource implements OrdersDataSource {
     void Function(double progress)? onProgress,
   }) async {
     // A path is written only once, so every try gets its own.
-    final path = 'orders/$orderId/${kind.name}/${newRequestId()}.jpg';
+    final path = StoragePaths.orderPhoto(
+      orderId,
+      kind: kind.name,
+      name: newRequestId(),
+    );
     await _uploader.upload(
       filePath: file,
       storagePath: path,

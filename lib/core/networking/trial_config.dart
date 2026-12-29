@@ -2,6 +2,7 @@ import 'dart:developer';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:http/http.dart' as http;
+import 'package:gebha_driver/core/constants/backend_names.dart';
 import 'package:injectable/injectable.dart';
 
 /// What replaces the parts of Firebase that need the Blaze plan during the
@@ -10,14 +11,14 @@ class TrialSettings {
   const TrialSettings({this.functionsUrl, this.cloudinary});
 
   factory TrialSettings.fromJson(Map<String, dynamic> json) {
-    final url = Uri.tryParse('${json['functionsUrl'] ?? ''}');
+    final url = Uri.tryParse('${json[FirestoreFields.functionsUrl] ?? ''}');
     return TrialSettings(
       // The user's token goes there, so never without encryption.
       functionsUrl: url != null && url.isScheme('https') ? url : null,
       cloudinary: switch (json) {
         {
-          'cloudinaryCloud': final String cloud,
-          'cloudinaryPreset': final String preset,
+          FirestoreFields.cloudinaryCloud: final String cloud,
+          FirestoreFields.cloudinaryPreset: final String preset,
         }
             when cloud.isNotEmpty && preset.isNotEmpty =>
           (cloud: cloud, preset: preset),
@@ -49,7 +50,7 @@ class TrialConfig {
     if (_settings case final known?) return known;
     try {
       final saved = await _firestore
-          .doc('appConfig/trial')
+          .doc(FirestorePaths.trialSettings)
           .get()
           .timeout(const Duration(seconds: 10));
       return _settings = TrialSettings.fromJson(saved.data() ?? const {});

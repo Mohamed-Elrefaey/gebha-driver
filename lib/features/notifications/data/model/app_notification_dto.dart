@@ -1,6 +1,7 @@
 import 'dart:developer';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:gebha_driver/core/constants/backend_names.dart';
 import 'package:gebha_driver/features/notifications/domain/entities/app_notification.dart';
 import 'package:gebha_driver/features/notifications/domain/entities/notification_target.dart';
 
@@ -19,9 +20,9 @@ abstract final class AppNotificationDto {
     bool hasPendingWrites = false,
   }) {
     if (data case {
-      'title': final String title,
-      'body': final String body,
-      'createdAt': final Timestamp createdAt,
+      FirestoreFields.title: final String title,
+      FirestoreFields.body: final String body,
+      FirestoreFields.createdAt: final Timestamp createdAt,
     }) {
       return AppNotification(
         id: id,
@@ -29,7 +30,7 @@ abstract final class AppNotificationDto {
         title: title,
         body: body,
         createdAt: createdAt.toDate(),
-        isRead: hasPendingWrites || data['readAt'] != null,
+        isRead: hasPendingWrites || data[FirestoreFields.readAt] != null,
       );
     }
     log('Skipped unreadable notification $id');
@@ -42,11 +43,11 @@ abstract final class AppNotificationDto {
     String? notificationId,
   }) => NotificationTarget(
     type:
-        NotificationType.values.asNameMap()[data['type']] ??
+        NotificationType.values.asNameMap()[data[FirestoreFields.type]] ??
         NotificationType.general,
-    orderId: _id(data['orderId']),
-    errandId: _id(data['errandId']),
-    notificationId: notificationId ?? _id(data['notificationId']),
+    orderId: _id(data[FirestoreFields.orderId]),
+    errandId: _id(data[FirestoreFields.errandId]),
+    notificationId: notificationId ?? _id(data[FirestoreFields.notificationId]),
   );
 
   static String? _id(Object? value) =>

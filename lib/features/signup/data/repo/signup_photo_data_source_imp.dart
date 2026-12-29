@@ -1,3 +1,4 @@
+import 'package:gebha_driver/core/constants/backend_names.dart';
 import 'package:gebha_driver/core/photos/photo_camera.dart';
 import 'package:gebha_driver/core/photos/photo_uploader.dart';
 import 'package:gebha_driver/core/utils/request_id.dart';
@@ -46,7 +47,11 @@ class DeviceSignupPhotoDataSource implements SignupPhotoDataSource {
     String filePath, {
     required void Function(double progress) onProgress,
   }) async {
-    final path = 'drivers/$userId/${document.name}/${newRequestId()}.jpg';
+    final path = StoragePaths.driverDocument(
+      userId,
+      document: document.name,
+      name: newRequestId(),
+    );
     await _uploader.upload(
       filePath: filePath,
       storagePath: path,

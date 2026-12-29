@@ -1,3 +1,4 @@
+import 'package:gebha_driver/core/constants/backend_names.dart';
 import 'package:gebha_driver/features/wallet/domain/entities/wallet.dart';
 
 /// Reads `wallets/{uid}`.
@@ -14,11 +15,11 @@ abstract final class WalletDto {
       ),
     };
     return Wallet(
-      balance: amount('balance'),
-      earned: amount('earned'),
-      commission: amount('commission'),
-      cash: amount('cash'),
-      frozen: amount('frozen'),
+      balance: amount(FirestoreFields.balance),
+      earned: amount(FirestoreFields.earned),
+      commission: amount(FirestoreFields.commission),
+      cash: amount(FirestoreFields.cash),
+      frozen: amount(FirestoreFields.frozen),
     );
   }
 }

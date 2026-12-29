@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:gebha_driver/core/constants/backend_names.dart';
+import 'package:gebha_driver/core/l10n/app_texts.dart';
 import 'package:injectable/injectable.dart';
 
 import 'package:gebha_driver/core/utils/egyptian_phone.dart';
@@ -24,7 +26,7 @@ class FirebaseAuthDataSource implements AuthDataSource {
   /// must not hold any personal data.
   DocumentReference<Map<String, dynamic>> _registration(String phoneNumber) =>
       _firestore
-          .collection('registered_phones')
+          .collection(FirestoreCollections.registeredPhones)
           .doc(EgyptianPhone.toDatabase(phoneNumber));
 
   /// Must stay the same as in the customer app, because an account works in both.
@@ -60,7 +62,7 @@ class FirebaseAuthDataSource implements AuthDataSource {
     String phoneNumber, {
     int? resendToken,
   }) async {
-    await _auth.setLanguageCode('ar');
+    await _auth.setLanguageCode(texts.localeName);
     final completer = Completer<PhoneVerification>();
 
     void fail(Object error, [StackTrace? stackTrace]) {
@@ -123,14 +125,14 @@ class FirebaseAuthDataSource implements AuthDataSource {
     await _setPassword(user, password);
 
     final batch = _firestore.batch()
-      ..set(_firestore.collection('users').doc(user.uid), {
-        'name': name,
-        'phone': EgyptianPhone.toDatabase(phoneNumber),
-        'createdAt': FieldValue.serverTimestamp(),
-        'termsAcceptedAt': FieldValue.serverTimestamp(),
+      ..set(_firestore.collection(FirestoreCollections.users).doc(user.uid), {
+        FirestoreFields.name: name,
+        FirestoreFields.phone: EgyptianPhone.toDatabase(phoneNumber),
+        FirestoreFields.createdAt: FieldValue.serverTimestamp(),
+        FirestoreFields.termsAcceptedAt: FieldValue.serverTimestamp(),
       })
       ..set(_registration(phoneNumber), {
-        'registeredAt': FieldValue.serverTimestamp(),
+        FirestoreFields.registeredAt: FieldValue.serverTimestamp(),
       });
     // Offline, Firestore waits for the server forever instead of failing.
     await batch.commit().timeout(serverTimeout);

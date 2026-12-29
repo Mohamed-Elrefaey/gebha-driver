@@ -1,5 +1,6 @@
 import 'dart:developer';
 
+import 'package:gebha_driver/core/constants/backend_names.dart';
 import 'package:gebha_driver/features/orders/data/model/order_fields.dart';
 import 'package:gebha_driver/features/orders/domain/entities/available_order.dart';
 import 'package:gebha_driver/features/orders/domain/entities/order_type.dart';
@@ -8,8 +9,8 @@ import 'package:gebha_driver/features/orders/domain/entities/order_type.dart';
 abstract final class AvailableOrderDto {
   /// Null for an order this app version cannot read.
   static AvailableOrder? fromMap(String id, Map<String, dynamic> data) {
-    final type = OrderType.values.asNameMap()[data['type']];
-    final number = data['number'];
+    final type = OrderType.values.asNameMap()[data[FirestoreFields.type]];
+    final number = data[FirestoreFields.number];
     if (type == null || number is! int) {
       log('Skipped unreadable available order $id');
       return null;
@@ -18,18 +19,18 @@ abstract final class AvailableOrderDto {
       id: id,
       number: number,
       type: type,
-      pickup: OrderFields.position(data['pickupLocation']),
-      title: OrderFields.text(data['title']),
-      description: OrderFields.text(data['description']),
-      pickupAddress: OrderFields.text(data['pickupAddress']),
-      shops: OrderFields.shops(data['shops']),
-      itemCount: OrderFields.amount(data['itemCount']),
-      budget: OrderFields.amount(data['budget']),
-      itemsTotal: OrderFields.amount(data['itemsTotal']),
-      isStorePaid: data['costMode'] == 'paid',
-      deliveryFee: OrderFields.amount(data['deliveryFee']),
-      distanceMeters: OrderFields.amount(data['distanceMeters']),
-      createdAt: OrderFields.time(data['createdAt']),
+      pickup: OrderFields.position(data[FirestoreFields.pickupLocation]),
+      title: OrderFields.text(data[FirestoreFields.title]),
+      description: OrderFields.text(data[FirestoreFields.description]),
+      pickupAddress: OrderFields.text(data[FirestoreFields.pickupAddress]),
+      shops: OrderFields.shops(data[FirestoreFields.shops]),
+      itemCount: OrderFields.amount(data[FirestoreFields.itemCount]),
+      budget: OrderFields.amount(data[FirestoreFields.budget]),
+      itemsTotal: OrderFields.amount(data[FirestoreFields.itemsTotal]),
+      isStorePaid: data[FirestoreFields.costMode] == 'paid',
+      deliveryFee: OrderFields.amount(data[FirestoreFields.deliveryFee]),
+      distanceMeters: OrderFields.amount(data[FirestoreFields.distanceMeters]),
+      createdAt: OrderFields.time(data[FirestoreFields.createdAt]),
     );
   }
 }

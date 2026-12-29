@@ -1,6 +1,7 @@
 import 'dart:developer';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:gebha_driver/core/constants/backend_names.dart';
 import 'package:gebha_driver/features/errands/domain/entities/errand.dart';
 import 'package:gebha_driver/features/errands/domain/entities/errand_contact.dart';
 import 'package:gebha_driver/features/errands/domain/entities/my_offer.dart';
@@ -10,12 +11,12 @@ abstract final class ErrandDto {
   /// Null for an errand this app version cannot read.
   static Errand? fromMap(String id, Map<String, dynamic> data) {
     if (data case {
-      'title': final String title,
-      'description': final String description,
-      'area': final String area,
-      'price': final int price,
-      'status': final String statusName,
-      'revision': final int revision,
+      FirestoreFields.title: final String title,
+      FirestoreFields.description: final String description,
+      FirestoreFields.area: final String area,
+      FirestoreFields.price: final int price,
+      FirestoreFields.status: final String statusName,
+      FirestoreFields.revision: final int revision,
     }) {
       final status = ErrandStatus.values.asNameMap()[statusName];
       if (status != null) {
@@ -27,17 +28,17 @@ abstract final class ErrandDto {
           price: price,
           status: status,
           revision: revision,
-          isCash: data['payment'] == 'cash',
-          createdAt: _time(data['createdAt']),
-          expiresAt: _time(data['expiresAt']),
-          amount: switch (data['amount']) {
+          isCash: data[FirestoreFields.payment] == 'cash',
+          createdAt: _time(data[FirestoreFields.createdAt]),
+          expiresAt: _time(data[FirestoreFields.expiresAt]),
+          amount: switch (data[FirestoreFields.amount]) {
             final int amount => amount,
             _ => null,
           },
-          paymentDueAt: _time(data['paymentDueAt']),
-          proofNote: _text(data['proofNote']),
+          paymentDueAt: _time(data[FirestoreFields.paymentDueAt]),
+          proofNote: _text(data[FirestoreFields.proofNote]),
           closeReason: ErrandCloseReason.values
-              .asNameMap()[data['closeReason']],
+              .asNameMap()[data[FirestoreFields.closeReason]],
         );
       }
     }
@@ -48,9 +49,9 @@ abstract final class ErrandDto {
   /// Null for an offer this app version cannot read.
   static MyOffer? offerFromMap(Map<String, dynamic> data) {
     if (data case {
-      'errandId': final String errandId,
-      'price': final int price,
-      'status': final String statusName,
+      FirestoreFields.errandId: final String errandId,
+      FirestoreFields.price: final int price,
+      FirestoreFields.status: final String statusName,
     }) {
       final status = OfferStatus.values.asNameMap()[statusName];
       if (status != null) {
@@ -58,9 +59,9 @@ abstract final class ErrandDto {
           errandId: errandId,
           price: price,
           status: status,
-          note: _text(data['note']),
-          createdAt: _time(data['createdAt']),
-          expiresAt: _time(data['expiresAt']),
+          note: _text(data[FirestoreFields.note]),
+          createdAt: _time(data[FirestoreFields.createdAt]),
+          expiresAt: _time(data[FirestoreFields.expiresAt]),
         );
       }
     }
@@ -71,9 +72,9 @@ abstract final class ErrandDto {
   static ErrandContact? contactFromMap(Map<String, dynamic> data) =>
       switch (data) {
         {
-          'name': final String name,
-          'phone': final String phone,
-          'address': final String address,
+          FirestoreFields.name: final String name,
+          FirestoreFields.phone: final String phone,
+          FirestoreFields.address: final String address,
         } =>
           ErrandContact(name: name, phone: phone, address: address),
         _ => null,

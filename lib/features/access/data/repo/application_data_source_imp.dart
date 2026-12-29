@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:gebha_driver/core/constants/backend_names.dart';
 import 'package:gebha_driver/features/access/data/model/driver_application_dto.dart';
 import 'package:gebha_driver/features/access/domain/entities/driver_application.dart';
 import 'package:gebha_driver/features/access/domain/repo/application_data_source_interface.dart';
@@ -17,7 +18,7 @@ class FirebaseApplicationDataSource implements ApplicationDataSource {
     final user = _auth.currentUser;
     if (user == null) return const Stream.empty();
     return _firestore
-        .collection('drivers')
+        .collection(FirestoreCollections.drivers)
         .doc(user.uid)
         // The metadata tells when the server confirms that there is none.
         .snapshots(includeMetadataChanges: true)

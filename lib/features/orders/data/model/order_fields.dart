@@ -1,4 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:gebha_driver/core/constants/backend_names.dart';
 import 'package:gebha_driver/core/utils/geo_position.dart';
 import 'package:gebha_driver/features/orders/domain/entities/order_shop.dart';
 
@@ -19,8 +20,8 @@ abstract final class OrderFields {
     if (value is List)
       for (final shop in value)
         if (shop case {
-          'name': final String name,
-          'address': final String address,
+          FirestoreFields.name: final String name,
+          FirestoreFields.address: final String address,
         })
           OrderShop(name: name, address: address),
   ];

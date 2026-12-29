@@ -1,4 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:gebha_driver/core/constants/backend_names.dart';
 import 'package:gebha_driver/features/tracking/data/model/position_dto.dart';
 import 'package:gebha_driver/features/tracking/domain/entities/driver_position.dart';
 import 'package:gebha_driver/features/tracking/domain/repo/tracking_data_source_interface.dart';
@@ -16,7 +17,7 @@ class FirestoreTrackingDataSource implements TrackingDataSource {
   Future<void> save(String orderId, DriverPosition position) =>
       _firestore.runTransaction((transaction) async {
         transaction.set(
-          _firestore.doc('orders/$orderId/tracking/driver'),
+          _firestore.doc(FirestorePaths.driverPosition(orderId)),
           PositionDto.toMap(position),
         );
       });

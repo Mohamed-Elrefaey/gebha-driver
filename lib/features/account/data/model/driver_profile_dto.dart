@@ -1,3 +1,4 @@
+import 'package:gebha_driver/core/constants/backend_names.dart';
 import 'package:gebha_driver/features/account/domain/entities/driver_profile.dart';
 
 /// Reads `users/{uid}`.
@@ -8,7 +9,7 @@ abstract final class DriverProfileDto {
     required String authName,
     required String phone,
   }) => DriverProfile(
-    name: switch (data?['name']) {
+    name: switch (data?[FirestoreFields.name]) {
       final String name when name.isNotEmpty => name,
       _ => authName,
     },

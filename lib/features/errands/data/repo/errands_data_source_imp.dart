@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:gebha_driver/core/constants/backend_names.dart';
 import 'package:gebha_driver/core/networking/callable_client.dart';
 import 'package:gebha_driver/core/photos/photo_camera.dart';
 import 'package:gebha_driver/core/photos/photo_uploader.dart';
@@ -35,13 +36,13 @@ class FirebaseErrandsDataSource implements ErrandsDataSource {
   final PhotoUploader _uploader;
 
   DocumentReference<Map<String, dynamic>> _errand(String id) =>
-      _firestore.collection('errands').doc(id);
+      _firestore.collection(FirestoreCollections.errands).doc(id);
 
   @override
   Stream<LivePage<Errand>> watchOpen({DateTime? after}) => _page(
     _firestore
-        .collection('errands')
-        .where('status', isEqualTo: ErrandStatus.open.name),
+        .collection(FirestoreCollections.errands)
+        .where(FirestoreFields.status, isEqualTo: ErrandStatus.open.name),
     after,
     (errand) => ErrandDto.fromMap(errand.id, errand.data()),
   );
@@ -51,7 +52,9 @@ class FirebaseErrandsDataSource implements ErrandsDataSource {
     final uid = _auth.currentUser?.uid;
     if (uid == null) return Stream.value(const LivePage(items: []));
     return _page(
-      _firestore.collectionGroup('offers').where('driverId', isEqualTo: uid),
+      _firestore
+          .collectionGroup(FirestoreCollections.offers)
+          .where(FirestoreFields.driverId, isEqualTo: uid),
       after,
       (offer) => ErrandDto.offerFromMap(offer.data()),
     );
@@ -62,13 +65,15 @@ class FirebaseErrandsDataSource implements ErrandsDataSource {
     DateTime? after,
     T? Function(QueryDocumentSnapshot<Map<String, dynamic>>) read,
   ) {
-    var ordered = query.orderBy('createdAt', descending: true);
+    var ordered = query.orderBy(FirestoreFields.createdAt, descending: true);
     if (after != null) {
       ordered = ordered.startAfter([Timestamp.fromDate(after)]);
     }
     return ordered.limit(pageSize).snapshots().map((snapshot) {
       final docs = snapshot.docs;
-      final last = docs.isEmpty ? null : docs.last.data()['createdAt'];
+      final last = docs.isEmpty
+          ? null
+          : docs.last.data()[FirestoreFields.createdAt];
       return LivePage(
         items: [for (final doc in docs) ?read(doc)],
         lastAt: last is Timestamp ? last.toDate() : null,
@@ -101,8 +106,8 @@ class FirebaseErrandsDataSource implements ErrandsDataSource {
     final uid = _auth.currentUser?.uid;
     if (uid == null) return Stream.value(null);
     return _errand(errandId)
-        .collection('offers')
-        .where('driverId', isEqualTo: uid)
+        .collection(FirestoreCollections.offers)
+        .where(FirestoreFields.driverId, isEqualTo: uid)
         .limit(1)
         .snapshots()
         .map(
@@ -115,8 +120,8 @@ class FirebaseErrandsDataSource implements ErrandsDataSource {
   @override
   Stream<ErrandContact?> watchContact(String errandId) =>
       _errand(errandId)
-          .collection('private')
-          .doc('contact')
+          .collection(FirestoreCollections.private)
+          .doc(FirestorePaths.contactDocument)
           .snapshots()
           .map((contact) {
             final data = contact.data();
@@ -173,7 +178,7 @@ class FirebaseErrandsDataSource implements ErrandsDataSource {
   }) async {
     // A new name for each try: a file is written once, and an earlier try may
     // have reached Storage.
-    final path = 'errands/$errandId/proof/${newRequestId()}.jpg';
+    final path = StoragePaths.errandProof(errandId, name: newRequestId());
     await _uploader.upload(
       filePath: filePath,
       storagePath: path,
