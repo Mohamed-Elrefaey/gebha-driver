@@ -1,0 +1,73 @@
+import 'dart:developer';
+
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:http/http.dart' as http;
+import 'package:injectable/injectable.dart';
+
+/// What replaces the parts of Firebase that need the Blaze plan during the
+/// trial. Everything is null in normal use.
+class TrialSettings {
+  const TrialSettings({this.functionsUrl, this.cloudinary});
+
+  factory TrialSettings.fromJson(Map<String, dynamic> json) {
+    final url = Uri.tryParse('${json['functionsUrl'] ?? ''}');
+    return TrialSettings(
+      // The user's token goes there, so never without encryption.
+      functionsUrl: url != null && url.isScheme('https') ? url : null,
+      cloudinary: switch (json) {
+        {
+          'cloudinaryCloud': final String cloud,
+          'cloudinaryPreset': final String preset,
+        }
+            when cloud.isNotEmpty && preset.isNotEmpty =>
+          (cloud: cloud, preset: preset),
+        _ => null,
+      },
+    );
+  }
+
+  /// The address of the trial server, which runs the Cloud Functions.
+  final Uri? functionsUrl;
+
+  /// Where the photos go instead of Firebase Storage.
+  final ({String cloud, String preset})? cloudinary;
+}
+
+/// Reads `appConfig/trial`. Deleting that document takes every app back to
+/// Cloud Functions and Storage, without a new build.
+@lazySingleton
+class TrialConfig {
+  TrialConfig(this._firestore, this._client);
+
+  final FirebaseFirestore _firestore;
+  final http.Client _client;
+  TrialSettings? _settings;
+
+  /// Read once each time the app runs. Only signed-in users may read it, so a
+  /// failure is not kept.
+  Future<TrialSettings> settings() async {
+    if (_settings case final known?) return known;
+    try {
+      final saved = await _firestore
+          .doc('appConfig/trial')
+          .get()
+          .timeout(const Duration(seconds: 10));
+      return _settings = TrialSettings.fromJson(saved.data() ?? const {});
+    } catch (error) {
+      log('The trial settings were not read', error: error);
+      return const TrialSettings();
+    }
+  }
+
+  /// The free host sleeps when nobody uses it and needs about a minute to wake,
+  /// so the apps call it when they open.
+  Future<void> wake() async {
+    final url = (await settings()).functionsUrl;
+    if (url == null) return;
+    try {
+      await _client.get(url);
+    } catch (error) {
+      log('The trial server did not wake', error: error);
+    }
+  }
+}

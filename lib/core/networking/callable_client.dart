@@ -4,18 +4,23 @@ import 'dart:developer';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:gebha_driver/core/networking/api_guard.dart';
 import 'package:gebha_driver/core/networking/result_api.dart';
+import 'package:gebha_driver/core/networking/trial_config.dart';
 import 'package:injectable/injectable.dart';
 
 /// Longer than `serverTimeout`, because a function that was idle starts slowly.
 const Duration callableTimeout = Duration(seconds: 25);
 
+/// The trial server sleeps when nobody uses it, and wakes in about a minute.
+const Duration trialCallableTimeout = Duration(seconds: 90);
+
 /// The only way to call a Cloud Function. Only data sources use it, and repos
 /// turn what it throws into an [AppError] with [guardCallable].
 @lazySingleton
 class CallableClient {
-  const CallableClient(this._functions);
+  const CallableClient(this._functions, this._trial);
 
   final FirebaseFunctions _functions;
+  final TrialConfig _trial;
 
   /// [requestId] is only for the log. A function that needs it gets it in
   /// [data] too.
@@ -26,14 +31,19 @@ class CallableClient {
   }) async {
     final watch = Stopwatch()..start();
     try {
-      final result = await _functions
-          .httpsCallable(
-            name,
-            options: HttpsCallableOptions(timeout: callableTimeout),
-          )
+      final server = (await _trial.settings()).functionsUrl;
+      final timeout = server == null ? callableTimeout : trialCallableTimeout;
+      final options = HttpsCallableOptions(timeout: timeout);
+      final callable = server == null
+          ? _functions.httpsCallable(name, options: options)
+          : _functions.httpsCallableFromUri(
+              server.replace(path: '/$name'),
+              options: options,
+            );
+      final result = await callable
           .call<Object?>(data)
           // The plugin's own timeout does not cover getting the user's token.
-          .timeout(callableTimeout);
+          .timeout(timeout);
       log('$name [$requestId] answered in ${watch.elapsedMilliseconds} ms');
       return Map<String, dynamic>.from(result.data! as Map);
     } catch (error) {

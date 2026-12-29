@@ -2,76 +2,39 @@
 # Developer account. A tool such as Sideloadly signs the .ipa with the owner's
 # own Apple ID while installing it. It cannot go to TestFlight or the App Store.
 #
-# Started by hand only, to save build minutes.
-#   driver-ios         needs no settings in Codemagic, but photos do not upload.
-#   driver-ios-photos  also uploads photos. It needs the variable group `gebha`
-#                      with CLOUDINARY_CLOUD and CLOUDINARY_PRESET, marked as
-#                      secret. Never write them here: this repo is public.
-
-definitions:
-  environment: &environment
-    flutter: 3.50.3
-    xcode: latest
-    cocoapods: default
-  scripts:
-    - &check
-      name: Check the Firebase file
-      script: |
-        # An app without it opens on an error page only.
-        file=ios/config/prod/GoogleService-Info.plist
-        [ -f "$file" ] || { echo "$file is missing"; exit 1; }
-    - &packages
-      name: Get packages
-      script: flutter pub get
-    - &build
-      name: Build
-      script: |
-        flutter build ios --release --no-codesign --flavor prod \
-          --build-number="$PROJECT_BUILD_NUMBER" \
-          --dart-define=CLOUDINARY_CLOUD="$CLOUDINARY_CLOUD" \
-          --dart-define=CLOUDINARY_PRESET="$CLOUDINARY_PRESET"
-    - &package
-      name: Pack the app as an .ipa
-      script: |
-        set -e
-        app=build/ios/iphoneos/Runner.app
-        [ -f "$app/GoogleService-Info.plist" ] || { echo "The Firebase file was not copied"; exit 1; }
-        mkdir -p build/ipa/Payload
-        ditto "$app" build/ipa/Payload/Runner.app
-        cd build/ipa
-        zip -qry gebha-driver.ipa Payload
-        rm -r Payload
+# Started by hand only, to save build minutes. It needs no settings in Codemagic:
+# the app reads where the photos and the server are from Firestore.
 
 workflows:
   driver-ios:
     name: Driver iPhone (unsigned ipa)
     instance_type: mac_mini_m2
     max_build_duration: 60
-    environment: *environment
-    scripts:
-      - *check
-      - *packages
-      - *build
-      - *package
-    artifacts:
-      - build/ipa/*.ipa
-
-  driver-ios-photos:
-    name: Driver iPhone with photos (unsigned ipa)
-    instance_type: mac_mini_m2
-    max_build_duration: 60
     environment:
-      <<: *environment
-      groups:
-        - gebha
+      flutter: 3.50.3
+      xcode: latest
+      cocoapods: default
     scripts:
-      - *check
-      - name: Check the keys
+      - name: Check the Firebase file
         script: |
-          [ -n "$CLOUDINARY_CLOUD" ] && [ -n "$CLOUDINARY_PRESET" ] || {
-            echo "Add CLOUDINARY_CLOUD and CLOUDINARY_PRESET to the group gebha"; exit 1; }
-      - *packages
-      - *build
-      - *package
+          # An app without it opens on an error page only.
+          file=ios/config/prod/GoogleService-Info.plist
+          [ -f "$file" ] || { echo "$file is missing"; exit 1; }
+      - name: Get packages
+        script: flutter pub get
+      - name: Build
+        script: |
+          flutter build ios --release --no-codesign --flavor prod \
+            --build-number="$PROJECT_BUILD_NUMBER"
+      - name: Pack the app as an .ipa
+        script: |
+          set -e
+          app=build/ios/iphoneos/Runner.app
+          [ -f "$app/GoogleService-Info.plist" ] || { echo "The Firebase file was not copied"; exit 1; }
+          mkdir -p build/ipa/Payload
+          ditto "$app" build/ipa/Payload/Runner.app
+          cd build/ipa
+          zip -qry gebha-driver.ipa Payload
+          rm -r Payload
     artifacts:
       - build/ipa/*.ipa

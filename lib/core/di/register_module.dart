@@ -7,9 +7,9 @@ import 'package:image_picker/image_picker.dart';
 import 'package:http/http.dart' as http;
 import 'package:injectable/injectable.dart';
 
-import 'package:gebha_driver/core/photos/cloudinary_photos.dart';
+import 'package:gebha_driver/core/networking/trial_config.dart';
 import 'package:gebha_driver/core/photos/photo_uploader.dart';
-import 'package:gebha_driver/features/orders/data/repo/order_photos_data_source_imp.dart';
+import 'package:gebha_driver/core/photos/trial_photos.dart';
 import 'package:gebha_driver/features/orders/domain/repo/order_photos_data_source_interface.dart';
 
 @module
@@ -38,20 +38,15 @@ abstract class RegisterModule {
   ImagePicker get imagePicker => ImagePicker();
 
   @lazySingleton
-  CloudinaryPhotos get cloudinary => CloudinaryPhotos(http.Client());
-
-  /// Where the photos are kept is chosen here and nowhere else.
-  @lazySingleton
-  PhotoUploader photoUploader(
-    FirebaseStorage storage,
-    CloudinaryPhotos cloudinary,
-  ) => CloudinaryPhotos.isOn ? cloudinary : FirebasePhotoUploader(storage);
+  http.Client get httpClient => http.Client();
 
   @lazySingleton
-  OrderPhotosDataSource orderPhotos(
-    FirebaseStorage storage,
-    CloudinaryPhotos cloudinary,
-  ) => CloudinaryPhotos.isOn
-      ? CloudinaryOrderPhotosDataSource(cloudinary)
-      : FirebaseOrderPhotosDataSource(storage);
+  TrialPhotos trialPhotos(TrialConfig trial, http.Client client) =>
+      TrialPhotos(trial, client, () => storage);
+
+  @lazySingleton
+  PhotoUploader photoUploader(TrialPhotos photos) => photos;
+
+  @lazySingleton
+  OrderPhotosDataSource orderPhotos(TrialPhotos photos) => photos;
 }

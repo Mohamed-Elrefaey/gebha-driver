@@ -17,9 +17,10 @@ import 'package:firebase_messaging/firebase_messaging.dart' as _i892;
 import 'package:firebase_storage/firebase_storage.dart' as _i457;
 import 'package:gebha_driver/core/di/register_module.dart' as _i752;
 import 'package:gebha_driver/core/networking/callable_client.dart' as _i87;
-import 'package:gebha_driver/core/photos/cloudinary_photos.dart' as _i400;
+import 'package:gebha_driver/core/networking/trial_config.dart' as _i911;
 import 'package:gebha_driver/core/photos/photo_camera.dart' as _i105;
 import 'package:gebha_driver/core/photos/photo_uploader.dart' as _i283;
+import 'package:gebha_driver/core/photos/trial_photos.dart' as _i1063;
 import 'package:gebha_driver/core/routes/app_navigation.dart' as _i478;
 import 'package:gebha_driver/core/session/session.dart' as _i215;
 import 'package:gebha_driver/features/access/data/repo/application_data_source_imp.dart'
@@ -347,6 +348,7 @@ import 'package:gebha_driver/features/wallet/presentation/view_model/statement_c
 import 'package:gebha_driver/features/wallet/presentation/view_model/wallet_cubit.dart'
     as _i691;
 import 'package:get_it/get_it.dart' as _i174;
+import 'package:http/http.dart' as _i519;
 import 'package:image_picker/image_picker.dart' as _i183;
 import 'package:injectable/injectable.dart' as _i526;
 
@@ -365,8 +367,12 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i892.FirebaseMessaging>(() => registerModule.messaging);
     gh.lazySingleton<_i457.FirebaseStorage>(() => registerModule.storage);
     gh.lazySingleton<_i183.ImagePicker>(() => registerModule.imagePicker);
-    gh.lazySingleton<_i400.CloudinaryPhotos>(() => registerModule.cloudinary);
+    gh.lazySingleton<_i519.Client>(() => registerModule.httpClient);
     gh.lazySingleton<_i478.AppNavigation>(() => _i478.AppNavigation());
+    gh.lazySingleton<_i911.TrialConfig>(
+      () =>
+          _i911.TrialConfig(gh<_i974.FirebaseFirestore>(), gh<_i519.Client>()),
+    );
     gh.lazySingleton<_i1073.ApplicationDataSource>(
       () => _i909.FirebaseApplicationDataSource(
         gh<_i59.FirebaseAuth>(),
@@ -379,10 +385,23 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i974.FirebaseFirestore>(),
       ),
     );
+    gh.lazySingleton<_i87.CallableClient>(
+      () => _i87.CallableClient(
+        gh<_i809.FirebaseFunctions>(),
+        gh<_i911.TrialConfig>(),
+      ),
+    );
     gh.lazySingleton<_i960.WalletDataSource>(
       () => _i347.FirebaseWalletDataSource(
         gh<_i59.FirebaseAuth>(),
         gh<_i974.FirebaseFirestore>(),
+      ),
+    );
+    gh.lazySingleton<_i270.SignupDataSource>(
+      () => _i403.FirebaseSignupDataSource(
+        gh<_i59.FirebaseAuth>(),
+        gh<_i974.FirebaseFirestore>(),
+        gh<_i87.CallableClient>(),
       ),
     );
     gh.lazySingleton<_i125.AccountDataSource>(
@@ -394,17 +413,36 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i971.AccountRepo>(
       () => _i502.AccountRepoImpl(gh<_i125.AccountDataSource>()),
     );
+    gh.lazySingleton<_i1063.TrialPhotos>(
+      () => registerModule.trialPhotos(
+        gh<_i911.TrialConfig>(),
+        gh<_i519.Client>(),
+      ),
+    );
     gh.lazySingleton<_i659.DeviceLocation>(
       () => const _i353.GeolocatorDeviceLocation(),
     );
     gh.factory<_i123.WatchProfileUseCase>(
       () => _i123.WatchProfileUseCase(gh<_i971.AccountRepo>()),
     );
+    gh.lazySingleton<_i22.ChatDataSource>(
+      () => _i70.FirebaseChatDataSource(
+        gh<_i59.FirebaseAuth>(),
+        gh<_i974.FirebaseFirestore>(),
+        gh<_i87.CallableClient>(),
+      ),
+    );
     gh.lazySingleton<_i287.AuthDataSource>(
       () => _i104.FirebaseAuthDataSource(
         gh<_i59.FirebaseAuth>(),
         gh<_i974.FirebaseFirestore>(),
       ),
+    );
+    gh.lazySingleton<_i283.PhotoUploader>(
+      () => registerModule.photoUploader(gh<_i1063.TrialPhotos>()),
+    );
+    gh.lazySingleton<_i584.OrderPhotosDataSource>(
+      () => registerModule.orderPhotos(gh<_i1063.TrialPhotos>()),
     );
     gh.lazySingleton<_i384.WalletRepo>(
       () => _i106.WalletRepoImpl(gh<_i960.WalletDataSource>()),
@@ -424,11 +462,12 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i975.TrackingDataSource>(
       () => _i1067.FirestoreTrackingDataSource(gh<_i974.FirebaseFirestore>()),
     );
-    gh.lazySingleton<_i87.CallableClient>(
-      () => _i87.CallableClient(gh<_i809.FirebaseFunctions>()),
-    );
     gh.lazySingleton<_i105.PhotoCamera>(
       () => _i105.DevicePhotoCamera(gh<_i183.ImagePicker>()),
+    );
+    gh.lazySingleton<_i871.ChatRepo>(
+      () =>
+          _i996.ChatRepoImpl(gh<_i22.ChatDataSource>(), gh<_i685.ChatOutbox>()),
     );
     gh.lazySingleton<_i1072.PushDataSource>(
       () => _i914.FirebasePushDataSource(
@@ -440,17 +479,26 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i215.Session>(
       () => _i215.FirebaseSession(gh<_i59.FirebaseAuth>()),
     );
-    gh.lazySingleton<_i283.PhotoUploader>(
-      () => registerModule.photoUploader(
-        gh<_i457.FirebaseStorage>(),
-        gh<_i400.CloudinaryPhotos>(),
+    gh.lazySingleton<_i963.SignupPhotoDataSource>(
+      () => _i855.DeviceSignupPhotoDataSource(
+        gh<_i105.PhotoCamera>(),
+        gh<_i283.PhotoUploader>(),
       ),
     );
-    gh.lazySingleton<_i584.OrderPhotosDataSource>(
-      () => registerModule.orderPhotos(
-        gh<_i457.FirebaseStorage>(),
-        gh<_i400.CloudinaryPhotos>(),
-      ),
+    gh.factory<_i898.ForgetUnsentMessagesUseCase>(
+      () => _i898.ForgetUnsentMessagesUseCase(gh<_i871.ChatRepo>()),
+    );
+    gh.factory<_i339.GetUnsentMessagesUseCase>(
+      () => _i339.GetUnsentMessagesUseCase(gh<_i871.ChatRepo>()),
+    );
+    gh.factory<_i153.MarkMessagesReadUseCase>(
+      () => _i153.MarkMessagesReadUseCase(gh<_i871.ChatRepo>()),
+    );
+    gh.factory<_i518.SendMessageUseCase>(
+      () => _i518.SendMessageUseCase(gh<_i871.ChatRepo>()),
+    );
+    gh.factory<_i74.WatchMessagesUseCase>(
+      () => _i74.WatchMessagesUseCase(gh<_i871.ChatRepo>()),
     );
     gh.lazySingleton<_i942.OrderPhotosRepo>(
       () => _i946.OrderPhotosRepoImpl(gh<_i584.OrderPhotosDataSource>()),
@@ -498,13 +546,6 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i85.WatchFrozenUseCase>(),
       ),
     );
-    gh.lazySingleton<_i270.SignupDataSource>(
-      () => _i403.FirebaseSignupDataSource(
-        gh<_i59.FirebaseAuth>(),
-        gh<_i974.FirebaseFirestore>(),
-        gh<_i87.CallableClient>(),
-      ),
-    );
     gh.lazySingleton<_i290.ErrandsDataSource>(
       () => _i673.FirebaseErrandsDataSource(
         gh<_i59.FirebaseAuth>(),
@@ -522,13 +563,6 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i455.ErrandsRepo>(
       () => _i802.ErrandsRepoImpl(gh<_i290.ErrandsDataSource>()),
-    );
-    gh.lazySingleton<_i22.ChatDataSource>(
-      () => _i70.FirebaseChatDataSource(
-        gh<_i59.FirebaseAuth>(),
-        gh<_i974.FirebaseFirestore>(),
-        gh<_i87.CallableClient>(),
-      ),
     );
     gh.lazySingleton<_i81.TrackingRepo>(
       () => _i520.TrackingRepoImpl(
@@ -614,10 +648,6 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i784.MarkAllReadUseCase>(),
       ),
     );
-    gh.lazySingleton<_i871.ChatRepo>(
-      () =>
-          _i996.ChatRepoImpl(gh<_i22.ChatDataSource>(), gh<_i685.ChatOutbox>()),
-    );
     gh.factory<_i551.NotificationOpener>(
       () => _i551.NotificationOpener(
         gh<_i215.Session>(),
@@ -687,26 +717,11 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i931.WithdrawOfferUseCase>(
       () => _i931.WithdrawOfferUseCase(gh<_i455.ErrandsRepo>()),
     );
-    gh.lazySingleton<_i963.SignupPhotoDataSource>(
-      () => _i855.DeviceSignupPhotoDataSource(
-        gh<_i105.PhotoCamera>(),
-        gh<_i283.PhotoUploader>(),
+    gh.lazySingleton<_i495.SignupRepo>(
+      () => _i331.SignupRepoImpl(
+        gh<_i270.SignupDataSource>(),
+        gh<_i963.SignupPhotoDataSource>(),
       ),
-    );
-    gh.factory<_i898.ForgetUnsentMessagesUseCase>(
-      () => _i898.ForgetUnsentMessagesUseCase(gh<_i871.ChatRepo>()),
-    );
-    gh.factory<_i339.GetUnsentMessagesUseCase>(
-      () => _i339.GetUnsentMessagesUseCase(gh<_i871.ChatRepo>()),
-    );
-    gh.factory<_i153.MarkMessagesReadUseCase>(
-      () => _i153.MarkMessagesReadUseCase(gh<_i871.ChatRepo>()),
-    );
-    gh.factory<_i518.SendMessageUseCase>(
-      () => _i518.SendMessageUseCase(gh<_i871.ChatRepo>()),
-    );
-    gh.factory<_i74.WatchMessagesUseCase>(
-      () => _i74.WatchMessagesUseCase(gh<_i871.ChatRepo>()),
     );
     gh.factory<_i387.ServerClockCubit>(
       () => _i387.ServerClockCubit(gh<_i1004.ReadServerClockUseCase>()),
@@ -847,34 +862,6 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i806.StartErrandUseCase>(),
       ),
     );
-    gh.factory<_i78.OrderPhotoCubit>(
-      () => _i78.OrderPhotoCubit(
-        gh<_i479.TakePhotoUseCase>(),
-        gh<_i665.TakeLostPhotoUseCase>(),
-        gh<_i21.UploadOrderPhotoUseCase>(),
-        gh<_i690.AddDeliveryProofUseCase>(),
-      ),
-    );
-    gh.factory<_i462.OrderActionCubit>(
-      () => _i462.OrderActionCubit(
-        gh<_i575.AcceptOrderUseCase>(),
-        gh<_i171.AdvanceOrderUseCase>(),
-        gh<_i273.SubmitBillUseCase>(),
-        gh<_i429.ProposeItemChangeUseCase>(),
-        gh<_i753.WithdrawItemChangeUseCase>(),
-        gh<_i128.ConfirmDeliveryUseCase>(),
-        gh<_i60.ReportLockedCodeUseCase>(),
-      ),
-    );
-    gh.lazySingleton<_i495.SignupRepo>(
-      () => _i331.SignupRepoImpl(
-        gh<_i270.SignupDataSource>(),
-        gh<_i963.SignupPhotoDataSource>(),
-      ),
-    );
-    gh.factory<_i550.AvailableOrderCubit>(
-      () => _i550.AvailableOrderCubit(gh<_i593.WatchAvailableOrderUseCase>()),
-    );
     gh.factory<_i877.SaveNameUseCase>(
       () => _i877.SaveNameUseCase(gh<_i495.SignupRepo>()),
     );
@@ -901,6 +888,28 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i738.WatchApplicationUseCase>(
       () => _i738.WatchApplicationUseCase(gh<_i495.SignupRepo>()),
+    );
+    gh.factory<_i78.OrderPhotoCubit>(
+      () => _i78.OrderPhotoCubit(
+        gh<_i479.TakePhotoUseCase>(),
+        gh<_i665.TakeLostPhotoUseCase>(),
+        gh<_i21.UploadOrderPhotoUseCase>(),
+        gh<_i690.AddDeliveryProofUseCase>(),
+      ),
+    );
+    gh.factory<_i462.OrderActionCubit>(
+      () => _i462.OrderActionCubit(
+        gh<_i575.AcceptOrderUseCase>(),
+        gh<_i171.AdvanceOrderUseCase>(),
+        gh<_i273.SubmitBillUseCase>(),
+        gh<_i429.ProposeItemChangeUseCase>(),
+        gh<_i753.WithdrawItemChangeUseCase>(),
+        gh<_i128.ConfirmDeliveryUseCase>(),
+        gh<_i60.ReportLockedCodeUseCase>(),
+      ),
+    );
+    gh.factory<_i550.AvailableOrderCubit>(
+      () => _i550.AvailableOrderCubit(gh<_i593.WatchAvailableOrderUseCase>()),
     );
     gh.factory<_i249.SaveDraftCubit>(
       () => _i249.SaveDraftCubit(

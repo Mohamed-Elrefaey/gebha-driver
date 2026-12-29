@@ -8,6 +8,7 @@ import 'package:gebha_driver/core/routes/app_navigation.dart';
 import 'package:gebha_driver/core/routes/app_router.dart';
 import 'package:gebha_driver/core/routes/app_routes.dart';
 import 'package:gebha_driver/core/session/session.dart';
+import 'package:gebha_driver/core/networking/trial_config.dart';
 import 'package:gebha_driver/core/theme/app_theme.dart';
 import 'package:gebha_driver/core/theme/theme_mode_cubit.dart';
 import 'package:gebha_driver/features/notifications/domain/use_case/unregister_device_use_case.dart';
@@ -25,6 +26,9 @@ Future<void> main() async {
     return runApp(MissingConfigApp(themeMode: themeMode.state));
   }
   configureDependencies();
+  final trial = serviceLocator<TrialConfig>();
+  unawaited(trial.wake());
+  AppLifecycleListener(onResume: trial.wake);
   runApp(BlocProvider.value(value: themeMode, child: const GebhaDriver()));
 }
 

@@ -1,7 +1,6 @@
 import 'dart:typed_data';
 
 import 'package:firebase_storage/firebase_storage.dart';
-import 'package:gebha_driver/core/photos/cloudinary_photos.dart';
 import 'package:gebha_driver/features/orders/domain/repo/order_photos_data_source_interface.dart';
 
 class FirebaseOrderPhotosDataSource implements OrderPhotosDataSource {
@@ -18,13 +17,4 @@ class FirebaseOrderPhotosDataSource implements OrderPhotosDataSource {
     if (bytes == null) throw const FormatException('An empty photo');
     return bytes;
   }
-}
-
-class CloudinaryOrderPhotosDataSource implements OrderPhotosDataSource {
-  const CloudinaryOrderPhotosDataSource(this._photos);
-
-  final CloudinaryPhotos _photos;
-
-  @override
-  Future<Uint8List> getPhoto(String path) => _photos.download(path);
 }

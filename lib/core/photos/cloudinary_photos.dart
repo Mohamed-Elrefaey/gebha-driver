@@ -14,15 +14,9 @@ import 'photo_uploader.dart';
 class CloudinaryPhotos implements PhotoUploader {
   const CloudinaryPhotos(
     this._client, {
-    this.cloud = _cloud,
-    this.preset = _preset,
+    required this.cloud,
+    required this.preset,
   });
-
-  static const String _cloud = String.fromEnvironment('CLOUDINARY_CLOUD');
-  static const String _preset = String.fromEnvironment('CLOUDINARY_PRESET');
-
-  /// A build without both names uses Firebase Storage.
-  static const bool isOn = _cloud != '' && _preset != '';
 
   static const Duration _uploadTimeout = Duration(seconds: 60);
 

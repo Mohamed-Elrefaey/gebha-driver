@@ -28,7 +28,7 @@ dart run build_runner build     # after adding or changing an @injectable class
 flutter analyze
 flutter test
 flutter build apk --debug       # the prod flavor
-flutter run --dart-define-from-file=secrets/driver.json   # photos on Cloudinary
+flutter run   # photos and the server come from appConfig/trial, see docs/trial_server.md of gebha
 python tool/build_icons.py      # launcher icons, needs Pillow
 ```
 
