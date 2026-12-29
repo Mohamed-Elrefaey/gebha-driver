@@ -1,7 +1,6 @@
 import 'dart:io';
 
 import 'package:firebase_storage/firebase_storage.dart';
-import 'package:injectable/injectable.dart';
 
 /// Only data sources use it. Repos turn what it throws into an `AppError`.
 abstract interface class PhotoUploader {
@@ -16,7 +15,6 @@ abstract interface class PhotoUploader {
   });
 }
 
-@LazySingleton(as: PhotoUploader)
 class FirebasePhotoUploader implements PhotoUploader {
   const FirebasePhotoUploader(this._storage);
 
