@@ -106,6 +106,7 @@ AppError<T> toCallableError<T>(Object error, {String? fallback}) {
     switch (details['reason']) {
       'order-taken' => (texts.errorOrderTaken, AppErrorType.badData),
       'bill-pending' => (texts.errorBillPending, AppErrorType.badData),
+      'bill-objected' => (texts.errorBillObjected, AppErrorType.badData),
       'photo-missing' => (texts.errorPhotoMissing, AppErrorType.badData),
       'application-incomplete' => (
         texts.errorApplicationIncomplete,

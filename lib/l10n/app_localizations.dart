@@ -149,6 +149,12 @@ abstract class AppLocalizations {
   /// **'اكتب الحساب الأول، ولو محتاج موافقة استنى رد العميل'**
   String get errorBillPending;
 
+  /// No description provided for @errorBillObjected.
+  ///
+  /// In ar, this message translates to:
+  /// **'العميل اعترض على الفاتورة دي، عدّل المبلغ أو صوّر الفاتورة تاني'**
+  String get errorBillObjected;
+
   /// No description provided for @errorPhotoMissing.
   ///
   /// In ar, this message translates to:

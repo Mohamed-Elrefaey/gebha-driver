@@ -44,6 +44,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Enter the bill first. If it needs approval, wait for the customer\'s answer';
 
   @override
+  String get errorBillObjected =>
+      'The customer objected to this bill. Change the amount or take a new photo of the receipt';
+
+  @override
   String get errorPhotoMissing =>
       'You need a photo of the receipt before delivering. Take it from “Edit the bill”';
 

@@ -9,6 +9,7 @@
   "errorTooManyRequests": "Too many requests in a row. Wait a bit and try again",
   "errorOrderTaken": "Another driver accepted this order first. Pick a different one",
   "errorBillPending": "Enter the bill first. If it needs approval, wait for the customer's answer",
+  "errorBillObjected": "The customer objected to this bill. Change the amount or take a new photo of the receipt",
   "errorPhotoMissing": "You need a photo of the receipt before delivering. Take it from “Edit the bill”",
   "errorApplicationIncomplete": "Your application is incomplete. Add the missing details and photos, then send it again",
   "errorChangePending": "Wait for the customer's answer about the replacement, or withdraw the suggestion",

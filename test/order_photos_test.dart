@@ -21,13 +21,13 @@ import 'package:material_ui/material_ui.dart';
 import 'fakes.dart';
 import 'orders_test.dart' show accepted;
 
-DriverOrder buying({String? billPhoto}) => DriverOrder(
+DriverOrder buying({String? billPhoto, BillStatus? billStatus}) => DriverOrder(
   id: '1',
   number: 1,
   type: OrderType.buy,
   status: OrderStatus.preparing,
   itemsTotal: billPhoto == null ? null : 10000,
-  billStatus: billPhoto == null ? null : BillStatus.open,
+  billStatus: billStatus ?? (billPhoto == null ? null : BillStatus.open),
   billPhoto: billPhoto,
 );
 
@@ -161,6 +161,55 @@ void main() {
       await tapText(tester, 'تأكيد الفاتورة');
       expect(app.orders.uploads, isEmpty);
       expect(app.orders.billPhotos, ['orders/1/bill/old.jpg']);
+      await endToast(tester);
+    });
+
+    testWidgets('after an objection needs another amount or photo', (
+      tester,
+    ) async {
+      final refused = toCallableError<void>(
+        FirebaseFunctionsException(
+          code: 'failed-precondition',
+          message: '',
+          details: {'reason': 'bill-objected'},
+        ),
+      ).messageError;
+      expect(
+        refused,
+        'العميل اعترض على الفاتورة دي، عدّل المبلغ أو صوّر الفاتورة تاني',
+      );
+      const old = 'orders/1/bill/old.jpg';
+      await open(
+        tester,
+        AppRoutes.orderBill,
+        buying(billPhoto: old, billStatus: BillStatus.objected),
+      );
+
+      // The same bill again: refused once, and not sent again by itself.
+      app.orders.actionError = refused;
+      await typeAmount(tester, '100');
+      await tapText(tester, 'تأكيد الفاتورة');
+      expect(find.text(refused), findsOneWidget);
+      await tester.pump(const Duration(minutes: 2));
+      await tester.pumpAndSettle();
+      expect(app.orders.actions, [('bill', '1', 10000)]);
+      expect(app.orders.billPhotos, [old]);
+
+      // Another amount is sent with the saved photo.
+      await typeAmount(tester, '90');
+      await tapText(tester, 'تأكيد الفاتورة');
+      await endToast(tester);
+      expect(app.orders.actions.last, ('bill', '1', 9000));
+      expect(app.orders.billPhotos.last, old);
+
+      // The same amount is sent with a new photo.
+      app.orders.actionError = null;
+      await tapText(tester, 'صوّر فاتورة تانية');
+      await typeAmount(tester, '100');
+      await tapText(tester, 'تأكيد الفاتورة');
+      expect(app.orders.actions.last, ('bill', '1', 10000));
+      expect(app.orders.billPhotos.last, 'orders/1/bill/0.jpg');
+      expect(app.orders.actions, hasLength(3));
       await endToast(tester);
     });
 

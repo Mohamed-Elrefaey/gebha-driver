@@ -40,6 +40,10 @@ class AppLocalizationsAr extends AppLocalizations {
       'اكتب الحساب الأول، ولو محتاج موافقة استنى رد العميل';
 
   @override
+  String get errorBillObjected =>
+      'العميل اعترض على الفاتورة دي، عدّل المبلغ أو صوّر الفاتورة تاني';
+
+  @override
   String get errorPhotoMissing =>
       'لازم صورة الفاتورة قبل التسليم، صوّرها من شاشة «عدّل الحساب»';
 
