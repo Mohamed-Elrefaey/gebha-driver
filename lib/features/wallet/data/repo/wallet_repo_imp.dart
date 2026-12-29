@@ -18,6 +18,10 @@ class WalletRepoImpl implements WalletRepo {
       _dataSource.watchWallet().toResults('watchWallet');
 
   @override
+  Stream<ResultApi<List<LedgerEntry>>> watchFrozen() =>
+      _dataSource.watchFrozen().toResults('watchFrozen');
+
+  @override
   Stream<ResultApi<LivePage<LedgerEntry>>> watchLedger({
     DateTime? from,
     DateTime? after,

@@ -10,6 +10,7 @@ import 'package:gebha_driver/core/widgets/empty_state.dart';
 import 'package:gebha_driver/core/widgets/tab_status.dart';
 import 'package:gebha_driver/features/orders/presentation/view/widget/order_section.dart';
 import 'package:gebha_driver/features/wallet/presentation/view/widget/balance_card.dart';
+import 'package:gebha_driver/features/wallet/presentation/view/widget/frozen_card.dart';
 import 'package:gebha_driver/features/wallet/presentation/view/widget/ledger_entry_card.dart';
 import 'package:gebha_driver/features/wallet/presentation/view/widget/wallet_skeletons.dart';
 import 'package:gebha_driver/features/wallet/presentation/view_model/wallet_cubit.dart';
@@ -51,17 +52,29 @@ class WalletScreen extends StatelessWidget {
 
   List<Widget> _wallet(BuildContext context, WalletView view) {
     final wallet = view.wallet;
+    final reasons = {
+      for (final entry in view.frozen) entry.id: entry.frozenReason,
+    };
     return [
       BalanceCard(wallet: wallet),
       const SizedBox(height: AppSpacing.card),
+      // Decided by the entries: the amount is zero for jobs that moved none.
+      if (view.frozen.isNotEmpty) ...[
+        FrozenCard(amount: wallet.frozen),
+        const SizedBox(height: AppSpacing.card),
+      ],
       OrderSection(
-        title: 'الإجمالي',
+        title: 'إجمالي كل شغلك',
         children: [
           OrderRow(label: 'مستحقاتك', value: formatPrice(wallet.earned)),
           OrderRow(label: 'العمولة', value: formatPrice(wallet.commission)),
           OrderRow(label: 'كاش حصّلته', value: formatPrice(wallet.cash)),
           Text(
             'مستحقاتك فيها تمن الحاجات اللي دفعته للمحلات.',
+            style: context.text.caption,
+          ),
+          Text(
+            'دي أرقام من أول ما اشتغلت، ورصيدك بيتغيّر كمان بالتسويات.',
             style: context.text.caption,
           ),
         ],
@@ -83,6 +96,7 @@ class WalletScreen extends StatelessWidget {
             child: LedgerEntryCard(
               entry: entry,
               time: formatOrderTime(entry.createdAt),
+              frozenReason: reasons[entry.id],
             ),
           ),
       CustomButton(

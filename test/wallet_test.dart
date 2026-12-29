@@ -2,6 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gebha_driver/core/di/service_locator.dart';
 import 'package:gebha_driver/core/networking/result_api.dart';
+import 'package:gebha_driver/core/routes/app_routes.dart';
 import 'package:gebha_driver/core/session/session.dart';
 import 'package:gebha_driver/core/utils/formatters.dart';
 import 'package:gebha_driver/core/widgets/skeleton.dart';
@@ -15,6 +16,7 @@ import 'package:gebha_driver/features/wallet/data/model/wallet_dto.dart';
 import 'package:gebha_driver/features/wallet/domain/entities/ledger_entry.dart';
 import 'package:gebha_driver/features/wallet/domain/entities/statement_period.dart';
 import 'package:gebha_driver/features/wallet/domain/entities/wallet.dart';
+import 'package:gebha_driver/features/wallet/presentation/view/screens/frozen_screen.dart';
 import 'package:gebha_driver/features/wallet/presentation/view/screens/statement_screen.dart';
 import 'package:gebha_driver/features/wallet/presentation/view/widget/ledger_entry_card.dart';
 import 'package:material_ui/material_ui.dart';
@@ -111,6 +113,9 @@ void main() {
   });
 
   testWidgets('an entry opens its order or its errand', (tester) async {
+    tester.view.physicalSize = const Size(400, 3000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
     app.wallet.entries = [orderEntry('a', number: 4), errandEntry('b')];
     app.orders.mine['order-a'] = const DriverOrder(
       id: 'order-a',
@@ -244,11 +249,17 @@ void main() {
         )
         ..entries = [
           errandEntry('a', title: 'استلام ورق من الشهر العقاري في بنها'),
+          settlementEntry(
+            's',
+            amount: 123456700,
+            reference: 'INSTAPAY-${'1234567890' * 8}',
+          ),
           orderEntry('b', number: 123456),
-        ];
+        ]
+        ..frozen = [frozenEntry('b', reason: 'العميل قال إن الطلب ناقص ' * 8)];
       await openWallet(tester, theme: theme);
       // To the end of the wallet, where the button clears the tab bar.
-      for (var i = 0; i < 20; i++) {
+      for (var i = 0; i < 40; i++) {
         await tester.dragFrom(const Offset(160, 350), const Offset(0, -300));
         await tester.pumpAndSettle();
       }
@@ -262,8 +273,157 @@ void main() {
       }
       expect(tester.takeException(), isNull);
       await expectLater(tester, meetsGuideline(iOSTapTargetGuideline));
+
+      app.navigation.navigatorKey.currentState!.pushNamed(AppRoutes.frozen);
+      await tester.pumpAndSettle();
+      expect(find.byType(FrozenScreen), findsOneWidget);
+      for (var i = 0; i < 4; i++) {
+        await tester.dragFrom(const Offset(160, 450), const Offset(0, -300));
+        await tester.pumpAndSettle();
+      }
+      expect(tester.takeException(), isNull);
     });
   }
+
+  testWidgets('a settlement says who paid, and opens nothing', (tester) async {
+    tester.view.physicalSize = const Size(400, 3000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    app.wallet.entries = [
+      settlementEntry('s1', amount: 5000, reference: 'IP-1'),
+      settlementEntry('s2', amount: -700, reference: 'IP-2'),
+      settlementEntry('s3', amount: 0, reference: null),
+    ];
+    await openStatement(tester);
+    Finder inStatement(Finder finder) =>
+        find.descendant(of: find.byType(StatementScreen), matching: finder);
+
+    for (final text in [
+      'إنت دفعت للشركة ${formatPrice(5000)}',
+      'الشركة دفعتلك ${formatPrice(700)}',
+      'مكانش في فلوس مستحقة على حد',
+      ltr('IP-1'),
+      ltr('IP-2'),
+    ]) {
+      expect(inStatement(find.text(text)), findsOneWidget, reason: text);
+    }
+    expect(
+      inStatement(find.text('من ${ltr('19/12/2026')} لـ ${ltr('25/12/2026')}')),
+      findsNWidgets(3),
+    );
+    // The week with nothing to pay has no reference line.
+    expect(inStatement(find.text('رقم العملية')), findsNWidgets(2));
+    expect(inStatement(find.text('مستحقاتك')), findsNothing);
+    await tester.tap(inStatement(find.text(ltr('IP-1'))));
+    await tester.pumpAndSettle();
+    expect(find.byType(StatementScreen), findsOneWidget);
+  });
+
+  testWidgets('frozen jobs show even when they add up to nothing', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(400, 3000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    app.wallet
+      ..entries = [orderEntry('a', number: 9)]
+      ..frozen = [frozenEntry('a')];
+    await openWallet(tester);
+
+    expect(find.text('في حركات متجمّدة'), findsOneWidget);
+    expect(find.textContaining('متجمّدين'), findsNothing);
+    // The newest entry is marked too.
+    expect(find.text('متجمّد'), findsOneWidget);
+    expect(find.text('السبب: العميل اشتكى'), findsOneWidget);
+
+    await tapText(tester, 'في حركات متجمّدة');
+    Finder inFrozen(Finder finder) =>
+        find.descendant(of: find.byType(FrozenScreen), matching: finder);
+    expect(inFrozen(find.text('السبب: العميل اشتكى')), findsOneWidget);
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+
+    await tapText(tester, 'كشف الحساب');
+    expect(
+      find.descendant(
+        of: find.byType(StatementScreen),
+        matching: find.text('متجمّد'),
+      ),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('the frozen part says whose it is; none hides it', (
+    tester,
+  ) async {
+    app.wallet.wallet = const Success(Wallet(balance: -900, frozen: -400));
+    await openWallet(tester);
+    expect(find.text('في حركات متجمّدة'), findsNothing);
+
+    app.wallet.frozen = [frozenEntry('a')];
+    await tester.fling(find.text('عليك للشركة'), const Offset(0, 400), 1000);
+    await tester.pumpAndSettle();
+    expect(
+      find.text('من رصيدك ${formatPrice(400)} عليك متجمّدين.'),
+      findsOneWidget,
+    );
+  });
+
+  test('settlements and frozen jobs are read', () {
+    final at = Timestamp.fromDate(DateTime(2026, 12, 28));
+    final data = <String, dynamic>{
+      'type': 'settlement',
+      'walletId': 'u',
+      'settlementId': 'u_2026-12-19_1',
+      'weekStart': '2026-12-19',
+      'paymentReference': 'IP-1',
+      'amount': -700,
+      'createdAt': at,
+    };
+    final settlement = LedgerEntryDto.fromMap('s', data)!;
+    expect(settlement.type, LedgerType.settlement);
+    expect(settlement.weekStart, DateTime(2026, 12, 19));
+    expect(settlement.paymentReference, 'IP-1');
+    expect(settlement.amount, -700);
+    for (final bad in <Map<String, dynamic>>[
+      {...data, 'weekStart': '19/12/2026'},
+      {...data, 'settlementId': ''},
+      {...data}..remove('amount'),
+    ]) {
+      expect(LedgerEntryDto.fromMap('bad', bad), isNull, reason: '$bad');
+    }
+    final nothing = LedgerEntryDto.fromMap(
+      's',
+      {...data, 'amount': 0}..remove('paymentReference'),
+    )!;
+    expect(nothing.paymentReference, isNull);
+    expect(LedgerEntryDto.frozenFromMap('s', data), isNull);
+
+    final job = <String, dynamic>{
+      'type': 'errand',
+      'errandId': 'e1',
+      'title': 'مشوار',
+      'amount': 0,
+      'earned': 0,
+      'commission': 0,
+      'cash': 0,
+      'createdAt': at,
+      'status': 'frozen',
+      'reason': 'شكوى',
+      'frozenAt': at,
+    };
+    final frozen = LedgerEntryDto.frozenFromMap('job_errand_e1', job)!;
+    expect(frozen.frozenReason, 'شكوى');
+    expect(frozen.frozenAt, at.toDate());
+    expect(
+      LedgerEntryDto.frozenFromMap(
+        'x',
+        {...job}..remove('reason'),
+      )!.frozenReason,
+      '',
+    );
+    expect(WalletDto.fromMap({'frozen': -5}).frozen, -5);
+  });
 
   test('a negative amount keeps one sign', () {
     expect(typedPrice(-2050), '-20.50');

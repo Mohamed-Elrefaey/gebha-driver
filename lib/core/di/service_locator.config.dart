@@ -334,10 +334,14 @@ import 'package:gebha_driver/features/wallet/domain/repo/wallet_data_source_inte
     as _i960;
 import 'package:gebha_driver/features/wallet/domain/repo/wallet_repo_interface.dart'
     as _i384;
+import 'package:gebha_driver/features/wallet/domain/use_case/watch_frozen_use_case.dart'
+    as _i85;
 import 'package:gebha_driver/features/wallet/domain/use_case/watch_ledger_use_case.dart'
     as _i578;
 import 'package:gebha_driver/features/wallet/domain/use_case/watch_wallet_use_case.dart'
     as _i126;
+import 'package:gebha_driver/features/wallet/presentation/view_model/frozen_cubit.dart'
+    as _i43;
 import 'package:gebha_driver/features/wallet/presentation/view_model/statement_cubit.dart'
     as _i184;
 import 'package:gebha_driver/features/wallet/presentation/view_model/wallet_cubit.dart'
@@ -454,6 +458,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i102.NotificationsRepo>(
       () => _i440.NotificationsRepoImpl(gh<_i37.NotificationsDataSource>()),
     );
+    gh.factory<_i85.WatchFrozenUseCase>(
+      () => _i85.WatchFrozenUseCase(gh<_i384.WalletRepo>()),
+    );
     gh.factory<_i578.WatchLedgerUseCase>(
       () => _i578.WatchLedgerUseCase(gh<_i384.WalletRepo>()),
     );
@@ -483,6 +490,13 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i639.UnreadCountCubit>(
       () => _i639.UnreadCountCubit(gh<_i893.WatchUnreadCountUseCase>()),
+    );
+    gh.factory<_i691.WalletCubit>(
+      () => _i691.WalletCubit(
+        gh<_i126.WatchWalletUseCase>(),
+        gh<_i578.WatchLedgerUseCase>(),
+        gh<_i85.WatchFrozenUseCase>(),
+      ),
     );
     gh.lazySingleton<_i270.SignupDataSource>(
       () => _i403.FirebaseSignupDataSource(
@@ -550,6 +564,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i96.VerifyCodeUseCase>(
       () => _i96.VerifyCodeUseCase(gh<_i265.AuthRepo>()),
     );
+    gh.factory<_i43.FrozenCubit>(
+      () => _i43.FrozenCubit(gh<_i85.WatchFrozenUseCase>()),
+    );
     gh.factory<_i711.VerifyPhoneCubit>(
       () => _i711.VerifyPhoneCubit(
         gh<_i96.VerifyCodeUseCase>(),
@@ -581,12 +598,6 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i14.ApplicationCubit(
         gh<_i100.WatchApplicationUseCase>(),
         gh<_i215.Session>(),
-      ),
-    );
-    gh.factory<_i691.WalletCubit>(
-      () => _i691.WalletCubit(
-        gh<_i126.WatchWalletUseCase>(),
-        gh<_i578.WatchLedgerUseCase>(),
       ),
     );
     gh.factory<_i1048.SignOutUseCase>(

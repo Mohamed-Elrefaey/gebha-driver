@@ -17,7 +17,7 @@ class BalanceCard extends StatelessWidget {
     final (meaning, explanation, color) = switch (wallet.balance) {
       < 0 => (
         'عليك للشركة',
-        'ده من الكاش اللي معاك، وهو حق الشركة.',
+        'دي فلوس للشركة معاك، لسه ما اتسوّتش.',
         colors.warningSoft,
       ),
       > 0 => (

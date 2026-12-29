@@ -3,26 +3,41 @@ import 'package:gebha_driver/core/theme/app_dimens.dart';
 import 'package:gebha_driver/core/theme/app_palette.dart';
 import 'package:gebha_driver/core/utils/formatters.dart';
 import 'package:gebha_driver/core/widgets/app_card.dart';
+import 'package:gebha_driver/core/widgets/status_chip.dart';
 import 'package:gebha_driver/features/orders/presentation/view/widget/order_section.dart';
 import 'package:gebha_driver/features/wallet/domain/entities/ledger_entry.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// One entry, which opens its order or errand.
+/// One entry. A job opens its order or errand; a settlement opens nothing, as
+/// drivers cannot read more than what is shown here.
 class LedgerEntryCard extends StatelessWidget {
-  const LedgerEntryCard({super.key, required this.entry, required this.time});
+  const LedgerEntryCard({
+    super.key,
+    required this.entry,
+    required this.time,
+    this.frozenReason,
+  });
 
   final LedgerEntry entry;
 
   /// When it happened, as the list around it needs it.
   final String time;
 
+  /// Why the job is frozen. Null when it is not.
+  final String? frozenReason;
+
   @override
   Widget build(BuildContext context) {
+    final route = switch (entry.type) {
+      LedgerType.order => AppRoutes.order,
+      LedgerType.errand => AppRoutes.errand,
+      LedgerType.settlement => null,
+    };
     return AppCard(
-      onTap: () => Navigator.pushNamed(context, switch (entry.type) {
-        LedgerType.order => AppRoutes.order,
-        LedgerType.errand => AppRoutes.errand,
-      }, arguments: entry.sourceId),
+      onTap: route == null
+          ? null
+          : () =>
+                Navigator.pushNamed(context, route, arguments: entry.sourceId),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: AppSpacing.tight,
@@ -30,13 +45,42 @@ class LedgerEntryCard extends StatelessWidget {
           Text(switch (entry.type) {
             LedgerType.order => 'طلب ${ltr('#${entry.orderNumber}')}',
             LedgerType.errand => entry.title ?? '',
+            LedgerType.settlement => 'تسوية أسبوع',
           }, style: context.text.heading),
           Text(time, style: context.text.caption),
-          OrderRow(label: 'مستحقاتك', value: formatPrice(entry.earned)),
-          OrderRow(label: 'العمولة', value: formatPrice(entry.commission)),
-          OrderRow(label: 'كاش حصّلته', value: formatPrice(entry.cash)),
+          if (entry.type == LedgerType.settlement)
+            ..._settlement(context)
+          else ...[
+            OrderRow(label: 'مستحقاتك', value: formatPrice(entry.earned)),
+            OrderRow(label: 'العمولة', value: formatPrice(entry.commission)),
+            OrderRow(label: 'كاش حصّلته', value: formatPrice(entry.cash)),
+          ],
+          if (frozenReason case final reason?) ...[
+            const Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: StatusChip(label: 'متجمّد', tone: ChipTone.warning),
+            ),
+            if (reason.isNotEmpty)
+              Text('السبب: $reason', style: context.text.body),
+          ],
         ],
       ),
     );
+  }
+
+  List<Widget> _settlement(BuildContext context) {
+    final week = entry.weekStart!;
+    final end = DateTime(week.year, week.month, week.day + 6);
+    String date(DateTime day) => ltr('${day.day}/${day.month}/${day.year}');
+    return [
+      Text('من ${date(week)} لـ ${date(end)}', style: context.text.body),
+      Text(switch (entry.amount) {
+        > 0 => 'إنت دفعت للشركة ${formatPrice(entry.amount)}',
+        < 0 => 'الشركة دفعتلك ${formatPrice(-entry.amount)}',
+        _ => 'مكانش في فلوس مستحقة على حد',
+      }, style: context.text.bodyBold),
+      if (entry.paymentReference case final reference?)
+        OrderField(label: 'رقم العملية', value: ltr(reference)),
+    ];
   }
 }

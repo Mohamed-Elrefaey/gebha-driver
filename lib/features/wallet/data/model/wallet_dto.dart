@@ -18,6 +18,7 @@ abstract final class WalletDto {
       earned: amount('earned'),
       commission: amount('commission'),
       cash: amount('cash'),
+      frozen: amount('frozen'),
     );
   }
 }

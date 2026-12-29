@@ -6,6 +6,7 @@ import 'package:gebha_driver/features/wallet/data/model/wallet_dto.dart';
 import 'package:gebha_driver/features/wallet/domain/entities/ledger_entry.dart';
 import 'package:gebha_driver/features/wallet/domain/entities/wallet.dart';
 import 'package:gebha_driver/features/wallet/domain/repo/wallet_data_source_interface.dart';
+import 'package:gebha_driver/features/wallet/domain/repo/wallet_repo_interface.dart';
 import 'package:injectable/injectable.dart';
 
 @LazySingleton(as: WalletDataSource)
@@ -29,6 +30,25 @@ class FirebaseWalletDataSource implements WalletDataSource {
         // Offline, a wallet that was never loaded looks like an empty one.
         .where((snapshot) => snapshot.exists || !snapshot.metadata.isFromCache)
         .map((snapshot) => WalletDto.fromMap(snapshot.data()));
+  }
+
+  @override
+  Stream<List<LedgerEntry>> watchFrozen() {
+    final uid = _auth.currentUser?.uid;
+    if (uid == null) return Stream.value(const []);
+    return _firestore
+        .collection('ledgerStates')
+        .where('walletId', isEqualTo: uid)
+        .where('status', isEqualTo: 'frozen')
+        .orderBy('createdAt', descending: true)
+        .limit(frozenLimit)
+        .snapshots()
+        .map(
+          (snapshot) => [
+            for (final doc in snapshot.docs)
+              ?LedgerEntryDto.frozenFromMap(doc.id, doc.data()),
+          ],
+        );
   }
 
   @override

@@ -6,8 +6,10 @@ import 'package:gebha_driver/features/errands/domain/entities/live_page.dart';
 import 'package:gebha_driver/features/wallet/domain/entities/ledger_entry.dart';
 import 'package:gebha_driver/features/wallet/domain/entities/wallet.dart';
 import 'package:gebha_driver/features/wallet/domain/repo/wallet_repo_interface.dart';
+import 'package:gebha_driver/features/wallet/domain/use_case/watch_frozen_use_case.dart';
 import 'package:gebha_driver/features/wallet/domain/use_case/watch_ledger_use_case.dart';
 import 'package:gebha_driver/features/wallet/domain/use_case/watch_wallet_use_case.dart';
+import 'package:gebha_driver/features/wallet/presentation/view_model/frozen_cubit.dart';
 import 'package:gebha_driver/features/wallet/presentation/view_model/statement_cubit.dart';
 import 'package:gebha_driver/features/wallet/presentation/view_model/wallet_cubit.dart';
 
@@ -37,12 +39,40 @@ LedgerEntry errandEntry(String id, {String title = 'مشوار', DateTime? at}) 
       createdAt: at ?? DateTime.now(),
     );
 
+LedgerEntry settlementEntry(
+  String id, {
+  int amount = 5000,
+  String? reference = 'IP-123456',
+  DateTime? at,
+}) => LedgerEntry(
+  id: id,
+  type: LedgerType.settlement,
+  sourceId: id,
+  amount: amount,
+  weekStart: DateTime(2026, 12, 19),
+  paymentReference: reference,
+  createdAt: at ?? DateTime.now(),
+);
+
+LedgerEntry frozenEntry(String id, {String reason = 'العميل اشتكى'}) =>
+    LedgerEntry(
+      id: id,
+      type: LedgerType.order,
+      sourceId: 'order-$id',
+      orderNumber: 9,
+      amount: 0,
+      createdAt: DateTime.now(),
+      frozenReason: reason,
+    );
+
 /// Holds the wallet as the server does. [entries] are the newest first.
 class FakeWalletRepo implements WalletRepo {
   /// Null keeps the wallet loading.
   ResultApi<Wallet>? wallet = const Success(Wallet());
   List<LedgerEntry> entries = [];
   String? ledgerError;
+  List<LedgerEntry> frozen = [];
+  String? frozenError;
 
   /// Fails only the pages after the first.
   String? moreError;
@@ -57,6 +87,13 @@ class FakeWalletRepo implements WalletRepo {
     final result? => Stream.value(result),
     null => StreamController<ResultApi<Wallet>>().stream,
   };
+
+  @override
+  Stream<ResultApi<List<LedgerEntry>>> watchFrozen() =>
+      Stream.value(switch (frozenError) {
+        final error? => AppError(error),
+        null => Success([...frozen]),
+      });
 
   @override
   Stream<ResultApi<LivePage<LedgerEntry>>> watchLedger({
@@ -86,7 +123,12 @@ class FakeWalletRepo implements WalletRepo {
 void registerWallet(FakeWalletRepo wallet) {
   serviceLocator
     ..registerFactory(
-      () => WalletCubit(WatchWalletUseCase(wallet), WatchLedgerUseCase(wallet)),
+      () => WalletCubit(
+        WatchWalletUseCase(wallet),
+        WatchLedgerUseCase(wallet),
+        WatchFrozenUseCase(wallet),
+      ),
     )
+    ..registerFactory(() => FrozenCubit(WatchFrozenUseCase(wallet)))
     ..registerFactory(() => StatementCubit(WatchLedgerUseCase(wallet)));
 }

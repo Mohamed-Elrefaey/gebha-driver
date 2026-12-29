@@ -13,6 +13,7 @@ import 'package:gebha_driver/features/wallet/domain/entities/ledger_entry.dart';
 import 'package:gebha_driver/features/wallet/domain/entities/statement_period.dart';
 import 'package:gebha_driver/features/wallet/presentation/view/widget/ledger_entry_card.dart';
 import 'package:gebha_driver/features/wallet/presentation/view/widget/wallet_skeletons.dart';
+import 'package:gebha_driver/features/wallet/presentation/view_model/frozen_cubit.dart';
 import 'package:gebha_driver/features/wallet/presentation/view_model/statement_cubit.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -62,11 +63,20 @@ class _StatementScreenState extends State<StatementScreen> {
               ),
             ),
             Expanded(
-              child:
-                  BlocBuilder<
-                    StatementCubit,
-                    BaseState<PagedItems<LedgerEntry>>?
-                  >(builder: _list),
+              // The marks of the frozen jobs; the list works without them.
+              child: BlocBuilder<FrozenCubit, BaseState<List<LedgerEntry>>?>(
+                builder: (context, frozen) =>
+                    BlocBuilder<
+                      StatementCubit,
+                      BaseState<PagedItems<LedgerEntry>>?
+                    >(
+                      builder: (context, state) => _list(context, state, {
+                        if (frozen case SuccessState(:final data))
+                          for (final entry in data)
+                            entry.id: entry.frozenReason,
+                      }),
+                    ),
+              ),
             ),
           ],
         ),
@@ -77,6 +87,7 @@ class _StatementScreenState extends State<StatementScreen> {
   Widget _list(
     BuildContext context,
     BaseState<PagedItems<LedgerEntry>>? state,
+    Map<String, String?> reasons,
   ) {
     final cubit = context.read<StatementCubit>();
     final rows = switch (state) {
@@ -90,7 +101,7 @@ class _StatementScreenState extends State<StatementScreen> {
             icon: AppIcons.receipt,
             title: 'مفيش حركات في المدة دي',
           ),
-        ..._byDay(context, data.items),
+        ..._byDay(context, data.items, reasons),
         if (data.moreError case final error?)
           InlineError(message: error, onRetry: cubit.loadMore)
         else if (data.hasMore || data.isLoadingMore)
@@ -112,7 +123,11 @@ class _StatementScreenState extends State<StatementScreen> {
   }
 
   /// The entries with the day above the first of each.
-  List<Widget> _byDay(BuildContext context, List<LedgerEntry> entries) {
+  List<Widget> _byDay(
+    BuildContext context,
+    List<LedgerEntry> entries,
+    Map<String, String?> reasons,
+  ) {
     DateTime? day;
     return [
       for (final entry in entries) ...[
@@ -122,6 +137,7 @@ class _StatementScreenState extends State<StatementScreen> {
           key: ValueKey(entry.id),
           entry: entry,
           time: formatTime(entry.createdAt),
+          frozenReason: reasons[entry.id],
         ),
       ],
     ];
