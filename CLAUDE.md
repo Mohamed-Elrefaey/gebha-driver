@@ -45,6 +45,8 @@ python tool/build_icons.py      # launcher icons, needs Pillow
 - Money is an integer number of piasters.
 - Tests use hand-written fakes.
 
-## Not ready
+## Firebase
 
-- Android has no `google-services.json`, so the APK opens on a page that says so.
+One project and one database with the customer app, `gebha-14`. The app is registered in
+it for Android and iOS, for the `prod` flavor only. Phone sign-in on Android also needs
+the SHA fingerprints of the signing key in the console, not added yet.
