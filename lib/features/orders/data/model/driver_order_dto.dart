@@ -39,6 +39,7 @@ abstract final class DriverOrderDto {
       deliveryFee: OrderFields.amount(data['deliveryFee']),
       serviceFee: OrderFields.amount(data['serviceFee']),
       outstandingFee: OrderFields.amount(data['outstandingFee']),
+      discount: OrderFields.amount(data['discount']),
       total: OrderFields.amount(data['total']),
       billStatus: BillStatus.values.asNameMap()[data['billStatus']],
       billObjection: OrderFields.text(data['billObjection']),

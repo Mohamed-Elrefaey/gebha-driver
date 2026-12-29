@@ -176,6 +176,29 @@ void main() {
     });
   });
 
+  testWidgets('a discount is taken off what the driver collects', (
+    tester,
+  ) async {
+    final order = DriverOrderDto.fromMap('1', {
+      'number': 1,
+      'type': 'pickup',
+      'title': 'محل 1',
+      'status': 'accepted',
+      'costMode': 'paid',
+      'deliveryFee': 4000,
+      'discount': 1500,
+      'total': 2500,
+    })!;
+    tester.view.physicalSize = const Size(320, 2000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await openOrder(tester, order);
+
+    expect(find.text('- ${formatPrice(1500)}'), findsOneWidget);
+    expect(find.textContaining('الخصم على الشركة'), findsOneWidget);
+    expect(find.text(formatPrice(2500)), findsOneWidget);
+  });
+
   testWidgets('an old cancellation fee is collected for the company', (
     tester,
   ) async {

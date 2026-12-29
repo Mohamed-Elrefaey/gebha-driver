@@ -209,6 +209,13 @@ class OrderContent extends StatelessWidget {
             style: context.text.caption,
           ),
       ],
+      if (order.discount case final discount? when discount > 0) ...[
+        OrderRow(label: 'خصم للعميل', value: '- ${formatPrice(discount)}'),
+        Text(
+          'الخصم على الشركة مش عليك، وبيتحسبلك في محفظتك.',
+          style: context.text.caption,
+        ),
+      ],
       if (order.total case final total?)
         OrderRow(
           label: 'تحصّل من العميل',

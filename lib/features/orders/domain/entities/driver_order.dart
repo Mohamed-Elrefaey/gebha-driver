@@ -27,6 +27,7 @@ class DriverOrder {
     this.deliveryFee,
     this.serviceFee,
     this.outstandingFee,
+    this.discount,
     this.total,
     this.billStatus,
     this.billObjection,
@@ -66,6 +67,9 @@ class DriverOrder {
   /// The customer's late cancellation fees of earlier orders. The driver
   /// collects it for the company, and it is part of [total].
   final int? outstandingFee;
+
+  /// Taken off what the customer pays. Gebha adds it to the driver's wallet.
+  final int? discount;
 
   /// What the customer pays. Null while the cost is not known.
   final int? total;
