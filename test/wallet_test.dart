@@ -1,6 +1,8 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gebha_driver/core/di/service_locator.dart';
+import 'package:gebha_driver/core/l10n/app_texts.dart';
+import 'package:gebha_driver/core/l10n/locale_cubit.dart';
 import 'package:gebha_driver/core/networking/result_api.dart';
 import 'package:gebha_driver/core/routes/app_routes.dart';
 import 'package:gebha_driver/core/session/session.dart';
@@ -31,13 +33,18 @@ void main() {
   setUp(() => app = DriverHarness());
   tearDown(serviceLocator.reset);
 
-  Future<void> openWallet(WidgetTester tester, {ThemeMode? theme}) async {
+  Future<void> openWallet(
+    WidgetTester tester, {
+    ThemeMode? theme,
+    Locale language = LocaleCubit.arabic,
+  }) async {
     await app.open(
       tester,
       access: AccountAccess.driver,
       theme: theme ?? ThemeMode.light,
+      language: language,
     );
-    await tapText(tester, 'المحفظة');
+    await tapText(tester, texts.tabWallet);
   }
 
   Future<void> openStatement(WidgetTester tester) async {
@@ -230,73 +237,76 @@ void main() {
     expect(find.text('مفيش حركات في المدة دي'), findsOneWidget);
   });
 
-  for (final theme in [ThemeMode.light, ThemeMode.dark]) {
-    testWidgets('wallet and statement fit 320 px, large text, ${theme.name}', (
-      tester,
-    ) async {
-      tester.view.physicalSize = const Size(320, 568);
-      tester.view.devicePixelRatio = 1;
-      tester.platformDispatcher.textScaleFactorTestValue = 2;
-      addTearDown(tester.view.reset);
-      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-      app.wallet
-        ..wallet = const Success(
-          Wallet(
-            balance: -123456750,
-            earned: 123456700,
-            commission: 123456700,
-            cash: 123456700,
-          ),
-        )
-        ..entries = [
-          errandEntry('a', title: 'استلام ورق من الشهر العقاري في بنها'),
-          settlementEntry(
-            's',
-            amount: 123456700,
-            reference: 'INSTAPAY-${'1234567890' * 8}',
-          ),
-          orderEntry('b', number: 123456),
-        ]
-        ..frozen = [frozenEntry('b', reason: 'العميل قال إن الطلب ناقص ' * 8)];
-      await openWallet(tester, theme: theme);
-      // To the end of the wallet, where the button clears the tab bar.
-      for (var i = 0; i < 40; i++) {
-        await tester.dragFrom(const Offset(160, 350), const Offset(0, -300));
+  for (final (theme, language) in screenVariants) {
+    testWidgets(
+      'wallet and statement fit 320 px, large text, ${theme.name} $language',
+      (tester) async {
+        tester.view.physicalSize = const Size(320, 568);
+        tester.view.devicePixelRatio = 1;
+        tester.platformDispatcher.textScaleFactorTestValue = 2;
+        addTearDown(tester.view.reset);
+        addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+        app.wallet
+          ..wallet = const Success(
+            Wallet(
+              balance: -123456750,
+              earned: 123456700,
+              commission: 123456700,
+              cash: 123456700,
+            ),
+          )
+          ..entries = [
+            errandEntry('a', title: 'استلام ورق من الشهر العقاري في بنها'),
+            settlementEntry(
+              's',
+              amount: 123456700,
+              reference: 'INSTAPAY-${'1234567890' * 8}',
+            ),
+            orderEntry('b', number: 123456),
+          ]
+          ..frozen = [
+            frozenEntry('b', reason: 'العميل قال إن الطلب ناقص ' * 8),
+          ];
+        await openWallet(tester, theme: theme, language: language);
+        // To the end of the wallet, where the button clears the tab bar.
+        for (var i = 0; i < 40; i++) {
+          await tester.dragFrom(const Offset(160, 350), const Offset(0, -300));
+          await tester.pumpAndSettle();
+        }
+        expect(tester.takeException(), isNull);
+        await tester.tap(find.text(texts.statement));
         await tester.pumpAndSettle();
-      }
-      expect(tester.takeException(), isNull);
-      await tester.tap(find.text('كشف الحساب'));
-      await tester.pumpAndSettle();
-      expect(find.byType(StatementScreen), findsOneWidget);
-      for (var i = 0; i < 4; i++) {
-        await tester.dragFrom(const Offset(160, 450), const Offset(0, -300));
-        await tester.pumpAndSettle();
-      }
-      expect(tester.takeException(), isNull);
-      await expectLater(tester, meetsGuideline(iOSTapTargetGuideline));
+        expect(find.byType(StatementScreen), findsOneWidget);
+        for (var i = 0; i < 4; i++) {
+          await tester.dragFrom(const Offset(160, 450), const Offset(0, -300));
+          await tester.pumpAndSettle();
+        }
+        expect(tester.takeException(), isNull);
+        await expectLater(tester, meetsGuideline(iOSTapTargetGuideline));
 
-      app.navigation.navigatorKey.currentState!.pushNamed(AppRoutes.frozen);
-      await tester.pumpAndSettle();
-      expect(find.byType(FrozenScreen), findsOneWidget);
-      for (var i = 0; i < 4; i++) {
-        await tester.dragFrom(const Offset(160, 450), const Offset(0, -300));
+        app.navigation.navigatorKey.currentState!.pushNamed(AppRoutes.frozen);
         await tester.pumpAndSettle();
-      }
-      expect(tester.takeException(), isNull);
+        expect(find.byType(FrozenScreen), findsOneWidget);
+        for (var i = 0; i < 4; i++) {
+          await tester.dragFrom(const Offset(160, 450), const Offset(0, -300));
+          await tester.pumpAndSettle();
+        }
+        expect(tester.takeException(), isNull);
 
-      app.wallet.settled['s'] = [orderEntry('b', number: 123456)];
-      app.navigation.navigatorKey.currentState!.pushNamed(
-        AppRoutes.settlement,
-        arguments: app.wallet.entries[1],
-      );
-      await tester.pumpAndSettle();
-      expect(find.byType(SettlementScreen), findsOneWidget);
-      for (var i = 0; i < 4; i++) {
-        await tester.dragFrom(const Offset(160, 450), const Offset(0, -300));
+        app.wallet.settled['s'] = [orderEntry('b', number: 123456)];
+        app.navigation.navigatorKey.currentState!.pushNamed(
+          AppRoutes.settlement,
+          arguments: app.wallet.entries[1],
+        );
         await tester.pumpAndSettle();
-      }
-      expect(tester.takeException(), isNull);
-    });
+        expect(find.byType(SettlementScreen), findsOneWidget);
+        for (var i = 0; i < 4; i++) {
+          await tester.dragFrom(const Offset(160, 450), const Offset(0, -300));
+          await tester.pumpAndSettle();
+        }
+        expect(tester.takeException(), isNull);
+      },
+    );
   }
 
   testWidgets('a correction says for whom and why, and opens nothing', (

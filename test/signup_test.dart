@@ -4,6 +4,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gebha_driver/core/di/service_locator.dart';
+import 'package:gebha_driver/core/l10n/app_texts.dart';
 import 'package:gebha_driver/core/routes/app_routes.dart';
 import 'package:gebha_driver/core/session/session.dart';
 import 'package:gebha_driver/core/widgets/app_toast.dart';
@@ -459,13 +460,20 @@ void main() {
     expect(application.hasPhoto(DriverDocument.selfie), isTrue);
   });
 
-  for (final theme in [ThemeMode.light, ThemeMode.dark]) {
-    testWidgets('every step fits a small phone, ${theme.name}', (tester) async {
+  for (final (theme, language) in screenVariants) {
+    testWidgets('every step fits a small phone, ${theme.name} $language', (
+      tester,
+    ) async {
       tester.view.physicalSize = const Size(320, 568);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
       const long = 'عبد الرحمن محمد عبد العزيز إبراهيم عبد الرحمن';
-      await app.open(tester, access: AccountAccess.notDriver, theme: theme);
+      await app.open(
+        tester,
+        access: AccountAccess.notDriver,
+        theme: theme,
+        language: language,
+      );
 
       Future<void> check(String screen) async {
         await open(tester);
@@ -493,7 +501,7 @@ void main() {
       fillDraft(DriverVehicle.car, SignupStep.idFront);
       signup.data.documents = {};
       await open(tester);
-      await tapText(tester, 'افتح الكاميرا');
+      await tapText(tester, texts.openCamera);
       expect(tester.takeException(), isNull, reason: 'failed upload');
 
       signup.data

@@ -385,7 +385,7 @@
   "collectFromCustomer": "Collect from the customer",
   "totalNotSet": "The total isn't set yet",
   "items": "Items",
-  "suggestReplacement": "Suggest a replacement",
+  "suggestReplacement": "Suggest swap",
   "orderTypeBuy": "Shopping",
   "orderTypePickup": "Order pickup",
   "orderTypeSend": "Delivery of an item",

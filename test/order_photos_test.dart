@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gebha_driver/core/di/service_locator.dart';
+import 'package:gebha_driver/core/l10n/app_texts.dart';
+import 'package:gebha_driver/core/l10n/locale_cubit.dart';
 import 'package:gebha_driver/core/networking/callable_client.dart';
 import 'package:gebha_driver/core/routes/app_routes.dart';
 import 'package:gebha_driver/core/session/session.dart';
@@ -43,9 +45,15 @@ void main() {
     String route,
     DriverOrder order, {
     ThemeMode theme = ThemeMode.light,
+    Locale language = LocaleCubit.arabic,
   }) async {
     app.orders.mine = {'1': order};
-    await app.open(tester, access: AccountAccess.driver, theme: theme);
+    await app.open(
+      tester,
+      access: AccountAccess.driver,
+      theme: theme,
+      language: language,
+    );
     app.navigation.navigatorKey.currentState!.pushNamed(route, arguments: '1');
     await tester.pumpAndSettle();
   }
@@ -259,40 +267,57 @@ void main() {
     expect(error.messageError, contains('عدّل الحساب'));
   });
 
-  for (final theme in [ThemeMode.light, ThemeMode.dark]) {
-    testWidgets('the photo screens fit a small screen, ${theme.name}', (
-      tester,
-    ) async {
-      tester.view.physicalSize = const Size(320, 568);
-      tester.view.devicePixelRatio = 1;
-      addTearDown(tester.view.reset);
-      app.orders.uploadError = 'الصورة مااترفعتش، جرّب تاني ' * 3;
-      await open(tester, AppRoutes.orderBill, buying(), theme: theme);
-      await tapText(tester, 'صوّر الفاتورة');
-      await typeAmount(tester, '100');
-      await tapText(tester, 'تأكيد الفاتورة');
-      expect(tester.takeException(), isNull);
-      await expectLater(tester, meetsGuideline(iOSTapTargetGuideline));
+  for (final (theme, language) in screenVariants) {
+    testWidgets(
+      'the photo screens fit a small screen, ${theme.name} $language',
+      (tester) async {
+        tester.view.physicalSize = const Size(320, 568);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.reset);
+        // On a tall screen, because a button that is cut by the edge of the list
+        // looks smaller than it is.
+        Future<void> checkTapTargets() async {
+          tester.view.physicalSize = const Size(320, 2000);
+          await tester.pumpAndSettle();
+          await expectLater(tester, meetsGuideline(iOSTapTargetGuideline));
+          tester.view.physicalSize = const Size(320, 568);
+          await tester.pumpAndSettle();
+        }
 
-      final navigator = app.navigation.navigatorKey.currentState!..pop();
-      app.orders.mine = {'1': accepted(status: OrderStatus.onTheWay)};
-      navigator.pushNamed(AppRoutes.confirmDelivery, arguments: '1');
-      await tester.pumpAndSettle();
-      await tapText(tester, 'صوّر إثبات التسليم (اختياري)');
-      expect(tester.takeException(), isNull);
-      app.orders.codeAnswer = const CodeRefused(0);
-      await tester.ensureVisible(find.byType(SixDigitField));
-      await tester.enterText(
-        find.descendant(
-          of: find.byType(SixDigitField),
-          matching: find.byType(TextField),
-        ),
-        '123456',
-      );
-      await tester.pump();
-      await tapText(tester, 'أكّد التسليم');
-      expect(tester.takeException(), isNull);
-      await expectLater(tester, meetsGuideline(iOSTapTargetGuideline));
-    });
+        app.orders.uploadError = 'الصورة مااترفعتش، جرّب تاني ' * 3;
+        await open(
+          tester,
+          AppRoutes.orderBill,
+          buying(),
+          theme: theme,
+          language: language,
+        );
+        await tapText(tester, texts.billPhotoTake);
+        await typeAmount(tester, '100');
+        await tapText(tester, texts.confirmBill);
+        expect(tester.takeException(), isNull);
+        await checkTapTargets();
+
+        final navigator = app.navigation.navigatorKey.currentState!..pop();
+        app.orders.mine = {'1': accepted(status: OrderStatus.onTheWay)};
+        navigator.pushNamed(AppRoutes.confirmDelivery, arguments: '1');
+        await tester.pumpAndSettle();
+        await tapText(tester, texts.deliveryProofTake);
+        expect(tester.takeException(), isNull);
+        app.orders.codeAnswer = const CodeRefused(0);
+        await tester.ensureVisible(find.byType(SixDigitField));
+        await tester.enterText(
+          find.descendant(
+            of: find.byType(SixDigitField),
+            matching: find.byType(TextField),
+          ),
+          '123456',
+        );
+        await tester.pump();
+        await tapText(tester, texts.confirmDelivery);
+        expect(tester.takeException(), isNull);
+        await checkTapTargets();
+      },
+    );
   }
 }

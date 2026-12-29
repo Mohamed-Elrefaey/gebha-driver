@@ -342,8 +342,8 @@ void main() {
     expect(topRoute(), AppRoutes.home);
   });
 
-  for (final theme in [ThemeMode.light, ThemeMode.dark]) {
-    testWidgets('every state fits a small screen, ${theme.name}', (
+  for (final (theme, language) in screenVariants) {
+    testWidgets('every state fits a small screen, ${theme.name} $language', (
       tester,
     ) async {
       tester.view.physicalSize = const Size(320, 568);
@@ -351,7 +351,7 @@ void main() {
       addTearDown(tester.view.reset);
       app.application.application = null;
       app.session.access = AccountAccess.notDriver;
-      await app.start(tester, theme: theme);
+      await app.start(tester, theme: theme, language: language);
       await tester.pump(const Duration(seconds: 2));
       await tester.pump(const Duration(seconds: 1));
       expect(find.byType(Skeleton), findsOneWidget);

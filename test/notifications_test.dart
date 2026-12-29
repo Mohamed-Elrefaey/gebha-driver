@@ -5,6 +5,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gebha_driver/core/di/service_locator.dart';
+import 'package:gebha_driver/core/l10n/app_texts.dart';
 import 'package:gebha_driver/core/networking/result_api.dart';
 import 'package:gebha_driver/core/routes/app_routes.dart';
 import 'package:gebha_driver/core/session/session.dart';
@@ -464,8 +465,10 @@ void main() {
     expect(app.push.isRegistered, isFalse);
   });
 
-  for (final theme in [ThemeMode.light, ThemeMode.dark]) {
-    testWidgets('the inbox fits a small screen, ${theme.name}', (tester) async {
+  for (final (theme, language) in screenVariants) {
+    testWidgets('the inbox fits a small screen, ${theme.name} $language', (
+      tester,
+    ) async {
       tester.view.physicalSize = const Size(320, 568);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
@@ -483,9 +486,14 @@ void main() {
             isRead: type == NotificationType.chat,
           ),
       ];
-      await app.open(tester, access: AccountAccess.driver, theme: theme);
+      await app.open(
+        tester,
+        access: AccountAccess.driver,
+        theme: theme,
+        language: language,
+      );
       expect(tester.takeException(), isNull);
-      await tester.tap(find.byTooltip('الإشعارات'));
+      await tester.tap(find.byTooltip(texts.notifications));
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
       await expectLater(tester, meetsGuideline(iOSTapTargetGuideline));

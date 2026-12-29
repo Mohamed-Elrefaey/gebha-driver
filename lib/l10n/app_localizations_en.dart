@@ -1327,7 +1327,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get items => 'Items';
 
   @override
-  String get suggestReplacement => 'Suggest a replacement';
+  String get suggestReplacement => 'Suggest swap';
 
   @override
   String get orderTypeBuy => 'Shopping';

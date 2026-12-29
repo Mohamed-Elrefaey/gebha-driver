@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gebha_driver/core/di/service_locator.dart';
+import 'package:gebha_driver/core/l10n/app_texts.dart';
 import 'package:gebha_driver/core/networking/result_api.dart';
 import 'package:gebha_driver/core/routes/app_routes.dart';
 import 'package:gebha_driver/core/session/session.dart';
@@ -440,8 +441,8 @@ void main() {
     });
   });
 
-  for (final theme in [ThemeMode.light, ThemeMode.dark]) {
-    testWidgets('errand screens fit a small phone, ${theme.name}', (
+  for (final (theme, language) in screenVariants) {
+    testWidgets('errand screens fit a small phone, ${theme.name} $language', (
       tester,
     ) async {
       tester.view.physicalSize = const Size(320, 568);
@@ -475,8 +476,13 @@ void main() {
         );
       }
 
-      await app.open(tester, access: AccountAccess.driver, theme: theme);
-      await tapText(tester, 'الإيرند');
+      await app.open(
+        tester,
+        access: AccountAccess.driver,
+        theme: theme,
+        language: language,
+      );
+      await tapText(tester, texts.tabErrands);
       await check('list');
       Future<void> visit(String route, [Object? arguments]) async {
         final navigator = app.navigation.navigatorKey.currentState!;
@@ -490,12 +496,12 @@ void main() {
         await visit(AppRoutes.errand, id);
       }
       await visit(AppRoutes.errand, 'a');
-      await tapText(tester, 'غيّر عرضك');
+      await tapText(tester, texts.changeOffer);
       await check('offer sheet');
       app.navigation.navigatorKey.currentState!.pop();
       await tester.pumpAndSettle();
       await visit(AppRoutes.errandProof, 'd');
-      await tapText(tester, 'صوّر إثبات التنفيذ');
+      await tapText(tester, texts.errandProofTake);
       await check('proof with a photo');
     });
   }

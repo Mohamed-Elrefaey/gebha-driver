@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gebha_driver/core/di/service_locator.dart';
+import 'package:gebha_driver/core/l10n/app_texts.dart';
 import 'package:gebha_driver/core/routes/app_routes.dart';
 import 'package:gebha_driver/core/session/session.dart';
 import 'package:gebha_driver/core/widgets/app_toast.dart';
@@ -70,8 +71,10 @@ void main() {
     await serviceLocator.reset();
   });
 
-  for (final theme in [ThemeMode.light, ThemeMode.dark]) {
-    testWidgets('the order screens fit, ${theme.name}', (tester) async {
+  for (final (theme, language) in screenVariants) {
+    testWidgets('the order screens fit, ${theme.name} $language', (
+      tester,
+    ) async {
       tester.view.physicalSize = const Size(320, 568);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
@@ -115,7 +118,12 @@ void main() {
               distanceMeters: 12345,
             ),
         ];
-      await app.open(tester, access: AccountAccess.driver, theme: theme);
+      await app.open(
+        tester,
+        access: AccountAccess.driver,
+        theme: theme,
+        language: language,
+      );
       await check('list');
       await tester.drag(find.byType(ListView).first, const Offset(0, -600));
       await tester.pumpAndSettle();
@@ -169,7 +177,7 @@ void main() {
       await visit(AppRoutes.confirmDelivery, '1', 'confirm delivery');
       app.orders.mine = {'1': order(OrderType.buy, OrderStatus.preparing)};
       await visit(AppRoutes.order, '1', 'buying');
-      await tapText(tester, 'اقترح بديل');
+      await tapText(tester, texts.suggestReplacement);
       await check('another item');
     });
   }

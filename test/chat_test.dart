@@ -2,6 +2,8 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gebha_driver/core/di/service_locator.dart';
+import 'package:gebha_driver/core/l10n/app_texts.dart';
+import 'package:gebha_driver/core/l10n/locale_cubit.dart';
 import 'package:gebha_driver/core/routes/app_routes.dart';
 import 'package:gebha_driver/core/session/session.dart';
 import 'package:gebha_driver/core/widgets/app_toast.dart';
@@ -43,15 +45,21 @@ void main() {
     WidgetTester tester, {
     OrderStatus status = OrderStatus.accepted,
     ThemeMode theme = ThemeMode.light,
+    Locale language = LocaleCubit.arabic,
   }) async {
     app.orders.mine = {'1': accepted(status: status)};
-    await app.open(tester, access: AccountAccess.driver, theme: theme);
+    await app.open(
+      tester,
+      access: AccountAccess.driver,
+      theme: theme,
+      language: language,
+    );
     app.navigation.navigatorKey.currentState!.pushNamed(
       AppRoutes.order,
       arguments: '1',
     );
     await tester.pumpAndSettle();
-    await tapText(tester, 'محادثة العميل');
+    await tapText(tester, texts.customerChat);
     expect(find.byType(ChatScreen), findsOneWidget);
     expect(find.byType(Skeleton), findsNothing);
   }
@@ -171,8 +179,10 @@ void main() {
     );
   });
 
-  for (final theme in [ThemeMode.light, ThemeMode.dark]) {
-    testWidgets('the chat fits a small screen, ${theme.name}', (tester) async {
+  for (final (theme, language) in screenVariants) {
+    testWidgets('the chat fits a small screen, ${theme.name} $language', (
+      tester,
+    ) async {
       tester.view.physicalSize = const Size(320, 568);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
@@ -183,7 +193,7 @@ void main() {
           chatMessage('b', 'تمام ' * 30, isMine: true, isRead: true),
         ];
       outbox.kept.add(UnsentMessage(id: 'u', text: 'لسه ' * 30));
-      await openChat(tester, theme: theme);
+      await openChat(tester, theme: theme, language: language);
       expect(tester.takeException(), isNull);
       await expectLater(tester, meetsGuideline(iOSTapTargetGuideline));
     });

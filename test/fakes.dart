@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gebha_driver/core/di/service_locator.dart';
+import 'package:gebha_driver/core/l10n/app_texts.dart';
 import 'package:gebha_driver/core/l10n/locale_cubit.dart';
 import 'package:gebha_driver/core/networking/result_api.dart';
 import 'package:gebha_driver/core/routes/app_navigation.dart';
@@ -32,6 +33,7 @@ import 'package:gebha_driver/features/auth/presentation/view_model/sign_out_cubi
 import 'package:gebha_driver/features/auth/presentation/view_model/verify_phone_cubit.dart';
 import 'package:gebha_driver/features/notifications/domain/use_case/register_device_use_case.dart';
 import 'package:gebha_driver/features/notifications/domain/use_case/unregister_device_use_case.dart';
+import 'package:gebha_driver/l10n/app_localizations.dart';
 import 'package:gebha_driver/main.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -170,6 +172,13 @@ class FakeAccountRepo implements AccountRepo {
   };
 }
 
+/// The themes and languages that every screen is laid out in at 320 px.
+const List<(ThemeMode, Locale)> screenVariants = [
+  (ThemeMode.light, LocaleCubit.arabic),
+  (ThemeMode.dark, LocaleCubit.arabic),
+  (ThemeMode.light, LocaleCubit.english),
+];
+
 /// The whole app on fakes.
 class DriverHarness {
   DriverHarness() {
@@ -257,6 +266,10 @@ class DriverHarness {
     addTearDown(themeMode.close);
     locale = await LocaleCubit.load();
     addTearDown(locale.close);
+    // The texts outlive the app, and the next test may not open it.
+    addTearDown(
+      () => AppTexts.current = lookupAppLocalizations(LocaleCubit.fallback),
+    );
     await tester.pumpWidget(
       MultiBlocProvider(
         providers: [

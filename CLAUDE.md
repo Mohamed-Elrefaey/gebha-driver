@@ -1,6 +1,6 @@
 # Gebha driver
 
-The Arabic-only app of Gebha's drivers in Egypt (Flutter + Firebase, app id
+The app of Gebha's drivers in Egypt, in Arabic and English (Flutter + Firebase, app id
 `online.gebha.driver`, Dart package `gebha_driver`). It was split from the
 `gebha` repo on 2026-12-29.
 
@@ -14,7 +14,7 @@ business details in it. Keys are in the git-ignored `secrets/driver.json`.
 
 ## Working with the owner
 
-- Reply in Egyptian Arabic. UI text is Egyptian Arabic too.
+- Reply in Egyptian Arabic. The Arabic UI text is Egyptian too.
 - Tasks are in the Jira project `GEB`; status and handoff notes are in the
   `docs` of the `gebha` repo.
 - Cubits use `BaseState<T>?` directly. Do not add per-screen state classes.
@@ -25,6 +25,7 @@ business details in it. Keys are in the git-ignored `secrets/driver.json`.
 ```
 flutter pub get
 dart run build_runner build     # after adding or changing an @injectable class
+flutter gen-l10n                # after changing a text in lib/l10n/*.arb
 flutter analyze
 flutter test
 flutter build apk --debug       # the prod flavor
@@ -38,10 +39,17 @@ python tool/build_icons.py      # launcher icons, needs Pillow
 
 - Features are in `lib/features`, in the layers data, domain and presentation.
   Only data source implementations touch Firebase; repos turn exceptions into
-  Arabic messages.
+  messages for the user.
 - DI is get_it + injectable.
 - Import `package:material_ui/material_ui.dart`, not `flutter/material.dart`.
 - Messages show at the top with `AppToast.show`, never in a `SnackBar`.
+- Every text is in `lib/l10n/app_ar.arb` and `app_en.arb`, never in the code; a test
+  checks it. Widgets read `context.l10n`; code without a context reads `texts` from
+  `core/l10n/app_texts.dart`. `LocaleCubit` holds the language, Arabic until the driver
+  chooses. Wrap numbers, phones and codes in `ltr()`, and use start and end, not left
+  and right. Texts from the server are shown as they are.
+- Names of collections, fields and photo paths are in `core/constants/backend_names.dart`.
+- The 320 px tests loop over `screenVariants`: both themes in Arabic, and English.
 - Money is an integer number of piasters.
 - Tests use hand-written fakes.
 
