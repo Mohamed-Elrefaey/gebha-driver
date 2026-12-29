@@ -2,21 +2,29 @@
 String formatPrice(int piasters) => '\u2066${typedPrice(piasters)}\u2069 ج.م';
 
 /// Such as `النهاردة 12:41`, `امبارح 9:12` or `28/12/2026 6:30`.
-String formatOrderTime(DateTime time, {DateTime? now}) {
+String formatOrderTime(DateTime time, {DateTime? now}) =>
+    '${formatDay(time, now: now)} ${formatTime(time)}';
+
+/// Such as `النهاردة`, `امبارح` or `28/12/2026`.
+String formatDay(DateTime time, {DateTime? now}) {
   final today = now ?? DateTime.now();
   final days = DateTime.utc(
     today.year,
     today.month,
     today.day,
   ).difference(DateTime.utc(time.year, time.month, time.day)).inDays;
-  final day = switch (days) {
+  return switch (days) {
     0 => 'النهاردة',
     1 => 'امبارح',
     _ => '\u2066${time.day}/${time.month}/${time.year}\u2069',
   };
+}
+
+/// Such as `12:41 م`.
+String formatTime(DateTime time) {
   final hour = time.hour % 12 == 0 ? 12 : time.hour % 12;
   final minute = time.minute.toString().padLeft(2, '0');
-  return '$day \u2066$hour:$minute\u2069 ${time.hour < 12 ? 'ص' : 'م'}';
+  return '\u2066$hour:$minute\u2069 ${time.hour < 12 ? 'ص' : 'م'}';
 }
 
 /// The amount typed in pounds, such as `20.5`, in piasters. Null when it is
@@ -30,8 +38,11 @@ int? parsePrice(String pounds) {
 
 /// [piasters] as the customer types it, the opposite of [parsePrice].
 String typedPrice(int piasters) {
-  final pounds = '${piasters ~/ 100}';
-  final rest = piasters.remainder(100);
+  // The sign is written once: dividing a negative amount would lose it below
+  // one pound, and repeat it on the piasters.
+  final sign = piasters < 0 ? '-' : '';
+  final pounds = '$sign${piasters.abs() ~/ 100}';
+  final rest = piasters.abs() % 100;
   return rest == 0 ? pounds : '$pounds.${rest.toString().padLeft(2, '0')}';
 }
 

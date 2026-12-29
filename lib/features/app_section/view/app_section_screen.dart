@@ -4,12 +4,12 @@ import 'package:gebha_driver/core/theme/app_dimens.dart';
 import 'package:gebha_driver/core/theme/app_palette.dart';
 import 'package:gebha_driver/core/widgets/app_icon.dart';
 import 'package:gebha_driver/features/account/presentation/view/screens/account_screen.dart';
-import 'package:gebha_driver/features/app_section/view/empty_tab.dart';
 import 'package:gebha_driver/features/app_section/view/floating_tab_bar.dart';
 import 'package:gebha_driver/features/app_section/view_model/app_section_cubit.dart';
 import 'package:gebha_driver/features/notifications/presentation/view/widget/unread_badge.dart';
 import 'package:gebha_driver/features/errands/presentation/view/screens/errands_screen.dart';
 import 'package:gebha_driver/features/orders/presentation/view/screens/orders_board_screen.dart';
+import 'package:gebha_driver/features/wallet/presentation/view/screens/wallet_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
 extension on AppTab {
@@ -91,12 +91,7 @@ class _AppSectionScreenState extends State<AppSectionScreen> {
   Widget _screen(AppTab tab) => switch (tab) {
     AppTab.available => const OrdersBoardScreen(),
     AppTab.errands => const ErrandsScreen(),
-    AppTab.wallet => EmptyTab(
-      title: tab.label,
-      icon: tab.icon,
-      emptyTitle: 'المحفظة لسه مش شغالة',
-      message: 'لما تشتغل، هتلاقي أرباحك وحسابك هنا.',
-    ),
+    AppTab.wallet => const WalletScreen(),
     AppTab.account => const AccountScreen(),
   };
 }

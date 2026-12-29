@@ -38,6 +38,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'fake_access.dart';
 import 'fake_chat.dart';
 import 'fake_errands.dart';
+import 'fake_wallet.dart';
 import 'fake_orders.dart';
 import 'fake_saved_photos.dart';
 
@@ -180,6 +181,7 @@ class DriverHarness {
       push: push,
     );
     registerErrands(errands);
+    registerWallet(wallet);
     registerChat(orders, chat, chatOutbox);
     registerSavedPhotos(photos);
     serviceLocator
@@ -224,6 +226,7 @@ class DriverHarness {
   final FakeOrdersRepo orders = FakeOrdersRepo();
   final FakeTrackingRepo tracking = FakeTrackingRepo();
   final FakeErrandsRepo errands = FakeErrandsRepo();
+  final FakeWalletRepo wallet = FakeWalletRepo();
   final FakeChatDataSource chat = FakeChatDataSource();
   final FakeChatOutbox chatOutbox = FakeChatOutbox();
   final FakeOrderPhotosRepo photos = FakeOrderPhotosRepo();

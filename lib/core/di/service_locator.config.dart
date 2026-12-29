@@ -291,7 +291,7 @@ import 'package:gebha_driver/features/signup/domain/use_case/take_lost_photo_use
 import 'package:gebha_driver/features/signup/domain/use_case/take_photo_use_case.dart'
     as _i55;
 import 'package:gebha_driver/features/signup/domain/use_case/upload_photo_use_case.dart'
-    as _i106;
+    as _i107;
 import 'package:gebha_driver/features/signup/domain/use_case/watch_application_use_case.dart'
     as _i738;
 import 'package:gebha_driver/features/signup/presentation/view_model/save_draft_cubit.dart'
@@ -326,6 +326,22 @@ import 'package:gebha_driver/features/tracking/domain/use_case/watch_position_us
     as _i822;
 import 'package:gebha_driver/features/tracking/presentation/view_model/location_cubit.dart'
     as _i678;
+import 'package:gebha_driver/features/wallet/data/repo/wallet_data_source_imp.dart'
+    as _i347;
+import 'package:gebha_driver/features/wallet/data/repo/wallet_repo_imp.dart'
+    as _i106;
+import 'package:gebha_driver/features/wallet/domain/repo/wallet_data_source_interface.dart'
+    as _i960;
+import 'package:gebha_driver/features/wallet/domain/repo/wallet_repo_interface.dart'
+    as _i384;
+import 'package:gebha_driver/features/wallet/domain/use_case/watch_ledger_use_case.dart'
+    as _i578;
+import 'package:gebha_driver/features/wallet/domain/use_case/watch_wallet_use_case.dart'
+    as _i126;
+import 'package:gebha_driver/features/wallet/presentation/view_model/statement_cubit.dart'
+    as _i184;
+import 'package:gebha_driver/features/wallet/presentation/view_model/wallet_cubit.dart'
+    as _i691;
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:image_picker/image_picker.dart' as _i183;
 import 'package:injectable/injectable.dart' as _i526;
@@ -359,6 +375,12 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i974.FirebaseFirestore>(),
       ),
     );
+    gh.lazySingleton<_i960.WalletDataSource>(
+      () => _i347.FirebaseWalletDataSource(
+        gh<_i59.FirebaseAuth>(),
+        gh<_i974.FirebaseFirestore>(),
+      ),
+    );
     gh.lazySingleton<_i125.AccountDataSource>(
       () => _i913.FirebaseAccountDataSource(
         gh<_i59.FirebaseAuth>(),
@@ -379,6 +401,9 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i59.FirebaseAuth>(),
         gh<_i974.FirebaseFirestore>(),
       ),
+    );
+    gh.lazySingleton<_i384.WalletRepo>(
+      () => _i106.WalletRepoImpl(gh<_i960.WalletDataSource>()),
     );
     gh.factory<_i300.AccountCubit>(
       () => _i300.AccountCubit(gh<_i123.WatchProfileUseCase>()),
@@ -429,6 +454,12 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i102.NotificationsRepo>(
       () => _i440.NotificationsRepoImpl(gh<_i37.NotificationsDataSource>()),
     );
+    gh.factory<_i578.WatchLedgerUseCase>(
+      () => _i578.WatchLedgerUseCase(gh<_i384.WalletRepo>()),
+    );
+    gh.factory<_i126.WatchWalletUseCase>(
+      () => _i126.WatchWalletUseCase(gh<_i384.WalletRepo>()),
+    );
     gh.factory<_i784.MarkAllReadUseCase>(
       () => _i784.MarkAllReadUseCase(gh<_i102.NotificationsRepo>()),
     );
@@ -468,6 +499,9 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i105.PhotoCamera>(),
         gh<_i283.PhotoUploader>(),
       ),
+    );
+    gh.factory<_i184.StatementCubit>(
+      () => _i184.StatementCubit(gh<_i578.WatchLedgerUseCase>()),
     );
     gh.lazySingleton<_i265.AuthRepo>(
       () => _i976.AuthRepoImpl(gh<_i287.AuthDataSource>()),
@@ -547,6 +581,12 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i14.ApplicationCubit(
         gh<_i100.WatchApplicationUseCase>(),
         gh<_i215.Session>(),
+      ),
+    );
+    gh.factory<_i691.WalletCubit>(
+      () => _i691.WalletCubit(
+        gh<_i126.WatchWalletUseCase>(),
+        gh<_i578.WatchLedgerUseCase>(),
       ),
     );
     gh.factory<_i1048.SignOutUseCase>(
@@ -845,8 +885,8 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i55.TakePhotoUseCase>(
       () => _i55.TakePhotoUseCase(gh<_i495.SignupRepo>()),
     );
-    gh.factory<_i106.UploadPhotoUseCase>(
-      () => _i106.UploadPhotoUseCase(gh<_i495.SignupRepo>()),
+    gh.factory<_i107.UploadPhotoUseCase>(
+      () => _i107.UploadPhotoUseCase(gh<_i495.SignupRepo>()),
     );
     gh.factory<_i738.WatchApplicationUseCase>(
       () => _i738.WatchApplicationUseCase(gh<_i495.SignupRepo>()),
@@ -862,7 +902,7 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i195.SignupPhotosCubit(
         gh<_i55.TakePhotoUseCase>(),
         gh<_i1000.TakeLostPhotoUseCase>(),
-        gh<_i106.UploadPhotoUseCase>(),
+        gh<_i107.UploadPhotoUseCase>(),
       ),
     );
     gh.factory<_i696.SubmitApplicationCubit>(

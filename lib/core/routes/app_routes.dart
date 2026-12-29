@@ -34,6 +34,9 @@ abstract final class AppRoutes {
   static const String errandProof = '/errand-proof';
   static const String myOffers = '/my-offers';
 
+  /// The wallet's statement.
+  static const String statement = '/statement';
+
   /// The first screen of an account.
   static String startOf(AccountAccess access) => switch (access) {
     AccountAccess.signedOut => login,

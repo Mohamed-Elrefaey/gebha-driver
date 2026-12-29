@@ -1,0 +1,347 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:gebha_driver/core/di/service_locator.dart';
+import 'package:gebha_driver/core/networking/result_api.dart';
+import 'package:gebha_driver/core/session/session.dart';
+import 'package:gebha_driver/core/utils/formatters.dart';
+import 'package:gebha_driver/core/widgets/skeleton.dart';
+import 'package:gebha_driver/features/errands/presentation/view/screens/errand_screen.dart';
+import 'package:gebha_driver/features/orders/domain/entities/driver_order.dart';
+import 'package:gebha_driver/features/orders/domain/entities/order_status.dart';
+import 'package:gebha_driver/features/orders/domain/entities/order_type.dart';
+import 'package:gebha_driver/features/orders/presentation/view/screens/order_screen.dart';
+import 'package:gebha_driver/features/wallet/data/model/ledger_entry_dto.dart';
+import 'package:gebha_driver/features/wallet/data/model/wallet_dto.dart';
+import 'package:gebha_driver/features/wallet/domain/entities/ledger_entry.dart';
+import 'package:gebha_driver/features/wallet/domain/entities/statement_period.dart';
+import 'package:gebha_driver/features/wallet/domain/entities/wallet.dart';
+import 'package:gebha_driver/features/wallet/presentation/view/screens/statement_screen.dart';
+import 'package:gebha_driver/features/wallet/presentation/view/widget/ledger_entry_card.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'fake_wallet.dart';
+import 'fakes.dart';
+
+void main() {
+  late DriverHarness app;
+
+  setUp(() => app = DriverHarness());
+  tearDown(serviceLocator.reset);
+
+  Future<void> openWallet(WidgetTester tester, {ThemeMode? theme}) async {
+    await app.open(
+      tester,
+      access: AccountAccess.driver,
+      theme: theme ?? ThemeMode.light,
+    );
+    await tapText(tester, 'المحفظة');
+  }
+
+  Future<void> openStatement(WidgetTester tester) async {
+    await openWallet(tester);
+    await tester.scrollUntilVisible(
+      find.text('كشف الحساب'),
+      300,
+      scrollable: find.byType(Scrollable).hitTestable().first,
+    );
+    await tapText(tester, 'كشف الحساب');
+  }
+
+  testWidgets('the wallet shows what the driver owes and the totals', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(400, 3000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    app.wallet
+      ..wallet = const Success(
+        Wallet(balance: -15050, earned: 7000, commission: 500, cash: 21550),
+      )
+      ..entries = [
+        for (var i = 1; i <= 7; i++)
+          orderEntry(
+            '$i',
+            number: i,
+            at: DateTime.now().subtract(Duration(minutes: i)),
+          ),
+      ];
+    await openWallet(tester);
+
+    expect(find.text('عليك للشركة'), findsOneWidget);
+    expect(find.text(formatPrice(15050)), findsOneWidget);
+    expect(find.text(formatPrice(7000)), findsOneWidget);
+    expect(find.text(formatPrice(500)), findsOneWidget);
+    expect(find.text(formatPrice(21550)), findsOneWidget);
+    expect(find.byType(LedgerEntryCard), findsNWidgets(5));
+    expect(find.text('طلب ${ltr('#1')}'), findsOneWidget);
+    expect(find.text('طلب ${ltr('#6')}'), findsNothing);
+  });
+
+  testWidgets('a credit, an even account and a pull to refresh', (
+    tester,
+  ) async {
+    app.wallet.wallet = const Success(Wallet(balance: 3000));
+    await openWallet(tester);
+    expect(find.text('ليك عند الشركة'), findsOneWidget);
+    expect(find.text(formatPrice(3000)), findsOneWidget);
+
+    app.wallet.wallet = const Success(Wallet());
+    await tester.fling(find.text('ليك عند الشركة'), const Offset(0, 400), 1000);
+    await tester.pumpAndSettle();
+    expect(find.text('حسابك خالص'), findsOneWidget);
+    expect(find.text('مفيش حركات لسه'), findsOneWidget);
+  });
+
+  testWidgets('the wallet loads with a skeleton and retries', (tester) async {
+    app.wallet.wallet = null;
+    await app.open(tester, access: AccountAccess.driver);
+    await tester.tap(find.text('المحفظة'));
+    await tester.pump();
+    expect(find.byType(Skeleton), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+
+    app.wallet.wallet = const AppError('فشل');
+    await openWallet(tester);
+    expect(find.text('فشل'), findsOneWidget);
+    app.wallet.wallet = const Success(Wallet());
+    await tapText(tester, 'جرّب تاني');
+    expect(find.text('حسابك خالص'), findsOneWidget);
+  });
+
+  testWidgets('an entry opens its order or its errand', (tester) async {
+    app.wallet.entries = [orderEntry('a', number: 4), errandEntry('b')];
+    app.orders.mine['order-a'] = const DriverOrder(
+      id: 'order-a',
+      number: 4,
+      type: OrderType.buy,
+      status: OrderStatus.delivered,
+    );
+    await openWallet(tester);
+
+    await tapText(tester, 'طلب ${ltr('#4')}');
+    expect(
+      tester.widget<OrderScreen>(find.byType(OrderScreen)).orderId,
+      'order-a',
+    );
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+
+    await tapText(tester, 'مشوار');
+    expect(
+      tester.widget<ErrandScreen>(find.byType(ErrandScreen)).errandId,
+      'errand-b',
+    );
+  });
+
+  testWidgets('the statement groups by day and filters by period', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(400, 3000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    app.wallet.entries = [
+      orderEntry('a', number: 1, at: today.add(const Duration(seconds: 2))),
+      errandEntry('b', at: today.add(const Duration(seconds: 1))),
+      orderEntry('c', number: 3, at: DateTime(now.year - 1, 1, 15, 10)),
+    ];
+    await openStatement(tester);
+    Finder inStatement(Finder finder) =>
+        find.descendant(of: find.byType(StatementScreen), matching: finder);
+
+    expect(inStatement(find.byType(LedgerEntryCard)), findsNWidgets(3));
+    // One heading for the two of today.
+    expect(inStatement(find.text('النهاردة')), findsNWidgets(2));
+    expect(inStatement(find.text(ltr('15/1/${now.year - 1}'))), findsOneWidget);
+
+    for (final (label, period) in [
+      ('الشهر ده', StatementPeriod.month),
+      ('الأسبوع ده', StatementPeriod.week),
+      ('النهاردة', StatementPeriod.today),
+    ]) {
+      await tester.tap(find.widgetWithText(ChoiceChip, label));
+      await tester.pumpAndSettle();
+      expect(app.wallet.asked.last, period.startAt(now), reason: label);
+      expect(inStatement(find.byType(LedgerEntryCard)), findsNWidgets(2));
+    }
+    await tester.tap(find.widgetWithText(ChoiceChip, 'الكل'));
+    await tester.pumpAndSettle();
+    expect(app.wallet.asked.last, isNull);
+    expect(inStatement(find.byType(LedgerEntryCard)), findsNWidgets(3));
+  });
+
+  testWidgets('the statement reads more pages on scroll and retries', (
+    tester,
+  ) async {
+    final now = DateTime.now();
+    app.wallet
+      ..entries = [
+        for (var i = 1; i <= 45; i++)
+          orderEntry(
+            '$i',
+            number: i,
+            at: now.subtract(Duration(minutes: i)),
+          ),
+      ]
+      ..moreError = 'النت فصل';
+    await openStatement(tester);
+    final list = find.descendant(
+      of: find.byType(StatementScreen),
+      matching: find.byWidgetPredicate(
+        (w) => w is Scrollable && w.axisDirection == AxisDirection.down,
+      ),
+    );
+    Future<void> scrollTo(String text) async {
+      await tester.scrollUntilVisible(
+        find.text(text),
+        400,
+        scrollable: list,
+        maxScrolls: 200,
+      );
+      await tester.pumpAndSettle();
+    }
+
+    await scrollTo('النت فصل');
+    app.wallet.moreError = null;
+    await tapText(tester, 'جرّب تاني');
+    await scrollTo('طلب ${ltr('#45')}');
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('an empty or failed statement says so', (tester) async {
+    await openStatement(tester);
+    expect(find.text('مفيش حركات في المدة دي'), findsOneWidget);
+
+    app.wallet.ledgerError = 'فشل';
+    await tester.tap(find.widgetWithText(ChoiceChip, 'النهاردة'));
+    await tester.pumpAndSettle();
+    expect(find.text('فشل'), findsOneWidget);
+    app.wallet.ledgerError = null;
+    await tapText(tester, 'جرّب تاني');
+    expect(find.text('مفيش حركات في المدة دي'), findsOneWidget);
+  });
+
+  for (final theme in [ThemeMode.light, ThemeMode.dark]) {
+    testWidgets('wallet and statement fit 320 px, large text, ${theme.name}', (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(320, 568);
+      tester.view.devicePixelRatio = 1;
+      tester.platformDispatcher.textScaleFactorTestValue = 2;
+      addTearDown(tester.view.reset);
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      app.wallet
+        ..wallet = const Success(
+          Wallet(
+            balance: -123456750,
+            earned: 123456700,
+            commission: 123456700,
+            cash: 123456700,
+          ),
+        )
+        ..entries = [
+          errandEntry('a', title: 'استلام ورق من الشهر العقاري في بنها'),
+          orderEntry('b', number: 123456),
+        ];
+      await openWallet(tester, theme: theme);
+      // To the end of the wallet, where the button clears the tab bar.
+      for (var i = 0; i < 20; i++) {
+        await tester.dragFrom(const Offset(160, 350), const Offset(0, -300));
+        await tester.pumpAndSettle();
+      }
+      expect(tester.takeException(), isNull);
+      await tester.tap(find.text('كشف الحساب'));
+      await tester.pumpAndSettle();
+      expect(find.byType(StatementScreen), findsOneWidget);
+      for (var i = 0; i < 4; i++) {
+        await tester.dragFrom(const Offset(160, 450), const Offset(0, -300));
+        await tester.pumpAndSettle();
+      }
+      expect(tester.takeException(), isNull);
+      await expectLater(tester, meetsGuideline(iOSTapTargetGuideline));
+    });
+  }
+
+  test('a negative amount keeps one sign', () {
+    expect(typedPrice(-2050), '-20.50');
+    expect(typedPrice(-50), '-0.50');
+    expect(typedPrice(-20000), '-200');
+    expect(typedPrice(2050), '20.50');
+  });
+
+  test('a period starts at midnight, the week on Saturday', () {
+    // A Tuesday.
+    final now = DateTime(2026, 12, 29, 15);
+    expect(StatementPeriod.today.startAt(now), DateTime(2026, 12, 29));
+    expect(StatementPeriod.week.startAt(now), DateTime(2026, 12, 26));
+    expect(StatementPeriod.month.startAt(now), DateTime(2026, 12));
+    expect(StatementPeriod.all.startAt(now), isNull);
+    expect(
+      StatementPeriod.week.startAt(DateTime(2027, 1, 1)),
+      DateTime(2026, 12, 26),
+    );
+    expect(
+      StatementPeriod.week.startAt(DateTime(2026, 12, 26)),
+      DateTime(2026, 12, 26),
+    );
+  });
+
+  test('the wallet is read, and a missing one is all zero', () {
+    final zero = WalletDto.fromMap(null);
+    expect(
+      [zero.balance, zero.earned, zero.commission, zero.cash],
+      [0, 0, 0, 0],
+    );
+    final wallet = WalletDto.fromMap({
+      'balance': -100,
+      'earned': 300,
+      'commission': 0,
+      'cash': 400,
+    });
+    expect(wallet.balance, -100);
+    expect(wallet.cash, 400);
+    expect(() => WalletDto.fromMap({'balance': 'x'}), throwsFormatException);
+  });
+
+  test('entries are read and unreadable ones skipped', () {
+    final at = DateTime(2026, 12, 28, 10);
+    final data = <String, dynamic>{
+      'walletId': 'u',
+      'type': 'order',
+      'amount': -175,
+      'earned': 25,
+      'commission': 0,
+      'cash': 200,
+      'orderId': 'o1',
+      'orderNumber': 7,
+      'createdAt': Timestamp.fromDate(at),
+    };
+    final order = LedgerEntryDto.fromMap('l1', data)!;
+    expect(order.type, LedgerType.order);
+    expect(order.sourceId, 'o1');
+    expect(order.orderNumber, 7);
+    expect(order.amount, -175);
+    expect(order.createdAt, at);
+
+    final errand = LedgerEntryDto.fromMap('l2', {
+      ...data,
+      'type': 'errand',
+      'errandId': 'e1',
+      'title': 'مشوار',
+    })!;
+    expect(errand.sourceId, 'e1');
+    expect(errand.title, 'مشوار');
+
+    for (final bad in <Map<String, dynamic>>[
+      {...data, 'type': 'bonus'},
+      {...data, 'type': 'errand'},
+      {...data, 'orderId': ''},
+      {...data, 'orderNumber': '7'},
+      {...data, 'cash': 1.5},
+      {...data}..remove('createdAt'),
+    ]) {
+      expect(LedgerEntryDto.fromMap('bad', bad), isNull, reason: '$bad');
+    }
+  });
+}

@@ -1,0 +1,16 @@
+/// The driver's account with the company, in piasters.
+class Wallet {
+  const Wallet({
+    this.balance = 0,
+    this.earned = 0,
+    this.commission = 0,
+    this.cash = 0,
+  });
+
+  /// Positive: the company owes the driver. Negative: the driver holds money
+  /// that is the company's.
+  final int balance;
+  final int earned;
+  final int commission;
+  final int cash;
+}

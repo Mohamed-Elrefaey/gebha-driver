@@ -1,0 +1,61 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:gebha_driver/features/errands/domain/entities/live_page.dart';
+import 'package:gebha_driver/features/wallet/data/model/ledger_entry_dto.dart';
+import 'package:gebha_driver/features/wallet/data/model/wallet_dto.dart';
+import 'package:gebha_driver/features/wallet/domain/entities/ledger_entry.dart';
+import 'package:gebha_driver/features/wallet/domain/entities/wallet.dart';
+import 'package:gebha_driver/features/wallet/domain/repo/wallet_data_source_interface.dart';
+import 'package:injectable/injectable.dart';
+
+@LazySingleton(as: WalletDataSource)
+class FirebaseWalletDataSource implements WalletDataSource {
+  const FirebaseWalletDataSource(this._auth, this._firestore);
+
+  final FirebaseAuth _auth;
+  final FirebaseFirestore _firestore;
+
+  /// The rules allow 50 at most.
+  static const int pageSize = 20;
+
+  @override
+  Stream<Wallet> watchWallet() {
+    final uid = _auth.currentUser?.uid;
+    if (uid == null) return Stream.value(const Wallet());
+    return _firestore
+        .collection('wallets')
+        .doc(uid)
+        .snapshots()
+        .map((snapshot) => WalletDto.fromMap(snapshot.data()));
+  }
+
+  @override
+  Stream<LivePage<LedgerEntry>> watchLedger({DateTime? from, DateTime? after}) {
+    final uid = _auth.currentUser?.uid;
+    if (uid == null) return Stream.value(const LivePage(items: []));
+    var query = _firestore
+        .collection('ledger')
+        .where('walletId', isEqualTo: uid);
+    if (from != null) {
+      query = query.where(
+        'createdAt',
+        isGreaterThanOrEqualTo: Timestamp.fromDate(from),
+      );
+    }
+    var ordered = query.orderBy('createdAt', descending: true);
+    if (after != null) {
+      ordered = ordered.startAfter([Timestamp.fromDate(after)]);
+    }
+    return ordered.limit(pageSize).snapshots().map((snapshot) {
+      final docs = snapshot.docs;
+      final last = docs.isEmpty ? null : docs.last.data()['createdAt'];
+      return LivePage(
+        items: [
+          for (final doc in docs) ?LedgerEntryDto.fromMap(doc.id, doc.data()),
+        ],
+        lastAt: last is Timestamp ? last.toDate() : null,
+        isFull: docs.length == pageSize && last is Timestamp,
+      );
+    });
+  }
+}

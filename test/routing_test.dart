@@ -120,7 +120,7 @@ void main() {
     await app.open(tester, access: AccountAccess.driver);
     await tapText(tester, 'المحفظة');
     await resumeApp(tester);
-    expect(find.text('المحفظة لسه مش شغالة'), findsOneWidget);
+    expect(find.text('حسابك خالص'), findsOneWidget);
 
     app.session.onServer = AccountAccess.notDriver;
     await resumeApp(tester);

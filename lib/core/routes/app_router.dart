@@ -55,6 +55,9 @@ import 'package:gebha_driver/features/signup/presentation/view_model/signup_phot
 import 'package:gebha_driver/features/signup/presentation/view_model/submit_application_cubit.dart';
 import 'package:gebha_driver/features/tracking/presentation/view_model/location_cubit.dart';
 import 'package:gebha_driver/features/splash/presentation/view/screens/splash_screen.dart';
+import 'package:gebha_driver/features/wallet/presentation/view/screens/statement_screen.dart';
+import 'package:gebha_driver/features/wallet/presentation/view_model/statement_cubit.dart';
+import 'package:gebha_driver/features/wallet/presentation/view_model/wallet_cubit.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Builds the screen of every route in [AppRoutes].
@@ -136,6 +139,7 @@ abstract final class AppRouter {
             ..askPermission(),
         ),
         BlocProvider(create: (_) => serviceLocator<ErrandsCubit>()),
+        BlocProvider(create: (_) => serviceLocator<WalletCubit>()..load()),
       ],
       child: const PushListener(child: AppSectionScreen()),
     ),
@@ -217,6 +221,10 @@ abstract final class AppRouter {
         context,
         (errandId) => ErrandProofScreen(errandId: errandId),
       ),
+    ),
+    AppRoutes.statement: (_) => BlocProvider(
+      create: (_) => serviceLocator<StatementCubit>()..load(),
+      child: const StatementScreen(),
     ),
     AppRoutes.myOffers: (_) => MultiBlocProvider(
       providers: [
