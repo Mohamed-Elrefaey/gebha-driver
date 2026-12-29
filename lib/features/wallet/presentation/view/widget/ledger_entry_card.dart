@@ -8,8 +8,8 @@ import 'package:gebha_driver/features/orders/presentation/view/widget/order_sect
 import 'package:gebha_driver/features/wallet/domain/entities/ledger_entry.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// One entry. A job opens its order or errand; a settlement opens nothing, as
-/// drivers cannot read more than what is shown here.
+/// One entry. A job opens its order or errand; a settlement or a correction
+/// opens nothing, as drivers cannot read more than what is shown here.
 class LedgerEntryCard extends StatelessWidget {
   const LedgerEntryCard({
     super.key,
@@ -23,7 +23,7 @@ class LedgerEntryCard extends StatelessWidget {
   /// When it happened, as the list around it needs it.
   final String time;
 
-  /// Why the job is frozen. Null when it is not.
+  /// Why the entry is frozen. Null when it is not.
   final String? frozenReason;
 
   @override
@@ -31,7 +31,7 @@ class LedgerEntryCard extends StatelessWidget {
     final route = switch (entry.type) {
       LedgerType.order => AppRoutes.order,
       LedgerType.errand => AppRoutes.errand,
-      LedgerType.settlement => null,
+      LedgerType.settlement || LedgerType.correction => null,
     };
     return AppCard(
       onTap: route == null
@@ -46,27 +46,46 @@ class LedgerEntryCard extends StatelessWidget {
             LedgerType.order => 'طلب ${ltr('#${entry.orderNumber}')}',
             LedgerType.errand => entry.title ?? '',
             LedgerType.settlement => 'تسوية أسبوع',
+            LedgerType.correction => 'تصحيح في الرصيد',
           }, style: context.text.heading),
           Text(time, style: context.text.caption),
-          if (entry.type == LedgerType.settlement)
-            ..._settlement(context)
-          else ...[
-            OrderRow(label: 'مستحقاتك', value: formatPrice(entry.earned)),
-            OrderRow(label: 'العمولة', value: formatPrice(entry.commission)),
-            OrderRow(label: 'كاش حصّلته', value: formatPrice(entry.cash)),
-          ],
+          ...switch (entry.type) {
+            LedgerType.settlement => _settlement(context),
+            LedgerType.correction => _correction(context),
+            LedgerType.order || LedgerType.errand => [
+              OrderRow(label: 'مستحقاتك', value: formatPrice(entry.earned)),
+              OrderRow(label: 'العمولة', value: formatPrice(entry.commission)),
+              OrderRow(label: 'كاش حصّلته', value: formatPrice(entry.cash)),
+            ],
+          },
           if (frozenReason case final reason?) ...[
             const Align(
               alignment: AlignmentDirectional.centerStart,
               child: StatusChip(label: 'متجمّد', tone: ChipTone.warning),
             ),
             if (reason.isNotEmpty)
-              Text('السبب: $reason', style: context.text.body),
+              Text(
+                entry.type == LedgerType.correction
+                    ? 'سبب التجميد: $reason'
+                    : 'السبب: $reason',
+                style: context.text.body,
+              ),
           ],
         ],
       ),
     );
   }
+
+  List<Widget> _correction(BuildContext context) => [
+    Text(
+      entry.amount > 0
+          ? 'لصالحك: اتضاف لرصيدك ${formatPrice(entry.amount)}'
+          : 'عليك: اتخصم من رصيدك ${formatPrice(-entry.amount)}',
+      style: context.text.bodyBold,
+    ),
+    if (entry.reason case final reason?)
+      Text('سبب التصحيح: $reason', style: context.text.body),
+  ];
 
   List<Widget> _settlement(BuildContext context) {
     final week = entry.weekStart!;

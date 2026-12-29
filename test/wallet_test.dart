@@ -285,6 +285,79 @@ void main() {
     });
   }
 
+  testWidgets('a correction says for whom and why, and opens nothing', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(400, 3000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    app.wallet.entries = [
+      correctionEntry('c1', amount: 5000, reason: 'تمن ناقص'),
+      correctionEntry('c2', amount: -700, reason: 'اتحسب مرتين'),
+    ];
+    await openStatement(tester);
+    Finder inStatement(Finder finder) =>
+        find.descendant(of: find.byType(StatementScreen), matching: finder);
+
+    for (final text in [
+      'لصالحك: اتضاف لرصيدك ${formatPrice(5000)}',
+      'سبب التصحيح: تمن ناقص',
+      'عليك: اتخصم من رصيدك ${formatPrice(700)}',
+      'سبب التصحيح: اتحسب مرتين',
+    ]) {
+      expect(inStatement(find.text(text)), findsOneWidget, reason: text);
+    }
+    expect(inStatement(find.text('تصحيح في الرصيد')), findsNWidgets(2));
+    expect(inStatement(find.text('مستحقاتك')), findsNothing);
+
+    await tester.tap(inStatement(find.text('تصحيح في الرصيد')).first);
+    await tester.pumpAndSettle();
+    expect(find.byType(StatementScreen), findsOneWidget);
+  });
+
+  testWidgets('a frozen correction is listed with why it is frozen', (
+    tester,
+  ) async {
+    app.wallet.frozen = [
+      correctionEntry('c', reason: null, frozenReason: 'بنراجعها'),
+    ];
+    await openWallet(tester);
+    app.navigation.navigatorKey.currentState!.pushNamed(AppRoutes.frozen);
+    await tester.pumpAndSettle();
+    Finder inFrozen(Finder finder) =>
+        find.descendant(of: find.byType(FrozenScreen), matching: finder);
+    expect(inFrozen(find.text('تصحيح في الرصيد')), findsOneWidget);
+    expect(inFrozen(find.text('سبب التجميد: بنراجعها')), findsOneWidget);
+    expect(inFrozen(find.textContaining('سبب التصحيح')), findsNothing);
+  });
+
+  test('a correction is read, and its frozen copy keeps the other reason', () {
+    final at = Timestamp.fromDate(DateTime(2026, 12, 28, 10));
+    final data = <String, dynamic>{
+      'walletId': 'u',
+      'type': 'correction',
+      'amount': -700,
+      'earned': 0,
+      'commission': 0,
+      'cash': 0,
+      'reason': 'اتحسب مرتين',
+      'createdAt': at,
+    };
+    final entry = LedgerEntryDto.fromMap('correction_1', data)!;
+    expect(
+      (entry.type, entry.amount, entry.reason),
+      (LedgerType.correction, -700, 'اتحسب مرتين'),
+    );
+
+    final frozen = LedgerEntryDto.frozenFromMap('correction_1', {
+      ...data,
+      'status': 'frozen',
+      'reason': 'بنراجعها',
+    })!;
+    expect((frozen.reason, frozen.frozenReason), (null, 'بنراجعها'));
+    expect(LedgerEntryDto.fromMap('bad', {...data}..remove('amount')), isNull);
+  });
+
   testWidgets('a settlement says who paid, and opens nothing', (tester) async {
     tester.view.physicalSize = const Size(400, 3000);
     tester.view.devicePixelRatio = 1;

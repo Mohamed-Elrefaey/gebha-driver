@@ -9,6 +9,7 @@ abstract final class LedgerEntryDto {
   static LedgerEntry? fromMap(String id, Map<String, dynamic> data) {
     final type = LedgerType.values.asNameMap()[data['type']];
     if (type == LedgerType.settlement) return _settlement(id, data);
+    if (type == LedgerType.correction) return _correction(id, data);
     final sourceId = switch (type) {
       LedgerType.order => data['orderId'],
       LedgerType.errand => data['errandId'],
@@ -46,7 +47,8 @@ abstract final class LedgerEntryDto {
     return _skip(id);
   }
 
-  /// A frozen job: the fields of its entry, with the admin's reason.
+  /// A frozen job or correction: the fields of its entry, with the reason for
+  /// freezing it.
   static LedgerEntry? frozenFromMap(String id, Map<String, dynamic> data) {
     final job = fromMap(id, data);
     if (job == null || job.type == LedgerType.settlement) return null;
@@ -63,10 +65,29 @@ abstract final class LedgerEntryDto {
       createdAt: job.createdAt,
       orderNumber: job.orderNumber,
       title: job.title,
+      // `job.reason` stays out: here `reason` is why it is frozen.
       // Kept without a reason: the driver should still know it is frozen.
       frozenReason: reason is String ? reason : '',
       frozenAt: frozenAt is Timestamp ? frozenAt.toDate() : null,
     );
+  }
+
+  static LedgerEntry? _correction(String id, Map<String, dynamic> data) {
+    if (data case {
+      'amount': final int amount,
+      'createdAt': final Timestamp createdAt,
+    }) {
+      final reason = data['reason'];
+      return LedgerEntry(
+        id: id,
+        type: LedgerType.correction,
+        sourceId: id,
+        amount: amount,
+        createdAt: createdAt.toDate(),
+        reason: reason is String && reason.isNotEmpty ? reason : null,
+      );
+    }
+    return _skip(id);
   }
 
   static LedgerEntry? _settlement(String id, Map<String, dynamic> data) {

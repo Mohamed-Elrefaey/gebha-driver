@@ -38,6 +38,7 @@ abstract final class DriverOrderDto {
       isStorePaid: data['costMode'] == 'paid',
       deliveryFee: OrderFields.amount(data['deliveryFee']),
       serviceFee: OrderFields.amount(data['serviceFee']),
+      outstandingFee: OrderFields.amount(data['outstandingFee']),
       total: OrderFields.amount(data['total']),
       billStatus: BillStatus.values.asNameMap()[data['billStatus']],
       billObjection: OrderFields.text(data['billObjection']),

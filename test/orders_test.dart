@@ -176,6 +176,47 @@ void main() {
     });
   });
 
+  testWidgets('an old cancellation fee is collected for the company', (
+    tester,
+  ) async {
+    final order = DriverOrderDto.fromMap('1', {
+      'number': 1,
+      'type': 'pickup',
+      'title': 'محل 1',
+      'status': 'accepted',
+      'costMode': 'paid',
+      'deliveryFee': 4000,
+      'outstandingFee': 2500,
+      'total': 6500,
+    })!;
+    expect(order.outstandingFee, 2500);
+    tester.view.physicalSize = const Size(320, 2000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await openOrder(tester, order);
+
+    expect(find.text('رسم إلغاء قديم (للشركة)'), findsOneWidget);
+    expect(find.text(formatPrice(2500)), findsOneWidget);
+    expect(find.text(formatPrice(6500)), findsOneWidget);
+    expect(
+      find.text('حصّله من العميل مع الحساب، وهو من حق الشركة مش ليك.'),
+      findsOneWidget,
+    );
+    expect(
+      find.text('هتحصّل من العميل رسوم التوصيل ورسم الإلغاء القديم بس.'),
+      findsOneWidget,
+    );
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('nothing about an old fee shows when there is none', (
+    tester,
+  ) async {
+    await openOrder(tester, accepted(type: OrderType.pickup));
+    expect(find.textContaining('رسم إلغاء'), findsNothing);
+    expect(find.textContaining('من حق الشركة'), findsNothing);
+  });
+
   testWidgets('a store the customer paid is shown before and after accepting', (
     tester,
   ) async {

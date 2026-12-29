@@ -54,6 +54,22 @@ LedgerEntry settlementEntry(
   createdAt: at ?? DateTime.now(),
 );
 
+LedgerEntry correctionEntry(
+  String id, {
+  int amount = 5000,
+  String? reason = 'غلطة في طلب',
+  String? frozenReason,
+  DateTime? at,
+}) => LedgerEntry(
+  id: id,
+  type: LedgerType.correction,
+  sourceId: id,
+  amount: amount,
+  reason: reason,
+  frozenReason: frozenReason,
+  createdAt: at ?? DateTime.now(),
+);
+
 LedgerEntry frozenEntry(String id, {String reason = 'العميل اشتكى'}) =>
     LedgerEntry(
       id: id,

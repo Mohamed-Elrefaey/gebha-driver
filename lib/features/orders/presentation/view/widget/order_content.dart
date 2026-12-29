@@ -63,7 +63,9 @@ class OrderContent extends StatelessWidget {
           ],
           OrderType.pickup => [
             if (order.isStorePaid && order.status.isOpen)
-              const StorePaidBanner(),
+              StorePaidBanner(
+                hasOutstandingFee: (order.outstandingFee ?? 0) > 0,
+              ),
             OrderSection(
               title: 'المحل',
               children: [
@@ -199,6 +201,14 @@ class OrderContent extends StatelessWidget {
         ('رسوم الخدمة', order.serviceFee == 0 ? null : order.serviceFee),
       ])
         if (amount != null) OrderRow(label: label, value: formatPrice(amount)),
+      if (order.outstandingFee case final owed? when owed > 0) ...[
+        OrderRow(label: 'رسم إلغاء قديم (للشركة)', value: formatPrice(owed)),
+        if (order.status.isOpen)
+          Text(
+            'حصّله من العميل مع الحساب، وهو من حق الشركة مش ليك.',
+            style: context.text.caption,
+          ),
+      ],
       if (order.total case final total?)
         OrderRow(
           label: 'تحصّل من العميل',

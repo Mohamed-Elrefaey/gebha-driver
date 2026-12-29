@@ -26,6 +26,7 @@ class DriverOrder {
     this.isStorePaid = false,
     this.deliveryFee,
     this.serviceFee,
+    this.outstandingFee,
     this.total,
     this.billStatus,
     this.billObjection,
@@ -61,6 +62,10 @@ class DriverOrder {
 
   final int? deliveryFee;
   final int? serviceFee;
+
+  /// The customer's late cancellation fees of earlier orders. The driver
+  /// collects it for the company, and it is part of [total].
+  final int? outstandingFee;
 
   /// What the customer pays. Null while the cost is not known.
   final int? total;

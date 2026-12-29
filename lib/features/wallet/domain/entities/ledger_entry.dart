@@ -4,6 +4,9 @@ enum LedgerType {
 
   /// The money that was moved between the driver and the company for a week.
   settlement,
+
+  /// An admin changed the balance. It has no order or errand to open.
+  correction,
 }
 
 /// One change of the wallet, or one frozen job, in piasters.
@@ -21,6 +24,7 @@ class LedgerEntry {
     this.title,
     this.weekStart,
     this.paymentReference,
+    this.reason,
     this.frozenReason,
     this.frozenAt,
   });
@@ -28,12 +32,14 @@ class LedgerEntry {
   final String id;
   final LedgerType type;
 
-  /// The id of the order, the errand or the settlement.
+  /// The id of the order, the errand or the settlement. A correction has only
+  /// its own.
   final String sourceId;
 
   /// The change of the balance. Of a job it is [earned] - [commission] -
   /// [cash], and of a settlement the money that was moved: positive when the
-  /// driver paid the company. A settlement has none of the other three.
+  /// driver paid the company. Of a correction it is the change, positive when it
+  /// is for the driver. Those two have none of the other three.
   final int amount;
   final int earned;
   final int commission;
@@ -51,7 +57,11 @@ class LedgerEntry {
   final DateTime? weekStart;
   final String? paymentReference;
 
-  /// Of a frozen job: what the admin wrote, and when.
+  /// Why the admin corrected the balance. Null in the frozen copy of a
+  /// correction, which keeps only why it is frozen.
+  final String? reason;
+
+  /// Of a frozen entry: what the admin wrote, and when.
   final String? frozenReason;
   final DateTime? frozenAt;
 }
