@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:gebha_driver/core/di/service_locator.dart';
 import 'package:gebha_driver/core/routes/app_routes.dart';
 import 'package:gebha_driver/core/session/session.dart';
+import 'package:gebha_driver/core/utils/app_dialogs.dart';
 import 'package:gebha_driver/features/access/presentation/view/screens/waiting_approval_screen.dart';
 import 'package:gebha_driver/features/app_section/view/app_section_screen.dart';
 import 'package:gebha_driver/features/auth/presentation/view/screens/complete_profile_screen.dart';
@@ -65,6 +66,23 @@ void main() {
       }
     });
   }
+
+  testWidgets('a notification waits for the loading dialog to close', (
+    tester,
+  ) async {
+    await app.open(tester, access: AccountAccess.driver);
+    final home = tester.element(find.byType(AppSectionScreen));
+    AppDialogs.showLoadingDialog(home);
+    await tester.pump(const Duration(seconds: 1));
+    var isOpen = false;
+    app.navigation.whenNotLoading().then((_) => isOpen = true);
+    await tester.pump(const Duration(seconds: 1));
+    expect(isOpen, isFalse);
+    Navigator.of(home).pop();
+    await tester.pumpAndSettle();
+    expect(isOpen, isTrue);
+    expect(find.byType(AlertDialog), findsNothing);
+  });
 
   testWidgets('the splash waits for the role and offers a retry', (
     tester,

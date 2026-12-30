@@ -19,6 +19,7 @@ class NotificationOpener {
       await _session.refresh();
       return _navigation.openStartOf(_session.access);
     }
+    await _navigation.whenNotLoading();
     // Everything else is only for drivers.
     if (_session.access != AccountAccess.driver) return;
     _navigation.open(_routeOf(target));
