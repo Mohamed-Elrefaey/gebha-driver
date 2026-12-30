@@ -115,6 +115,7 @@ void main() {
               budget: 1000000,
               itemsTotal: 1234550,
               deliveryFee: 12050,
+              outstandingFee: 12050,
               distanceMeters: 12345,
             ),
         ];

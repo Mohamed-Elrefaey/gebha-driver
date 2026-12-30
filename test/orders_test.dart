@@ -240,6 +240,38 @@ void main() {
     expect(find.textContaining('من حق الشركة'), findsNothing);
   });
 
+  testWidgets('an old cancellation fee is shown before accepting', (
+    tester,
+  ) async {
+    AvailableOrder read(String id, Object? fee) => AvailableOrderDto.fromMap(
+      id,
+      {'number': 1, 'type': 'send', 'deliveryFee': 4000, 'outstandingFee': fee},
+    )!;
+    app.orders.available = [read('1', 2500), read('2', null), read('3', 0)];
+    await app.open(tester, access: AccountAccess.driver);
+    const label = 'رسم إلغاء قديم (للشركة)';
+    // Only on the card of the order that has one.
+    expect(find.text(label), findsOneWidget);
+    expect(find.textContaining('25'), findsOneWidget);
+
+    Future<void> visit(AvailableOrder order) async {
+      app.navigation.navigatorKey.currentState!.pushNamed(
+        AppRoutes.availableOrder,
+        arguments: order,
+      );
+      await tester.pumpAndSettle();
+    }
+
+    await visit(app.orders.available.first);
+    expect(find.text(label), findsOneWidget);
+    expect(find.textContaining('25'), findsOneWidget);
+    expect(find.textContaining('من حق الشركة'), findsOneWidget);
+
+    await visit(app.orders.available[1]);
+    expect(find.text(label), findsNothing);
+    expect(find.textContaining('من حق الشركة'), findsNothing);
+  });
+
   testWidgets('a store the customer paid is shown before and after accepting', (
     tester,
   ) async {
@@ -554,8 +586,10 @@ void main() {
         'itemCount': 3,
         'budget': 20000,
         'deliveryFee': 4000,
+        'outstandingFee': 2500,
         'distanceMeters': 8000,
       })!;
+      expect(order.outstandingFee, 2500);
       expect(order.pickup?.latitude, 30.46);
       expect(order.shops.single.address, 'السوق');
       expect((order.itemCount, order.distanceMeters), (3, 8000));

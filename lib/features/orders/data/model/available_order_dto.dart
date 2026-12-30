@@ -29,6 +29,7 @@ abstract final class AvailableOrderDto {
       itemsTotal: OrderFields.amount(data[FirestoreFields.itemsTotal]),
       isStorePaid: data[FirestoreFields.costMode] == 'paid',
       deliveryFee: OrderFields.amount(data[FirestoreFields.deliveryFee]),
+      outstandingFee: OrderFields.amount(data[FirestoreFields.outstandingFee]),
       distanceMeters: OrderFields.amount(data[FirestoreFields.distanceMeters]),
       createdAt: OrderFields.time(data[FirestoreFields.createdAt]),
     );
