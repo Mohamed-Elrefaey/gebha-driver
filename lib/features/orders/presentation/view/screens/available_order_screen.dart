@@ -176,6 +176,13 @@ class _AvailableOrderScreenState extends State<AvailableOrderScreen> {
               value: formatPrice(fee),
               isBold: true,
             ),
+          if (order.outstandingFee case final owed? when owed > 0) ...[
+            OrderRow(
+              label: context.l10n.outstandingFee,
+              value: formatPrice(owed),
+            ),
+            Text(context.l10n.outstandingFeeNote, style: context.text.caption),
+          ],
         ],
       ),
       Text(

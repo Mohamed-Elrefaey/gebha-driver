@@ -19,6 +19,7 @@ class AvailableOrder {
     this.itemsTotal,
     this.isStorePaid = false,
     this.deliveryFee,
+    this.outstandingFee,
     this.distanceMeters,
     this.createdAt,
   });
@@ -46,6 +47,9 @@ class AvailableOrder {
   /// The customer already paid the store, so the driver pays it nothing.
   final bool isStorePaid;
   final int? deliveryFee;
+
+  /// An old cancellation fee, collected from the customer for the company.
+  final int? outstandingFee;
 
   /// By road, from the first pickup to the customer.
   final int? distanceMeters;

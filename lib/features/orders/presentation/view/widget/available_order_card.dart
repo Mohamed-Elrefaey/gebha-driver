@@ -58,6 +58,11 @@ class AvailableOrderCard extends StatelessWidget {
               value: formatPrice(fee),
               isBold: true,
             ),
+          if (order.outstandingFee case final owed? when owed > 0)
+            OrderRow(
+              label: context.l10n.outstandingFee,
+              value: formatPrice(owed),
+            ),
         ],
       ),
     );
