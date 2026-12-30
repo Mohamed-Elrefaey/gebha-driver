@@ -1,9 +1,11 @@
 import 'dart:developer';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:gebha_driver/core/constants/backend_names.dart';
 import 'package:gebha_driver/features/notifications/domain/entities/app_notification.dart';
 import 'package:gebha_driver/features/notifications/domain/entities/notification_target.dart';
+import 'package:gebha_driver/features/notifications/domain/entities/push_message.dart';
 
 abstract final class AppNotificationDto {
   /// This app's value in the field `app` of devices and notifications. The other
@@ -35,6 +37,18 @@ abstract final class AppNotificationDto {
     }
     log('Skipped unreadable notification $id');
     return null;
+  }
+
+  /// Null for a message without a text to show.
+  static PushMessage? fromPush(RemoteMessage message) {
+    final title = message.notification?.title?.trim() ?? '';
+    final body = message.notification?.body?.trim() ?? '';
+    if (title.isEmpty || body.isEmpty) return null;
+    return PushMessage(
+      title: title,
+      body: body,
+      target: targetFromMap(message.data),
+    );
   }
 
   /// Also reads the data of a push message, which adds `notificationId`.

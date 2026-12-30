@@ -1,4 +1,5 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.VIBRATE"/>
     <uses-permission android:name="android.permission.INTERNET"/>
     <!-- Only while the app is open: the nearest orders, and the customer's map. -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>

@@ -3,12 +3,15 @@ import 'dart:async';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gebha_driver/core/di/service_locator.dart';
 import 'package:gebha_driver/core/l10n/app_texts.dart';
 import 'package:gebha_driver/core/networking/result_api.dart';
+import 'package:gebha_driver/core/state/base_state.dart';
 import 'package:gebha_driver/core/routes/app_routes.dart';
 import 'package:gebha_driver/core/session/session.dart';
+import 'package:gebha_driver/core/widgets/app_toast.dart';
 import 'package:gebha_driver/core/widgets/skeleton.dart';
 import 'package:gebha_driver/features/access/domain/entities/driver_application.dart';
 import 'package:gebha_driver/features/access/presentation/view/screens/waiting_approval_screen.dart';
@@ -20,8 +23,11 @@ import 'package:gebha_driver/features/notifications/data/repo/push_data_source_i
 import 'package:gebha_driver/features/notifications/data/repo/push_repo_imp.dart';
 import 'package:gebha_driver/features/notifications/domain/entities/app_notification.dart';
 import 'package:gebha_driver/features/notifications/domain/entities/notification_target.dart';
+import 'package:gebha_driver/features/notifications/domain/entities/push_message.dart';
 import 'package:gebha_driver/features/notifications/domain/repo/push_data_source_interface.dart';
+import 'package:gebha_driver/features/notifications/domain/use_case/watch_received_push_use_case.dart';
 import 'package:gebha_driver/features/notifications/presentation/view/widget/notification_card.dart';
+import 'package:gebha_driver/features/notifications/presentation/view_model/received_push_cubit.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -73,6 +79,13 @@ class _FakePushDataSource implements PushDataSource {
   Future<NotificationTarget?> takeLaunchTarget() async => launch;
   @override
   Stream<NotificationTarget> get openedTargets => opened.stream;
+
+  final received = StreamController<PushMessage>.broadcast(sync: true);
+  @override
+  Stream<PushMessage> get receivedMessages => received.stream;
+  int soundRequests = 0;
+  @override
+  Future<void> playSoundWhileOpen() async => soundRequests++;
 }
 
 class _FakeAuth extends Fake implements FirebaseAuth {}
@@ -500,6 +513,116 @@ void main() {
       await expectLater(tester, meetsGuideline(textContrastGuideline));
     });
   }
+
+  testWidgets('a push while the app is open shows at the top, and a tap '
+      'opens it', (tester) async {
+    // The screens then say so, which is enough here.
+    app.orders.listError = 'الطلب مش موجود';
+    final alerts = <Object?>[];
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      const MethodChannel('gebha/alert'),
+      (call) async {
+        if (call.method == 'play') alerts.add(call);
+        return null;
+      },
+    );
+    app.notifications.items = [notification('1')];
+    await app.open(tester, access: AccountAccess.driver);
+    app.push.received.add(
+      const PushMessage(
+        title: 'طلب جديد',
+        body: 'من بنها',
+        target: NotificationTarget(
+          type: NotificationType.availableOrder,
+          orderId: 'o7',
+          notificationId: '1',
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('طلب جديد'), findsOneWidget);
+    expect(tester.getBottomLeft(find.byType(AppToastCard)).dy, lessThan(200));
+    expect(alerts, hasLength(1));
+    expect(topRoute().name, AppRoutes.home, reason: 'it waits for a tap');
+    expect(app.notifications.items!.single.isRead, isFalse);
+
+    await tester.tap(find.text('من بنها'));
+    await tester.pumpAndSettle();
+    expect(find.byType(AppToastCard), findsNothing);
+    expect(
+      (topRoute().name, topRoute().arguments),
+      (AppRoutes.availableOrder, 'o7'),
+    );
+    expect(app.notifications.items!.single.isRead, isTrue);
+  });
+
+  testWidgets('a chat message shows no banner over its own chat', (
+    tester,
+  ) async {
+    PushMessage from(String orderId) => PushMessage(
+      title: 'رسالة',
+      body: 'على $orderId',
+      target: NotificationTarget(type: NotificationType.chat, orderId: orderId),
+    );
+    // The screens then say so, which is enough here.
+    app.orders.listError = 'الطلب مش موجود';
+    await app.open(tester, access: AccountAccess.driver);
+    app.push.tap(
+      const NotificationTarget(type: NotificationType.chat, orderId: 'o1'),
+    );
+    await tester.pumpAndSettle();
+    expect(topRoute().name, AppRoutes.chat);
+    app.push.received.add(from('o1'));
+    await tester.pumpAndSettle();
+    expect(find.byType(AppToastCard), findsNothing);
+
+    app.push.received.add(from('o2'));
+    await tester.pumpAndSettle();
+    expect(find.text('على o2'), findsOneWidget);
+    AppToast.hide();
+    await tester.pumpAndSettle();
+  });
+
+  test('received messages reach the app until it stops listening', () async {
+    final source = _FakePushDataSource();
+    final seen = <PushMessage>[];
+    final cubit = ReceivedPushCubit(
+      WatchReceivedPushUseCase(PushRepoImpl(source)),
+    )..start();
+    cubit.stream.listen((state) {
+      if (state is SuccessState<PushMessage>) seen.add(state.data);
+    });
+    const message = PushMessage(
+      title: 'ع',
+      body: 'ن',
+      target: NotificationTarget(type: NotificationType.general),
+    );
+    source.received
+      ..addError(Exception('unreadable'))
+      ..add(message);
+    await pumpEventQueue();
+    expect(seen, [message]);
+    expect(source.soundRequests, 1);
+    await cubit.close();
+    expect(source.received.hasListener, isFalse);
+  });
+
+  test('a push message without a title or a body is left out', () {
+    PushMessage? read(RemoteNotification? notification) =>
+        AppNotificationDto.fromPush(
+          RemoteMessage(
+            notification: notification,
+            data: const {'type': 'chat', 'orderId': 'o1'},
+          ),
+        );
+    final message = read(const RemoteNotification(title: 'ع', body: 'ن'))!;
+    expect((message.title, message.body), ('ع', 'ن'));
+    expect(message.target.type, NotificationType.chat);
+    expect(message.target.orderId, 'o1');
+    expect(read(null), isNull);
+    expect(read(const RemoteNotification(title: 'ع')), isNull);
+    expect(read(const RemoteNotification(title: ' ', body: 'ن')), isNull);
+  });
 
   test('a token that could not be deleted is replaced later', () async {
     SharedPreferences.setMockInitialValues({});

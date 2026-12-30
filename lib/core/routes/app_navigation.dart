@@ -34,9 +34,14 @@ class AppNavigation {
   void open(RouteSettings route) {
     final navigator = navigatorKey.currentState;
     if (navigator == null) return;
-    final top = _topOf(navigator)?.settings;
-    if (top?.name == route.name && top?.arguments == route.arguments) return;
+    if (isOnTop(route)) return;
     navigator.pushNamed(route.name!, arguments: route.arguments);
+  }
+
+  bool isOnTop(RouteSettings route) {
+    final navigator = navigatorKey.currentState;
+    final top = navigator == null ? null : _topOf(navigator)?.settings;
+    return top?.name == route.name && top?.arguments == route.arguments;
   }
 
   static Route<dynamic>? _topOf(NavigatorState navigator) {

@@ -25,6 +25,10 @@ class NotificationOpener {
     _navigation.open(_routeOf(target));
   }
 
+  /// Whether the screen that [open] would show is on top already.
+  bool isShowing(NotificationTarget target) =>
+      _navigation.isOnTop(_routeOf(target));
+
   static RouteSettings _routeOf(NotificationTarget target) => switch (target) {
     NotificationTarget(type: NotificationType.chat, :final orderId?) =>
       RouteSettings(name: AppRoutes.chat, arguments: orderId),

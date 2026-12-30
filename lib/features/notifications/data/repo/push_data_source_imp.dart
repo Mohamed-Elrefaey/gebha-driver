@@ -8,6 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:gebha_driver/features/notifications/data/model/app_notification_dto.dart';
 import 'package:gebha_driver/features/notifications/domain/entities/notification_target.dart';
+import 'package:gebha_driver/features/notifications/domain/entities/push_message.dart';
 import 'package:gebha_driver/features/notifications/domain/repo/push_data_source_interface.dart';
 
 /// Uses FCM tokens. The plugin now prefers installation ids (`register`), but
@@ -101,6 +102,17 @@ class FirebasePushDataSource implements PushDataSource {
   @override
   Stream<NotificationTarget> get openedTargets =>
       FirebaseMessaging.onMessageOpenedApp.map(_target);
+
+  @override
+  Stream<PushMessage> get receivedMessages => FirebaseMessaging.onMessage
+      .map(AppNotificationDto.fromPush)
+      .where((message) => message != null)
+      .cast<PushMessage>();
+
+  @override
+  Future<void> playSoundWhileOpen() =>
+      // With `alert: true` the message would show twice.
+      _messaging.setForegroundNotificationPresentationOptions(sound: true);
 
   static NotificationTarget _target(RemoteMessage message) =>
       AppNotificationDto.targetFromMap(message.data);

@@ -207,6 +207,8 @@ import 'package:gebha_driver/features/notifications/domain/use_case/watch_notifi
     as _i597;
 import 'package:gebha_driver/features/notifications/domain/use_case/watch_opened_push_use_case.dart'
     as _i336;
+import 'package:gebha_driver/features/notifications/domain/use_case/watch_received_push_use_case.dart'
+    as _i1022;
 import 'package:gebha_driver/features/notifications/domain/use_case/watch_unread_count_use_case.dart'
     as _i893;
 import 'package:gebha_driver/features/notifications/presentation/notification_opener.dart'
@@ -217,6 +219,8 @@ import 'package:gebha_driver/features/notifications/presentation/view_model/push
     as _i217;
 import 'package:gebha_driver/features/notifications/presentation/view_model/push_permission_cubit.dart'
     as _i90;
+import 'package:gebha_driver/features/notifications/presentation/view_model/received_push_cubit.dart'
+    as _i565;
 import 'package:gebha_driver/features/notifications/presentation/view_model/unread_count_cubit.dart'
     as _i639;
 import 'package:gebha_driver/features/orders/data/repo/order_photos_repo_imp.dart'
@@ -655,11 +659,17 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i336.WatchOpenedPushUseCase>(
       () => _i336.WatchOpenedPushUseCase(gh<_i398.PushRepo>()),
     );
+    gh.factory<_i1022.WatchReceivedPushUseCase>(
+      () => _i1022.WatchReceivedPushUseCase(gh<_i398.PushRepo>()),
+    );
     gh.factory<_i14.ApplicationCubit>(
       () => _i14.ApplicationCubit(
         gh<_i100.WatchApplicationUseCase>(),
         gh<_i215.Session>(),
       ),
+    );
+    gh.factory<_i565.ReceivedPushCubit>(
+      () => _i565.ReceivedPushCubit(gh<_i1022.WatchReceivedPushUseCase>()),
     );
     gh.factory<_i1048.SignOutUseCase>(
       () => _i1048.SignOutUseCase(
