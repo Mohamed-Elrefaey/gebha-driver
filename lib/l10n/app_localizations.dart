@@ -263,6 +263,12 @@ abstract class AppLocalizations {
   /// **'الحساب ده موقوف'**
   String get accountDisabled;
 
+  /// No description provided for @appUpdateReady.
+  ///
+  /// In ar, this message translates to:
+  /// **'فيه تحديث جديد جاهز، وهيشتغل لما تقفل التطبيق وتفتحه تاني'**
+  String get appUpdateReady;
+
   /// No description provided for @errorSignOut.
   ///
   /// In ar, this message translates to:

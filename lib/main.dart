@@ -13,6 +13,7 @@ import 'package:gebha_driver/core/session/session.dart';
 import 'package:gebha_driver/core/networking/trial_config.dart';
 import 'package:gebha_driver/core/theme/app_theme.dart';
 import 'package:gebha_driver/core/theme/theme_mode_cubit.dart';
+import 'package:gebha_driver/features/app_update/presentation/view_model/app_update_cubit.dart';
 import 'package:gebha_driver/features/notifications/domain/use_case/unregister_device_use_case.dart';
 import 'package:gebha_driver/missing_config_app.dart';
 import 'package:material_ui/material_ui.dart';
@@ -34,15 +35,20 @@ Future<void> main() async {
   final trial = serviceLocator<TrialConfig>();
   unawaited(trial.wake());
   AppLifecycleListener(onResume: trial.wake);
+  final appUpdate = serviceLocator<AppUpdateCubit>();
+  AppLifecycleListener(onResume: appUpdate.check);
   runApp(
     MultiBlocProvider(
       providers: [
         BlocProvider.value(value: themeMode),
         BlocProvider.value(value: locale),
+        BlocProvider.value(value: appUpdate),
       ],
       child: const GebhaDriver(),
     ),
   );
+  // Not awaited: it is slow on a bad connection, and the app works without it.
+  unawaited(appUpdate.check());
 }
 
 class GebhaDriver extends StatefulWidget {

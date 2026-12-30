@@ -105,6 +105,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get accountDisabled => 'الحساب ده موقوف';
 
   @override
+  String get appUpdateReady =>
+      'فيه تحديث جديد جاهز، وهيشتغل لما تقفل التطبيق وتفتحه تاني';
+
+  @override
   String get errorSignOut => 'مقدرناش نسجّل خروجك، جرّب تاني';
 
   @override

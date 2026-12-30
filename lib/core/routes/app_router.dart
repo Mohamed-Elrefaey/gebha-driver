@@ -9,6 +9,7 @@ import 'package:gebha_driver/features/access/presentation/view_model/application
 import 'package:gebha_driver/features/account/presentation/view_model/account_cubit.dart';
 import 'package:gebha_driver/features/app_section/view/app_section_screen.dart';
 import 'package:gebha_driver/features/app_section/view_model/app_section_cubit.dart';
+import 'package:gebha_driver/features/app_update/presentation/view/widget/app_update_notice.dart';
 import 'package:gebha_driver/features/auth/domain/entities/phone_verification.dart';
 import 'package:gebha_driver/features/auth/presentation/view/screens/complete_profile_screen.dart';
 import 'package:gebha_driver/features/auth/presentation/view/screens/login_screen.dart';
@@ -147,7 +148,9 @@ abstract final class AppRouter {
         BlocProvider(create: (_) => serviceLocator<ErrandsCubit>()),
         BlocProvider(create: (_) => serviceLocator<WalletCubit>()..load()),
       ],
-      child: const PushListener(child: AppSectionScreen()),
+      child: const AppUpdateNotice(
+        child: PushListener(child: AppSectionScreen()),
+      ),
     ),
     AppRoutes.notifications: (_) => MultiBlocProvider(
       providers: [

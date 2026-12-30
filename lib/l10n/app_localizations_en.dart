@@ -120,6 +120,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get accountDisabled => 'This account is suspended';
 
   @override
+  String get appUpdateReady =>
+      'A new update is ready. It starts when you close the app and open it again';
+
+  @override
   String get errorSignOut => 'We couldn\'t sign you out. Try again';
 
   @override

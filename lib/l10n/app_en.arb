@@ -28,6 +28,7 @@
   "pageNotReady": "This page isn't ready yet",
   "sessionExpired": "Your session has ended. Sign in again",
   "accountDisabled": "This account is suspended",
+  "appUpdateReady": "A new update is ready. It starts when you close the app and open it again",
   "errorSignOut": "We couldn't sign you out. Try again",
   "loadingMessage": "Loading...",
   "phoneInvalid": "This mobile number isn't valid",

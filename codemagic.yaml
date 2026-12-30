@@ -38,3 +38,117 @@ workflows:
           rm -r Payload
     artifacts:
       - build/ipa/*.ipa
+
+  # The four Shorebird workflows, for updates over the air: a release is a full
+  # build that people install, and a patch is a change of the Dart code sent to it.
+  # They need SHOREBIRD_TOKEN, marked as secret, in the variable group `shorebird`.
+  # They are started by hand too, and build prod, the only flavor with Firebase files.
+  #
+  # A patch must be built like its release, so the Xcode and CocoaPods versions
+  # are fixed here.
+  shorebird-release-android:
+    name: Shorebird release, driver Android
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment: &shorebird_environment
+      flutter: 3.50.3
+      xcode: 26.6
+      cocoapods: 1.16.2
+      groups:
+        - shorebird
+    scripts:
+      - &shorebird_check
+        name: Check the Shorebird settings
+        script: |
+          [ -f shorebird.yaml ] || { echo "shorebird.yaml is missing, run shorebird init"; exit 1; }
+          [ -n "$SHOREBIRD_TOKEN" ] || { echo "SHOREBIRD_TOKEN is missing from the group shorebird"; exit 1; }
+      - &shorebird_install
+        name: Install Shorebird
+        script: |
+          set -eo pipefail
+          curl -fsSL https://shorebird.dev/install.sh | bash
+          echo PATH="$HOME/.shorebird/bin:$PATH" >> $CM_ENV
+      - &shorebird_packages
+        name: Get packages
+        script: flutter pub get
+      - name: Release
+        script: |
+          shorebird release android --artifact apk --flavor prod \
+            --flutter-version=3.50.3
+    artifacts:
+      - build/app/outputs/flutter-apk/*.apk
+      - build/app/outputs/bundle/**/*.aab
+
+  shorebird-patch-android:
+    name: Shorebird patch, driver Android
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment: *shorebird_environment
+    inputs: &shorebird_patch_inputs
+      release_version:
+        description: The version of the release to patch, such as 1.0.0+1
+      track:
+        description: Who gets the patch. Only stable reaches the users
+        type: choice
+        options:
+          - staging
+          - stable
+        default: staging
+    scripts:
+      - *shorebird_check
+      - &shorebird_check_version
+        name: Check the version
+        script: |
+          echo "${{ inputs.release_version }}" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+\+[0-9]+$' \
+            || { echo "Write the version like 1.0.0+1"; exit 1; }
+      - *shorebird_install
+      - *shorebird_packages
+      - name: Patch
+        script: |
+          shorebird patch android --flavor prod \
+            --release-version="${{ inputs.release_version }}" \
+            --track="${{ inputs.track }}"
+
+  shorebird-release-ios:
+    name: Shorebird release, driver iPhone (unsigned ipa)
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment: *shorebird_environment
+    scripts:
+      - *shorebird_check
+      - *shorebird_install
+      - *shorebird_packages
+      - name: Release
+        script: |
+          shorebird release ios --no-codesign --flavor prod \
+            --flutter-version=3.50.3
+      - name: Pack the app as an .ipa
+        script: |
+          # Without signing, Shorebird makes only the archive.
+          set -e
+          app=build/ios/archive/Runner.xcarchive/Products/Applications/Runner.app
+          [ -f "$app/GoogleService-Info.plist" ] || { echo "The Firebase file was not copied"; exit 1; }
+          mkdir -p build/ipa/Payload
+          ditto "$app" build/ipa/Payload/Runner.app
+          cd build/ipa
+          zip -qry gebha-driver-shorebird.ipa Payload
+          rm -r Payload
+    artifacts:
+      - build/ipa/*.ipa
+
+  shorebird-patch-ios:
+    name: Shorebird patch, driver iPhone
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment: *shorebird_environment
+    inputs: *shorebird_patch_inputs
+    scripts:
+      - *shorebird_check
+      - *shorebird_check_version
+      - *shorebird_install
+      - *shorebird_packages
+      - name: Patch
+        script: |
+          shorebird patch ios --no-codesign --flavor prod \
+            --release-version="${{ inputs.release_version }}" \
+            --track="${{ inputs.track }}"

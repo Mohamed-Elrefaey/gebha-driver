@@ -51,6 +51,20 @@ import 'package:gebha_driver/features/account/presentation/view_model/account_cu
     as _i300;
 import 'package:gebha_driver/features/app_section/view_model/app_section_cubit.dart'
     as _i640;
+import 'package:gebha_driver/features/app_update/data/repo/app_update_data_source_imp.dart'
+    as _i397;
+import 'package:gebha_driver/features/app_update/data/repo/app_update_repo_imp.dart'
+    as _i937;
+import 'package:gebha_driver/features/app_update/domain/repo/app_update_data_source_interface.dart'
+    as _i53;
+import 'package:gebha_driver/features/app_update/domain/repo/app_update_repo_interface.dart'
+    as _i480;
+import 'package:gebha_driver/features/app_update/domain/use_case/check_app_update_use_case.dart'
+    as _i10;
+import 'package:gebha_driver/features/app_update/domain/use_case/download_app_update_use_case.dart'
+    as _i389;
+import 'package:gebha_driver/features/app_update/presentation/view_model/app_update_cubit.dart'
+    as _i760;
 import 'package:gebha_driver/features/auth/data/repo/auth_data_source_imp.dart'
     as _i104;
 import 'package:gebha_driver/features/auth/data/repo/auth_repo_imp.dart'
@@ -174,7 +188,7 @@ import 'package:gebha_driver/features/notifications/domain/repo/notifications_re
 import 'package:gebha_driver/features/notifications/domain/repo/push_data_source_interface.dart'
     as _i1072;
 import 'package:gebha_driver/features/notifications/domain/repo/push_repo_interface.dart'
-    as _i397;
+    as _i398;
 import 'package:gebha_driver/features/notifications/domain/use_case/is_push_allowed_use_case.dart'
     as _i1008;
 import 'package:gebha_driver/features/notifications/domain/use_case/mark_all_read_use_case.dart'
@@ -457,6 +471,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i310.ApplicationRepo>(
       () => _i294.ApplicationRepoImpl(gh<_i1073.ApplicationDataSource>()),
     );
+    gh.lazySingleton<_i53.AppUpdateDataSource>(
+      () => _i397.AppUpdateDataSourceImpl(),
+    );
     gh.factory<_i100.WatchApplicationUseCase>(
       () => _i100.WatchApplicationUseCase(gh<_i310.ApplicationRepo>()),
     );
@@ -580,8 +597,11 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i1055.GetOrderPhotoUseCase>(
       () => _i1055.GetOrderPhotoUseCase(gh<_i942.OrderPhotosRepo>()),
     );
+    gh.lazySingleton<_i480.AppUpdateRepo>(
+      () => _i937.AppUpdateRepoImpl(gh<_i53.AppUpdateDataSource>()),
+    );
     gh.factory<_i794.AccessCubit>(() => _i794.AccessCubit(gh<_i215.Session>()));
-    gh.lazySingleton<_i397.PushRepo>(
+    gh.lazySingleton<_i398.PushRepo>(
       () => _i948.PushRepoImpl(gh<_i1072.PushDataSource>()),
     );
     gh.factory<_i985.CompleteProfileUseCase>(
@@ -618,22 +638,22 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i446.CompleteProfileCubit(gh<_i985.CompleteProfileUseCase>()),
     );
     gh.factory<_i1008.IsPushAllowedUseCase>(
-      () => _i1008.IsPushAllowedUseCase(gh<_i397.PushRepo>()),
+      () => _i1008.IsPushAllowedUseCase(gh<_i398.PushRepo>()),
     );
     gh.factory<_i687.RegisterDeviceUseCase>(
-      () => _i687.RegisterDeviceUseCase(gh<_i397.PushRepo>()),
+      () => _i687.RegisterDeviceUseCase(gh<_i398.PushRepo>()),
     );
     gh.factory<_i633.RequestPushPermissionOnceUseCase>(
-      () => _i633.RequestPushPermissionOnceUseCase(gh<_i397.PushRepo>()),
+      () => _i633.RequestPushPermissionOnceUseCase(gh<_i398.PushRepo>()),
     );
     gh.factory<_i31.RequestPushPermissionUseCase>(
-      () => _i31.RequestPushPermissionUseCase(gh<_i397.PushRepo>()),
+      () => _i31.RequestPushPermissionUseCase(gh<_i398.PushRepo>()),
     );
     gh.factory<_i564.UnregisterDeviceUseCase>(
-      () => _i564.UnregisterDeviceUseCase(gh<_i397.PushRepo>()),
+      () => _i564.UnregisterDeviceUseCase(gh<_i398.PushRepo>()),
     );
     gh.factory<_i336.WatchOpenedPushUseCase>(
-      () => _i336.WatchOpenedPushUseCase(gh<_i397.PushRepo>()),
+      () => _i336.WatchOpenedPushUseCase(gh<_i398.PushRepo>()),
     );
     gh.factory<_i14.ApplicationCubit>(
       () => _i14.ApplicationCubit(
@@ -796,6 +816,12 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i753.WithdrawItemChangeUseCase>(
       () => _i753.WithdrawItemChangeUseCase(gh<_i615.OrdersRepo>()),
     );
+    gh.factory<_i10.CheckAppUpdateUseCase>(
+      () => _i10.CheckAppUpdateUseCase(gh<_i480.AppUpdateRepo>()),
+    );
+    gh.factory<_i389.DownloadAppUpdateUseCase>(
+      () => _i389.DownloadAppUpdateUseCase(gh<_i480.AppUpdateRepo>()),
+    );
     gh.factory<_i792.SavedPhotoCubit>(
       () => _i792.SavedPhotoCubit(gh<_i1055.GetOrderPhotoUseCase>()),
     );
@@ -870,6 +896,12 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i124.MakeOfferUseCase>(),
         gh<_i931.WithdrawOfferUseCase>(),
         gh<_i806.StartErrandUseCase>(),
+      ),
+    );
+    gh.factory<_i760.AppUpdateCubit>(
+      () => _i760.AppUpdateCubit(
+        gh<_i10.CheckAppUpdateUseCase>(),
+        gh<_i389.DownloadAppUpdateUseCase>(),
       ),
     );
     gh.factory<_i877.SaveNameUseCase>(
