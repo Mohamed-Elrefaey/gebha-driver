@@ -8,5 +8,8 @@ class AcceptOrderUseCase {
 
   final OrdersRepo _ordersRepo;
 
-  Future<ResultApi<void>> call(String orderId) => _ordersRepo.accept(orderId);
+  Future<ResultApi<void>> call(
+    String orderId, {
+    required DateTime? seenEditedAt,
+  }) => _ordersRepo.accept(orderId, seenEditedAt: seenEditedAt);
 }

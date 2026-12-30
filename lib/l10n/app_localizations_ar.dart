@@ -33,6 +33,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get errorTooManyRequests => 'طلبت كتير ورا بعض، استنى شوية وجرّب تاني';
 
   @override
+  String get errorOrderChanged =>
+      'العميل لسه معدّل الطلب ده، راجعه واقبله تاني';
+
+  @override
   String get errorOrderTaken => 'سواق تاني سبقك وقبل الطلب ده، شوف طلب غيره';
 
   @override

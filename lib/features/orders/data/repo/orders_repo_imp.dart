@@ -51,9 +51,12 @@ class OrdersRepoImpl implements OrdersRepo {
       _dataSource.watchItems(orderId).toResults('watchItems');
 
   @override
-  Future<ResultApi<void>> accept(String orderId) => guardCallable(
+  Future<ResultApi<void>> accept(
+    String orderId, {
+    required DateTime? seenEditedAt,
+  }) => guardCallable(
     'acceptOrder',
-    () => _dataSource.accept(orderId),
+    () => _dataSource.accept(orderId, seenEditedAt: seenEditedAt),
     fallback: texts.errorAcceptOrder,
   );
 

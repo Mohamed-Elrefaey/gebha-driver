@@ -54,8 +54,11 @@ class OrderActionCubit extends Cubit<BaseState<OrderAction>?> {
   int? get attemptsLeft => _attemptsLeft;
   int? _attemptsLeft;
 
-  Future<void> accept(String orderId) =>
-      _run(() => _acceptOrder(orderId), (_) => OrderAction.accepted);
+  Future<void> accept(String orderId, {required DateTime? seenEditedAt}) =>
+      _run(
+        () => _acceptOrder(orderId, seenEditedAt: seenEditedAt),
+        (_) => OrderAction.accepted,
+      );
 
   Future<void> advance(String orderId, OrderStatus status) =>
       _run(() => _advanceOrder(orderId, status), (_) => OrderAction.advanced);

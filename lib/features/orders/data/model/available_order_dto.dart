@@ -32,6 +32,7 @@ abstract final class AvailableOrderDto {
       outstandingFee: OrderFields.amount(data[FirestoreFields.outstandingFee]),
       distanceMeters: OrderFields.amount(data[FirestoreFields.distanceMeters]),
       createdAt: OrderFields.time(data[FirestoreFields.createdAt]),
+      editedAt: OrderFields.time(data[FirestoreFields.editedAt]),
     );
   }
 }

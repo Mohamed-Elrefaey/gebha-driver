@@ -22,6 +22,7 @@ class AvailableOrder {
     this.outstandingFee,
     this.distanceMeters,
     this.createdAt,
+    this.editedAt,
   });
 
   final String id;
@@ -54,6 +55,9 @@ class AvailableOrder {
   /// By road, from the first pickup to the customer.
   final int? distanceMeters;
   final DateTime? createdAt;
+
+  /// When the customer last changed it. Accepting says which version was seen.
+  final DateTime? editedAt;
 }
 
 /// The nearest first. Orders without a place come last. Without [from] the

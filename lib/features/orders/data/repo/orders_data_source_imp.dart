@@ -102,8 +102,11 @@ class FirebaseOrdersDataSource implements OrdersDataSource {
       );
 
   @override
-  Future<void> accept(String orderId) =>
-      _call('acceptOrder', orderId, const {});
+  Future<void> accept(String orderId, {required DateTime? seenEditedAt}) =>
+      _call('acceptOrder', orderId, {
+        // Null says that it was never edited.
+        'seenEditedAt': seenEditedAt?.millisecondsSinceEpoch,
+      });
 
   @override
   Future<void> advance(String orderId, OrderStatus status) =>

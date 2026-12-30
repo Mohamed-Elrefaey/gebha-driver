@@ -111,8 +111,16 @@ class FakeOrdersRepo implements OrdersRepo {
   BillStatus billAnswer = BillStatus.open;
 
   @override
-  Future<ResultApi<void>> accept(String orderId) =>
-      _act(('accept', orderId), null);
+  Future<ResultApi<void>> accept(
+    String orderId, {
+    required DateTime? seenEditedAt,
+  }) {
+    this.seenEditedAt = seenEditedAt;
+    return _act(('accept', orderId), null);
+  }
+
+  /// Of the last order that was accepted.
+  DateTime? seenEditedAt;
 
   @override
   Future<ResultApi<void>> advance(String orderId, OrderStatus status) =>

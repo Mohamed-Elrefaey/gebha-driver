@@ -19,7 +19,10 @@ abstract interface class OrdersRepo {
   Stream<ResultApi<DriverOrder>> watchOrder(String orderId);
   Stream<ResultApi<List<OrderItem>>> watchItems(String orderId);
 
-  Future<ResultApi<void>> accept(String orderId);
+  Future<ResultApi<void>> accept(
+    String orderId, {
+    required DateTime? seenEditedAt,
+  });
   Future<ResultApi<void>> advance(String orderId, OrderStatus status);
 
   /// [photo] is the Storage path of the bill's photo.

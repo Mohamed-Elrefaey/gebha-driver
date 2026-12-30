@@ -55,7 +55,7 @@ class _AvailableOrderScreenState extends State<AvailableOrderScreen> {
       SuccessState(data: null) => true,
       _ => false,
     };
-    if (state case SuccessState(:final data?)) _order ??= data;
+    if (state case SuccessState(:final data?)) _order = data;
     final order = _order;
     // Accepting it takes it off the list too, a moment before the answer.
     final isGone =
@@ -99,6 +99,7 @@ class _AvailableOrderScreenState extends State<AvailableOrderScreen> {
                           isLoading: action is LoadingState,
                           onTap: () => context.read<OrderActionCubit>().accept(
                             widget.orderId,
+                            seenEditedAt: order?.editedAt,
                           ),
                         ),
                 ),

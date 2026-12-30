@@ -16,7 +16,7 @@ abstract interface class OrdersDataSource {
   Stream<DriverOrder?> watchOrder(String orderId);
   Stream<List<OrderItem>> watchItems(String orderId);
 
-  Future<void> accept(String orderId);
+  Future<void> accept(String orderId, {required DateTime? seenEditedAt});
   Future<void> advance(String orderId, OrderStatus status);
   Future<BillStatus> submitBill(String orderId, int itemsTotal, String photo);
   Future<void> proposeItemChange(ItemProposal proposal);

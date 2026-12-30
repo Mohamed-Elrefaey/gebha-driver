@@ -78,6 +78,7 @@ abstract final class FirestoreFields {
   static const String oldName = 'oldName';
   static const String orderId = 'orderId';
   static const String orderNumber = 'orderNumber';
+  static const String editedAt = 'editedAt';
   static const String outstandingFee = 'outstandingFee';
   static const String path = 'path';
   static const String payment = 'payment';

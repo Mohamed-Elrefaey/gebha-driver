@@ -36,6 +36,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Too many requests in a row. Wait a bit and try again';
 
   @override
+  String get errorOrderChanged =>
+      'The customer has just changed this order. Check it and accept it again';
+
+  @override
   String get errorOrderTaken =>
       'Another driver accepted this order first. Pick a different one';
 

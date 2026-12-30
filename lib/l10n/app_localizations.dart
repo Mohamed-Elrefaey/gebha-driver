@@ -137,6 +137,12 @@ abstract class AppLocalizations {
   /// **'طلبت كتير ورا بعض، استنى شوية وجرّب تاني'**
   String get errorTooManyRequests;
 
+  /// No description provided for @errorOrderChanged.
+  ///
+  /// In ar, this message translates to:
+  /// **'العميل لسه معدّل الطلب ده، راجعه واقبله تاني'**
+  String get errorOrderChanged;
+
   /// No description provided for @errorOrderTaken.
   ///
   /// In ar, this message translates to:

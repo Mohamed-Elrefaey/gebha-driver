@@ -7,6 +7,7 @@
   "errorServer": "Something went wrong on our side. Try again",
   "errorServiceUnavailable": "The service isn't available right now. Check your internet and try again in a bit",
   "errorTooManyRequests": "Too many requests in a row. Wait a bit and try again",
+  "errorOrderChanged": "The customer has just changed this order. Check it and accept it again",
   "errorOrderTaken": "Another driver accepted this order first. Pick a different one",
   "errorBillPending": "Enter the bill first. If it needs approval, wait for the customer's answer",
   "errorBillObjected": "The customer objected to this bill. Change the amount or take a new photo of the receipt",

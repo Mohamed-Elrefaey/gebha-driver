@@ -356,6 +356,39 @@ void main() {
       await endToast(tester);
     });
 
+    testWidgets('it shows what the customer edited, and says what was seen', (
+      tester,
+    ) async {
+      AvailableOrder read(String text, [Timestamp? editedAt]) =>
+          AvailableOrderDto.fromMap('1', {
+            'number': 1,
+            'type': 'send',
+            'description': text,
+            'editedAt': ?editedAt,
+          })!;
+      app.orders.available = [read('ورق')];
+      await app.open(tester, access: AccountAccess.driver);
+      app.navigation.navigatorKey.currentState!.pushNamed(
+        AppRoutes.availableOrder,
+        arguments: app.orders.available.first,
+      );
+      await tester.pumpAndSettle();
+      app.orders.actionError = 'العميل لسه معدّل الطلب ده';
+      await tapText(tester, 'اقبل الطلب');
+      expect(app.orders.seenEditedAt, isNull);
+      expect(find.text('العميل لسه معدّل الطلب ده'), findsOneWidget);
+      await endToast(tester);
+
+      final edited = Timestamp.fromMillisecondsSinceEpoch(5000);
+      app.orders.change(() => app.orders.available = [read('كتب', edited)]);
+      await tester.pumpAndSettle();
+      expect(find.text('كتب'), findsOneWidget);
+      expect(find.text('ورق'), findsNothing);
+      await tapText(tester, 'اقبل الطلب');
+      expect(app.orders.seenEditedAt, edited.toDate());
+      await endToast(tester);
+    });
+
     Future<void> openFromPush(WidgetTester tester) async {
       await app.open(tester, access: AccountAccess.driver);
       app.push.tap(
