@@ -10,6 +10,27 @@ abstract final class DriverApplicationDto {
       final Map<dynamic, dynamic> rejection => rejection,
       _ => const <dynamic, dynamic>{},
     };
+    final documents = switch (data?[FirestoreFields.documents]) {
+      final Map<dynamic, dynamic> documents => documents,
+      _ => const <dynamic, dynamic>{},
+    };
+    final rejected = switch (rejection[FirestoreFields.documents]) {
+      final List<dynamic> documents => _kinds(documents),
+      _ => const <DocumentKind>{},
+    };
+    // Nobody has accepted a photo of another vehicle yet.
+    bool isNew(DocumentKind kind) =>
+        data?[FirestoreFields.status] == 'rejected' &&
+        !rejected.contains(kind) &&
+        switch ((documents[kind.name], data?[FirestoreFields.reviewedAt])) {
+          (
+            {FirestoreFields.uploadedAt: final Timestamp uploadedAt},
+            final Timestamp reviewedAt,
+          ) =>
+            uploadedAt.compareTo(reviewedAt) > 0,
+          _ => false,
+        };
+    final uploaded = _kinds(documents.keys);
     return DriverApplication(
       status: switch (data?[FirestoreFields.status]) {
         null => ApplicationStatus.draft,
@@ -22,18 +43,15 @@ abstract final class DriverApplicationDto {
         final Timestamp time => time.toDate(),
         _ => null,
       },
-      documents: switch (data?[FirestoreFields.documents]) {
-        final Map<dynamic, dynamic> documents => _kinds(documents.keys),
-        _ => const {},
+      documents: {
+        for (final kind in uploaded)
+          if (!isNew(kind)) kind,
       },
       rejectionReason: switch (rejection[FirestoreFields.reason]) {
         final String reason when reason.isNotEmpty => reason,
         _ => null,
       },
-      rejectedDocuments: switch (rejection[FirestoreFields.documents]) {
-        final List<dynamic> documents => _kinds(documents),
-        _ => const {},
-      },
+      rejectedDocuments: rejected.intersection(uploaded),
     );
   }
 

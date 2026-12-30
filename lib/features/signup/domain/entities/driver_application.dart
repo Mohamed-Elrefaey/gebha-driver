@@ -77,7 +77,8 @@ class ApplicationRejection {
   /// The admin's words.
   final String reason;
 
-  /// To be photographed again. The others stay accepted.
+  /// To be photographed again. The others stay accepted, unless the vehicle they
+  /// belong to is changed.
   final Set<DriverDocument> documents;
 }
 
@@ -127,15 +128,27 @@ class DriverApplication {
   bool canEdit(DriverDocument document) => switch (status) {
     ApplicationStatus.draft => true,
     ApplicationStatus.rejected =>
-      rejection?.documents.contains(document) ?? false,
+      (rejection?.documents.contains(document) ?? false) ||
+          _isOfNewVehicle(document),
     ApplicationStatus.pending || ApplicationStatus.approved => false,
   };
+
+  /// Whether the vehicle was changed after the rejection, which drops its photos.
+  /// The rules let only such photos be written.
+  bool _isOfNewVehicle(DriverDocument document) {
+    if (document.step != SignupStep.vehicleDocs) return false;
+    final uploaded = documents[document];
+    return uploaded == null || _isAfterReview(uploaded);
+  }
 
   /// False also for a rejected photo that was not replaced yet.
   bool hasPhoto(DriverDocument document) {
     final uploaded = documents[document];
     if (uploaded == null) return false;
-    if (!isRejected || !canEdit(document)) return true;
+    return !isRejected || !canEdit(document) || _isAfterReview(uploaded);
+  }
+
+  bool _isAfterReview(UploadedDocument uploaded) {
     final uploadedAt = uploaded.uploadedAt;
     if (uploadedAt == null) return true;
     final reviewedAt = this.reviewedAt;

@@ -51,15 +51,12 @@ class ReviewStep extends StatelessWidget {
     final application = view.application;
     final vehicle = application.vehicle;
     final missing = view.missing;
-    final isRejected = application.isRejected;
 
     Widget detail(ApplicationItem item, String label, String? value) => _Row(
       label: label,
       value: value,
       isMissing: missing.contains(item),
-      onTap: isRejected
-          ? null
-          : () => context.read<SignupCubit>().openFromReview(item.step),
+      onTap: () => context.read<SignupCubit>().openFromReview(item.step),
     );
 
     return SignupStepLayout(
@@ -67,9 +64,11 @@ class ReviewStep extends StatelessWidget {
       title: missing.isEmpty
           ? context.l10n.reviewReadyTitle
           : context.l10n.reviewMissingTitle,
-      subtitle: missing.isEmpty
-          ? context.l10n.reviewReadySubtitle
-          : context.l10n.reviewMissingSubtitle,
+      subtitle: missing.isNotEmpty
+          ? context.l10n.reviewMissingSubtitle
+          : application.isRejected
+          ? context.l10n.reviewCorrectSubtitle
+          : context.l10n.reviewReadySubtitle,
       nextTitle: context.l10n.sendForActivation,
       hasBack: false,
       onNext: () => _send(context),

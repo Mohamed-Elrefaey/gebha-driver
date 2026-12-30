@@ -212,7 +212,7 @@ void main() {
     expect(find.text('مقبول'), findsNWidgets(2));
     expect(find.text('تسجيل الخروج'), findsOneWidget);
 
-    await tapText(tester, 'ارفع صورة تانية');
+    await tapText(tester, 'صلّح وابعت تاني');
     expect(topRoute(), AppRoutes.signup);
     // A new photo is saved while the application is still rejected.
     app.application.change(_rejected);
@@ -421,6 +421,29 @@ void main() {
       });
       expect(application.rejectionReason, _reason);
       expect(application.rejectedDocuments, {DocumentKind.selfie});
+
+      // The vehicle was changed: its rejected license is gone, and nobody has
+      // accepted the new photo of it.
+      Map<String, Object> at(int day) => {
+        'path': 'a',
+        'uploadedAt': Timestamp.fromDate(DateTime(2026, 12, day)),
+      };
+      Map<String, Object> changed(String status) => {
+        'status': status,
+        'reviewedAt': Timestamp.fromDate(DateTime(2026, 12, 2)),
+        'documents': {'selfie': at(1), 'vehiclePhoto': at(3)},
+        'rejection': {
+          'reason': _reason,
+          'documents': ['license'],
+        },
+      };
+      final corrected = DriverApplicationDto.fromMap(changed('rejected'));
+      expect(corrected.documents, {DocumentKind.selfie});
+      expect(corrected.rejectedDocuments, isEmpty);
+      expect(
+        DriverApplicationDto.fromMap(changed('pending')).documents,
+        hasLength(2),
+      );
       expect(
         () => DriverApplicationDto.fromMap({'status': 'new'}),
         throwsFormatException,

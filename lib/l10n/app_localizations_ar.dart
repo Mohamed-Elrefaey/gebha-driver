@@ -231,7 +231,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get documentAccepted => 'مقبول';
 
   @override
-  String get uploadAnotherPhoto => 'ارفع صورة تانية';
+  String get correctApplication => 'صلّح وابعت تاني';
 
   @override
   String get reviewStepReceived => 'استلمنا مستنداتك';
@@ -1510,6 +1510,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get reviewReadySubtitle => 'بص على بياناتك قبل ما تبعتها للإدارة';
 
   @override
+  String get reviewCorrectSubtitle =>
+      'لو الاسم أو نوع التوصيل أو رقم اللوحة فيه غلط، دوس عليه وعدّله قبل ما تبعت';
+
+  @override
   String get reviewMissingSubtitle => 'دوس على كل حاجة ناقصة عشان تكمّلها';
 
   @override
@@ -1633,6 +1637,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get signupLastStep => 'آخر خطوة';
+
+  @override
+  String get signupCorrection => 'تعديل البيانات';
 
   @override
   String get next => 'التالي';

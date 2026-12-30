@@ -249,7 +249,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get documentAccepted => 'Accepted';
 
   @override
-  String get uploadAnotherPhoto => 'Upload another photo';
+  String get correctApplication => 'Fix and send again';
 
   @override
   String get reviewStepReceived => 'We received your documents';
@@ -1574,6 +1574,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Check your details before you send them to our team';
 
   @override
+  String get reviewCorrectSubtitle =>
+      'If your name, delivery type or plate number is wrong, tap it to fix it before you send';
+
+  @override
   String get reviewMissingSubtitle => 'Tap each missing item to complete it';
 
   @override
@@ -1700,6 +1704,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get signupLastStep => 'Last step';
+
+  @override
+  String get signupCorrection => 'Edit your details';
 
   @override
   String get next => 'Next';

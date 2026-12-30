@@ -55,7 +55,7 @@ class RejectedApplication extends StatelessWidget {
           },
         ),
         CustomButton(
-          title: context.l10n.uploadAnotherPhoto,
+          title: context.l10n.correctApplication,
           onTap: () => Navigator.pushNamed(context, AppRoutes.signup),
         ),
       ],
