@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:developer';
 
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gebha_driver/core/di/service_locator.dart';
@@ -33,7 +34,10 @@ Future<void> main() async {
   }
   configureDependencies();
   final trial = serviceLocator<TrialConfig>();
-  unawaited(trial.wake());
+  // Also after signing in, because its address is only for signed-in users.
+  serviceLocator<FirebaseAuth>().authStateChanges().listen((user) {
+    if (user != null) unawaited(trial.wake());
+  });
   AppLifecycleListener(onResume: trial.wake);
   final appUpdate = serviceLocator<AppUpdateCubit>();
   AppLifecycleListener(onResume: appUpdate.check);
