@@ -11,6 +11,7 @@ import 'package:gebha_driver/core/widgets/tab_status.dart';
 import 'package:gebha_driver/features/account/domain/entities/driver_profile.dart';
 import 'package:gebha_driver/features/account/presentation/view/widget/language_picker.dart';
 import 'package:gebha_driver/features/account/presentation/view/widget/profile_skeleton.dart';
+import 'package:gebha_driver/features/account/presentation/view/widget/support_entry.dart';
 import 'package:gebha_driver/features/account/presentation/view/widget/theme_mode_picker.dart';
 import 'package:gebha_driver/features/account/presentation/view_model/account_cubit.dart';
 import 'package:gebha_driver/features/auth/presentation/view/widget/sign_out_button.dart';
@@ -50,6 +51,8 @@ class AccountScreen extends StatelessWidget {
           const SizedBox(height: AppSpacing.sm),
           LanguagePicker(locale: locale.state, onChanged: locale.choose),
           const SizedBox(height: AppSpacing.xxl),
+          const SupportEntry(),
+          const SizedBox(height: AppSpacing.lg),
           const SignOutButton(),
         ],
       ),

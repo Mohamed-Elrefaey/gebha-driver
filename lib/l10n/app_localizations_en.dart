@@ -2014,4 +2014,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get languageEnglish => 'English';
+
+  @override
+  String get support => 'Support';
+
+  @override
+  String get supportHint =>
+      'Contact us if there\'s a problem. Our contacts are on the website. Tap a line to copy it.';
+
+  @override
+  String get supportPhone => 'Support phone';
+
+  @override
+  String get supportEmail => 'Support email';
+
+  @override
+  String get supportWebsite => 'Gebha website';
+
+  @override
+  String get copied => 'Copied';
 }

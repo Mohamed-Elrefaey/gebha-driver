@@ -72,6 +72,9 @@ void main() {
     await app.open(tester, access: AccountAccess.driver);
     await tapText(tester, 'حسابي');
     app.session.signOutResult = const AppError('فشل');
+    // To the end of the list, where the button is clear of the tab bar.
+    await tester.drag(find.byType(ListView).last, const Offset(0, -600));
+    await tester.pumpAndSettle();
     await tapText(tester, 'تسجيل الخروج');
     expect(find.text('فشل'), findsOneWidget);
     expect(find.byType(AccountScreen), findsOneWidget);

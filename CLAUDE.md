@@ -31,6 +31,8 @@ flutter test
 flutter build apk --debug       # the prod flavor
 flutter run   # photos and the server come from appConfig/trial, see docs/trial_server.md of gebha
 python tool/build_icons.py      # launcher icons, needs Pillow
+# The support sheet shows a phone and email only when a build gets them with
+# --dart-define=SUPPORT_PHONE=... --dart-define=SUPPORT_EMAIL=...
 ```
 
 `codemagic.yaml` builds an unsigned `.ipa`, started by hand in Codemagic.

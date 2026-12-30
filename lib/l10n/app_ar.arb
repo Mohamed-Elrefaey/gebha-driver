@@ -1046,5 +1046,11 @@
   "filterOrders": "الطلبات",
   "language": "اللغة",
   "languageArabic": "العربية",
-  "languageEnglish": "English"
+  "languageEnglish": "English",
+  "support": "الدعم",
+  "supportHint": "لو في مشكلة كلّمنا. بيانات التواصل في موقعنا، اضغط على أي سطر علشان تنسخه.",
+  "supportPhone": "رقم الدعم",
+  "supportEmail": "إيميل الدعم",
+  "supportWebsite": "موقع جبها",
+  "copied": "اتنسخ"
 }

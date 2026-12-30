@@ -1936,4 +1936,23 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get languageEnglish => 'English';
+
+  @override
+  String get support => 'الدعم';
+
+  @override
+  String get supportHint =>
+      'لو في مشكلة كلّمنا. بيانات التواصل في موقعنا، اضغط على أي سطر علشان تنسخه.';
+
+  @override
+  String get supportPhone => 'رقم الدعم';
+
+  @override
+  String get supportEmail => 'إيميل الدعم';
+
+  @override
+  String get supportWebsite => 'موقع جبها';
+
+  @override
+  String get copied => 'اتنسخ';
 }

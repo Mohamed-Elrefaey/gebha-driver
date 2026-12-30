@@ -584,5 +584,11 @@
   "filterOrders": "Orders",
   "language": "Language",
   "languageArabic": "العربية",
-  "languageEnglish": "English"
+  "languageEnglish": "English",
+  "support": "Support",
+  "supportHint": "Contact us if there's a problem. Our contacts are on the website. Tap a line to copy it.",
+  "supportPhone": "Support phone",
+  "supportEmail": "Support email",
+  "supportWebsite": "Gebha website",
+  "copied": "Copied"
 }

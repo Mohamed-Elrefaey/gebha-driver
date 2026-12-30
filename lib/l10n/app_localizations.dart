@@ -3604,6 +3604,42 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'English'**
   String get languageEnglish;
+
+  /// No description provided for @support.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدعم'**
+  String get support;
+
+  /// No description provided for @supportHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'لو في مشكلة كلّمنا. بيانات التواصل في موقعنا، اضغط على أي سطر علشان تنسخه.'**
+  String get supportHint;
+
+  /// No description provided for @supportPhone.
+  ///
+  /// In ar, this message translates to:
+  /// **'رقم الدعم'**
+  String get supportPhone;
+
+  /// No description provided for @supportEmail.
+  ///
+  /// In ar, this message translates to:
+  /// **'إيميل الدعم'**
+  String get supportEmail;
+
+  /// No description provided for @supportWebsite.
+  ///
+  /// In ar, this message translates to:
+  /// **'موقع جبها'**
+  String get supportWebsite;
+
+  /// No description provided for @copied.
+  ///
+  /// In ar, this message translates to:
+  /// **'اتنسخ'**
+  String get copied;
 }
 
 class _AppLocalizationsDelegate
