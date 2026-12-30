@@ -47,6 +47,9 @@ class PushCubit extends Cubit<BaseState<NotificationTarget>?> {
   /// Called when there is something to wait for: the review, or orders.
   void askPermission() => unawaited(_requestPermissionOnce());
 
+  /// The messages of this device follow the language of the app.
+  void languageChanged() => unawaited(_registerDevice());
+
   @override
   Future<void> close() {
     unawaited(_subscription?.cancel());

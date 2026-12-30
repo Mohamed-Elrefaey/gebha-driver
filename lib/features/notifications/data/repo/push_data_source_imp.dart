@@ -3,6 +3,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:gebha_driver/core/constants/backend_names.dart';
+import 'package:gebha_driver/core/l10n/app_texts.dart';
 import 'package:injectable/injectable.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -54,6 +55,8 @@ class FirebasePushDataSource implements PushDataSource {
   @override
   Future<void> saveDevice(String token) => _device(token).set({
     FirestoreFields.app: AppNotificationDto.app,
+    // The language of its messages.
+    FirestoreFields.language: texts.localeName,
     FirestoreFields.platform: defaultTargetPlatform.name.toLowerCase(),
     FirestoreFields.updatedAt: FieldValue.serverTimestamp(),
   });

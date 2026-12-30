@@ -49,7 +49,8 @@ python tool/build_icons.py      # launcher icons, needs Pillow
   checks it. Widgets read `context.l10n`; code without a context reads `texts` from
   `core/l10n/app_texts.dart`. `LocaleCubit` holds the language, Arabic until the driver
   chooses. Wrap numbers, phones and codes in `ltr()`, and use start and end, not left
-  and right. Texts from the server are shown as they are.
+  and right. Notifications come from the server in both languages: the inbox shows the
+  one of the app, and a push has the `language` saved with the device.
 - Names of collections, fields and photo paths are in `core/constants/backend_names.dart`.
 - The 320 px tests loop over `screenVariants`: both themes in Arabic, and English.
 - Money is an integer number of piasters.

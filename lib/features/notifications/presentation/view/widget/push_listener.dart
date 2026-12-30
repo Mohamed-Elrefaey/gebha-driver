@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gebha_driver/core/state/base_state.dart';
 import 'package:gebha_driver/core/di/service_locator.dart';
+import 'package:gebha_driver/core/l10n/locale_cubit.dart';
 import 'package:gebha_driver/core/widgets/app_toast.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -40,6 +41,9 @@ class PushListener extends StatelessWidget {
           listener: (context, state) {
             if (state is SuccessState<PushMessage>) _show(context, state.data);
           },
+        ),
+        BlocListener<LocaleCubit, Locale>(
+          listener: (context, _) => context.read<PushCubit>().languageChanged(),
         ),
       ],
       child: child,
