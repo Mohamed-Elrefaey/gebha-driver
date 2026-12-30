@@ -82,7 +82,8 @@ extension SignupViewLabels on SignupView {
   (int, int) get progress {
     if (application.isRejected) {
       final count = steps.length - 1;
-      return (steps.indexOf(step) + 1, count);
+      // A step that only the review opens comes after the photos.
+      return (steps.contains(step) ? steps.indexOf(step) + 1 : count, count);
     }
     final number = switch (step) {
       SignupStep.details => 1,
@@ -97,6 +98,7 @@ extension SignupViewLabels on SignupView {
 
   String progressLabel(AppLocalizations l10n) {
     if (step == SignupStep.review) return l10n.signupLastStep;
+    if (!steps.contains(step)) return l10n.signupCorrection;
     final (number, count) = progress;
     return switch (step) {
       SignupStep.idFront => l10n.signupStepOfSide(

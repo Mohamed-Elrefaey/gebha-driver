@@ -40,10 +40,6 @@ class _VehicleDocsStepState extends State<VehicleDocsStep> {
     text: widget.view.application.plateNumber,
   );
 
-  /// It cannot be changed after a rejection.
-  bool get _asksForPlate =>
-      widget.vehicle.needsPlate && !widget.view.application.isRejected;
-
   @override
   void dispose() {
     _plate.dispose();
@@ -78,7 +74,7 @@ class _VehicleDocsStepState extends State<VehicleDocsStep> {
     if (!isPlateValid) return;
     FocusScope.of(context).unfocus();
     final plate = _clean(_plate.text);
-    if (_asksForPlate && plate != view.application.plateNumber) {
+    if (widget.vehicle.needsPlate && plate != view.application.plateNumber) {
       context.read<SaveDraftCubit>().savePlateNumber(plate);
     } else {
       context.read<SignupCubit>().next();
@@ -103,7 +99,7 @@ class _VehicleDocsStepState extends State<VehicleDocsStep> {
         children: [
           for (final document in documents)
             PhotoCard(view: view, document: document),
-          if (_asksForPlate) ...[
+          if (widget.vehicle.needsPlate) ...[
             TextFormFieldWidget(
               controller: _plate,
               title: context.l10n.plateNumber,

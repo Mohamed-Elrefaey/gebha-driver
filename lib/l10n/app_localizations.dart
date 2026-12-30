@@ -491,11 +491,11 @@ abstract class AppLocalizations {
   /// **'مقبول'**
   String get documentAccepted;
 
-  /// No description provided for @uploadAnotherPhoto.
+  /// No description provided for @correctApplication.
   ///
   /// In ar, this message translates to:
-  /// **'ارفع صورة تانية'**
-  String get uploadAnotherPhoto;
+  /// **'صلّح وابعت تاني'**
+  String get correctApplication;
 
   /// No description provided for @reviewStepReceived.
   ///
@@ -2849,6 +2849,12 @@ abstract class AppLocalizations {
   /// **'بص على بياناتك قبل ما تبعتها للإدارة'**
   String get reviewReadySubtitle;
 
+  /// No description provided for @reviewCorrectSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'لو الاسم أو نوع التوصيل أو رقم اللوحة فيه غلط، دوس عليه وعدّله قبل ما تبعت'**
+  String get reviewCorrectSubtitle;
+
   /// No description provided for @reviewMissingSubtitle.
   ///
   /// In ar, this message translates to:
@@ -3088,6 +3094,12 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'آخر خطوة'**
   String get signupLastStep;
+
+  /// No description provided for @signupCorrection.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل البيانات'**
+  String get signupCorrection;
 
   /// No description provided for @next.
   ///

@@ -22,12 +22,12 @@ class DriverApplication {
   final ApplicationStatus status;
   final DateTime? submittedAt;
 
-  /// The uploaded ones.
+  /// The uploaded ones. After a rejection only those that were reviewed.
   final Set<DocumentKind> documents;
 
   /// In the admin's own words.
   final String? rejectionReason;
 
-  /// The ones to photograph again.
+  /// The ones to photograph again, without those of a vehicle that was changed.
   final Set<DocumentKind> rejectedDocuments;
 }

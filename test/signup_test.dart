@@ -370,7 +370,8 @@ void main() {
 
       expect(find.text('خطوة 2 من 2'), findsOneWidget);
       expect(find.text('مقبولة، مش محتاجة تتصور تاني'), findsOneWidget);
-      expect(find.byType(TextField), findsNothing);
+      // The plate can be corrected with its photo.
+      expect(find.text('أ ب ج 1234'), findsOneWidget);
       await tapText(tester, 'كمّل للمراجعة');
       expect(find.text('محتاجين الرخصة الأول'), findsOneWidget);
       await tapText(tester, 'افتح الكاميرا');
@@ -382,6 +383,93 @@ void main() {
       await tapText(tester, 'ابعت للتفعيل');
       expect(signup.data.submits, 1);
       expect(find.byType(WaitingApprovalScreen), findsOneWidget);
+    });
+
+    /// Opens the review with the only rejected photo replaced.
+    Future<void> openReview(WidgetTester tester) async {
+      reject({DriverDocument.idBack});
+      signup.data.documents[DriverDocument.idBack] = UploadedDocument(
+        path: 'new',
+        uploadedAt: DateTime(2026, 12, 3),
+      );
+      await open(tester);
+      expect(find.text('آخر خطوة'), findsOneWidget);
+      expect(find.textContaining('دوس عليه وعدّله'), findsOneWidget);
+    }
+
+    testWidgets('the name and the plate are corrected from the review', (
+      tester,
+    ) async {
+      await openReview(tester);
+      await tapText(tester, 'الاسم');
+      expect(find.text('تعديل البيانات'), findsOneWidget);
+      expect(find.text('بعد كده هنطلب منك صور المستندات'), findsNothing);
+      await tester.enterText(find.byType(TextField).first, 'محمد');
+      await tapText(tester, 'التالي');
+      expect(signup.data.name, 'محمد أحمد');
+      await tester.enterText(find.byType(TextField).first, 'محمد علي');
+      await tapText(tester, 'التالي');
+      expect(signup.data.name, 'محمد علي');
+      expect(find.text('آخر خطوة'), findsOneWidget);
+
+      await tapText(tester, 'رقم اللوحة');
+      expect(find.text('افتح الكاميرا'), findsNothing);
+      expect(find.text('صوّر تاني'), findsNothing);
+      await tester.enterText(find.byType(TextField), 'أ ب ج');
+      await tapText(tester, 'كمّل للمراجعة');
+      expect(signup.data.plateNumber, 'أ ب ج 1234');
+      await tester.enterText(find.byType(TextField), 'س ٥٥');
+      await tapText(tester, 'كمّل للمراجعة');
+      expect(signup.data.plateNumber, 'س 55');
+
+      // Leaving a step changes nothing and stays in the signup.
+      await tapText(tester, 'الاسم');
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(find.text('آخر خطوة'), findsOneWidget);
+      await tapText(tester, 'ابعت للتفعيل');
+      expect(signup.data.submits, 1);
+      expect(find.byType(WaitingApprovalScreen), findsOneWidget);
+    });
+
+    testWidgets('another vehicle asks for its documents', (tester) async {
+      await openReview(tester);
+      await tapText(tester, 'نوع التوصيل');
+      await tapText(tester, 'موتوسيكل');
+      await tapText(tester, 'التالي');
+      expect(signup.data.vehicle, DriverVehicle.motorcycle);
+      expect(signup.data.documents.keys, DriverDocument.personal);
+      expect(find.text('ناقص'), findsNWidgets(3));
+      await tapText(tester, 'ابعت للتفعيل');
+      expect(signup.data.submits, 0);
+
+      await tapText(tester, 'الرخصة');
+      await tapFirst(tester, 'افتح الكاميرا');
+      await tapText(tester, 'افتح الكاميرا');
+      // A new photo can be taken again.
+      expect(find.text('صوّر تاني'), findsNWidgets(2));
+      await tester.enterText(find.byType(TextField), 'س 55');
+      await tapText(tester, 'كمّل للمراجعة');
+      expect(find.text('ناقص'), findsNothing);
+      // The front of the ID card and the selfie.
+      expect(find.text('مقبولة'), findsNWidgets(2));
+      await tapText(tester, 'ابعت للتفعيل');
+      expect(find.byType(WaitingApprovalScreen), findsOneWidget);
+    });
+
+    testWidgets('a vehicle without documents drops a rejected license', (
+      tester,
+    ) async {
+      reject({DriverDocument.license});
+      signup.data.vehicle = DriverVehicle.onFoot;
+      signup.data.documents
+        ..remove(DriverDocument.license)
+        ..remove(DriverDocument.vehiclePhoto);
+      await open(tester);
+      expect(find.text('آخر خطوة'), findsOneWidget);
+      expect(find.text('الرخصة'), findsNothing);
+      await tapText(tester, 'ابعت للتفعيل');
+      expect(signup.data.submits, 1);
     });
 
     testWidgets('goes on after the photos that were replaced', (tester) async {

@@ -80,18 +80,20 @@ class _DetailsStepState extends State<DetailsStep> {
             enabled: false,
             myValidator: (_) => null,
           ),
-          AppBanner(
-            title: context.l10n.signupDocumentsTitle,
-            message: context.l10n.signupDocumentsMessage,
-          ),
-          SignupSection.lines(
-            title: context.l10n.signupNeedsTitle,
-            lines: [
-              context.l10n.signupNeedsId,
-              context.l10n.signupNeedsSelfie,
-              context.l10n.signupNeedsTime,
-            ],
-          ),
+          if (!widget.view.application.isRejected) ...[
+            AppBanner(
+              title: context.l10n.signupDocumentsTitle,
+              message: context.l10n.signupDocumentsMessage,
+            ),
+            SignupSection.lines(
+              title: context.l10n.signupNeedsTitle,
+              lines: [
+                context.l10n.signupNeedsId,
+                context.l10n.signupNeedsSelfie,
+                context.l10n.signupNeedsTime,
+              ],
+            ),
+          ],
         ],
       ),
     );

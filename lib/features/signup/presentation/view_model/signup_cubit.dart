@@ -45,7 +45,8 @@ class SignupCubit extends Cubit<BaseState<SignupView>?> {
     final application = _application;
     if (application == null) return;
     var step = _step;
-    if (step == null || !SignupView.stepsOf(application).contains(step)) {
+    if (step == null ||
+        !_isFromReview && !SignupView.stepsOf(application).contains(step)) {
       step = _firstStepOf(application);
     }
     // Its documents depend on the vehicle.
@@ -79,10 +80,7 @@ class SignupCubit extends Cubit<BaseState<SignupView>?> {
     }
   }
 
-  void openFromReview(SignupStep step) {
-    _open(step);
-    _isFromReview = true;
-  }
+  void openFromReview(SignupStep step) => _open(step, isFromReview: true);
 
   /// Shows what the server says is missing, until each is changed.
   void report(Set<ApplicationItem> missing) {
@@ -90,8 +88,8 @@ class SignupCubit extends Cubit<BaseState<SignupView>?> {
     _show();
   }
 
-  void _open(SignupStep step) {
-    _isFromReview = false;
+  void _open(SignupStep step, {bool isFromReview = false}) {
+    _isFromReview = isFromReview;
     _step = step;
     _show();
     // Only brings the driver back here later, so a failure is not shown.
