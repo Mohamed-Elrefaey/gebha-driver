@@ -518,11 +518,11 @@ void main() {
       'opens it', (tester) async {
     // The screens then say so, which is enough here.
     app.orders.listError = 'الطلب مش موجود';
-    final vibrations = <Object?>[];
+    final alerts = <Object?>[];
     tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
-      SystemChannels.platform,
+      const MethodChannel('gebha/alert'),
       (call) async {
-        if (call.method == 'HapticFeedback.vibrate') vibrations.add(call);
+        if (call.method == 'play') alerts.add(call);
         return null;
       },
     );
@@ -542,7 +542,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('طلب جديد'), findsOneWidget);
     expect(tester.getBottomLeft(find.byType(AppToastCard)).dy, lessThan(200));
-    expect(vibrations, hasLength(1));
+    expect(alerts, hasLength(1));
     expect(topRoute().name, AppRoutes.home, reason: 'it waits for a tap');
     expect(app.notifications.items!.single.isRead, isFalse);
 

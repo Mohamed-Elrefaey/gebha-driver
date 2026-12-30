@@ -21,6 +21,10 @@ class PushListener extends StatelessWidget {
 
   final Widget child;
 
+  /// The phone's notification sound and a vibration, in `MainActivity.kt`. Only
+  /// on Android; iOS plays the sound of the push itself.
+  static const _alert = OptionalMethodChannel('gebha/alert');
+
   @override
   Widget build(BuildContext context) {
     return MultiBlocListener(
@@ -48,9 +52,8 @@ class PushListener extends StatelessWidget {
         serviceLocator<NotificationOpener>().isShowing(message.target)) {
       return;
     }
-    // The driver may not be looking. Android plays no sound here: Flutter has
-    // none for it.
-    unawaited(HapticFeedback.vibrate());
+    // The driver may not be looking.
+    unawaited(_alert.invokeMethod<void>('play'));
     final push = context.read<PushCubit>();
     AppToast.show(
       context,
