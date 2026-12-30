@@ -163,6 +163,8 @@ class _Preview extends StatelessWidget {
       child: Image.file(
         File(path),
         height: 220,
+        // Small enough for the preview, so memory is not wasted.
+        cacheHeight: 540,
         fit: BoxFit.cover,
         semanticLabel: context.l10n.errandProofPhoto,
         errorBuilder: (context, _, _) => Container(

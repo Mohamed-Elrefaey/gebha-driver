@@ -11,9 +11,10 @@ abstract final class PlaceTexts {
   static const String _file = 'assets/data/english_names.json';
 
   static final RegExp _comma = RegExp(r'\s*[،,]\s*');
+  static final RegExp _hamza = RegExp('[أإآ]');
   static final RegExp _nextTo = RegExp(r'^جنب\s+');
 
-  /// By [_fold]. Empty until English is used for the first time.
+  /// By [_fold], as the file has them. Empty until English is used for the first time.
   static Map<String, String> _names = const {};
 
   static Future<void> load() async {
@@ -21,13 +22,9 @@ abstract final class PlaceTexts {
     try {
       // Not loadString, which starts another thread for a file of this size.
       final data = await rootBundle.load(_file);
-      final names = jsonDecode(
+      _names = (jsonDecode(
         utf8.decode(Uint8List.sublistView(data)),
-      ) as Map<String, dynamic>;
-      _names = {
-        for (final MapEntry(:key, :value) in names.entries)
-          _fold(key): value as String,
-      };
+      ) as Map<String, dynamic>).cast();
     } catch (error, stackTrace) {
       // The addresses stay in Arabic.
       log('English place names', error: error, stackTrace: stackTrace);
@@ -78,7 +75,7 @@ abstract final class PlaceTexts {
   /// The same name is written with and without the hamza and the dots.
   static String _fold(String name) => name
       .trim()
-      .replaceAll(RegExp('[أإآ]'), 'ا')
+      .replaceAll(_hamza, 'ا')
       .replaceAll('ى', 'ي')
       .replaceAll('ة', 'ه')
       .replaceAll(_comma, ',');
