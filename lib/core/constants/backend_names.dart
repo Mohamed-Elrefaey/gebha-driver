@@ -4,6 +4,7 @@ library;
 
 abstract final class FirestoreCollections {
   static const String registeredPhones = 'registered_phones';
+  static const String closedDebts = 'closedDebts';
   static const String users = 'users';
   static const String devices = 'devices';
   static const String drivers = 'drivers';

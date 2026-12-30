@@ -318,6 +318,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get errorRecentLoginNeeded => 'عدّى وقت كتير، ارجع واطلب كود جديد';
 
   @override
+  String get errorFeeOwed =>
+      'فيه مبلغ قديم على الرقم ده من حساب اتحذف. تواصل مع الدعم عشان نقفله وتقدر تعمل حساب جديد';
+
+  @override
   String get createAccountTitle => 'إنشاء حساب';
 
   @override

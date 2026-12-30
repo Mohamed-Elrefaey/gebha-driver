@@ -95,6 +95,7 @@ class AuthRepoImpl implements AuthRepo {
     'session-expired' || 'code-expired' => texts.errorCodeExpired,
     'too-many-requests' => texts.errorTooManyTries,
     'requires-recent-login' => texts.errorRecentLoginNeeded,
+    oldDebtCode => texts.errorFeeOwed,
     'user-disabled' => texts.accountDisabled,
     _ => null,
   };

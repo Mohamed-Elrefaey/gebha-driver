@@ -1,5 +1,8 @@
 import 'package:gebha_driver/features/auth/domain/entities/phone_verification.dart';
 
+/// Not one of Firebase's codes.
+const String oldDebtCode = 'old-debt';
+
 abstract interface class AuthDataSource {
   String? get phoneNumber;
 

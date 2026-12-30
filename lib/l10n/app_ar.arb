@@ -137,6 +137,7 @@
   "errorCodeExpired": "الكود انتهى، اطلب كود جديد",
   "errorTooManyTries": "حاولت كتير، استنى شوية وجرّب تاني",
   "errorRecentLoginNeeded": "عدّى وقت كتير، ارجع واطلب كود جديد",
+  "errorFeeOwed": "فيه مبلغ قديم على الرقم ده من حساب اتحذف. تواصل مع الدعم عشان نقفله وتقدر تعمل حساب جديد",
   "createAccountTitle": "إنشاء حساب",
   "createAccountSubtitle": "دقيقة واحدة وحسابك يبقى جاهز",
   "name": "الاسم",

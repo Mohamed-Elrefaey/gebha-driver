@@ -95,6 +95,7 @@
   "errorCodeExpired": "The code has expired. Ask for a new one",
   "errorTooManyTries": "Too many tries. Wait a bit and try again",
   "errorRecentLoginNeeded": "Too much time has passed. Go back and ask for a new code",
+  "errorFeeOwed": "A deleted account with this number still owes an amount. Contact support to settle it, then you can create a new account",
   "createAccountTitle": "Create an account",
   "createAccountSubtitle": "One minute and your account is ready",
   "name": "Name",

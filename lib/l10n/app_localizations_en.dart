@@ -338,6 +338,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Too much time has passed. Go back and ask for a new code';
 
   @override
+  String get errorFeeOwed =>
+      'A deleted account with this number still owes an amount. Contact support to settle it, then you can create a new account';
+
+  @override
   String get createAccountTitle => 'Create an account';
 
   @override

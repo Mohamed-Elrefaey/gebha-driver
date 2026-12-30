@@ -665,6 +665,12 @@ abstract class AppLocalizations {
   /// **'عدّى وقت كتير، ارجع واطلب كود جديد'**
   String get errorRecentLoginNeeded;
 
+  /// No description provided for @errorFeeOwed.
+  ///
+  /// In ar, this message translates to:
+  /// **'فيه مبلغ قديم على الرقم ده من حساب اتحذف. تواصل مع الدعم عشان نقفله وتقدر تعمل حساب جديد'**
+  String get errorFeeOwed;
+
   /// No description provided for @createAccountTitle.
   ///
   /// In ar, this message translates to:

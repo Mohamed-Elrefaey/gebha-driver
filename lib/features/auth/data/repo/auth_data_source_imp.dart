@@ -122,6 +122,8 @@ class FirebaseAuthDataSource implements AuthDataSource {
     final user = _auth.currentUser!;
     final phoneNumber = user.phoneNumber!;
 
+    // An interrupted sign-up comes back here without signing in again.
+    await _refuseOldDebt(phoneNumber);
     await _setPassword(user, password);
 
     final batch = _firestore.batch()
@@ -163,10 +165,33 @@ class FirebaseAuthDataSource implements AuthDataSource {
     }
   }
 
+  /// A deleted account with this number left a fee behind, and the rules allow no
+  /// new one until support clears it. Throws a [FirebaseAuthException] with
+  /// [oldDebtCode] then. The user stays signed in, like after any sign-up that was
+  /// not finished: signing out would close the screen that shows the message.
+  Future<void> _refuseOldDebt(String phoneNumber) async {
+    final DocumentSnapshot<Map<String, dynamic>> debt;
+    try {
+      debt = await _firestore
+          .collection(FirestoreCollections.closedDebts)
+          .doc(EgyptianPhone.toDatabase(phoneNumber))
+          .get(const GetOptions(source: Source.server))
+          .timeout(serverTimeout);
+    } on FirebaseException catch (error) {
+      // From before the rule was published, so it says nothing about a debt.
+      if (error.code == 'permission-denied') return;
+      rethrow;
+    }
+    if (debt.exists) throw FirebaseAuthException(code: oldDebtCode);
+  }
+
   Future<SignedIn> _signIn(AuthCredential credential) async {
     final result = await _auth.signInWithCredential(credential);
     // Not additionalUserInfo.isNewUser: that is false on the second sign-in,
     // even if the user left before completing their profile.
-    return SignedIn(isNewUser: result.user?.displayName?.isEmpty ?? true);
+    final isNewUser = result.user?.displayName?.isEmpty ?? true;
+    final phoneNumber = result.user?.phoneNumber;
+    if (isNewUser && phoneNumber != null) await _refuseOldDebt(phoneNumber);
+    return SignedIn(isNewUser: isNewUser);
   }
 }
