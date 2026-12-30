@@ -111,6 +111,7 @@ class FakePushRepo implements PushRepo {
   /// How many times the system dialog was shown.
   int requests = 0;
   bool isRegistered = false;
+  int registrations = 0;
   int unregistrations = 0;
 
   /// Runs while the device is being removed.
@@ -125,6 +126,7 @@ class FakePushRepo implements PushRepo {
   @override
   Future<ResultApi<void>> registerDevice() async {
     isRegistered = true;
+    registrations++;
     return const Success(null);
   }
 

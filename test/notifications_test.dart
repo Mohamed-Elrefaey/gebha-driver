@@ -6,6 +6,7 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gebha_driver/core/di/service_locator.dart';
 import 'package:gebha_driver/core/l10n/app_texts.dart';
+import 'package:gebha_driver/core/l10n/locale_cubit.dart';
 import 'package:gebha_driver/core/networking/result_api.dart';
 import 'package:gebha_driver/core/routes/app_routes.dart';
 import 'package:gebha_driver/core/session/session.dart';
@@ -22,6 +23,7 @@ import 'package:gebha_driver/features/notifications/domain/entities/app_notifica
 import 'package:gebha_driver/features/notifications/domain/entities/notification_target.dart';
 import 'package:gebha_driver/features/notifications/domain/repo/push_data_source_interface.dart';
 import 'package:gebha_driver/features/notifications/presentation/view/widget/notification_card.dart';
+import 'package:gebha_driver/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -540,6 +542,34 @@ void main() {
     expect(firestore.written.single['app'], 'driver');
   });
 
+  test('the device is saved with the language of the app', () async {
+    addTearDown(
+      () => AppTexts.current = lookupAppLocalizations(LocaleCubit.fallback),
+    );
+    final firestore = _RecordingFirestore();
+    final source = FirebasePushDataSource(
+      _SignedInAuth(),
+      firestore,
+      _FakeMessaging(),
+    );
+    await source.saveDevice('t1');
+    AppTexts.current = lookupAppLocalizations(LocaleCubit.english);
+    await source.saveDevice('t1');
+    expect(firestore.written.map((device) => device['language']), ['ar', 'en']);
+  });
+
+  for (final access in [AccountAccess.driver, AccountAccess.notDriver]) {
+    testWidgets('another language saves the device again, ${access.name}', (
+      tester,
+    ) async {
+      await app.open(tester, access: access);
+      expect(app.push.registrations, 1);
+      await app.locale.choose(LocaleCubit.english);
+      await tester.pumpAndSettle();
+      expect(app.push.registrations, 2);
+    });
+  }
+
   test('the device follows its token until sign-out', () async {
     final source = _FakePushDataSource()..token = null;
     final repo = PushRepoImpl(source);
@@ -582,6 +612,41 @@ void main() {
     expect(seen, [launch, later]);
     await subscription.cancel();
     expect(source.opened.hasListener, isFalse);
+  });
+
+  test('an entry is read in the language of the app', () {
+    addTearDown(
+      () => AppTexts.current = lookupAppLocalizations(LocaleCubit.fallback),
+    );
+    final data = {
+      'title': 'طلبك وصل',
+      'body': 'طلبك رقم 7 اتسلّم',
+      'en': {
+        'title': 'Your order has arrived',
+        'body': 'Order 7 was delivered',
+      },
+      'type': 'order',
+      'createdAt': Timestamp.now(),
+      'readAt': null,
+    };
+    (String, String) read(Map<String, dynamic> data) {
+      final entry = AppNotificationDto.fromMap('n', data)!;
+      return (entry.title, entry.body);
+    }
+
+    const arabic = ('طلبك وصل', 'طلبك رقم 7 اتسلّم');
+    expect(read(data), arabic);
+    AppTexts.current = lookupAppLocalizations(LocaleCubit.english);
+    expect(read(data), ('Your order has arrived', 'Order 7 was delivered'));
+    // An older entry, and one that is not as expected.
+    expect(read({...data}..remove('en')), arabic);
+    expect(
+      read({
+        ...data,
+        'en': {'title': 'x'},
+      }),
+      arabic,
+    );
   });
 
   test('notification documents and push data are read', () {

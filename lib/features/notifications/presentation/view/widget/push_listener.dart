@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gebha_driver/core/state/base_state.dart';
 import 'package:gebha_driver/core/di/service_locator.dart';
+import 'package:gebha_driver/core/l10n/locale_cubit.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:gebha_driver/features/notifications/domain/entities/notification_target.dart';
@@ -22,7 +23,10 @@ class PushListener extends StatelessWidget {
           serviceLocator<NotificationOpener>().open(state.data);
         }
       },
-      child: child,
+      child: BlocListener<LocaleCubit, Locale>(
+        listener: (context, _) => context.read<PushCubit>().languageChanged(),
+        child: child,
+      ),
     );
   }
 }
