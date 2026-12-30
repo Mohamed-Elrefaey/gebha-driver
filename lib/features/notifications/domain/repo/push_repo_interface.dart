@@ -1,6 +1,7 @@
 import 'package:gebha_driver/core/networking/result_api.dart';
 
 import 'package:gebha_driver/features/notifications/domain/entities/notification_target.dart';
+import 'package:gebha_driver/features/notifications/domain/entities/push_message.dart';
 
 abstract interface class PushRepo {
   /// Saves this device for the signed-in user, now and when its token changes.
@@ -18,4 +19,8 @@ abstract interface class PushRepo {
 
   /// Taps on push messages, starting with the one that opened the app.
   Stream<NotificationTarget> watchOpened();
+
+  /// Messages that arrive while the app is open. The phone shows no banner for
+  /// them, so the app has to.
+  Stream<PushMessage> watchReceived();
 }

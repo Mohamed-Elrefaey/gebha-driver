@@ -28,6 +28,7 @@ import 'package:gebha_driver/features/notifications/presentation/view/widget/pus
 import 'package:gebha_driver/features/notifications/presentation/view_model/notifications_cubit.dart';
 import 'package:gebha_driver/features/notifications/presentation/view_model/push_cubit.dart';
 import 'package:gebha_driver/features/notifications/presentation/view_model/push_permission_cubit.dart';
+import 'package:gebha_driver/features/notifications/presentation/view_model/received_push_cubit.dart';
 import 'package:gebha_driver/features/notifications/presentation/view_model/unread_count_cubit.dart';
 import 'package:gebha_driver/features/chat/presentation/view/screens/chat_screen.dart';
 import 'package:gebha_driver/features/chat/presentation/view_model/chat_cubit.dart';
@@ -119,6 +120,10 @@ abstract final class AppRouter {
           lazy: false,
           create: (_) => serviceLocator<PushCubit>()..start(),
         ),
+        BlocProvider(
+          lazy: false,
+          create: (_) => serviceLocator<ReceivedPushCubit>()..start(),
+        ),
       ],
       child: const PushListener(child: WaitingApprovalScreen()),
     ),
@@ -144,6 +149,10 @@ abstract final class AppRouter {
           create: (_) => serviceLocator<PushCubit>()
             ..start()
             ..askPermission(),
+        ),
+        BlocProvider(
+          lazy: false,
+          create: (_) => serviceLocator<ReceivedPushCubit>()..start(),
         ),
         BlocProvider(create: (_) => serviceLocator<ErrandsCubit>()),
         BlocProvider(create: (_) => serviceLocator<WalletCubit>()..load()),

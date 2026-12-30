@@ -7,6 +7,7 @@ import 'package:gebha_driver/core/networking/api_guard.dart';
 import 'package:injectable/injectable.dart';
 
 import 'package:gebha_driver/features/notifications/domain/entities/notification_target.dart';
+import 'package:gebha_driver/features/notifications/domain/entities/push_message.dart';
 import 'package:gebha_driver/features/notifications/domain/repo/push_data_source_interface.dart';
 import 'package:gebha_driver/features/notifications/domain/repo/push_repo_interface.dart';
 
@@ -107,6 +108,15 @@ class PushRepoImpl implements PushRepo {
       }),
     );
   });
+
+  @override
+  Stream<PushMessage> watchReceived() {
+    unawaited(_run('playSoundWhileOpen', _remoteDataSource.playSoundWhileOpen));
+    return _remoteDataSource.receivedMessages.handleError(
+      (Object error, StackTrace stackTrace) =>
+          log('receivedMessages failed', error: error, stackTrace: stackTrace),
+    );
+  }
 
   Future<ResultApi<T>> _run<T>(
     String operation,

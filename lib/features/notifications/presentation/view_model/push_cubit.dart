@@ -33,10 +33,15 @@ class PushCubit extends Cubit<BaseState<NotificationTarget>?> {
   void start() {
     unawaited(_registerDevice());
     unawaited(_subscription?.cancel());
-    _subscription = _watchOpened().listen((target) {
-      if (target.notificationId case final id?) unawaited(_markRead(id));
-      emit(SuccessState(target));
-    });
+    _subscription = _watchOpened().listen(open);
+  }
+
+  /// Also for a tap on the message that the app shows itself.
+  void open(NotificationTarget target) {
+    // That message can outlive the session.
+    if (isClosed) return;
+    if (target.notificationId case final id?) unawaited(_markRead(id));
+    emit(SuccessState(target));
   }
 
   /// Called when there is something to wait for: the review, or orders.

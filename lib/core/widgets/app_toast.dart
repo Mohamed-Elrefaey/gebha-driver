@@ -12,20 +12,25 @@ import 'app_banner.dart';
 abstract final class AppToast {
   static OverlayEntry? _shown;
 
+  /// With [onTap] it stays longer, and a tap closes it first.
   static void show(
     BuildContext context,
     String message, {
+    String? title,
     BannerTone tone = BannerTone.info,
+    VoidCallback? onTap,
   }) {
     hide();
     late final OverlayEntry entry;
     entry = OverlayEntry(
       builder: (_) => _TopToast(
+        title: title,
         message: message,
         tone: tone,
         onDone: () {
           if (_shown == entry) hide();
         },
+        onTap: onTap,
       ),
     );
     _shown = entry;
@@ -40,14 +45,18 @@ abstract final class AppToast {
 
 class _TopToast extends StatefulWidget {
   const _TopToast({
+    required this.title,
     required this.message,
     required this.tone,
     required this.onDone,
+    required this.onTap,
   });
 
+  final String? title;
   final String message;
   final BannerTone tone;
   final VoidCallback onDone;
+  final VoidCallback? onTap;
 
   @override
   State<_TopToast> createState() => _TopToastState();
@@ -64,7 +73,7 @@ class _TopToastState extends State<_TopToast>
   @override
   void initState() {
     super.initState();
-    _timer = Timer(const Duration(seconds: 4), _leave);
+    _timer = Timer(Duration(seconds: widget.onTap == null ? 4 : 8), _leave);
   }
 
   @override
@@ -72,6 +81,11 @@ class _TopToastState extends State<_TopToast>
     _timer.cancel();
     _animation.dispose();
     super.dispose();
+  }
+
+  void _tap() {
+    widget.onDone();
+    widget.onTap!();
   }
 
   Future<void> _leave() async {
@@ -98,11 +112,16 @@ class _TopToastState extends State<_TopToast>
                 onDismissed: (_) => widget.onDone(),
                 child: Semantics(
                   liveRegion: true,
-                  child: Material(
-                    type: MaterialType.transparency,
-                    child: AppToastCard(
-                      message: widget.message,
-                      tone: widget.tone,
+                  button: widget.onTap != null,
+                  child: GestureDetector(
+                    onTap: widget.onTap == null ? null : _tap,
+                    child: Material(
+                      type: MaterialType.transparency,
+                      child: AppToastCard(
+                        title: widget.title,
+                        message: widget.message,
+                        tone: widget.tone,
+                      ),
                     ),
                   ),
                 ),
@@ -119,10 +138,13 @@ class _TopToastState extends State<_TopToast>
 class AppToastCard extends StatelessWidget {
   const AppToastCard({
     super.key,
+    this.title,
     required this.message,
     this.tone = BannerTone.info,
   });
 
+  /// With it, both texts are cut when they are long.
+  final String? title;
   final String message;
   final BannerTone tone;
 
@@ -153,7 +175,29 @@ class AppToastCard extends StatelessWidget {
             size: AppSizes.spinner,
             color: foreground,
           ),
-          Expanded(child: Text(message, style: context.text.captionBold)),
+          Expanded(
+            child: title == null
+                ? Text(message, style: context.text.captionBold)
+                : Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    spacing: AppSpacing.xs,
+                    children: [
+                      Text(
+                        title!,
+                        style: context.text.captionBold,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      Text(
+                        message,
+                        style: context.text.caption,
+                        maxLines: 3,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ],
+                  ),
+          ),
         ],
       ),
     );

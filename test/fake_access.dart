@@ -10,6 +10,7 @@ import 'package:gebha_driver/features/access/domain/use_case/watch_application_u
 import 'package:gebha_driver/features/access/presentation/view_model/application_cubit.dart';
 import 'package:gebha_driver/features/notifications/domain/entities/app_notification.dart';
 import 'package:gebha_driver/features/notifications/domain/entities/notification_target.dart';
+import 'package:gebha_driver/features/notifications/domain/entities/push_message.dart';
 import 'package:gebha_driver/features/notifications/domain/repo/notifications_repo_interface.dart';
 import 'package:gebha_driver/features/notifications/domain/repo/push_repo_interface.dart';
 import 'package:gebha_driver/features/notifications/domain/use_case/is_push_allowed_use_case.dart';
@@ -21,11 +22,13 @@ import 'package:gebha_driver/features/notifications/domain/use_case/request_push
 import 'package:gebha_driver/features/notifications/domain/use_case/unregister_device_use_case.dart';
 import 'package:gebha_driver/features/notifications/domain/use_case/watch_notifications_use_case.dart';
 import 'package:gebha_driver/features/notifications/domain/use_case/watch_opened_push_use_case.dart';
+import 'package:gebha_driver/features/notifications/domain/use_case/watch_received_push_use_case.dart';
 import 'package:gebha_driver/features/notifications/domain/use_case/watch_unread_count_use_case.dart';
 import 'package:gebha_driver/features/notifications/presentation/notification_opener.dart';
 import 'package:gebha_driver/features/notifications/presentation/view_model/notifications_cubit.dart';
 import 'package:gebha_driver/features/notifications/presentation/view_model/push_cubit.dart';
 import 'package:gebha_driver/features/notifications/presentation/view_model/push_permission_cubit.dart';
+import 'package:gebha_driver/features/notifications/presentation/view_model/received_push_cubit.dart';
 import 'package:gebha_driver/features/notifications/presentation/view_model/unread_count_cubit.dart';
 
 /// Waits for the review unless a test says otherwise.
@@ -104,6 +107,12 @@ class FakeNotificationsRepo implements NotificationsRepo {
 }
 
 class FakePushRepo implements PushRepo {
+  /// Messages that arrive while the app is open.
+  final received = StreamController<PushMessage>.broadcast();
+
+  @override
+  Stream<PushMessage> watchReceived() => received.stream;
+
   bool allowed = true;
   bool allowsWhenAsked = true;
   bool _wasAsked = false;
@@ -203,6 +212,7 @@ void registerAccess(
         RequestPushPermissionOnceUseCase(push),
       ),
     )
+    ..registerFactory(() => ReceivedPushCubit(WatchReceivedPushUseCase(push)))
     ..registerFactory(
       () => PushPermissionCubit(
         IsPushAllowedUseCase(push),
