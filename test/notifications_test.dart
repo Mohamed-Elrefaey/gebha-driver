@@ -458,6 +458,9 @@ void main() {
     AccountAccess? during;
     app.push.onUnregister = () => during = app.session.access;
     await tapText(tester, 'حسابي');
+    // Sign-out is under the floating tab bar until the list is at its end.
+    await tester.drag(find.byType(ListView).last, const Offset(0, -600));
+    await tester.pumpAndSettle();
 
     app.session.signOutResult = const AppError('فشل');
     await tapText(tester, 'تسجيل الخروج');
