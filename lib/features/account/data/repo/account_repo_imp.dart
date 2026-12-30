@@ -1,4 +1,5 @@
 import 'package:gebha_driver/core/l10n/app_texts.dart';
+import 'package:gebha_driver/core/networking/api_guard.dart';
 import 'package:gebha_driver/core/networking/firestore_stream.dart';
 import 'package:gebha_driver/core/networking/result_api.dart';
 import 'package:gebha_driver/features/account/domain/entities/driver_profile.dart';
@@ -26,4 +27,19 @@ class AccountRepoImpl implements AccountRepo {
           ),
         },
       );
+
+  @override
+  Future<ResultApi<void>> setNewOrders({required bool isOn}) async {
+    final result = await guardApi(
+      'setNewOrders',
+      () => _dataSource.setNewOrders(isOn: isOn),
+      fallback: texts.errorSaveChoice,
+      timeout: serverTimeout,
+    );
+    return switch (result) {
+      // Offline: Firestore has kept the change and sends it by itself later.
+      AppError(type: AppErrorType.timeout) => const Success(null),
+      _ => result,
+    };
+  }
 }

@@ -45,6 +45,8 @@ import 'package:gebha_driver/features/account/domain/repo/account_data_source_in
     as _i125;
 import 'package:gebha_driver/features/account/domain/repo/account_repo_interface.dart'
     as _i971;
+import 'package:gebha_driver/features/account/domain/use_case/set_new_orders_use_case.dart'
+    as _i571;
 import 'package:gebha_driver/features/account/domain/use_case/watch_profile_use_case.dart'
     as _i123;
 import 'package:gebha_driver/features/account/presentation/view_model/account_cubit.dart'
@@ -444,6 +446,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i659.DeviceLocation>(
       () => const _i353.GeolocatorDeviceLocation(),
     );
+    gh.factory<_i571.SetNewOrdersUseCase>(
+      () => _i571.SetNewOrdersUseCase(gh<_i971.AccountRepo>()),
+    );
     gh.factory<_i123.WatchProfileUseCase>(
       () => _i123.WatchProfileUseCase(gh<_i971.AccountRepo>()),
     );
@@ -468,9 +473,6 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i384.WalletRepo>(
       () => _i106.WalletRepoImpl(gh<_i960.WalletDataSource>()),
-    );
-    gh.factory<_i300.AccountCubit>(
-      () => _i300.AccountCubit(gh<_i123.WatchProfileUseCase>()),
     );
     gh.lazySingleton<_i310.ApplicationRepo>(
       () => _i294.ApplicationRepoImpl(gh<_i1073.ApplicationDataSource>()),
@@ -503,6 +505,12 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i215.Session>(
       () => _i215.FirebaseSession(gh<_i59.FirebaseAuth>()),
+    );
+    gh.factory<_i300.AccountCubit>(
+      () => _i300.AccountCubit(
+        gh<_i123.WatchProfileUseCase>(),
+        gh<_i571.SetNewOrdersUseCase>(),
+      ),
     );
     gh.lazySingleton<_i963.SignupPhotoDataSource>(
       () => _i855.DeviceSignupPhotoDataSource(

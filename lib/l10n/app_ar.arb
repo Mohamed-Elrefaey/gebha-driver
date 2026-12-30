@@ -1047,6 +1047,9 @@
     }
   },
   "filterOrders": "الطلبات",
+  "newOrdersPush": "إشعار بكل طلب جديد",
+  "newOrdersPushHint": "لو قفلته هتفضل تشوف الطلبات الجديدة في التطبيق، وإشعارات طلباتك هتوصلك عادي",
+  "errorSaveChoice": "مقدرناش نحفظ اختيارك، جرّب تاني",
   "language": "اللغة",
   "languageArabic": "العربية",
   "languageEnglish": "English",

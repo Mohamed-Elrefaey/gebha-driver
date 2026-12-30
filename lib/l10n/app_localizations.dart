@@ -3605,6 +3605,24 @@ abstract class AppLocalizations {
   /// **'الطلبات'**
   String get filterOrders;
 
+  /// No description provided for @newOrdersPush.
+  ///
+  /// In ar, this message translates to:
+  /// **'إشعار بكل طلب جديد'**
+  String get newOrdersPush;
+
+  /// No description provided for @newOrdersPushHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'لو قفلته هتفضل تشوف الطلبات الجديدة في التطبيق، وإشعارات طلباتك هتوصلك عادي'**
+  String get newOrdersPushHint;
+
+  /// No description provided for @errorSaveChoice.
+  ///
+  /// In ar, this message translates to:
+  /// **'مقدرناش نحفظ اختيارك، جرّب تاني'**
+  String get errorSaveChoice;
+
   /// No description provided for @language.
   ///
   /// In ar, this message translates to:

@@ -3,4 +3,7 @@ import 'package:gebha_driver/features/account/domain/entities/driver_profile.dar
 
 abstract interface class AccountRepo {
   Stream<ResultApi<DriverProfile>> watchProfile();
+
+  /// Turns the push of new orders on or off.
+  Future<ResultApi<void>> setNewOrders({required bool isOn});
 }

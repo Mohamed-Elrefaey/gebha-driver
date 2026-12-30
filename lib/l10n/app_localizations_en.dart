@@ -2018,6 +2018,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get filterOrders => 'Orders';
 
   @override
+  String get newOrdersPush => 'Notify me of every new order';
+
+  @override
+  String get newOrdersPushHint =>
+      'When it\'s off you still see new orders in the app, and still get notifications about your own orders';
+
+  @override
+  String get errorSaveChoice => 'We couldn\'t save your choice. Try again';
+
+  @override
   String get language => 'Language';
 
   @override

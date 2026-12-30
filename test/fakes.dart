@@ -12,6 +12,7 @@ import 'package:gebha_driver/core/theme/theme_mode_cubit.dart';
 import 'package:gebha_driver/features/access/presentation/view_model/access_cubit.dart';
 import 'package:gebha_driver/features/account/domain/entities/driver_profile.dart';
 import 'package:gebha_driver/features/account/domain/repo/account_repo_interface.dart';
+import 'package:gebha_driver/features/account/domain/use_case/set_new_orders_use_case.dart';
 import 'package:gebha_driver/features/account/domain/use_case/watch_profile_use_case.dart';
 import 'package:gebha_driver/features/account/presentation/view_model/account_cubit.dart';
 import 'package:gebha_driver/features/app_section/view_model/app_section_cubit.dart';
@@ -170,6 +171,15 @@ class FakeAccountRepo implements AccountRepo {
     final profile? => Stream.value(profile),
     null => StreamController<ResultApi<DriverProfile>>().stream,
   };
+
+  ResultApi<void> saveResult = const Success(null);
+  final List<bool> savedNewOrders = [];
+
+  @override
+  Future<ResultApi<void>> setNewOrders({required bool isOn}) async {
+    savedNewOrders.add(isOn);
+    return saveResult;
+  }
 }
 
 /// The themes and languages that every screen is laid out in at 320 px.
@@ -199,7 +209,12 @@ class DriverHarness {
       ..registerSingleton(navigation)
       ..registerFactory(() => AccessCubit(session))
       ..registerFactory(AppSectionCubit.new)
-      ..registerFactory(() => AccountCubit(WatchProfileUseCase(account)))
+      ..registerFactory(
+        () => AccountCubit(
+          WatchProfileUseCase(account),
+          SetNewOrdersUseCase(account),
+        ),
+      )
       ..registerFactory(
         () => SignOutCubit(
           SignOutUseCase(

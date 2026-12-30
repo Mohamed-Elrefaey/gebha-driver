@@ -29,4 +29,13 @@ class FirebaseAccountDataSource implements AccountDataSource {
           ),
         );
   }
+
+  @override
+  Future<void> setNewOrders({required bool isOn}) => _firestore
+      .collection(FirestoreCollections.users)
+      .doc(_auth.currentUser!.uid)
+      .set(
+        DriverProfileDto.newOrdersToMap(isOn: isOn),
+        SetOptions(merge: true),
+      );
 }

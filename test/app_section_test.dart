@@ -3,6 +3,8 @@ import 'package:gebha_driver/core/di/service_locator.dart';
 import 'package:gebha_driver/core/networking/result_api.dart';
 import 'package:gebha_driver/core/session/session.dart';
 import 'package:gebha_driver/core/widgets/skeleton.dart';
+import 'package:gebha_driver/core/widgets/app_toast.dart';
+import 'package:gebha_driver/features/account/data/model/driver_profile_dto.dart';
 import 'package:gebha_driver/features/account/domain/entities/driver_profile.dart';
 import 'package:gebha_driver/features/account/presentation/view/screens/account_screen.dart';
 import 'package:gebha_driver/features/auth/presentation/view/screens/login_screen.dart';
@@ -47,6 +49,43 @@ void main() {
     await tapText(tester, 'غامق');
     final theme = Theme.of(tester.element(find.byType(AccountScreen)));
     expect(theme.scaffoldBackgroundColor, const Color(0xFF000000));
+  });
+
+  testWidgets('the push of new orders is turned off, and an error says so', (
+    tester,
+  ) async {
+    app.account.saveResult = const AppError('فشل الحفظ');
+    await app.open(tester, access: AccountAccess.driver);
+    await tester.tap(find.text('حسابي'));
+    await tester.pumpAndSettle();
+    final tile = find.byType(SwitchListTile);
+    expect(tester.widget<SwitchListTile>(tile).value, isTrue);
+    await tester.ensureVisible(tile);
+    await tester.pumpAndSettle();
+    await tester.tap(tile);
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(app.account.savedNewOrders, [false]);
+    expect(find.text('فشل الحفظ'), findsOneWidget);
+    AppToast.hide();
+    await tester.pumpAndSettle();
+  });
+
+  test('the choice is read and written beside the ones of customers', () {
+    DriverProfile read(Map<String, dynamic>? data) =>
+        DriverProfileDto.fromMap(data, authName: '', phone: '');
+    expect(read(null).wantsNewOrders, isTrue);
+    expect(
+      read({
+        'notificationPreferences': {'offers': false},
+      }).wantsNewOrders,
+      isTrue,
+    );
+    final saved = DriverProfileDto.newOrdersToMap(isOn: false);
+    expect(saved, {
+      'notificationPreferences': {'newOrders': false},
+    });
+    expect(read(saved).wantsNewOrders, isFalse);
   });
 
   testWidgets('the account loads with a skeleton and retries', (tester) async {

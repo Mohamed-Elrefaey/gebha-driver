@@ -1940,6 +1940,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get filterOrders => 'الطلبات';
 
   @override
+  String get newOrdersPush => 'إشعار بكل طلب جديد';
+
+  @override
+  String get newOrdersPushHint =>
+      'لو قفلته هتفضل تشوف الطلبات الجديدة في التطبيق، وإشعارات طلباتك هتوصلك عادي';
+
+  @override
+  String get errorSaveChoice => 'مقدرناش نحفظ اختيارك، جرّب تاني';
+
+  @override
   String get language => 'اللغة';
 
   @override
