@@ -45,7 +45,8 @@ class TrialConfig {
   TrialSettings? _settings;
 
   /// Read once each time the app runs. Only signed-in users may read it, so a
-  /// failure is not kept.
+  /// failure is not kept, and neither is an old copy on the phone that says the
+  /// document does not exist.
   Future<TrialSettings> settings() async {
     if (_settings case final known?) return known;
     try {
@@ -53,7 +54,9 @@ class TrialConfig {
           .doc(FirestorePaths.trialSettings)
           .get()
           .timeout(const Duration(seconds: 10));
-      return _settings = TrialSettings.fromJson(saved.data() ?? const {});
+      final settings = TrialSettings.fromJson(saved.data() ?? const {});
+      if (saved.exists || !saved.metadata.isFromCache) _settings = settings;
+      return settings;
     } catch (error) {
       log('The trial settings were not read', error: error);
       return const TrialSettings();
@@ -61,7 +64,7 @@ class TrialConfig {
   }
 
   /// The free host sleeps when nobody uses it and needs about a minute to wake,
-  /// so the apps call it when they open.
+  /// so the apps call it when they open and after signing in.
   Future<void> wake() async {
     final url = (await settings()).functionsUrl;
     if (url == null) return;

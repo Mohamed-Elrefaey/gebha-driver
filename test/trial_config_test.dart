@@ -12,6 +12,7 @@ import 'package:http/testing.dart';
 class _Firestore extends Fake implements FirebaseFirestore {
   Map<String, dynamic>? data;
   bool fails = false;
+  bool isFromCache = false;
   int reads = 0;
 
   @override
@@ -34,18 +35,31 @@ class _Document extends Fake
   ]) async {
     _firestore.reads++;
     if (_firestore.fails) throw FirebaseException(plugin: 'firestore');
-    return _Snapshot(_firestore.data);
+    return _Snapshot(_firestore.data, _Metadata(_firestore.isFromCache));
   }
 }
 
 // ignore: subtype_of_sealed_class
 class _Snapshot extends Fake implements DocumentSnapshot<Map<String, dynamic>> {
-  _Snapshot(this._data);
+  _Snapshot(this._data, this.metadata);
 
   final Map<String, dynamic>? _data;
 
   @override
+  final SnapshotMetadata metadata;
+
+  @override
+  bool get exists => _data != null;
+
+  @override
   Map<String, dynamic>? data() => _data;
+}
+
+class _Metadata extends Fake implements SnapshotMetadata {
+  _Metadata(this.isFromCache);
+
+  @override
+  final bool isFromCache;
 }
 
 class _Functions extends Fake implements FirebaseFunctions {
@@ -137,6 +151,17 @@ void main() {
       ..fails = false
       ..data = {'cloudinaryCloud': 'c', 'cloudinaryPreset': 'p'};
     expect((await trial.settings()).cloudinary, (cloud: 'c', preset: 'p'));
+  });
+
+  test('an old copy without the document is not kept', () async {
+    firestore.isFromCache = true;
+    await callQuote();
+    expect(functions.asked, 'quoteOrder');
+    firestore
+      ..isFromCache = false
+      ..data = {'functionsUrl': 'https://trial.example.com'};
+    await callQuote();
+    expect(functions.asked, 'https://trial.example.com/quoteOrder');
   });
 
   test('the photos are where the document says', () async {
