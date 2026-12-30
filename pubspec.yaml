@@ -43,6 +43,7 @@ flutter:
   assets:
     - assets/image/
     - assets/icons/
+    - assets/data/
     - shorebird.yaml
   fonts:
     - family: Cairo

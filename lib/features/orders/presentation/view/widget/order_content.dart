@@ -1,4 +1,5 @@
 import 'package:gebha_driver/core/l10n/l10n.dart';
+import 'package:gebha_driver/core/l10n/place_texts.dart';
 import 'package:gebha_driver/core/theme/app_dimens.dart';
 import 'package:gebha_driver/core/theme/app_palette.dart';
 import 'package:gebha_driver/core/utils/egyptian_phone.dart';
@@ -54,7 +55,10 @@ class OrderContent extends StatelessWidget {
               title: context.l10n.shopsInOrder,
               children: [
                 for (final shop in order.shops)
-                  OrderField(label: shop.name, value: shop.address),
+                  OrderField(
+                    label: shop.name,
+                    value: PlaceTexts.show(shop.address),
+                  ),
               ],
             ),
             OrderItemsSection(
@@ -75,7 +79,7 @@ class OrderContent extends StatelessWidget {
                   style: context.text.bodyBold,
                 ),
                 if (order.pickupAddress case final address?)
-                  Text(address, style: context.text.body),
+                  Text(PlaceTexts.show(address), style: context.text.body),
                 if (order.storeOrderNumber case final number?)
                   OrderRow(
                     label: context.l10n.storeOrderNumber,
@@ -95,7 +99,9 @@ class OrderContent extends StatelessWidget {
             if (order.pickupAddress case final address?)
               OrderSection(
                 title: context.l10n.pickUpAt,
-                children: [Text(address, style: context.text.body)],
+                children: [
+                  Text(PlaceTexts.show(address), style: context.text.body),
+                ],
               ),
           ],
           OrderType.errand => const <Widget>[],
@@ -195,7 +201,7 @@ class OrderContent extends StatelessWidget {
           style: context.text.body,
         ),
       if (order.deliveryAddress case final address?)
-        Text(address, style: context.text.body),
+        Text(PlaceTexts.show(address), style: context.text.body),
     ],
   );
 

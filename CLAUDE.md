@@ -51,6 +51,9 @@ python tool/build_icons.py      # launcher icons, needs Pillow
   chooses. Wrap numbers, phones and codes in `ltr()`, and use start and end, not left
   and right. Notifications come from the server in both languages: the inbox shows the
   one of the app, and a push has the `language` saved with the device.
+- Addresses come in Arabic. Show them with `PlaceTexts.show`, which has the English names of
+  the known places in `assets/data/english_names.json`. `tool/build_places.py` of `gebha`
+  writes that file, without names of people or homes, because this repo is public.
 - Names of collections, fields and photo paths are in `core/constants/backend_names.dart`.
 - The 320 px tests loop over `screenVariants`: both themes in Arabic, and English.
 - Money is an integer number of piasters.

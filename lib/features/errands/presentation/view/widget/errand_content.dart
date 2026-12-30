@@ -1,5 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:gebha_driver/core/l10n/l10n.dart';
+import 'package:gebha_driver/core/l10n/place_texts.dart';
 import 'package:gebha_driver/core/theme/app_dimens.dart';
 import 'package:gebha_driver/core/theme/app_palette.dart';
 import 'package:gebha_driver/core/utils/formatters.dart';
@@ -234,7 +235,7 @@ class _ContactCard extends StatelessWidget {
           Text(context.l10n.customer, style: context.text.captionBold),
           Text(contact.name, style: context.text.heading),
           Text(ltr(contact.localPhone), style: context.text.bodyBold),
-          Text(contact.address, style: context.text.body),
+          Text(PlaceTexts.show(contact.address), style: context.text.body),
           CustomButton(
             title: context.l10n.copyNumber,
             kind: ButtonKind.secondary,

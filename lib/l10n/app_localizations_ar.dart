@@ -1966,4 +1966,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get copied => 'اتنسخ';
+
+  @override
+  String nextToPlace(String place) {
+    return 'جنب $place';
+  }
 }

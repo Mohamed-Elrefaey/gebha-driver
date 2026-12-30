@@ -1055,5 +1055,13 @@
   "supportPhone": "رقم الدعم",
   "supportEmail": "إيميل الدعم",
   "supportWebsite": "موقع جبها",
-  "copied": "اتنسخ"
+  "copied": "اتنسخ",
+  "nextToPlace": "جنب {place}",
+  "@nextToPlace": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  }
 }

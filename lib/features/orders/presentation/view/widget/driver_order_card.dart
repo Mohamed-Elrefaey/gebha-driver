@@ -1,4 +1,5 @@
 import 'package:gebha_driver/core/l10n/l10n.dart';
+import 'package:gebha_driver/core/l10n/place_texts.dart';
 import 'package:gebha_driver/core/theme/app_dimens.dart';
 import 'package:gebha_driver/core/theme/app_palette.dart';
 import 'package:gebha_driver/core/widgets/app_card.dart';
@@ -34,7 +35,7 @@ class DriverOrderCard extends StatelessWidget {
           ),
           if (address != null)
             Text(
-              context.l10n.deliverToAddress(address),
+              context.l10n.deliverToAddress(PlaceTexts.show(address)),
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
               style: context.text.caption,

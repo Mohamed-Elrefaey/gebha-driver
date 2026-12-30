@@ -22,6 +22,7 @@ Map<String, String> messagesOf(Map<String, Object?> arb) => {
 
 /// Files that keep Arabic text, and why.
 const Map<String, String> arabicAllowed = {
+  'lib/core/l10n/place_texts.dart': 'reads the Arabic addresses',
   'lib/core/utils/egyptian_phone.dart':
       'reads the Arabic digits that a user types',
   'lib/features/orders/data/repo/orders_data_source_imp.dart':

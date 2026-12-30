@@ -3658,6 +3658,12 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'اتنسخ'**
   String get copied;
+
+  /// No description provided for @nextToPlace.
+  ///
+  /// In ar, this message translates to:
+  /// **'جنب {place}'**
+  String nextToPlace(String place);
 }
 
 class _AppLocalizationsDelegate

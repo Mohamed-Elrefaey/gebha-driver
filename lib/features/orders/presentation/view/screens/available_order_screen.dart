@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gebha_driver/core/l10n/l10n.dart';
+import 'package:gebha_driver/core/l10n/place_texts.dart';
 import 'package:gebha_driver/core/routes/app_routes.dart';
 import 'package:gebha_driver/core/state/base_state.dart';
 import 'package:gebha_driver/core/theme/app_dimens.dart';
@@ -124,7 +125,10 @@ class _AvailableOrderScreenState extends State<AvailableOrderScreen> {
             title: context.l10n.buyFrom,
             children: [
               for (final shop in order.shops)
-                OrderField(label: shop.name, value: shop.address),
+                OrderField(
+                  label: shop.name,
+                  value: PlaceTexts.show(shop.address),
+                ),
               if (order.itemCount case final count?)
                 OrderRow(label: context.l10n.itemCount, value: '$count'),
               if (order.budget case final budget?)
@@ -143,7 +147,7 @@ class _AvailableOrderScreenState extends State<AvailableOrderScreen> {
               if (order.title case final store?)
                 Text(store, style: context.text.bodyBold),
               if (order.pickupAddress case final address?)
-                Text(address, style: context.text.body),
+                Text(PlaceTexts.show(address), style: context.text.body),
               if (!order.isStorePaid)
                 OrderRow(
                   label: context.l10n.storeOrderPrice,

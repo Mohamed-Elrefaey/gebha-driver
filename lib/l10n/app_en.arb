@@ -593,5 +593,6 @@
   "supportPhone": "Support phone",
   "supportEmail": "Support email",
   "supportWebsite": "Gebha website",
-  "copied": "Copied"
+  "copied": "Copied",
+  "nextToPlace": "next to {place}"
 }

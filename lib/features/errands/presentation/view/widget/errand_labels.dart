@@ -1,4 +1,5 @@
 import 'package:gebha_driver/core/l10n/l10n.dart';
+import 'package:gebha_driver/core/l10n/place_texts.dart';
 import 'package:gebha_driver/core/utils/formatters.dart';
 import 'package:gebha_driver/core/widgets/status_chip.dart';
 import 'package:gebha_driver/features/errands/domain/entities/errand.dart';
@@ -6,7 +7,7 @@ import 'package:gebha_driver/features/errands/domain/entities/my_offer.dart';
 
 /// Such as `مدينة بنها · النهاردة 6:00 م`.
 String areaAndTime(Errand errand) => [
-  errand.area,
+  PlaceTexts.show(errand.area),
   if (errand.createdAt case final time?) formatOrderTime(time),
 ].join(' · ');
 

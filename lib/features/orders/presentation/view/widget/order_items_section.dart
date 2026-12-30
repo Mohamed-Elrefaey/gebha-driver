@@ -1,4 +1,5 @@
 import 'package:gebha_driver/core/l10n/l10n.dart';
+import 'package:gebha_driver/core/l10n/place_texts.dart';
 import 'package:gebha_driver/core/theme/app_dimens.dart';
 import 'package:gebha_driver/core/theme/app_palette.dart';
 import 'package:gebha_driver/core/utils/formatters.dart';
@@ -34,7 +35,7 @@ class OrderItemsSection extends StatelessWidget {
                       style: context.text.body,
                     ),
                     for (final detail in [
-                      item.place,
+                      if (item.place case final place?) PlaceTexts.show(place),
                       if (item.price case final price?) formatPrice(price),
                       item.note,
                     ].nonNulls)

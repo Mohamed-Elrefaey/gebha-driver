@@ -2044,4 +2044,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get copied => 'Copied';
+
+  @override
+  String nextToPlace(String place) {
+    return 'next to $place';
+  }
 }

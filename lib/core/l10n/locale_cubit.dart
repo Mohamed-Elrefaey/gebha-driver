@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gebha_driver/core/l10n/app_texts.dart';
+import 'package:gebha_driver/core/l10n/place_texts.dart';
 import 'package:gebha_driver/l10n/app_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -25,16 +26,16 @@ class LocaleCubit extends Cubit<Locale> {
   static Future<LocaleCubit> load() async {
     final preferences = await SharedPreferences.getInstance();
     final saved = preferences.getString(_key);
-    return LocaleCubit._(
-      preferences,
-      AppLocalizations.supportedLocales.firstWhere(
-        (locale) => locale.languageCode == saved,
-        orElse: () => fallback,
-      ),
+    final locale = AppLocalizations.supportedLocales.firstWhere(
+      (locale) => locale.languageCode == saved,
+      orElse: () => fallback,
     );
+    if (locale == english) await PlaceTexts.load();
+    return LocaleCubit._(preferences, locale);
   }
 
   Future<void> choose(Locale locale) async {
+    if (locale == english) await PlaceTexts.load();
     // Before the widgets are built again, because they format prices and times.
     AppTexts.current = lookupAppLocalizations(locale);
     emit(locale);
