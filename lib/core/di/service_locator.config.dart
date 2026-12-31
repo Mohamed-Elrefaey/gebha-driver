@@ -678,9 +678,6 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i215.Session>(),
       ),
     );
-    gh.factory<_i565.ReceivedPushCubit>(
-      () => _i565.ReceivedPushCubit(gh<_i1022.WatchReceivedPushUseCase>()),
-    );
     gh.factory<_i1048.SignOutUseCase>(
       () => _i1048.SignOutUseCase(
         gh<_i215.Session>(),
@@ -835,6 +832,12 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i753.WithdrawItemChangeUseCase>(
       () => _i753.WithdrawItemChangeUseCase(gh<_i615.OrdersRepo>()),
+    );
+    gh.factory<_i565.ReceivedPushCubit>(
+      () => _i565.ReceivedPushCubit(
+        gh<_i1022.WatchReceivedPushUseCase>(),
+        gh<_i597.WatchNotificationsUseCase>(),
+      ),
     );
     gh.factory<_i10.CheckAppUpdateUseCase>(
       () => _i10.CheckAppUpdateUseCase(gh<_i480.AppUpdateRepo>()),

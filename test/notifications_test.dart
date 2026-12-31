@@ -26,6 +26,7 @@ import 'package:gebha_driver/features/notifications/domain/entities/app_notifica
 import 'package:gebha_driver/features/notifications/domain/entities/notification_target.dart';
 import 'package:gebha_driver/features/notifications/domain/entities/push_message.dart';
 import 'package:gebha_driver/features/notifications/domain/repo/push_data_source_interface.dart';
+import 'package:gebha_driver/features/notifications/domain/use_case/watch_notifications_use_case.dart';
 import 'package:gebha_driver/features/notifications/domain/use_case/watch_received_push_use_case.dart';
 import 'package:gebha_driver/features/notifications/presentation/view/widget/notification_card.dart';
 import 'package:gebha_driver/features/notifications/presentation/view_model/received_push_cubit.dart';
@@ -33,6 +34,7 @@ import 'package:gebha_driver/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'fake_access.dart';
 import 'fakes.dart';
 
 class _FakePushDataSource implements PushDataSource {
@@ -85,9 +87,6 @@ class _FakePushDataSource implements PushDataSource {
   final received = StreamController<PushMessage>.broadcast(sync: true);
   @override
   Stream<PushMessage> get receivedMessages => received.stream;
-  int soundRequests = 0;
-  @override
-  Future<void> playSoundWhileOpen() async => soundRequests++;
 }
 
 class _FakeAuth extends Fake implements FirebaseAuth {}
@@ -199,7 +198,8 @@ void main() {
 
   AppNotification notification(
     String id, {
-    Duration age = Duration.zero,
+    // Old enough to show no alert over the screen.
+    Duration age = const Duration(hours: 1),
     bool isRead = false,
     NotificationType type = NotificationType.general,
     String? orderId,
@@ -500,7 +500,7 @@ void main() {
             target: NotificationTarget(type: type),
             title: 'العميل اختار عرضك وعايزك تبدأ في أسرع وقت',
             body: 'مستنيين الدفع، ما تبدأش غير لما نقولك إن الفلوس وصلت. ' * 3,
-            createdAt: DateTime.now(),
+            createdAt: DateTime.now().subtract(const Duration(hours: 1)),
             isRead: type == NotificationType.chat,
           ),
       ];
@@ -593,6 +593,7 @@ void main() {
     final seen = <PushMessage>[];
     final cubit = ReceivedPushCubit(
       WatchReceivedPushUseCase(PushRepoImpl(source)),
+      WatchNotificationsUseCase(FakeNotificationsRepo()),
     )..start();
     cubit.stream.listen((state) {
       if (state is SuccessState<PushMessage>) seen.add(state.data);
@@ -607,9 +608,61 @@ void main() {
       ..add(message);
     await pumpEventQueue();
     expect(seen, [message]);
-    expect(source.soundRequests, 1);
     await cubit.close();
     expect(source.received.hasListener, isFalse);
+  });
+
+  test('an alert shows once, from the push or the inbox', () async {
+    final inbox = FakeNotificationsRepo();
+    final push = FakePushRepo();
+    final cubit = ReceivedPushCubit(
+      WatchReceivedPushUseCase(push),
+      WatchNotificationsUseCase(inbox),
+    )..start();
+    final seen = <String>[];
+    cubit.stream.listen((state) {
+      if (state is SuccessState<PushMessage>) seen.add(state.data.body);
+    });
+    final now = DateTime.now();
+    AppNotification entry(
+      String id,
+      String body,
+      DateTime at, {
+      bool isRead = false,
+    }) => AppNotification(
+      id: id,
+      target: NotificationTarget(
+        type: NotificationType.order,
+        notificationId: id,
+      ),
+      title: 'ع',
+      body: body,
+      createdAt: at,
+      isRead: isRead,
+    );
+    PushMessage pushOf(AppNotification entry) =>
+        PushMessage(title: entry.title, body: entry.body, target: entry.target);
+
+    // An old one is no news.
+    final old = entry('old', 'قديم', now.subtract(const Duration(hours: 1)));
+    inbox.change([old]);
+    final first = entry('chat', 'أول رسالة', now);
+    push.received.add(pushOf(first));
+    await pumpEventQueue();
+    inbox.change([first, old]);
+    // Reading it is not a new message.
+    inbox.change([entry('chat', 'أول رسالة', now, isRead: true), old]);
+    final second = entry(
+      'chat',
+      'تاني رسالة',
+      now.add(const Duration(seconds: 1)),
+    );
+    inbox.change([second, old]);
+    await pumpEventQueue();
+    push.received.add(pushOf(second));
+    await pumpEventQueue();
+    expect(seen, ['أول رسالة', 'تاني رسالة']);
+    await cubit.close();
   });
 
   test('a push message without a title or a body is left out', () {

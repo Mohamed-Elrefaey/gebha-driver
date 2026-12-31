@@ -463,14 +463,7 @@ void main() {
         ..add(_FakeSnapshot(null, isFromCache: false))
         ..add(_FakeSnapshot({'status': 'pending'}, isFromCache: true));
       await pumpEventQueue();
-      expect(
-        results.first,
-        isA<AppError<DriverApplication>>().having(
-          (error) => error.type,
-          'type',
-          AppErrorType.noInternet,
-        ),
-      );
+      expect(results, everyElement(isA<Success<DriverApplication>>()));
       expect(
         [
           for (final result in results)

@@ -4,13 +4,19 @@ import 'package:gebha_driver/core/routes/app_routes.dart';
 import 'package:gebha_driver/core/state/base_state.dart';
 import 'package:gebha_driver/core/theme/app_dimens.dart';
 import 'package:gebha_driver/core/theme/app_palette.dart';
+import 'package:gebha_driver/core/utils/formatters.dart';
 import 'package:gebha_driver/core/widgets/app_icon.dart';
 import 'package:gebha_driver/core/widgets/empty_state.dart';
 import 'package:gebha_driver/core/widgets/tab_status.dart';
+import 'package:gebha_driver/features/account/presentation/view/widget/online_switch.dart';
+import 'package:gebha_driver/features/notifications/domain/entities/notification_target.dart';
+import 'package:gebha_driver/features/notifications/domain/entities/push_message.dart';
+import 'package:gebha_driver/features/notifications/presentation/view_model/received_push_cubit.dart';
 import 'package:gebha_driver/features/orders/domain/entities/available_order.dart';
 import 'package:gebha_driver/features/orders/domain/entities/orders_board.dart';
 import 'package:gebha_driver/features/orders/presentation/view/widget/available_order_card.dart';
 import 'package:gebha_driver/features/orders/presentation/view/widget/driver_order_card.dart';
+import 'package:gebha_driver/features/orders/presentation/view/widget/order_labels.dart';
 import 'package:gebha_driver/features/orders/presentation/view/widget/order_skeletons.dart';
 import 'package:gebha_driver/features/orders/presentation/view_model/orders_board_cubit.dart';
 import 'package:gebha_driver/features/tracking/presentation/view/widget/location_card.dart';
@@ -53,7 +59,34 @@ class _OrdersBoardScreenState extends State<OrdersBoardScreen> {
   void _followOpenOrders(BuildContext context, BaseState<OrdersBoard>? state) {
     if (state case SuccessState(:final data)) {
       _location.follow({for (final order in data.mine) order.id});
+      _alertNew(context, data.available);
     }
+  }
+
+  /// The orders that were on the list already. Null before the first list.
+  Set<String>? _known;
+
+  /// A phone without push messages hears of a new order from the list itself.
+  void _alertNew(BuildContext context, List<AvailableOrder> orders) {
+    final known = _known;
+    _known = {...?known, for (final order in orders) order.id};
+    if (known == null || !readIsOnline(context)) return;
+    final order = orders.where((one) => !known.contains(one.id)).firstOrNull;
+    if (order == null) return;
+    context.read<ReceivedPushCubit>().add(
+      PushMessage(
+        title: context.l10n.newOrderTitle,
+        body: [
+          order.type.title(context.l10n),
+          if (order.deliveryFee case final fee?)
+            '${context.l10n.delivery} ${formatPrice(fee)}',
+        ].join(' · '),
+        target: NotificationTarget(
+          type: NotificationType.availableOrder,
+          orderId: order.id,
+        ),
+      ),
+    );
   }
 
   @override
@@ -94,7 +127,10 @@ class _OrdersBoardScreenState extends State<OrdersBoardScreen> {
       SuccessState(:final data) => data.place,
       _ => null,
     };
+    final isOnline = watchIsOnline(context);
     return [
+      const OnlineSwitch(),
+      const SizedBox(height: AppSpacing.md),
       LocationCard(hasOpenOrder: board.mine.isNotEmpty),
       if (board.mine.isNotEmpty) ...[
         _Title(context.l10n.workingOn),
@@ -113,7 +149,9 @@ class _OrdersBoardScreenState extends State<OrdersBoardScreen> {
         const SizedBox(height: AppSpacing.md),
       ],
       _Title(context.l10n.tabAvailable),
-      if (board.available.isEmpty)
+      if (!isOnline)
+        const OfflineNotice()
+      else if (board.available.isEmpty)
         EmptyState(
           icon: AppIcons.box,
           title: context.l10n.ordersEmptyTitle,

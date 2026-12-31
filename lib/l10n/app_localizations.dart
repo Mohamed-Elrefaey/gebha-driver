@@ -3014,8 +3014,20 @@ abstract class AppLocalizations {
   /// No description provided for @vehicleMotorcycle.
   ///
   /// In ar, this message translates to:
-  /// **'موتوسيكل'**
+  /// **'موتوسيكل بنزين'**
   String get vehicleMotorcycle;
+
+  /// No description provided for @vehicleElectricMotorcycle.
+  ///
+  /// In ar, this message translates to:
+  /// **'موتوسيكل كهربا'**
+  String get vehicleElectricMotorcycle;
+
+  /// No description provided for @vehicleScooter.
+  ///
+  /// In ar, this message translates to:
+  /// **'سكوتر'**
+  String get vehicleScooter;
 
   /// No description provided for @vehicleCar.
   ///
@@ -3032,7 +3044,7 @@ abstract class AppLocalizations {
   /// No description provided for @vehicleOnFoot.
   ///
   /// In ar, this message translates to:
-  /// **'سكوتر أو مشي'**
+  /// **'مشي'**
   String get vehicleOnFoot;
 
   /// No description provided for @theMotorcycle.
@@ -3070,6 +3082,12 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'رخصة + صورة العربية ورقم اللوحة'**
   String get carNeeds;
+
+  /// No description provided for @electricMotorcycleNeeds.
+  ///
+  /// In ar, this message translates to:
+  /// **'صورة الموتوسيكل بس، من غير رخصة'**
+  String get electricMotorcycleNeeds;
 
   /// No description provided for @bicycleNeeds.
   ///
@@ -3122,7 +3140,7 @@ abstract class AppLocalizations {
   /// No description provided for @bicycleHint.
   ///
   /// In ar, this message translates to:
-  /// **'العجلة كلها باينة'**
+  /// **'المركبة كلها باينة'**
   String get bicycleHint;
 
   /// No description provided for @signupIdTitle.
@@ -3224,7 +3242,7 @@ abstract class AppLocalizations {
   /// No description provided for @onFootMessage.
   ///
   /// In ar, this message translates to:
-  /// **'أنت اخترت سكوتر أو مشي، البطاقة وصورتك كفاية للتفعيل'**
+  /// **'البطاقة وصورتك كفاية للتفعيل'**
   String get onFootMessage;
 
   /// No description provided for @uploadedSoFar.
@@ -3242,7 +3260,7 @@ abstract class AppLocalizations {
   /// No description provided for @onFootChangeTitle.
   ///
   /// In ar, this message translates to:
-  /// **'تقدر ترفع مستندات عربية بعدين'**
+  /// **'تقدر تغيّر نوع المركبة'**
   String get onFootChangeTitle;
 
   /// No description provided for @onFootChangeMessage.
@@ -3665,17 +3683,53 @@ abstract class AppLocalizations {
   /// **'الطلبات'**
   String get filterOrders;
 
-  /// No description provided for @newOrdersPush.
+  /// No description provided for @online.
   ///
   /// In ar, this message translates to:
-  /// **'إشعار بكل طلب جديد'**
-  String get newOrdersPush;
+  /// **'أونلاين'**
+  String get online;
 
-  /// No description provided for @newOrdersPushHint.
+  /// No description provided for @offline.
   ///
   /// In ar, this message translates to:
-  /// **'لو قفلته هتفضل تشوف الطلبات الجديدة في التطبيق، وإشعارات طلباتك هتوصلك عادي'**
-  String get newOrdersPushHint;
+  /// **'أوفلاين'**
+  String get offline;
+
+  /// No description provided for @onlineHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'بتستقبل الطلبات والخدمات الجديدة'**
+  String get onlineHint;
+
+  /// No description provided for @offlineHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'مش هيجيلك طلبات جديدة، وطلباتك الشغالة مكملة عادي'**
+  String get offlineHint;
+
+  /// No description provided for @offlineTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'أنت أوفلاين دلوقتي'**
+  String get offlineTitle;
+
+  /// No description provided for @offlineMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'ارجع أونلاين عشان تشوف الطلبات والخدمات الجديدة'**
+  String get offlineMessage;
+
+  /// No description provided for @goOnline.
+  ///
+  /// In ar, this message translates to:
+  /// **'ارجع أونلاين'**
+  String get goOnline;
+
+  /// No description provided for @newOrderTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلب جديد متاح'**
+  String get newOrderTitle;
 
   /// No description provided for @errorSaveChoice.
   ///

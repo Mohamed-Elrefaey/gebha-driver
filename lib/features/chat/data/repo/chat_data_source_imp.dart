@@ -2,6 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:gebha_driver/core/constants/backend_names.dart';
 import 'package:gebha_driver/core/networking/callable_client.dart';
+import 'package:gebha_driver/core/networking/confirmed_snapshots.dart';
 import 'package:injectable/injectable.dart';
 
 import 'package:gebha_driver/features/chat/data/model/chat_message_dto.dart';
@@ -28,15 +29,8 @@ class FirebaseChatDataSource implements ChatDataSource {
     return _messages(orderId)
         .orderBy(FirestoreFields.createdAt, descending: true)
         .limit(maxChatMessages)
-        .snapshots()
+        .confirmedSnapshots()
         .map((snapshot) {
-          // Offline, a chat that is not on the device is not an empty one.
-          if (snapshot.docs.isEmpty && snapshot.metadata.isFromCache) {
-            throw FirebaseException(
-              plugin: 'cloud_firestore',
-              code: 'unavailable',
-            );
-          }
           return [
             for (final doc in snapshot.docs.reversed)
               ?ChatMessageDto.fromMap(doc.id, doc.data(), userId: userId),
@@ -60,6 +54,12 @@ class FirebaseChatDataSource implements ChatDataSource {
         FirestoreFields.readAt: FieldValue.serverTimestamp(),
       });
     }
+    // The inbox has one entry for the chat, and none when the server is old.
+    _firestore
+        .collection(FirestoreCollections.notifications)
+        .doc('chat_${orderId}_driver')
+        .update({FirestoreFields.readAt: FieldValue.serverTimestamp()})
+        .ignore();
     return batch.commit();
   }
 }

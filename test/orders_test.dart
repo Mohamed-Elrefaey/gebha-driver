@@ -3,6 +3,7 @@ import 'package:cloud_functions/cloud_functions.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gebha_driver/core/di/service_locator.dart';
 import 'package:gebha_driver/core/networking/callable_client.dart';
+import 'package:gebha_driver/core/networking/result_api.dart';
 import 'package:gebha_driver/core/routes/app_routes.dart';
 import 'package:gebha_driver/core/session/session.dart';
 import 'package:gebha_driver/core/utils/formatters.dart';
@@ -11,6 +12,7 @@ import 'package:gebha_driver/core/widgets/app_toast.dart';
 import 'package:gebha_driver/core/widgets/custom_button.dart';
 import 'package:gebha_driver/core/widgets/six_digit_field.dart';
 import 'package:gebha_driver/core/widgets/skeleton.dart';
+import 'package:gebha_driver/features/account/domain/entities/driver_profile.dart';
 import 'package:gebha_driver/features/notifications/domain/entities/notification_target.dart';
 import 'package:gebha_driver/features/orders/data/model/available_order_dto.dart';
 import 'package:gebha_driver/features/orders/data/model/driver_order_dto.dart';
@@ -224,6 +226,24 @@ void main() {
       app.orders.change(() => app.orders.available = []);
       await tester.pumpAndSettle();
       expect(find.text('مفيش طلبات دلوقتي'), findsOneWidget);
+    });
+
+    testWidgets('an offline driver sees no new orders, and comes back', (
+      tester,
+    ) async {
+      app.orders.available = [waiting('1')];
+      app.account.profile = const Success(
+        DriverProfile(
+          name: 'محمد',
+          phone: '+201001234567',
+          wantsNewOrders: false,
+        ),
+      );
+      await app.open(tester, access: AccountAccess.driver);
+      expect(find.text('أنت أوفلاين دلوقتي'), findsOneWidget);
+      expect(find.byType(AvailableOrderCard), findsNothing);
+      await tapText(tester, 'ارجع أونلاين');
+      expect(app.account.savedNewOrders, [true]);
     });
 
     testWidgets('it loads with a skeleton and retries after an error', (

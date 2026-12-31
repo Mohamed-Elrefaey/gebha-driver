@@ -10,7 +10,7 @@ import 'package:gebha_driver/core/widgets/app_icon.dart';
 import 'package:gebha_driver/core/widgets/tab_status.dart';
 import 'package:gebha_driver/features/account/domain/entities/driver_profile.dart';
 import 'package:gebha_driver/features/account/presentation/view/widget/language_picker.dart';
-import 'package:gebha_driver/features/account/presentation/view/widget/new_orders_switch.dart';
+import 'package:gebha_driver/features/account/presentation/view/widget/online_switch.dart';
 import 'package:gebha_driver/features/account/presentation/view/widget/profile_skeleton.dart';
 import 'package:gebha_driver/features/account/presentation/view/widget/support_entry.dart';
 import 'package:gebha_driver/features/account/presentation/view/widget/theme_mode_picker.dart';
@@ -43,7 +43,10 @@ class AccountScreen extends StatelessWidget {
               SuccessState(:final data) => _Profile(data),
             },
           ),
-          const NewOrdersSwitch(),
+          const Padding(
+            padding: EdgeInsets.only(top: AppSpacing.xxl),
+            child: OnlineSwitch(),
+          ),
           const SizedBox(height: AppSpacing.xxl),
           Text(context.l10n.appearance, style: context.text.heading),
           const SizedBox(height: AppSpacing.sm),

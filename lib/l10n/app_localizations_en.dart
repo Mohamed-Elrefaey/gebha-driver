@@ -1663,7 +1663,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get missing => 'Missing';
 
   @override
-  String get vehicleMotorcycle => 'Motorcycle';
+  String get vehicleMotorcycle => 'Petrol motorcycle';
+
+  @override
+  String get vehicleElectricMotorcycle => 'Electric motorcycle';
+
+  @override
+  String get vehicleScooter => 'Scooter';
 
   @override
   String get vehicleCar => 'Car';
@@ -1672,7 +1678,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get vehicleBicycle => 'Bicycle';
 
   @override
-  String get vehicleOnFoot => 'Scooter or on foot';
+  String get vehicleOnFoot => 'On foot';
 
   @override
   String get theMotorcycle => 'motorcycle';
@@ -1692,6 +1698,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get carNeeds => 'License + photo of the car and its plate number';
+
+  @override
+  String get electricMotorcycleNeeds =>
+      'Only a photo of the motorcycle, no license';
 
   @override
   String get bicycleNeeds => 'Only a photo of the bicycle';
@@ -1720,7 +1730,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get plateHint => 'The plate number must be clear';
 
   @override
-  String get bicycleHint => 'The whole bicycle shows';
+  String get bicycleHint => 'The whole vehicle shows';
 
   @override
   String get signupIdTitle => 'ID photo';
@@ -1778,8 +1788,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'If it can\'t be read, the review will send it back to you';
 
   @override
-  String get onFootMessage =>
-      'You chose a scooter or on foot. Your ID and photo are enough for activation';
+  String get onFootMessage => 'Your ID and photo are enough for activation';
 
   @override
   String get uploadedSoFar => 'What you uploaded';
@@ -1790,7 +1799,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get onFootChangeTitle => 'You can add a vehicle\'s documents later';
+  String get onFootChangeTitle => 'You can change the vehicle';
 
   @override
   String get onFootChangeMessage =>
@@ -2051,11 +2060,29 @@ class AppLocalizationsEn extends AppLocalizations {
   String get filterOrders => 'Orders';
 
   @override
-  String get newOrdersPush => 'Notify me of every new order';
+  String get online => 'Online';
 
   @override
-  String get newOrdersPushHint =>
-      'When it\'s off you still see new orders in the app, and still get notifications about your own orders';
+  String get offline => 'Offline';
+
+  @override
+  String get onlineHint => 'You get new orders and errands';
+
+  @override
+  String get offlineHint =>
+      'You get no new orders. The ones you have go on as usual';
+
+  @override
+  String get offlineTitle => 'You\'re offline';
+
+  @override
+  String get offlineMessage => 'Go online to see new orders and errands';
+
+  @override
+  String get goOnline => 'Go online';
+
+  @override
+  String get newOrderTitle => 'New order available';
 
   @override
   String get errorSaveChoice => 'We couldn\'t save your choice. Try again';

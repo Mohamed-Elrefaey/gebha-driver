@@ -1,8 +1,10 @@
 /// The names are the values of `vehicle` in `drivers/{uid}`.
 enum DriverVehicle {
   motorcycle([DriverDocument.license, DriverDocument.vehiclePhoto]),
+  electricMotorcycle([DriverDocument.vehiclePhoto]),
   car([DriverDocument.license, DriverDocument.vehiclePhoto]),
   bicycle([DriverDocument.vehiclePhoto]),
+  scooter([]),
   onFoot([]);
 
   const DriverVehicle(this.documents);

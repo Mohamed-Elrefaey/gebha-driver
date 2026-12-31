@@ -214,7 +214,12 @@ void registerAccess(
         RequestPushPermissionOnceUseCase(push),
       ),
     )
-    ..registerFactory(() => ReceivedPushCubit(WatchReceivedPushUseCase(push)))
+    ..registerFactory(
+      () => ReceivedPushCubit(
+        WatchReceivedPushUseCase(push),
+        WatchNotificationsUseCase(notifications),
+      ),
+    )
     ..registerFactory(
       () => PushPermissionCubit(
         IsPushAllowedUseCase(push),

@@ -4,6 +4,7 @@ import 'package:gebha_driver/core/constants/backend_names.dart';
 import 'package:gebha_driver/features/access/data/model/driver_application_dto.dart';
 import 'package:gebha_driver/features/access/domain/entities/driver_application.dart';
 import 'package:gebha_driver/features/access/domain/repo/application_data_source_interface.dart';
+import 'package:gebha_driver/core/networking/confirmed_snapshots.dart';
 import 'package:injectable/injectable.dart';
 
 @LazySingleton(as: ApplicationDataSource)
@@ -20,16 +21,8 @@ class FirebaseApplicationDataSource implements ApplicationDataSource {
     return _firestore
         .collection(FirestoreCollections.drivers)
         .doc(user.uid)
-        // The metadata tells when the server confirms that there is none.
-        .snapshots(includeMetadataChanges: true)
+        .confirmedSnapshots()
         .map((snapshot) {
-          // Offline, a document that was never read looks like a missing one.
-          if (!snapshot.exists && snapshot.metadata.isFromCache) {
-            throw FirebaseException(
-              plugin: 'cloud_firestore',
-              code: 'unavailable',
-            );
-          }
           return DriverApplicationDto.fromMap(snapshot.data());
         });
   }

@@ -51,15 +51,16 @@ void main() {
     expect(theme.scaffoldBackgroundColor, const Color(0xFF000000));
   });
 
-  testWidgets('the push of new orders is turned off, and an error says so', (
-    tester,
-  ) async {
+  testWidgets('a driver goes offline, and an error says so', (tester) async {
     app.account.saveResult = const AppError('فشل الحفظ');
     await app.open(tester, access: AccountAccess.driver);
     await tester.tap(find.text('حسابي'));
     await tester.pumpAndSettle();
-    final tile = find.byType(SwitchListTile);
-    expect(tester.widget<SwitchListTile>(tile).value, isTrue);
+    final tile = find.descendant(
+      of: find.byType(AccountScreen),
+      matching: find.byType(Switch),
+    );
+    expect(tester.widget<Switch>(tile).value, isTrue);
     await tester.ensureVisible(tile);
     await tester.pumpAndSettle();
     await tester.tap(tile);
@@ -101,7 +102,8 @@ void main() {
     await tapText(tester, 'حسابي');
     expect(find.text('فشل'), findsOneWidget);
     app.account.profile = const Success(DriverProfile(name: 'منى', phone: ''));
-    await tapText(tester, 'جرّب تاني');
+    await tester.tap(find.text('جرّب تاني'));
+    await tester.pumpAndSettle();
     expect(find.text('منى'), findsOneWidget);
   });
 

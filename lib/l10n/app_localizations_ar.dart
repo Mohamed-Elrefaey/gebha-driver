@@ -1596,7 +1596,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get missing => 'ناقص';
 
   @override
-  String get vehicleMotorcycle => 'موتوسيكل';
+  String get vehicleMotorcycle => 'موتوسيكل بنزين';
+
+  @override
+  String get vehicleElectricMotorcycle => 'موتوسيكل كهربا';
+
+  @override
+  String get vehicleScooter => 'سكوتر';
 
   @override
   String get vehicleCar => 'عربية';
@@ -1605,7 +1611,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get vehicleBicycle => 'عجلة';
 
   @override
-  String get vehicleOnFoot => 'سكوتر أو مشي';
+  String get vehicleOnFoot => 'مشي';
 
   @override
   String get theMotorcycle => 'الموتوسيكل';
@@ -1624,6 +1630,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get carNeeds => 'رخصة + صورة العربية ورقم اللوحة';
+
+  @override
+  String get electricMotorcycleNeeds => 'صورة الموتوسيكل بس، من غير رخصة';
 
   @override
   String get bicycleNeeds => 'صورة العجلة بس';
@@ -1652,7 +1661,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get plateHint => 'رقم اللوحة لازم يبان واضح';
 
   @override
-  String get bicycleHint => 'العجلة كلها باينة';
+  String get bicycleHint => 'المركبة كلها باينة';
 
   @override
   String get signupIdTitle => 'صورة البطاقة';
@@ -1707,8 +1716,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get platePhotoMessage => 'لو الرقم مش مقروء، المراجعة هترجعلك';
 
   @override
-  String get onFootMessage =>
-      'أنت اخترت سكوتر أو مشي، البطاقة وصورتك كفاية للتفعيل';
+  String get onFootMessage => 'البطاقة وصورتك كفاية للتفعيل';
 
   @override
   String get uploadedSoFar => 'اللي اترفع';
@@ -1719,7 +1727,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get onFootChangeTitle => 'تقدر ترفع مستندات عربية بعدين';
+  String get onFootChangeTitle => 'تقدر تغيّر نوع المركبة';
 
   @override
   String get onFootChangeMessage =>
@@ -1972,11 +1980,29 @@ class AppLocalizationsAr extends AppLocalizations {
   String get filterOrders => 'الطلبات';
 
   @override
-  String get newOrdersPush => 'إشعار بكل طلب جديد';
+  String get online => 'أونلاين';
 
   @override
-  String get newOrdersPushHint =>
-      'لو قفلته هتفضل تشوف الطلبات الجديدة في التطبيق، وإشعارات طلباتك هتوصلك عادي';
+  String get offline => 'أوفلاين';
+
+  @override
+  String get onlineHint => 'بتستقبل الطلبات والخدمات الجديدة';
+
+  @override
+  String get offlineHint => 'مش هيجيلك طلبات جديدة، وطلباتك الشغالة مكملة عادي';
+
+  @override
+  String get offlineTitle => 'أنت أوفلاين دلوقتي';
+
+  @override
+  String get offlineMessage =>
+      'ارجع أونلاين عشان تشوف الطلبات والخدمات الجديدة';
+
+  @override
+  String get goOnline => 'ارجع أونلاين';
+
+  @override
+  String get newOrderTitle => 'طلب جديد متاح';
 
   @override
   String get errorSaveChoice => 'مقدرناش نحفظ اختيارك، جرّب تاني';

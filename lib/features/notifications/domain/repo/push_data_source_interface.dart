@@ -33,8 +33,4 @@ abstract interface class PushDataSource {
 
   /// Messages that arrive while the app is open.
   Stream<PushMessage> get receivedMessages;
-
-  /// Lets iOS play the sound of a message while the app is open. It shows no
-  /// banner of its own then, because the app shows the message.
-  Future<void> playSoundWhileOpen();
 }

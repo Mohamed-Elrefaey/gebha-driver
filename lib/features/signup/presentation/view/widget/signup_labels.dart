@@ -6,30 +6,36 @@ import 'package:material_ui/material_ui.dart';
 extension VehicleLabels on DriverVehicle {
   String label(AppLocalizations l10n) => switch (this) {
     DriverVehicle.motorcycle => l10n.vehicleMotorcycle,
+    DriverVehicle.electricMotorcycle => l10n.vehicleElectricMotorcycle,
     DriverVehicle.car => l10n.vehicleCar,
     DriverVehicle.bicycle => l10n.vehicleBicycle,
+    DriverVehicle.scooter => l10n.vehicleScooter,
     DriverVehicle.onFoot => l10n.vehicleOnFoot,
   };
 
   /// With the article, after a noun.
   String definite(AppLocalizations l10n) => switch (this) {
-    DriverVehicle.motorcycle => l10n.theMotorcycle,
+    DriverVehicle.motorcycle ||
+    DriverVehicle.electricMotorcycle => l10n.theMotorcycle,
     DriverVehicle.car => l10n.theCar,
     DriverVehicle.bicycle => l10n.theBicycle,
-    DriverVehicle.onFoot => l10n.theDelivery,
+    DriverVehicle.scooter || DriverVehicle.onFoot => l10n.theDelivery,
   };
 
   String needs(AppLocalizations l10n) => switch (this) {
     DriverVehicle.motorcycle => l10n.motorcycleNeeds,
+    DriverVehicle.electricMotorcycle => l10n.electricMotorcycleNeeds,
     DriverVehicle.car => l10n.carNeeds,
     DriverVehicle.bicycle => l10n.bicycleNeeds,
-    DriverVehicle.onFoot => l10n.nothingMoreNeeded,
+    DriverVehicle.scooter || DriverVehicle.onFoot => l10n.nothingMoreNeeded,
   };
 
   IconData get icon => switch (this) {
     DriverVehicle.motorcycle => Icons.two_wheeler,
+    DriverVehicle.electricMotorcycle => Icons.electric_moped,
     DriverVehicle.car => Icons.directions_car_outlined,
     DriverVehicle.bicycle => Icons.pedal_bike,
+    DriverVehicle.scooter => Icons.electric_scooter,
     DriverVehicle.onFoot => Icons.directions_walk,
   };
 }

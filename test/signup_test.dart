@@ -101,7 +101,7 @@ void main() {
     expect(find.text('خطوة 4 من 5'), findsOneWidget);
     await tapText(tester, 'التالي');
     expect(find.text('اختار بتوصّل بإيه الأول'), findsOneWidget);
-    await tapText(tester, 'موتوسيكل');
+    await tapText(tester, 'موتوسيكل بنزين');
     await tapText(tester, 'التالي');
 
     expect(find.text('مستندات الموتوسيكل'), findsOneWidget);
@@ -136,7 +136,7 @@ void main() {
     await open(tester);
     expect(find.text('مستندات التوصيل'), findsOneWidget);
     expect(find.text('مفيش مستندات زيادة'), findsOneWidget);
-    expect(find.text('تقدر ترفع مستندات عربية بعدين'), findsOneWidget);
+    expect(find.text('تقدر تغيّر نوع المركبة'), findsOneWidget);
     await tapText(tester, 'كمّل للمراجعة');
     expect(find.text('كل حاجة جاهزة'), findsOneWidget);
     expect(find.text('رقم اللوحة'), findsNothing);
@@ -435,7 +435,7 @@ void main() {
     testWidgets('another vehicle asks for its documents', (tester) async {
       await openReview(tester);
       await tapText(tester, 'نوع التوصيل');
-      await tapText(tester, 'موتوسيكل');
+      await tapText(tester, 'موتوسيكل بنزين');
       await tapText(tester, 'التالي');
       expect(signup.data.vehicle, DriverVehicle.motorcycle);
       expect(signup.data.documents.keys, DriverDocument.personal);

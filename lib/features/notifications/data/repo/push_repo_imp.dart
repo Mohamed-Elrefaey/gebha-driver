@@ -110,13 +110,14 @@ class PushRepoImpl implements PushRepo {
   });
 
   @override
-  Stream<PushMessage> watchReceived() {
-    unawaited(_run('playSoundWhileOpen', _remoteDataSource.playSoundWhileOpen));
-    return _remoteDataSource.receivedMessages.handleError(
-      (Object error, StackTrace stackTrace) =>
-          log('receivedMessages failed', error: error, stackTrace: stackTrace),
-    );
-  }
+  Stream<PushMessage> watchReceived() =>
+      _remoteDataSource.receivedMessages.handleError(
+        (Object error, StackTrace stackTrace) => log(
+          'receivedMessages failed',
+          error: error,
+          stackTrace: stackTrace,
+        ),
+      );
 
   Future<ResultApi<T>> _run<T>(
     String operation,

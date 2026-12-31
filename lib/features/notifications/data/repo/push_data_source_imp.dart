@@ -106,16 +106,12 @@ class FirebasePushDataSource implements PushDataSource {
   Stream<NotificationTarget> get openedTargets =>
       FirebaseMessaging.onMessageOpenedApp.map(_target);
 
+  /// Neither Android nor iOS shows or sounds these by itself, so the app does.
   @override
   Stream<PushMessage> get receivedMessages => FirebaseMessaging.onMessage
       .map(AppNotificationDto.fromPush)
       .where((message) => message != null)
       .cast<PushMessage>();
-
-  @override
-  Future<void> playSoundWhileOpen() =>
-      // With `alert: true` the message would show twice.
-      _messaging.setForegroundNotificationPresentationOptions(sound: true);
 
   static NotificationTarget _target(RemoteMessage message) =>
       AppNotificationDto.targetFromMap(message.data);

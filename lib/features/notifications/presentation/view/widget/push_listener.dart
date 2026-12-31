@@ -22,8 +22,8 @@ class PushListener extends StatelessWidget {
 
   final Widget child;
 
-  /// The phone's notification sound and a vibration, in `MainActivity.kt`. Only
-  /// on Android; iOS plays the sound of the push itself.
+  /// The phone's notification sound and a vibration, in `MainActivity.kt` and
+  /// `AppDelegate.swift`.
   static const _alert = OptionalMethodChannel('gebha/alert');
 
   @override
@@ -51,14 +51,14 @@ class PushListener extends StatelessWidget {
   }
 
   void _show(BuildContext context, PushMessage message) {
+    final push = context.read<PushCubit>();
     // The chat on the screen shows the message itself.
     if (message.target.type == NotificationType.chat &&
         serviceLocator<NotificationOpener>().isShowing(message.target)) {
-      return;
+      return push.markRead(message.target);
     }
     // The driver may not be looking.
     unawaited(_alert.invokeMethod<void>('play'));
-    final push = context.read<PushCubit>();
     AppToast.show(
       context,
       message.body,
