@@ -2,11 +2,15 @@ import 'package:flutter/foundation.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:injectable/injectable.dart';
 
-/// Takes photos with the phone's camera, already compressed. Nothing comes
-/// from the gallery: documents and proofs must be photographed on the spot.
+/// Takes photos with the phone's camera, already compressed. Documents and proofs
+/// of work must be photographed on the spot, never taken from the gallery.
 abstract interface class PhotoCamera {
   /// The path of a new photo on the device, or null when the user went back.
   Future<String?> take({bool isSelfie = false});
+
+  /// The driver's own photo, which may come from the gallery. It is smaller, so
+  /// it uploads fast on a weak network. Null when the user went back.
+  Future<String?> takeProfilePhoto({required bool fromGallery});
 
   /// Android can close the app while the camera is open. This is the photo that
   /// was taken then, or null. Ask for it once when a photo screen opens.
@@ -19,6 +23,9 @@ class DevicePhotoCamera implements PhotoCamera {
 
   /// Enough to read an ID card, in a few hundred kilobytes.
   static const double _maxSide = 1600;
+
+  /// Of a profile photo, which is only shown small.
+  static const double _maxProfileSide = 512;
   static const int _quality = 80;
 
   final ImagePicker _picker;
@@ -30,6 +37,19 @@ class DevicePhotoCamera implements PhotoCamera {
       preferredCameraDevice: isSelfie ? CameraDevice.front : CameraDevice.rear,
       maxWidth: _maxSide,
       maxHeight: _maxSide,
+      imageQuality: _quality,
+      requestFullMetadata: false,
+    );
+    return photo?.path;
+  }
+
+  @override
+  Future<String?> takeProfilePhoto({required bool fromGallery}) async {
+    final photo = await _picker.pickImage(
+      source: fromGallery ? ImageSource.gallery : ImageSource.camera,
+      preferredCameraDevice: CameraDevice.front,
+      maxWidth: _maxProfileSide,
+      maxHeight: _maxProfileSide,
       imageQuality: _quality,
       requestFullMetadata: false,
     );

@@ -42,4 +42,29 @@ class AccountRepoImpl implements AccountRepo {
       _ => result,
     };
   }
+
+  @override
+  Future<ResultApi<String?>> takePhoto({required bool fromGallery}) async {
+    final result = await guardApi(
+      'takeProfilePhoto',
+      () => _dataSource.takePhoto(fromGallery: fromGallery),
+    );
+    return result is AppError<String?>
+        ? AppError(fromGallery ? texts.errorOpenGallery : texts.errorOpenCamera)
+        : result;
+  }
+
+  @override
+  Future<ResultApi<void>> setPhoto(String filePath) => guardApi(
+    'setPhoto',
+    () => _dataSource.setPhoto(filePath),
+    fallback: texts.errorSavePhoto,
+  );
+
+  @override
+  Future<ResultApi<void>> removePhoto() => guardApi(
+    'removePhoto',
+    _dataSource.removePhoto,
+    fallback: texts.errorRemovePhoto,
+  );
 }

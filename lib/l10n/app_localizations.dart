@@ -3934,6 +3934,66 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'المشوار على المحلات'**
   String get shopsDistance;
+
+  /// No description provided for @addProfilePhoto.
+  ///
+  /// In ar, this message translates to:
+  /// **'ضيف صورتك'**
+  String get addProfilePhoto;
+
+  /// No description provided for @changeProfilePhoto.
+  ///
+  /// In ar, this message translates to:
+  /// **'غيّر صورتك'**
+  String get changeProfilePhoto;
+
+  /// No description provided for @removeProfilePhoto.
+  ///
+  /// In ar, this message translates to:
+  /// **'شيل الصورة'**
+  String get removeProfilePhoto;
+
+  /// No description provided for @profilePhotoCamera.
+  ///
+  /// In ar, this message translates to:
+  /// **'صوّر بالكاميرا'**
+  String get profilePhotoCamera;
+
+  /// No description provided for @profilePhotoGallery.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختار من الصور'**
+  String get profilePhotoGallery;
+
+  /// No description provided for @yourPhoto.
+  ///
+  /// In ar, this message translates to:
+  /// **'صورتك'**
+  String get yourPhoto;
+
+  /// No description provided for @savingPhoto.
+  ///
+  /// In ar, this message translates to:
+  /// **'بنحفظ صورتك'**
+  String get savingPhoto;
+
+  /// No description provided for @errorSavePhoto.
+  ///
+  /// In ar, this message translates to:
+  /// **'مقدرناش نحفظ صورتك، جرّب تاني'**
+  String get errorSavePhoto;
+
+  /// No description provided for @errorRemovePhoto.
+  ///
+  /// In ar, this message translates to:
+  /// **'مقدرناش نشيل صورتك، جرّب تاني'**
+  String get errorRemovePhoto;
+
+  /// No description provided for @errorOpenGallery.
+  ///
+  /// In ar, this message translates to:
+  /// **'مقدرناش نفتح الصور، اتأكد إنك سمحت للتطبيق بيها'**
+  String get errorOpenGallery;
 }
 
 class _AppLocalizationsDelegate

@@ -4,6 +4,7 @@ import 'dart:developer';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:gebha_driver/core/l10n/app_texts.dart';
 import 'package:gebha_driver/core/networking/result_api.dart';
+import 'package:http/http.dart' show ClientException;
 
 /// How long to wait for an operation that needs the server. Offline, Firestore
 /// keeps a write waiting forever instead of failing.
@@ -57,8 +58,9 @@ AppErrorType _typeOf(Object error) => switch (error) {
         'network-request-failed' ||
         // Storage gave up on a lost connection.
         'retry-limit-exceeded',
-  ) =>
-    AppErrorType.noInternet,
+  ) ||
+  // The connection failed, or was lost on the way.
+  ClientException() => AppErrorType.noInternet,
   FirebaseException(
     code: 'permission-denied' ||
         'unauthorized' ||

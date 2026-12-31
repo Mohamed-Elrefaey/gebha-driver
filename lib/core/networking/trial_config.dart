@@ -47,28 +47,49 @@ class TrialConfig {
   /// Read once each time the app runs. Only signed-in users may read it, so a
   /// failure is not kept, and neither is an old copy on the phone that says the
   /// document does not exist.
+  ///
+  /// Throws `unavailable` when neither the server nor the phone has them: empty
+  /// settings would send everything to parts of Firebase that are not there.
   Future<TrialSettings> settings() async {
     if (_settings case final known?) return known;
+    final document = _firestore.doc(FirestorePaths.trialSettings);
     try {
-      final saved = await _firestore
-          .doc(FirestorePaths.trialSettings)
-          .get()
-          .timeout(const Duration(seconds: 10));
+      final saved = await document.get().timeout(const Duration(seconds: 10));
       final settings = TrialSettings.fromJson(saved.data() ?? const {});
       if (saved.exists || !saved.metadata.isFromCache) _settings = settings;
       return settings;
     } catch (error) {
       log('The trial settings were not read', error: error);
-      return const TrialSettings();
+      // Nobody is signed in.
+      if (error case FirebaseException(code: 'permission-denied')) {
+        return const TrialSettings();
+      }
     }
+    return _settings = await _onPhone(document);
+  }
+
+  Future<TrialSettings> _onPhone(
+    DocumentReference<Map<String, dynamic>> document,
+  ) async {
+    try {
+      final saved = await document.get(const GetOptions(source: Source.cache));
+      if (saved.data() case final data?) return TrialSettings.fromJson(data);
+    } on FirebaseException catch (error) {
+      log('The phone has no trial settings', error: error);
+    }
+    throw FirebaseException(
+      plugin: 'cloud_firestore',
+      code: 'unavailable',
+      message: 'The trial settings could not be read',
+    );
   }
 
   /// The free host sleeps when nobody uses it and needs about a minute to wake,
   /// so the apps call it when they open and after signing in.
   Future<void> wake() async {
-    final url = (await settings()).functionsUrl;
-    if (url == null) return;
     try {
+      final url = (await settings()).functionsUrl;
+      if (url == null) return;
       await _client.get(url);
     } catch (error) {
       log('The trial server did not wake', error: error);

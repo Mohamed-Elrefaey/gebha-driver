@@ -2209,4 +2209,35 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get shopsDistance => 'Way through the shops';
+
+  @override
+  String get addProfilePhoto => 'Add your photo';
+
+  @override
+  String get changeProfilePhoto => 'Change your photo';
+
+  @override
+  String get removeProfilePhoto => 'Remove photo';
+
+  @override
+  String get profilePhotoCamera => 'Take a photo';
+
+  @override
+  String get profilePhotoGallery => 'Choose from your photos';
+
+  @override
+  String get yourPhoto => 'Your photo';
+
+  @override
+  String get savingPhoto => 'Saving your photo';
+
+  @override
+  String get errorSavePhoto => 'We couldn\'t save your photo. Try again';
+
+  @override
+  String get errorRemovePhoto => 'We couldn\'t remove your photo. Try again';
+
+  @override
+  String get errorOpenGallery =>
+      'We couldn\'t open your photos. Check that the app is allowed to use them';
 }

@@ -14,7 +14,11 @@ import 'package:gebha_driver/core/theme/theme_mode_cubit.dart';
 import 'package:gebha_driver/features/access/presentation/view_model/access_cubit.dart';
 import 'package:gebha_driver/features/account/domain/entities/driver_profile.dart';
 import 'package:gebha_driver/features/account/domain/repo/account_repo_interface.dart';
+import 'package:gebha_driver/features/account/domain/use_case/remove_profile_photo_use_case.dart';
 import 'package:gebha_driver/features/account/domain/use_case/set_new_orders_use_case.dart';
+import 'package:gebha_driver/features/account/domain/use_case/set_profile_photo_use_case.dart';
+import 'package:gebha_driver/features/account/domain/use_case/take_profile_photo_use_case.dart';
+import 'package:gebha_driver/features/account/presentation/view_model/profile_photo_cubit.dart';
 import 'package:gebha_driver/features/account/domain/use_case/watch_profile_use_case.dart';
 import 'package:gebha_driver/features/account/presentation/view_model/account_cubit.dart';
 import 'package:gebha_driver/features/app_section/view_model/app_section_cubit.dart';
@@ -177,6 +181,34 @@ class FakeAccountRepo implements AccountRepo {
   ResultApi<void> saveResult = const Success(null);
   final List<bool> savedNewOrders = [];
 
+  /// What the camera or the gallery gives, or null when the driver goes back.
+  ResultApi<String?> picked = const Success('me.jpg');
+
+  /// Keeps the photo saving when not null.
+  Completer<void>? photoGate;
+  ResultApi<void> photoResult = const Success(null);
+
+  /// `gallery` or `camera`, then the file that was sent, or `removed`.
+  final List<String> photoActions = [];
+
+  @override
+  Future<ResultApi<String?>> takePhoto({required bool fromGallery}) async {
+    photoActions.add(fromGallery ? 'gallery' : 'camera');
+    return picked;
+  }
+
+  @override
+  Future<ResultApi<void>> setPhoto(String filePath) => _change(filePath);
+
+  @override
+  Future<ResultApi<void>> removePhoto() => _change('removed');
+
+  Future<ResultApi<void>> _change(String action) async {
+    photoActions.add(action);
+    await photoGate?.future;
+    return photoResult;
+  }
+
   @override
   Future<ResultApi<void>> setNewOrders({required bool isOn}) async {
     savedNewOrders.add(isOn);
@@ -244,6 +276,13 @@ class DriverHarness {
         () => AccountCubit(
           WatchProfileUseCase(account),
           SetNewOrdersUseCase(account),
+        ),
+      )
+      ..registerFactory(
+        () => ProfilePhotoCubit(
+          TakeProfilePhotoUseCase(account),
+          SetProfilePhotoUseCase(account),
+          RemoveProfilePhotoUseCase(account),
         ),
       )
       ..registerFactory(

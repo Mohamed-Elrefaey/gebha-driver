@@ -1143,5 +1143,15 @@
   "showWholeRoute": "اعرض المسار كله",
   "yourPlace": "مكانك",
   "shopCount": "عدد المحلات",
-  "shopsDistance": "المشوار على المحلات"
+  "shopsDistance": "المشوار على المحلات",
+  "addProfilePhoto": "ضيف صورتك",
+  "changeProfilePhoto": "غيّر صورتك",
+  "removeProfilePhoto": "شيل الصورة",
+  "profilePhotoCamera": "صوّر بالكاميرا",
+  "profilePhotoGallery": "اختار من الصور",
+  "yourPhoto": "صورتك",
+  "savingPhoto": "بنحفظ صورتك",
+  "errorSavePhoto": "مقدرناش نحفظ صورتك، جرّب تاني",
+  "errorRemovePhoto": "مقدرناش نشيل صورتك، جرّب تاني",
+  "errorOpenGallery": "مقدرناش نفتح الصور، اتأكد إنك سمحت للتطبيق بيها"
 }

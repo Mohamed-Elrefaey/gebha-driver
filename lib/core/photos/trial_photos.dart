@@ -44,6 +44,10 @@ class TrialPhotos implements PhotoUploader, OrderPhotosDataSource {
   );
 
   @override
+  Future<void> delete(String storagePath) async =>
+      (await _chosen()).delete(storagePath);
+
+  @override
   Future<Uint8List> getPhoto(String path) async =>
       switch (await _cloudinary()) {
         final photos? => photos.download(path),

@@ -130,6 +130,16 @@ class FakePhotoCamera implements PhotoCamera {
     return 'photo-${taken.length}.jpg';
   }
 
+  /// What was asked for, true for the gallery.
+  final List<bool> profilePhotos = [];
+
+  @override
+  Future<String?> takeProfilePhoto({required bool fromGallery}) async {
+    if (error case final error?) throw error;
+    profilePhotos.add(fromGallery);
+    return 'profile.jpg';
+  }
+
   @override
   Future<String?> takeLost() async => lost;
 }
@@ -154,6 +164,11 @@ class FakePhotoUploader implements PhotoUploader {
     if (error case final error?) throw error;
     onProgress?.call(1);
   }
+
+  final List<String> deleted = [];
+
+  @override
+  Future<void> delete(String storagePath) async => deleted.add(storagePath);
 }
 
 /// The signup on fakes of the camera and of Firebase.

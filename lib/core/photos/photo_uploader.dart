@@ -13,6 +13,8 @@ abstract interface class PhotoUploader {
     required String storagePath,
     void Function(double progress)? onProgress,
   });
+
+  Future<void> delete(String storagePath);
 }
 
 class FirebasePhotoUploader implements PhotoUploader {
@@ -44,4 +46,7 @@ class FirebasePhotoUploader implements PhotoUploader {
       await progress.cancel();
     }
   }
+
+  @override
+  Future<void> delete(String storagePath) => _storage.ref(storagePath).delete();
 }
