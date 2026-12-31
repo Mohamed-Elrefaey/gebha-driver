@@ -51,6 +51,7 @@ abstract final class FirestoreFields {
   static const String costMode = 'costMode';
   static const String createdAt = 'createdAt';
   static const String customerName = 'customerName';
+  static const String customerPhone = 'customerPhone';
   static const String deliveryAddress = 'deliveryAddress';
   static const String deliveryFee = 'deliveryFee';
   static const String description = 'description';
@@ -61,6 +62,7 @@ abstract final class FirestoreFields {
   static const String earned = 'earned';
   static const String errandId = 'errandId';
   static const String expiresAt = 'expiresAt';
+  static const String serviceAt = 'serviceAt';
   static const String frozen = 'frozen';
   static const String frozenAt = 'frozenAt';
   static const String functionsUrl = 'functionsUrl';
@@ -90,6 +92,7 @@ abstract final class FirestoreFields {
   static const String photo = 'photo';
   static const String pickupAddress = 'pickupAddress';
   static const String pickupLocation = 'pickupLocation';
+  static const String deliveryLocation = 'deliveryLocation';
   static const String pickupPhoto = 'pickupPhoto';
   static const String place = 'place';
   static const String plateNumber = 'plateNumber';

@@ -1,3 +1,4 @@
+import 'package:gebha_driver/core/utils/geo_position.dart';
 import 'package:gebha_driver/features/orders/domain/entities/item_change.dart';
 import 'package:gebha_driver/features/orders/domain/entities/order_shop.dart';
 import 'package:gebha_driver/features/orders/domain/entities/order_status.dart';
@@ -12,10 +13,13 @@ class DriverOrder {
     required this.status,
     this.title,
     this.customerName,
+    this.customerPhone,
     this.description,
     this.note,
     this.pickupAddress,
     this.deliveryAddress,
+    this.pickup,
+    this.delivery,
     this.shops = const [],
     this.storeName,
     this.storeOrderNumber,
@@ -42,10 +46,17 @@ class DriverOrder {
   final OrderStatus status;
   final String? title;
   final String? customerName;
+
+  /// Stored as `0020...`. The server takes it away when the order ends.
+  final String? customerPhone;
   final String? description;
   final String? note;
   final String? pickupAddress;
   final String? deliveryAddress;
+
+  /// The places of the two addresses. An old order can be without them.
+  final GeoPosition? pickup;
+  final GeoPosition? delivery;
 
   /// Of a buy order, in the order to visit them.
   final List<OrderShop> shops;

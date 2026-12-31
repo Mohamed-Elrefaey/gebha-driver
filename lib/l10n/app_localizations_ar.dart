@@ -136,6 +136,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get today => 'النهاردة';
 
   @override
+  String get tomorrow => 'بكرة';
+
+  @override
   String get yesterday => 'امبارح';
 
   @override
@@ -758,6 +761,35 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get customerPhoneCopied => 'نسخنا رقم العميل';
+
+  @override
+  String get callCustomer => 'اتصل بالعميل';
+
+  @override
+  String get callRecipient => 'اتصل بالمستلم';
+
+  @override
+  String get directionsToShop => 'الاتجاهات للمحل';
+
+  @override
+  String get directionsToPickup => 'الاتجاهات لمكان الاستلام';
+
+  @override
+  String get directionsToCustomer => 'الاتجاهات للعميل';
+
+  @override
+  String get directionsToRecipient => 'الاتجاهات للمستلم';
+
+  @override
+  String get dialerFailed => 'مقدرناش نفتح الاتصال، اطلب الرقم بنفسك';
+
+  @override
+  String get mapsFailed => 'مقدرناش نفتح الخريطة، جرب تاني';
+
+  @override
+  String serviceTimeAt(String time) {
+    return 'المعاد: $time';
+  }
 
   @override
   String get copyNumber => 'انسخ الرقم';

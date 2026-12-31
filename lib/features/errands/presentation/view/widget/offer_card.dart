@@ -65,6 +65,9 @@ class OfferCard extends StatelessWidget {
       },
       if (errand != null)
         Text(areaAndTime(errand), style: context.text.caption),
+      if (errand != null)
+        if (serviceTime(errand) case final time?)
+          Text(time, style: context.text.bodyBold),
       Text(
         context.l10n.yourOfferPrice(formatPrice(offer.price)),
         style: context.text.heading,

@@ -36,6 +36,7 @@ class Errand {
     required this.revision,
     this.isCash = false,
     this.createdAt,
+    this.serviceAt,
     this.expiresAt,
     this.amount,
     this.paymentDueAt,
@@ -58,6 +59,9 @@ class Errand {
   /// Grows with each edit, so an offer is for what the driver read.
   final int revision;
   final DateTime? createdAt;
+
+  /// When the customer wants it done. Older errands do not have it.
+  final DateTime? serviceAt;
 
   /// The last moment for offers.
   final DateTime? expiresAt;

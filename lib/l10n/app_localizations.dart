@@ -317,6 +317,12 @@ abstract class AppLocalizations {
   /// **'النهاردة'**
   String get today;
 
+  /// No description provided for @tomorrow.
+  ///
+  /// In ar, this message translates to:
+  /// **'بكرة'**
+  String get tomorrow;
+
   /// No description provided for @yesterday.
   ///
   /// In ar, this message translates to:
@@ -1444,6 +1450,60 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'نسخنا رقم العميل'**
   String get customerPhoneCopied;
+
+  /// No description provided for @callCustomer.
+  ///
+  /// In ar, this message translates to:
+  /// **'اتصل بالعميل'**
+  String get callCustomer;
+
+  /// No description provided for @callRecipient.
+  ///
+  /// In ar, this message translates to:
+  /// **'اتصل بالمستلم'**
+  String get callRecipient;
+
+  /// No description provided for @directionsToShop.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاتجاهات للمحل'**
+  String get directionsToShop;
+
+  /// No description provided for @directionsToPickup.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاتجاهات لمكان الاستلام'**
+  String get directionsToPickup;
+
+  /// No description provided for @directionsToCustomer.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاتجاهات للعميل'**
+  String get directionsToCustomer;
+
+  /// No description provided for @directionsToRecipient.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاتجاهات للمستلم'**
+  String get directionsToRecipient;
+
+  /// No description provided for @dialerFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'مقدرناش نفتح الاتصال، اطلب الرقم بنفسك'**
+  String get dialerFailed;
+
+  /// No description provided for @mapsFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'مقدرناش نفتح الخريطة، جرب تاني'**
+  String get mapsFailed;
+
+  /// No description provided for @serviceTimeAt.
+  ///
+  /// In ar, this message translates to:
+  /// **'المعاد: {time}'**
+  String serviceTimeAt(String time);
 
   /// No description provided for @copyNumber.
   ///

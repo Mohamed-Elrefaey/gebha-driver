@@ -2,6 +2,7 @@ import 'dart:developer';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:gebha_driver/core/constants/backend_names.dart';
+import 'package:gebha_driver/core/utils/geo_position.dart';
 import 'package:gebha_driver/features/errands/domain/entities/errand.dart';
 import 'package:gebha_driver/features/errands/domain/entities/errand_contact.dart';
 import 'package:gebha_driver/features/errands/domain/entities/my_offer.dart';
@@ -30,6 +31,7 @@ abstract final class ErrandDto {
           revision: revision,
           isCash: data[FirestoreFields.payment] == 'cash',
           createdAt: _time(data[FirestoreFields.createdAt]),
+          serviceAt: _time(data[FirestoreFields.serviceAt]),
           expiresAt: _time(data[FirestoreFields.expiresAt]),
           amount: switch (data[FirestoreFields.amount]) {
             final int amount => amount,
@@ -76,7 +78,18 @@ abstract final class ErrandDto {
           FirestoreFields.phone: final String phone,
           FirestoreFields.address: final String address,
         } =>
-          ErrandContact(name: name, phone: phone, address: address),
+          ErrandContact(
+            name: name,
+            phone: phone,
+            address: address,
+            position: switch (data[FirestoreFields.location]) {
+              final GeoPoint point => GeoPosition(
+                point.latitude,
+                point.longitude,
+              ),
+              _ => null,
+            },
+          ),
         _ => null,
       };
 

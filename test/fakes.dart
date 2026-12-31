@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:gebha_driver/core/utils/geo_position.dart';
+import 'package:gebha_driver/core/utils/phone_apps.dart';
 import 'package:gebha_driver/core/di/service_locator.dart';
 import 'package:gebha_driver/core/l10n/app_texts.dart';
 import 'package:gebha_driver/core/l10n/locale_cubit.dart';
@@ -190,6 +192,24 @@ const List<(ThemeMode, Locale)> screenVariants = [
 ];
 
 /// The whole app on fakes.
+class FakePhoneApps implements PhoneApps {
+  final List<String> dialed = [];
+  final List<GeoPosition> ways = [];
+  bool canOpen = true;
+
+  @override
+  Future<bool> dial(String phone) async {
+    dialed.add(phone);
+    return canOpen;
+  }
+
+  @override
+  Future<bool> showWay(GeoPosition place) async {
+    ways.add(place);
+    return canOpen;
+  }
+}
+
 class DriverHarness {
   DriverHarness() {
     registerOrders(orders, tracking);
@@ -205,6 +225,7 @@ class DriverHarness {
     registerChat(orders, chat, chatOutbox);
     registerSavedPhotos(photos);
     serviceLocator
+      ..registerSingleton<PhoneApps>(phoneApps)
       ..registerSingleton<Session>(session)
       ..registerSingleton(navigation)
       ..registerFactory(() => AccessCubit(session))
@@ -255,6 +276,7 @@ class DriverHarness {
   final FakeChatDataSource chat = FakeChatDataSource();
   final FakeChatOutbox chatOutbox = FakeChatOutbox();
   final FakeOrderPhotosRepo photos = FakeOrderPhotosRepo();
+  final FakePhoneApps phoneApps = FakePhoneApps();
   late ThemeModeCubit themeMode;
   late LocaleCubit locale;
 

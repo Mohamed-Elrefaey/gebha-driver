@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gebha_driver/core/di/service_locator.dart';
 import 'package:gebha_driver/core/l10n/app_texts.dart';
@@ -7,7 +8,10 @@ import 'package:gebha_driver/core/networking/result_api.dart';
 import 'package:gebha_driver/core/routes/app_routes.dart';
 import 'package:gebha_driver/core/session/session.dart';
 import 'package:gebha_driver/core/state/base_state.dart';
+import 'package:gebha_driver/core/utils/formatters.dart';
 import 'package:gebha_driver/core/widgets/app_toast.dart';
+import 'package:gebha_driver/features/errands/data/model/errand_dto.dart';
+import 'package:gebha_driver/features/errands/presentation/view/widget/errand_labels.dart';
 import 'package:gebha_driver/core/widgets/skeleton.dart';
 import 'package:gebha_driver/features/errands/domain/entities/errand.dart';
 import 'package:gebha_driver/features/errands/domain/entities/my_offer.dart';
@@ -294,6 +298,22 @@ void main() {
         expect(find.textContaining('كاش'), findsOneWidget, reason: status.name);
         expect(find.textContaining('محجوزة'), findsNothing);
       }
+    });
+
+    test('the time the customer chose is read and written', () {
+      final at = DateTime(2030, 1, 2, 17, 30);
+      final saved = ErrandDto.fromMap('e1', {
+        'title': 'x',
+        'description': 'x',
+        'area': 'x',
+        'price': 1,
+        'status': 'open',
+        'revision': 1,
+        'serviceAt': Timestamp.fromDate(at),
+      })!;
+      expect(saved.serviceAt, at);
+      expect(serviceTime(saved), contains('5:30'));
+      expect(formatDay(at, now: at.subtract(const Duration(days: 1))), 'بكرة');
     });
 
     testWidgets('after payment shows the contact and starts', (tester) async {

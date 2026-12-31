@@ -19,10 +19,16 @@ abstract final class OrderFields {
   static List<OrderShop> shops(Object? value) => [
     if (value is List)
       for (final shop in value)
-        if (shop case {
-          FirestoreFields.name: final String name,
-          FirestoreFields.address: final String address,
-        })
-          OrderShop(name: name, address: address),
+        if (shop
+            case {
+                  FirestoreFields.name: final String name,
+                  FirestoreFields.address: final String address,
+                } &&
+                final Map<Object?, Object?> fields)
+          OrderShop(
+            name: name,
+            address: address,
+            position: position(fields[FirestoreFields.location]),
+          ),
   ];
 }

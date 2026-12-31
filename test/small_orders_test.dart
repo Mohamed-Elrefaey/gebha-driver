@@ -3,6 +3,7 @@ import 'package:gebha_driver/core/di/service_locator.dart';
 import 'package:gebha_driver/core/l10n/app_texts.dart';
 import 'package:gebha_driver/core/routes/app_routes.dart';
 import 'package:gebha_driver/core/session/session.dart';
+import 'package:gebha_driver/core/utils/geo_position.dart';
 import 'package:gebha_driver/core/widgets/app_toast.dart';
 import 'package:gebha_driver/features/orders/domain/entities/available_order.dart';
 import 'package:gebha_driver/features/orders/domain/entities/driver_order.dart';
@@ -16,8 +17,9 @@ import 'package:material_ui/material_ui.dart';
 import 'fakes.dart';
 
 const long = 'سوبر ماركت أولاد الحاج عبد الرحمن محمد عبد العزيز بجوار المحطة';
+const place = GeoPosition(30.46, 31.18);
 const shops = [
-  OrderShop(name: long, address: long),
+  OrderShop(name: long, address: long, position: place),
   OrderShop(name: 'البقال', address: long),
 ];
 
@@ -35,12 +37,15 @@ DriverOrder order(
   storeName: long,
   storeOrderNumber: 'AB-123456789',
   customerName: long,
+  customerPhone: '00201001234567',
   recipientName: long,
   recipientPhone: '00201001234567',
   description: long,
   note: long,
   pickupAddress: long,
   deliveryAddress: long,
+  pickup: place,
+  delivery: place,
   shops: shops,
   budget: 1000000,
   itemsTotal: 1234550,

@@ -51,6 +51,7 @@
     }
   },
   "today": "النهاردة",
+  "tomorrow": "بكرة",
   "yesterday": "امبارح",
   "distanceInMeters": "{distance} متر",
   "@distanceInMeters": {
@@ -403,6 +404,22 @@
   },
   "yourOffer": "عرضك",
   "customerPhoneCopied": "نسخنا رقم العميل",
+  "callCustomer": "اتصل بالعميل",
+  "callRecipient": "اتصل بالمستلم",
+  "directionsToShop": "الاتجاهات للمحل",
+  "directionsToPickup": "الاتجاهات لمكان الاستلام",
+  "directionsToCustomer": "الاتجاهات للعميل",
+  "directionsToRecipient": "الاتجاهات للمستلم",
+  "dialerFailed": "مقدرناش نفتح الاتصال، اطلب الرقم بنفسك",
+  "mapsFailed": "مقدرناش نفتح الخريطة، جرب تاني",
+  "serviceTimeAt": "المعاد: {time}",
+  "@serviceTimeAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "copyNumber": "انسخ الرقم",
   "offerPending": "مستني رد العميل",
   "offerRejected": "العميل اختار عرض تاني",

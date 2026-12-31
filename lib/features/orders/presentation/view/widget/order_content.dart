@@ -6,6 +6,7 @@ import 'package:gebha_driver/core/utils/egyptian_phone.dart';
 import 'package:gebha_driver/core/utils/formatters.dart';
 import 'package:gebha_driver/core/widgets/app_banner.dart';
 import 'package:gebha_driver/core/widgets/app_card.dart';
+import 'package:gebha_driver/core/widgets/phone_app_buttons.dart';
 import 'package:gebha_driver/core/widgets/status_chip.dart';
 import 'package:gebha_driver/features/orders/domain/entities/driver_order.dart';
 import 'package:gebha_driver/features/orders/domain/entities/item_change.dart';
@@ -54,11 +55,17 @@ class OrderContent extends StatelessWidget {
             OrderSection(
               title: context.l10n.shopsInOrder,
               children: [
-                for (final shop in order.shops)
+                for (final shop in order.shops) ...[
                   OrderField(
                     label: shop.name,
                     value: PlaceTexts.show(shop.address),
                   ),
+                  if (shop.position case final place? when order.status.isOpen)
+                    DirectionsButton(
+                      title: context.l10n.directionsToShop,
+                      place: place,
+                    ),
+                ],
               ],
             ),
             OrderItemsSection(
@@ -85,6 +92,11 @@ class OrderContent extends StatelessWidget {
                     label: context.l10n.storeOrderNumber,
                     value: ltr(number),
                   ),
+                if (order.pickup case final place? when order.status.isOpen)
+                  DirectionsButton(
+                    title: context.l10n.directionsToShop,
+                    place: place,
+                  ),
               ],
             ),
             if (order.pickupPhoto case final path?)
@@ -96,13 +108,22 @@ class OrderContent extends StatelessWidget {
               ),
           ],
           OrderType.send => [
-            if (order.pickupAddress case final address?)
-              OrderSection(
-                title: context.l10n.pickUpAt,
-                children: [
+            OrderSection(
+              title: context.l10n.pickUpAt,
+              children: [
+                // The customer hands the parcel over themselves.
+                if (order.customerName case final name?)
+                  Text(name, style: context.text.bodyBold),
+                if (order.pickupAddress case final address?)
                   Text(PlaceTexts.show(address), style: context.text.body),
-                ],
-              ),
+                ..._customerPhone(context, order),
+                if (order.pickup case final place? when order.status.isOpen)
+                  DirectionsButton(
+                    title: context.l10n.directionsToPickup,
+                    place: place,
+                  ),
+              ],
+            ),
           ],
           OrderType.errand => const <Widget>[],
         },
@@ -190,10 +211,20 @@ class OrderContent extends StatelessWidget {
           ),
         };
 
+  List<Widget> _customerPhone(BuildContext context, DriverOrder order) => [
+    if (order.customerPhone case final phone? when order.status.isOpen) ...[
+      SelectableText(EgyptianPhone.toDisplay(phone), style: context.text.body),
+      CallButton(title: context.l10n.callCustomer, phone: phone),
+    ],
+  ];
+
   Widget _delivery(BuildContext context, DriverOrder order) => OrderSection(
     title: context.l10n.deliverTo,
     children: [
-      if (order.recipientName ?? order.customerName case final name?)
+      if (order.type == OrderType.send
+              ? order.recipientName
+              : order.customerName
+          case final name?)
         Text(name, style: context.text.bodyBold),
       if (order.recipientPhone case final phone?)
         SelectableText(
@@ -202,6 +233,17 @@ class OrderContent extends StatelessWidget {
         ),
       if (order.deliveryAddress case final address?)
         Text(PlaceTexts.show(address), style: context.text.body),
+      if (order.type != OrderType.send)
+        ..._customerPhone(context, order)
+      else if (order.recipientPhone case final phone? when order.status.isOpen)
+        CallButton(title: context.l10n.callRecipient, phone: phone),
+      if (order.delivery case final place? when order.status.isOpen)
+        DirectionsButton(
+          title: order.type == OrderType.send
+              ? context.l10n.directionsToRecipient
+              : context.l10n.directionsToCustomer,
+          place: place,
+        ),
     ],
   );
 

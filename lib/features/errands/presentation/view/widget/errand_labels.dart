@@ -1,3 +1,4 @@
+import 'package:gebha_driver/core/l10n/app_texts.dart';
 import 'package:gebha_driver/core/l10n/l10n.dart';
 import 'package:gebha_driver/core/l10n/place_texts.dart';
 import 'package:gebha_driver/core/utils/formatters.dart';
@@ -10,6 +11,12 @@ String areaAndTime(Errand errand) => [
   PlaceTexts.show(errand.area),
   if (errand.createdAt case final time?) formatOrderTime(time),
 ].join(' · ');
+
+/// Null for an older errand, which has no time.
+String? serviceTime(Errand errand) => switch (errand.serviceAt) {
+  final time? => texts.serviceTimeAt(formatOrderTime(time)),
+  null => null,
+};
 
 /// Where an offer stands. [errand] is null when the driver cannot read it.
 (String, ChipTone) offerState(

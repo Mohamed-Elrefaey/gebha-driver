@@ -23,6 +23,7 @@ import 'package:gebha_driver/core/photos/photo_uploader.dart' as _i283;
 import 'package:gebha_driver/core/photos/trial_photos.dart' as _i1063;
 import 'package:gebha_driver/core/routes/app_navigation.dart' as _i478;
 import 'package:gebha_driver/core/session/session.dart' as _i215;
+import 'package:gebha_driver/core/utils/phone_apps.dart' as _i509;
 import 'package:gebha_driver/features/access/data/repo/application_data_source_imp.dart'
     as _i909;
 import 'package:gebha_driver/features/access/data/repo/application_repo_imp.dart'
@@ -393,6 +394,7 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i183.ImagePicker>(() => registerModule.imagePicker);
     gh.lazySingleton<_i519.Client>(() => registerModule.httpClient);
     gh.lazySingleton<_i478.AppNavigation>(() => _i478.AppNavigation());
+    gh.lazySingleton<_i509.PhoneApps>(() => const _i509.PhoneApps());
     gh.lazySingleton<_i911.TrialConfig>(
       () =>
           _i911.TrialConfig(gh<_i974.FirebaseFirestore>(), gh<_i519.Client>()),

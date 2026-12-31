@@ -152,6 +152,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get today => 'Today';
 
   @override
+  String get tomorrow => 'Tomorrow';
+
+  @override
   String get yesterday => 'Yesterday';
 
   @override
@@ -788,6 +791,36 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get customerPhoneCopied => 'Customer\'s number copied';
+
+  @override
+  String get callCustomer => 'Call the customer';
+
+  @override
+  String get callRecipient => 'Call the recipient';
+
+  @override
+  String get directionsToShop => 'Directions to the shop';
+
+  @override
+  String get directionsToPickup => 'Directions to the pickup';
+
+  @override
+  String get directionsToCustomer => 'Directions to the customer';
+
+  @override
+  String get directionsToRecipient => 'Directions to the recipient';
+
+  @override
+  String get dialerFailed =>
+      'We couldn\'t open the dialer. Dial the number yourself';
+
+  @override
+  String get mapsFailed => 'We couldn\'t open the map. Try again';
+
+  @override
+  String serviceTimeAt(String time) {
+    return 'When: $time';
+  }
 
   @override
   String get copyNumber => 'Copy number';

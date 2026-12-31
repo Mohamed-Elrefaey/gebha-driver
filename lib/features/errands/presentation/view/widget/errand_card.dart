@@ -23,6 +23,8 @@ class ErrandCard extends StatelessWidget {
         children: [
           Text(errand.title, style: context.text.bodyBold),
           Text(areaAndTime(errand), style: context.text.caption),
+          if (serviceTime(errand) case final time?)
+            Text(time, style: context.text.bodyBold),
           Text(formatPrice(errand.price), style: context.text.title),
           Text(
             errand.description,

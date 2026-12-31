@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:gebha_driver/core/utils/geo_position.dart';
 import 'package:gebha_driver/core/di/service_locator.dart';
 import 'package:gebha_driver/core/networking/result_api.dart';
 import 'package:gebha_driver/features/errands/domain/entities/errand.dart';
@@ -52,6 +53,7 @@ Errand errand(
   revision: revision,
   isCash: isCash,
   createdAt: serverNow.subtract(Duration(minutes: minutesAgo)),
+  serviceAt: DateTime(2026, 12, 30, 17, 30),
   amount: amount,
   paymentDueAt: paymentDueAt,
   closeReason: closeReason,
@@ -75,6 +77,7 @@ const ErrandContact contact = ErrandContact(
   name: 'محمد',
   phone: '00201001234567',
   address: 'شارع الجيش، بنها',
+  position: GeoPosition(30.46, 31.18),
 );
 
 /// Holds the errands as the server does, and sends every change to who listens.

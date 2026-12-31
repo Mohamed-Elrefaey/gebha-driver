@@ -17,6 +17,7 @@ String formatDay(DateTime time, {DateTime? now}) {
     today.day,
   ).difference(DateTime.utc(time.year, time.month, time.day)).inDays;
   return switch (days) {
+    -1 => texts.tomorrow,
     0 => texts.today,
     1 => texts.yesterday,
     _ => '\u2066${time.day}/${time.month}/${time.year}\u2069',

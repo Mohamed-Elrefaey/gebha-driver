@@ -25,10 +25,13 @@ abstract final class DriverOrderDto {
       status: status,
       title: OrderFields.text(data[FirestoreFields.title]),
       customerName: OrderFields.text(data[FirestoreFields.customerName]),
+      customerPhone: OrderFields.text(data[FirestoreFields.customerPhone]),
       description: OrderFields.text(data[FirestoreFields.description]),
       note: OrderFields.text(data[FirestoreFields.note]),
       pickupAddress: OrderFields.text(data[FirestoreFields.pickupAddress]),
       deliveryAddress: OrderFields.text(data[FirestoreFields.deliveryAddress]),
+      pickup: OrderFields.position(data[FirestoreFields.pickupLocation]),
+      delivery: OrderFields.position(data[FirestoreFields.deliveryLocation]),
       shops: OrderFields.shops(data[FirestoreFields.shops]),
       storeName: OrderFields.text(data[FirestoreFields.storeName]),
       storeOrderNumber: OrderFields.text(

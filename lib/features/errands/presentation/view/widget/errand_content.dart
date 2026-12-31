@@ -9,6 +9,7 @@ import 'package:gebha_driver/core/widgets/app_card.dart';
 import 'package:gebha_driver/core/widgets/app_toast.dart';
 import 'package:gebha_driver/core/widgets/custom_button.dart';
 import 'package:gebha_driver/core/widgets/inline_error.dart';
+import 'package:gebha_driver/core/widgets/phone_app_buttons.dart';
 import 'package:gebha_driver/core/widgets/status_chip.dart';
 import 'package:gebha_driver/features/errands/domain/entities/errand.dart';
 import 'package:gebha_driver/features/errands/domain/entities/errand_contact.dart';
@@ -155,6 +156,8 @@ class _RequestCard extends StatelessWidget {
         children: [
           Text(errand.title, style: context.text.heading),
           Text(areaAndTime(errand), style: context.text.caption),
+          if (serviceTime(errand) case final time?)
+            Text(time, style: context.text.bodyBold),
           Text(errand.description, style: context.text.body),
           const Divider(),
           Text(
@@ -236,6 +239,12 @@ class _ContactCard extends StatelessWidget {
           Text(contact.name, style: context.text.heading),
           Text(ltr(contact.localPhone), style: context.text.bodyBold),
           Text(PlaceTexts.show(contact.address), style: context.text.body),
+          if (contact.position case final place?)
+            DirectionsButton(
+              title: context.l10n.directionsToCustomer,
+              place: place,
+            ),
+          CallButton(title: context.l10n.callCustomer, phone: contact.phone),
           CustomButton(
             title: context.l10n.copyNumber,
             kind: ButtonKind.secondary,

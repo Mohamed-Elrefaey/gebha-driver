@@ -110,6 +110,63 @@ void main() {
           .onTap !=
       null;
 
+  testWidgets('the driver calls the customer and opens the ways', (
+    tester,
+  ) async {
+    DriverOrder order(OrderType type, OrderStatus status) => DriverOrder(
+      id: '1',
+      number: 1,
+      type: type,
+      status: status,
+      customerName: 'منى',
+      customerPhone: '00201001234567',
+      recipientPhone: type == OrderType.send ? '00201111111111' : null,
+      shops: [
+        if (type == OrderType.buy)
+          const OrderShop(name: 'الفرن', address: 'السوق', position: far),
+      ],
+      pickup: far,
+      delivery: near,
+    );
+    Future<void> tap(String title) async {
+      await tester.ensureVisible(find.text(title));
+      await tester.tap(find.text(title));
+      await tester.pump();
+    }
+
+    await openOrder(tester, order(OrderType.buy, OrderStatus.accepted));
+    expect(find.textContaining('0100 123 4567'), findsOneWidget);
+    await tap('الاتجاهات للمحل');
+    await tap('الاتجاهات للعميل');
+    await tap('اتصل بالعميل');
+    expect(app.phoneApps.ways, [far, near]);
+    expect(app.phoneApps.dialed, ['+201001234567']);
+
+    app.phoneApps.canOpen = false;
+    await tap('الاتجاهات للعميل');
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.textContaining('مقدرناش نفتح الخريطة'), findsOneWidget);
+    AppToast.hide();
+
+    app.orders.change(
+      () => app.orders.mine['1'] = order(OrderType.send, OrderStatus.accepted),
+    );
+    await tester.pumpAndSettle();
+    await tap('الاتجاهات لمكان الاستلام');
+    await tap('الاتجاهات للمستلم');
+    await tap('اتصل بالمستلم');
+    AppToast.hide();
+    expect(app.phoneApps.ways.skip(3), [far, near]);
+    expect(app.phoneApps.dialed.last, '+201111111111');
+
+    app.orders.change(
+      () => app.orders.mine['1'] = order(OrderType.buy, OrderStatus.delivered),
+    );
+    await tester.pumpAndSettle();
+    expect(find.textContaining('الاتجاهات'), findsNothing);
+    expect(find.text('اتصل بالعميل'), findsNothing);
+  });
+
   Future<void> endToast(WidgetTester tester) async {
     await tester.pump(const Duration(seconds: 5));
     await tester.pumpAndSettle();
@@ -635,6 +692,16 @@ void main() {
         'type': 'buy',
         'status': 'preparing',
         'customerName': 'منى',
+        'customerPhone': '00201001234567',
+        'deliveryLocation': const GeoPoint(30.47, 31.25),
+        'shops': [
+          {
+            'name': 'الفرن',
+            'address': 'السوق',
+            'location': const GeoPoint(30.46, 31.18),
+          },
+          {'name': 'البقال', 'address': 'المحطة'},
+        ],
         'billStatus': 'objected',
         'itemChange': {
           'id': 'c1',
@@ -648,6 +715,10 @@ void main() {
       final order = DriverOrderDto.fromMap('o1', data)!;
       expect(order.billStatus, BillStatus.objected);
       expect(order.itemChange?.price, 2500);
+      expect(order.customerPhone, '00201001234567');
+      expect(order.delivery?.longitude, 31.25);
+      expect(order.shops.first.position?.latitude, 30.46);
+      expect(order.shops.last.position, isNull);
       expect(order.hasPendingChange, isTrue);
       expect(
         DriverOrderDto.fromMap('o1', {...data, 'status': 'searching'}),
