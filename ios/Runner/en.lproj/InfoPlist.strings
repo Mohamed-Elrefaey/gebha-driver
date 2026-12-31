@@ -1,3 +1,3 @@
 "NSCameraUsageDescription" = "We use the camera so you can photograph your documents, bills and proof of delivery.";
-"NSPhotoLibraryUsageDescription" = "Photos are taken with the camera only. We don't read your photo library.";
+"NSPhotoLibraryUsageDescription" = "We only read the picture you choose, to send the proof of a transfer to your wallet.";
 "NSLocationWhenInUseUsageDescription" = "We use your location to show you the closest orders first, and so the customer can follow their order until it arrives.";

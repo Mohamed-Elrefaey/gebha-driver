@@ -303,7 +303,7 @@ import 'package:gebha_driver/features/signup/domain/use_case/save_name_use_case.
 import 'package:gebha_driver/features/signup/domain/use_case/save_plate_number_use_case.dart'
     as _i900;
 import 'package:gebha_driver/features/signup/domain/use_case/save_step_use_case.dart'
-    as _i114;
+    as _i113;
 import 'package:gebha_driver/features/signup/domain/use_case/save_vehicle_use_case.dart'
     as _i926;
 import 'package:gebha_driver/features/signup/domain/use_case/submit_application_use_case.dart'
@@ -356,22 +356,46 @@ import 'package:gebha_driver/features/wallet/domain/repo/wallet_data_source_inte
     as _i960;
 import 'package:gebha_driver/features/wallet/domain/repo/wallet_repo_interface.dart'
     as _i384;
+import 'package:gebha_driver/features/wallet/domain/use_case/get_earnings_use_case.dart'
+    as _i131;
+import 'package:gebha_driver/features/wallet/domain/use_case/request_deposit_use_case.dart'
+    as _i264;
+import 'package:gebha_driver/features/wallet/domain/use_case/take_deposit_photo_use_case.dart'
+    as _i899;
+import 'package:gebha_driver/features/wallet/domain/use_case/take_lost_deposit_photo_use_case.dart'
+    as _i521;
+import 'package:gebha_driver/features/wallet/domain/use_case/upload_deposit_photo_use_case.dart'
+    as _i98;
 import 'package:gebha_driver/features/wallet/domain/use_case/watch_frozen_use_case.dart'
     as _i85;
 import 'package:gebha_driver/features/wallet/domain/use_case/watch_ledger_use_case.dart'
     as _i578;
 import 'package:gebha_driver/features/wallet/domain/use_case/watch_settled_use_case.dart'
     as _i322;
+import 'package:gebha_driver/features/wallet/domain/use_case/watch_wallet_requests_use_case.dart'
+    as _i1061;
+import 'package:gebha_driver/features/wallet/domain/use_case/watch_wallet_settings_use_case.dart'
+    as _i511;
 import 'package:gebha_driver/features/wallet/domain/use_case/watch_wallet_use_case.dart'
     as _i126;
+import 'package:gebha_driver/features/wallet/presentation/view_model/debt_cubit.dart'
+    as _i447;
+import 'package:gebha_driver/features/wallet/presentation/view_model/deposit_cubit.dart'
+    as _i246;
+import 'package:gebha_driver/features/wallet/presentation/view_model/earnings_cubit.dart'
+    as _i75;
+import 'package:gebha_driver/features/wallet/presentation/view_model/earnings_entries_cubit.dart'
+    as _i949;
 import 'package:gebha_driver/features/wallet/presentation/view_model/frozen_cubit.dart'
     as _i43;
 import 'package:gebha_driver/features/wallet/presentation/view_model/settlement_cubit.dart'
-    as _i113;
+    as _i114;
 import 'package:gebha_driver/features/wallet/presentation/view_model/statement_cubit.dart'
     as _i184;
 import 'package:gebha_driver/features/wallet/presentation/view_model/wallet_cubit.dart'
     as _i691;
+import 'package:gebha_driver/features/wallet/presentation/view_model/wallet_requests_cubit.dart'
+    as _i716;
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:http/http.dart' as _i519;
 import 'package:image_picker/image_picker.dart' as _i183;
@@ -415,12 +439,6 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i87.CallableClient(
         gh<_i809.FirebaseFunctions>(),
         gh<_i911.TrialConfig>(),
-      ),
-    );
-    gh.lazySingleton<_i960.WalletDataSource>(
-      () => _i347.FirebaseWalletDataSource(
-        gh<_i59.FirebaseAuth>(),
-        gh<_i974.FirebaseFirestore>(),
       ),
     );
     gh.lazySingleton<_i270.SignupDataSource>(
@@ -472,9 +490,6 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i584.OrderPhotosDataSource>(
       () => registerModule.orderPhotos(gh<_i1063.TrialPhotos>()),
-    );
-    gh.lazySingleton<_i384.WalletRepo>(
-      () => _i106.WalletRepoImpl(gh<_i960.WalletDataSource>()),
     );
     gh.lazySingleton<_i310.ApplicationRepo>(
       () => _i294.ApplicationRepoImpl(gh<_i1073.ApplicationDataSource>()),
@@ -541,18 +556,6 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i102.NotificationsRepo>(
       () => _i440.NotificationsRepoImpl(gh<_i37.NotificationsDataSource>()),
     );
-    gh.factory<_i85.WatchFrozenUseCase>(
-      () => _i85.WatchFrozenUseCase(gh<_i384.WalletRepo>()),
-    );
-    gh.factory<_i578.WatchLedgerUseCase>(
-      () => _i578.WatchLedgerUseCase(gh<_i384.WalletRepo>()),
-    );
-    gh.factory<_i322.WatchSettledUseCase>(
-      () => _i322.WatchSettledUseCase(gh<_i384.WalletRepo>()),
-    );
-    gh.factory<_i126.WatchWalletUseCase>(
-      () => _i126.WatchWalletUseCase(gh<_i384.WalletRepo>()),
-    );
     gh.factory<_i784.MarkAllReadUseCase>(
       () => _i784.MarkAllReadUseCase(gh<_i102.NotificationsRepo>()),
     );
@@ -577,13 +580,6 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i639.UnreadCountCubit>(
       () => _i639.UnreadCountCubit(gh<_i893.WatchUnreadCountUseCase>()),
     );
-    gh.factory<_i691.WalletCubit>(
-      () => _i691.WalletCubit(
-        gh<_i126.WatchWalletUseCase>(),
-        gh<_i578.WatchLedgerUseCase>(),
-        gh<_i85.WatchFrozenUseCase>(),
-      ),
-    );
     gh.lazySingleton<_i290.ErrandsDataSource>(
       () => _i673.FirebaseErrandsDataSource(
         gh<_i59.FirebaseAuth>(),
@@ -592,9 +588,6 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i105.PhotoCamera>(),
         gh<_i283.PhotoUploader>(),
       ),
-    );
-    gh.factory<_i184.StatementCubit>(
-      () => _i184.StatementCubit(gh<_i578.WatchLedgerUseCase>()),
     );
     gh.lazySingleton<_i265.AuthRepo>(
       () => _i976.AuthRepoImpl(gh<_i287.AuthDataSource>()),
@@ -618,6 +611,15 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i398.PushRepo>(
       () => _i948.PushRepoImpl(gh<_i1072.PushDataSource>()),
     );
+    gh.lazySingleton<_i960.WalletDataSource>(
+      () => _i347.FirebaseWalletDataSource(
+        gh<_i59.FirebaseAuth>(),
+        gh<_i974.FirebaseFirestore>(),
+        gh<_i87.CallableClient>(),
+        gh<_i105.PhotoCamera>(),
+        gh<_i283.PhotoUploader>(),
+      ),
+    );
     gh.factory<_i985.CompleteProfileUseCase>(
       () => _i985.CompleteProfileUseCase(gh<_i265.AuthRepo>()),
     );
@@ -638,9 +640,6 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i96.VerifyCodeUseCase>(
       () => _i96.VerifyCodeUseCase(gh<_i265.AuthRepo>()),
-    );
-    gh.factory<_i43.FrozenCubit>(
-      () => _i43.FrozenCubit(gh<_i85.WatchFrozenUseCase>()),
     );
     gh.factory<_i711.VerifyPhoneCubit>(
       () => _i711.VerifyPhoneCubit(
@@ -691,9 +690,6 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i295.MarkNotificationReadUseCase>(),
         gh<_i784.MarkAllReadUseCase>(),
       ),
-    );
-    gh.factory<_i113.SettlementCubit>(
-      () => _i113.SettlementCubit(gh<_i322.WatchSettledUseCase>()),
     );
     gh.factory<_i551.NotificationOpener>(
       () => _i551.NotificationOpener(
@@ -877,6 +873,9 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i31.RequestPushPermissionUseCase>(),
       ),
     );
+    gh.lazySingleton<_i384.WalletRepo>(
+      () => _i106.WalletRepoImpl(gh<_i960.WalletDataSource>()),
+    );
     gh.factory<_i1003.ErrandCubit>(
       () => _i1003.ErrandCubit(
         gh<_i6.WatchErrandUseCase>(),
@@ -933,8 +932,8 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i900.SavePlateNumberUseCase>(
       () => _i900.SavePlateNumberUseCase(gh<_i495.SignupRepo>()),
     );
-    gh.factory<_i114.SaveStepUseCase>(
-      () => _i114.SaveStepUseCase(gh<_i495.SignupRepo>()),
+    gh.factory<_i113.SaveStepUseCase>(
+      () => _i113.SaveStepUseCase(gh<_i495.SignupRepo>()),
     );
     gh.factory<_i926.SaveVehicleUseCase>(
       () => _i926.SaveVehicleUseCase(gh<_i495.SignupRepo>()),
@@ -990,14 +989,86 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i107.UploadPhotoUseCase>(),
       ),
     );
+    gh.factory<_i131.GetEarningsUseCase>(
+      () => _i131.GetEarningsUseCase(gh<_i384.WalletRepo>()),
+    );
+    gh.factory<_i264.RequestDepositUseCase>(
+      () => _i264.RequestDepositUseCase(gh<_i384.WalletRepo>()),
+    );
+    gh.factory<_i899.TakeDepositPhotoUseCase>(
+      () => _i899.TakeDepositPhotoUseCase(gh<_i384.WalletRepo>()),
+    );
+    gh.factory<_i521.TakeLostDepositPhotoUseCase>(
+      () => _i521.TakeLostDepositPhotoUseCase(gh<_i384.WalletRepo>()),
+    );
+    gh.factory<_i98.UploadDepositPhotoUseCase>(
+      () => _i98.UploadDepositPhotoUseCase(gh<_i384.WalletRepo>()),
+    );
+    gh.factory<_i85.WatchFrozenUseCase>(
+      () => _i85.WatchFrozenUseCase(gh<_i384.WalletRepo>()),
+    );
+    gh.factory<_i578.WatchLedgerUseCase>(
+      () => _i578.WatchLedgerUseCase(gh<_i384.WalletRepo>()),
+    );
+    gh.factory<_i322.WatchSettledUseCase>(
+      () => _i322.WatchSettledUseCase(gh<_i384.WalletRepo>()),
+    );
+    gh.factory<_i1061.WatchWalletRequestsUseCase>(
+      () => _i1061.WatchWalletRequestsUseCase(gh<_i384.WalletRepo>()),
+    );
+    gh.factory<_i511.WatchWalletSettingsUseCase>(
+      () => _i511.WatchWalletSettingsUseCase(gh<_i384.WalletRepo>()),
+    );
+    gh.factory<_i126.WatchWalletUseCase>(
+      () => _i126.WatchWalletUseCase(gh<_i384.WalletRepo>()),
+    );
+    gh.factory<_i691.WalletCubit>(
+      () => _i691.WalletCubit(
+        gh<_i126.WatchWalletUseCase>(),
+        gh<_i578.WatchLedgerUseCase>(),
+        gh<_i85.WatchFrozenUseCase>(),
+      ),
+    );
+    gh.factory<_i246.DepositCubit>(
+      () => _i246.DepositCubit(
+        gh<_i899.TakeDepositPhotoUseCase>(),
+        gh<_i521.TakeLostDepositPhotoUseCase>(),
+        gh<_i98.UploadDepositPhotoUseCase>(),
+        gh<_i264.RequestDepositUseCase>(),
+      ),
+    );
+    gh.factory<_i949.EarningsEntriesCubit>(
+      () => _i949.EarningsEntriesCubit(gh<_i578.WatchLedgerUseCase>()),
+    );
+    gh.factory<_i184.StatementCubit>(
+      () => _i184.StatementCubit(gh<_i578.WatchLedgerUseCase>()),
+    );
+    gh.factory<_i75.EarningsCubit>(
+      () => _i75.EarningsCubit(gh<_i131.GetEarningsUseCase>()),
+    );
+    gh.factory<_i716.WalletRequestsCubit>(
+      () => _i716.WalletRequestsCubit(gh<_i1061.WatchWalletRequestsUseCase>()),
+    );
+    gh.factory<_i43.FrozenCubit>(
+      () => _i43.FrozenCubit(gh<_i85.WatchFrozenUseCase>()),
+    );
+    gh.factory<_i447.DebtCubit>(
+      () => _i447.DebtCubit(
+        gh<_i126.WatchWalletUseCase>(),
+        gh<_i511.WatchWalletSettingsUseCase>(),
+      ),
+    );
     gh.factory<_i696.SubmitApplicationCubit>(
       () => _i696.SubmitApplicationCubit(gh<_i657.SubmitApplicationUseCase>()),
     );
     gh.factory<_i289.SignupCubit>(
       () => _i289.SignupCubit(
         gh<_i738.WatchApplicationUseCase>(),
-        gh<_i114.SaveStepUseCase>(),
+        gh<_i113.SaveStepUseCase>(),
       ),
+    );
+    gh.factory<_i114.SettlementCubit>(
+      () => _i114.SettlementCubit(gh<_i322.WatchSettledUseCase>()),
     );
     return this;
   }

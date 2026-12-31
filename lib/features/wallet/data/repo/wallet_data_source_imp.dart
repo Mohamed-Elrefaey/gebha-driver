@@ -1,21 +1,42 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:gebha_driver/core/constants/backend_names.dart';
+import 'package:gebha_driver/core/networking/callable_client.dart';
+import 'package:gebha_driver/core/networking/confirmed_snapshots.dart';
+import 'package:gebha_driver/core/photos/photo_camera.dart';
+import 'package:gebha_driver/core/photos/photo_uploader.dart';
+import 'package:gebha_driver/core/utils/cairo_time.dart';
+import 'package:gebha_driver/core/utils/request_id.dart';
 import 'package:gebha_driver/features/errands/domain/entities/live_page.dart';
+import 'package:gebha_driver/features/wallet/data/model/earnings_dto.dart';
+import 'package:gebha_driver/features/wallet/data/model/wallet_request_dto.dart';
+import 'package:gebha_driver/features/wallet/data/model/wallet_settings_dto.dart';
 import 'package:gebha_driver/features/wallet/data/model/ledger_entry_dto.dart';
 import 'package:gebha_driver/features/wallet/data/model/wallet_dto.dart';
 import 'package:gebha_driver/features/wallet/domain/entities/ledger_entry.dart';
 import 'package:gebha_driver/features/wallet/domain/entities/wallet.dart';
+import 'package:gebha_driver/features/wallet/domain/entities/earnings.dart';
+import 'package:gebha_driver/features/wallet/domain/entities/wallet_debt.dart';
+import 'package:gebha_driver/features/wallet/domain/entities/wallet_request.dart';
 import 'package:gebha_driver/features/wallet/domain/repo/wallet_data_source_interface.dart';
 import 'package:gebha_driver/features/wallet/domain/repo/wallet_repo_interface.dart';
 import 'package:injectable/injectable.dart';
 
 @LazySingleton(as: WalletDataSource)
 class FirebaseWalletDataSource implements WalletDataSource {
-  const FirebaseWalletDataSource(this._auth, this._firestore);
+  const FirebaseWalletDataSource(
+    this._auth,
+    this._firestore,
+    this._functions,
+    this._camera,
+    this._uploader,
+  );
 
   final FirebaseAuth _auth;
   final FirebaseFirestore _firestore;
+  final CallableClient _functions;
+  final PhotoCamera _camera;
+  final PhotoUploader _uploader;
 
   /// The rules allow 50 at most.
   static const int pageSize = 20;
@@ -86,6 +107,84 @@ class FirebaseWalletDataSource implements WalletDataSource {
         .where(FirestoreFields.settlementId, isEqualTo: settlementId)
         .orderBy(FirestoreFields.createdAt);
     return _page(query, after);
+  }
+
+  @override
+  Stream<WalletSettings> watchSettings() => _firestore
+      .doc(FirestorePaths.walletSettings)
+      .confirmedSnapshots()
+      .map((snapshot) => WalletSettingsDto.fromMap(snapshot.data()));
+
+  @override
+  Stream<List<WalletRequest>> watchRequests() {
+    final uid = _auth.currentUser?.uid;
+    if (uid == null) return Stream.value(const []);
+    return _firestore
+        .collection(FirestoreCollections.walletRequests)
+        .where(FirestoreFields.walletId, isEqualTo: uid)
+        .orderBy(FirestoreFields.createdAt, descending: true)
+        .limit(requestsLimit)
+        .confirmedSnapshots()
+        .map(
+          (snapshot) => [
+            for (final doc in snapshot.docs)
+              ?WalletRequestDto.fromMap(doc.id, doc.data()),
+          ],
+        );
+  }
+
+  @override
+  Future<Earnings> getEarnings({
+    required DateTime from,
+    required DateTime to,
+  }) async {
+    final days = (from: serverDay(from), to: serverDay(to));
+    return EarningsDto.fromMap(
+      await _functions.call('getMyEarnings', {
+        'from': days.from,
+        'to': days.to,
+      }, requestId: '${days.from} ${days.to}'),
+    );
+  }
+
+  @override
+  Future<String?> takePhoto({required bool fromGallery}) =>
+      fromGallery ? _camera.pick() : _camera.take();
+
+  @override
+  Future<String?> takeLostPhoto() => _camera.takeLost();
+
+  @override
+  Future<String> uploadProof(
+    String filePath, {
+    void Function(double progress)? onProgress,
+  }) async {
+    final uid = _auth.currentUser?.uid;
+    if (uid == null) throw FirebaseAuthException(code: 'user-not-found');
+    // A new name for each try: a file is written once, and an earlier try may
+    // have reached Storage.
+    final path = StoragePaths.walletRequest(uid, name: newRequestId());
+    await _uploader.upload(
+      filePath: filePath,
+      storagePath: path,
+      onProgress: onProgress,
+    );
+    return path;
+  }
+
+  @override
+  Future<DepositAnswer> requestDeposit(DepositForm form) async {
+    try {
+      await _functions.call(
+        'requestMyDeposit',
+        WalletRequestDto.toMap(form),
+        requestId: form.id,
+      );
+      return DepositAnswer.saved;
+    } catch (error) {
+      if (WalletRequestDto.refusalOf(error) case final refusal?) return refusal;
+      rethrow;
+    }
   }
 
   /// A page of [query], which is sorted by `createdAt`.

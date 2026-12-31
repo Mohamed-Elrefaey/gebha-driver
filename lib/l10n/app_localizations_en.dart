@@ -1998,6 +1998,179 @@ class AppLocalizationsEn extends AppLocalizations {
   String get seeSettlementEntries => 'See the settlement\'s transactions';
 
   @override
+  String errorWalletDebt(String amount) {
+    return 'You owe the company $amount. Pay it from the wallet to get new orders';
+  }
+
+  @override
+  String get errorWalletDebtUnknown =>
+      'You owe the company money. Pay it from the wallet to get new orders';
+
+  @override
+  String get errorAccountBusy =>
+      'You still have open work. Finish it first, then try again';
+
+  @override
+  String get debtStopsTitle => 'New orders are paused for you';
+
+  @override
+  String debtStopsMessage(String amount) {
+    return 'You owe the company $amount. Pay it to get new orders again. The orders you have go on as usual.';
+  }
+
+  @override
+  String get payDebt => 'Pay what you owe';
+
+  @override
+  String debtNotice(String amount, String limit) {
+    return 'You owe the company $amount. If it reaches $limit, new orders pause until you pay.';
+  }
+
+  @override
+  String debtNoticeNoLimit(String amount) {
+    return 'You owe the company $amount. Pay it so new orders do not pause.';
+  }
+
+  @override
+  String get bonus => 'Bonus';
+
+  @override
+  String get walletDeposit => 'Wallet top-up';
+
+  @override
+  String depositNoteOf(String note) {
+    return 'Note: $note';
+  }
+
+  @override
+  String get depositPayTo => 'Pay to';
+
+  @override
+  String get depositHowTitle => 'A manager reviews it first';
+
+  @override
+  String get depositHowMessage =>
+      'Once approved, the money pays what you owe first. The rest stays as your balance for the coming commissions.';
+
+  @override
+  String get depositAmount => 'The amount you paid, in pounds';
+
+  @override
+  String get depositAmountHint => 'For example: 100';
+
+  @override
+  String get depositAmountInvalid => 'Enter a valid amount above zero';
+
+  @override
+  String get depositAmountTooBig => 'This amount is more than allowed';
+
+  @override
+  String get depositNote => 'How did you pay?';
+
+  @override
+  String get depositNoteHint => 'For example: a transfer from my wallet number';
+
+  @override
+  String get depositNoteMissing => 'Write how you paid';
+
+  @override
+  String get depositPhoto => 'Proof of payment';
+
+  @override
+  String get depositPhotoHint =>
+      'The transfer or the receipt, with the amount and date showing';
+
+  @override
+  String get depositPhotoFirst => 'Add the proof of payment first';
+
+  @override
+  String get depositFromCamera => 'Take a photo';
+
+  @override
+  String get depositFromGallery => 'Choose from your photos';
+
+  @override
+  String get depositSend => 'Send the request';
+
+  @override
+  String get depositSentToast =>
+      'We got your request. A manager will review it';
+
+  @override
+  String get depositRequests => 'Your top-up requests';
+
+  @override
+  String get depositRequestsEmpty => 'No top-up requests yet';
+
+  @override
+  String get depositPending => 'In review';
+
+  @override
+  String get depositApproved => 'Approved';
+
+  @override
+  String get depositRejected => 'Rejected';
+
+  @override
+  String depositRejectedWhy(String reason) {
+    return 'Why it was rejected: $reason';
+  }
+
+  @override
+  String get errorSendDeposit => 'We could not send the request. Try again';
+
+  @override
+  String get errorDepositPhotoUsed =>
+      'This photo is already used in another request. Add the proof of this payment';
+
+  @override
+  String get errorDepositSavedBefore =>
+      'Your first try may have been saved with other details. Check the requests below before you send again';
+
+  @override
+  String get errorLoadDeposits => 'We could not load your requests right now';
+
+  @override
+  String get errorOpenGallery =>
+      'We could not open your photos. Make sure the app is allowed to use them';
+
+  @override
+  String get earningsTitle => 'Your profit';
+
+  @override
+  String get lastYear => 'Last year';
+
+  @override
+  String get earningsNet => 'Your net profit';
+
+  @override
+  String get earningsOrders => 'Orders you finished';
+
+  @override
+  String get earningsErrands => 'Errands you finished';
+
+  @override
+  String get earningsDeliveryFees => 'Delivery fees';
+
+  @override
+  String get earningsErrandsTotal => 'Errands';
+
+  @override
+  String get earningsBonuses => 'Bonuses';
+
+  @override
+  String get earningsCommission => 'The app\'s commission (taken off)';
+
+  @override
+  String get earningsNote => 'Without what you paid the shops.';
+
+  @override
+  String get earningsJobs => 'The work you finished';
+
+  @override
+  String get earningsJobsEmpty => 'No finished work in this period';
+
+  @override
   String get missingConfigTitle =>
       'This version is missing its Firebase settings';
 

@@ -9,8 +9,8 @@ import 'package:gebha_driver/features/orders/presentation/view/widget/order_sect
 import 'package:gebha_driver/features/wallet/domain/entities/ledger_entry.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// One entry. A job opens its order or errand, and a settlement what it paid. A
-/// correction opens nothing, as there is no more than what is shown here.
+/// One entry. A job opens its order or errand, and a settlement what it paid. The
+/// rest open nothing, as there is no more than what is shown here.
 class LedgerEntryCard extends StatelessWidget {
   const LedgerEntryCard({
     super.key,
@@ -37,7 +37,9 @@ class LedgerEntryCard extends StatelessWidget {
       LedgerType.order => (AppRoutes.order, entry.sourceId),
       LedgerType.errand => (AppRoutes.errand, entry.sourceId),
       LedgerType.settlement => (AppRoutes.settlement, entry),
-      LedgerType.correction => (null, entry),
+      LedgerType.correction ||
+      LedgerType.bonus ||
+      LedgerType.deposit => (null, entry),
     };
     return AppCard(
       onTap: route == null || !isLink
@@ -54,11 +56,15 @@ class LedgerEntryCard extends StatelessWidget {
             LedgerType.errand => entry.title ?? '',
             LedgerType.settlement => context.l10n.weekSettlement,
             LedgerType.correction => context.l10n.balanceCorrection,
+            LedgerType.bonus => context.l10n.bonus,
+            LedgerType.deposit => context.l10n.walletDeposit,
           }, style: context.text.heading),
           Text(time, style: context.text.caption),
           ...switch (entry.type) {
             LedgerType.settlement => _settlement(context),
-            LedgerType.correction => _correction(context),
+            LedgerType.correction ||
+            LedgerType.bonus ||
+            LedgerType.deposit => _change(context),
             LedgerType.order || LedgerType.errand => [
               OrderRow(
                 label: context.l10n.earned,
@@ -84,7 +90,7 @@ class LedgerEntryCard extends StatelessWidget {
             ),
             if (reason.isNotEmpty)
               Text(
-                entry.type == LedgerType.correction
+                entry.type.isBalanceOnly
                     ? context.l10n.freezeReason(reason)
                     : context.l10n.reasonOf(reason),
                 style: context.text.body,
@@ -95,7 +101,7 @@ class LedgerEntryCard extends StatelessWidget {
     );
   }
 
-  List<Widget> _correction(BuildContext context) => [
+  List<Widget> _change(BuildContext context) => [
     Text(
       entry.amount > 0
           ? context.l10n.correctionAdded(formatPrice(entry.amount))
@@ -103,7 +109,12 @@ class LedgerEntryCard extends StatelessWidget {
       style: context.text.bodyBold,
     ),
     if (entry.reason case final reason?)
-      Text(context.l10n.correctionReason(reason), style: context.text.body),
+      Text(switch (entry.type) {
+        LedgerType.bonus => context.l10n.reasonOf(reason),
+        // The driver's own words, or those of who took the money.
+        LedgerType.deposit => context.l10n.depositNoteOf(reason),
+        _ => context.l10n.correctionReason(reason),
+      }, style: context.text.body),
   ];
 
   List<Widget> _settlement(BuildContext context) {

@@ -19,11 +19,13 @@ abstract final class FirestoreCollections {
   static const String wallets = 'wallets';
   static const String ledger = 'ledger';
   static const String ledgerStates = 'ledgerStates';
+  static const String walletRequests = 'walletRequests';
 }
 
 /// Paths and ids of documents that always have the same place.
 abstract final class FirestorePaths {
   static const String trialSettings = 'appConfig/trial';
+  static const String walletSettings = 'settings/wallet';
 
   /// In `errands/{id}/private`.
   static const String contactDocument = 'contact';
@@ -52,6 +54,7 @@ abstract final class FirestoreFields {
   static const String createdAt = 'createdAt';
   static const String customerName = 'customerName';
   static const String customerPhone = 'customerPhone';
+  static const String debtLimit = 'debtLimit';
   static const String deliveryAddress = 'deliveryAddress';
   static const String deliveryFee = 'deliveryFee';
   static const String description = 'description';
@@ -85,6 +88,7 @@ abstract final class FirestoreFields {
   static const String editedAt = 'editedAt';
   static const String outstandingFee = 'outstandingFee';
   static const String path = 'path';
+  static const String payTo = 'payTo';
   static const String payment = 'payment';
   static const String paymentDueAt = 'paymentDueAt';
   static const String paymentReference = 'paymentReference';
@@ -106,6 +110,7 @@ abstract final class FirestoreFields {
   static const String recipientPhone = 'recipientPhone';
   static const String registeredAt = 'registeredAt';
   static const String rejection = 'rejection';
+  static const String reviewNote = 'reviewNote';
   static const String reviewedAt = 'reviewedAt';
   static const String revision = 'revision';
   static const String senderId = 'senderId';
@@ -146,4 +151,7 @@ abstract final class StoragePaths {
 
   static String errandProof(String errandId, {required String name}) =>
       'errands/$errandId/proof/$name.jpg';
+
+  static String walletRequest(String userId, {required String name}) =>
+      'walletRequests/$userId/$name.jpg';
 }

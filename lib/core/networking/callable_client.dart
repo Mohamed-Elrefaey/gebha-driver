@@ -6,6 +6,7 @@ import 'package:gebha_driver/core/l10n/app_texts.dart';
 import 'package:gebha_driver/core/networking/api_guard.dart';
 import 'package:gebha_driver/core/networking/result_api.dart';
 import 'package:gebha_driver/core/networking/trial_config.dart';
+import 'package:gebha_driver/core/utils/formatters.dart';
 import 'package:injectable/injectable.dart';
 
 /// Longer than `serverTimeout`, because a function that was idle starts slowly.
@@ -123,11 +124,18 @@ AppError<T> toCallableError<T>(Object error, {String? fallback}) {
       'errand-changed' => (texts.errorErrandChanged, AppErrorType.badData),
       'errand-locked' => (texts.errorErrandLocked, AppErrorType.badData),
       'offer-closed' => (texts.errorOfferClosed, AppErrorType.badData),
+      'wallet-debt' => (_walletDebt(details['owed']), AppErrorType.badData),
+      'account-busy' => (texts.errorAccountBusy, AppErrorType.badData),
       'wrong-status' => (texts.errorWrongStatus, AppErrorType.badData),
       'invalid-input' => (texts.errorInvalidInput, AppErrorType.badData),
       'not-allowed' => (texts.errorNotAllowed, AppErrorType.unauthorized),
       _ => null,
     };
+
+String _walletDebt(Object? owed) => switch (owed) {
+  final num owed => texts.errorWalletDebt(formatPrice(owed.toInt())),
+  _ => texts.errorWalletDebtUnknown,
+};
 
 String _wrongCode(Object? attemptsLeft) => switch (attemptsLeft) {
   0 => texts.errorWrongCodeLast,

@@ -978,6 +978,102 @@
   "settlementNothingOwed": "مكانش في فلوس مستحقة على حد",
   "paymentReference": "رقم العملية",
   "seeSettlementEntries": "شوف حركات التسوية",
+  "errorWalletDebt": "عليك {amount} للشركة. سدّدهم من المحفظة علشان تستقبل طلبات جديدة",
+  "@errorWalletDebt": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "errorWalletDebtUnknown": "عليك فلوس للشركة. سدّدها من المحفظة علشان تستقبل طلبات جديدة",
+  "errorAccountBusy": "لسه عندك شغل مفتوح، خلّصه الأول وجرّب تاني",
+  "debtStopsTitle": "الطلبات الجديدة واقفة عندك",
+  "debtStopsMessage": "عليك {amount} للشركة. سدّدهم علشان تستقبل طلبات جديدة تاني. الطلبات اللي معاك كمّلها عادي.",
+  "@debtStopsMessage": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "payDebt": "سدّد المديونية",
+  "debtNotice": "عليك {amount} للشركة. لو المبلغ وصل {limit}، الطلبات الجديدة هتقف لحد ما تسدّد.",
+  "@debtNotice": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "debtNoticeNoLimit": "عليك {amount} للشركة، سدّدهم علشان الطلبات الجديدة ما تقفش.",
+  "@debtNoticeNoLimit": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bonus": "مكافأة",
+  "walletDeposit": "شحن المحفظة",
+  "depositNoteOf": "الملاحظة: {note}",
+  "@depositNoteOf": {
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "depositPayTo": "ادفع على",
+  "depositHowTitle": "المسؤول بيراجع الطلب الأول",
+  "depositHowMessage": "بعد الموافقة، المبلغ بيسدّد اللي عليك الأول، والباقي بيفضل رصيد ليك للعمولات الجاية.",
+  "depositAmount": "المبلغ اللي دفعته بالجنيه",
+  "depositAmountHint": "مثلاً: 100",
+  "depositAmountInvalid": "اكتب مبلغ صحيح أكبر من صفر",
+  "depositAmountTooBig": "المبلغ ده أكبر من المسموح",
+  "depositNote": "دفعت إزاي؟",
+  "depositNoteHint": "مثلاً: تحويل من رقم محفظتي",
+  "depositNoteMissing": "اكتب دفعت إزاي",
+  "depositPhoto": "صورة إثبات الدفع",
+  "depositPhotoHint": "صورة التحويل أو الإيصال، والمبلغ والتاريخ ظاهرين",
+  "depositPhotoFirst": "ضيف صورة إثبات الدفع الأول",
+  "depositFromCamera": "صوّر بالكاميرا",
+  "depositFromGallery": "اختار من الصور",
+  "depositSend": "ابعت الطلب",
+  "depositSentToast": "طلبك وصل، والمسؤول هيراجعه",
+  "depositRequests": "طلبات الشحن",
+  "depositRequestsEmpty": "مفيش طلبات شحن لسه",
+  "depositPending": "بيتراجع",
+  "depositApproved": "اتوافق عليه",
+  "depositRejected": "اترفض",
+  "depositRejectedWhy": "سبب الرفض: {reason}",
+  "@depositRejectedWhy": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "errorSendDeposit": "مقدرناش نبعت طلب الشحن، جرّب تاني",
+  "errorDepositPhotoUsed": "الصورة دي مستخدمة في طلب شحن تاني. ضيف صورة إثبات الدفعة دي",
+  "errorDepositSavedBefore": "ممكن تكون أول محاولة اتسجّلت ببيانات تانية. راجع طلبات الشحن تحت قبل ما تبعت تاني",
+  "errorLoadDeposits": "مقدرناش نحمّل طلبات الشحن دلوقتي",
+  "errorOpenGallery": "مقدرناش نفتح الصور، اتأكد إنك سمحت للتطبيق بيها",
+  "earningsTitle": "أرباحك",
+  "lastYear": "آخر سنة",
+  "earningsNet": "صافي ربحك",
+  "earningsOrders": "طلبات خلّصتها",
+  "earningsErrands": "خدمات خلّصتها",
+  "earningsDeliveryFees": "التوصيل",
+  "earningsErrandsTotal": "الخدمات",
+  "earningsBonuses": "المكافآت",
+  "earningsCommission": "عمولة التطبيق (بتتخصم)",
+  "earningsNote": "من غير تمن الحاجات اللي دفعته للمحلات.",
+  "earningsJobs": "الشغل اللي خلّصته",
+  "earningsJobsEmpty": "مفيش شغل خلص في المدة دي",
   "missingConfigTitle": "النسخة دي ناقصها إعدادات Firebase",
   "missingConfigMessage": "مش هينفع تسجّل دخولك منها. نزّل نسخة تانية أو كلّم اللي بعتهالك.",
   "priceInPounds": "{amount} ج.م",

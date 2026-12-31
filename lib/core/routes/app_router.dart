@@ -59,13 +59,20 @@ import 'package:gebha_driver/features/signup/presentation/view_model/submit_appl
 import 'package:gebha_driver/features/tracking/presentation/view_model/location_cubit.dart';
 import 'package:gebha_driver/features/splash/presentation/view/screens/splash_screen.dart';
 import 'package:gebha_driver/features/wallet/domain/entities/ledger_entry.dart';
+import 'package:gebha_driver/features/wallet/presentation/view/screens/deposit_screen.dart';
+import 'package:gebha_driver/features/wallet/presentation/view/screens/earnings_screen.dart';
 import 'package:gebha_driver/features/wallet/presentation/view/screens/frozen_screen.dart';
 import 'package:gebha_driver/features/wallet/presentation/view/screens/settlement_screen.dart';
 import 'package:gebha_driver/features/wallet/presentation/view/screens/statement_screen.dart';
+import 'package:gebha_driver/features/wallet/presentation/view_model/debt_cubit.dart';
+import 'package:gebha_driver/features/wallet/presentation/view_model/deposit_cubit.dart';
+import 'package:gebha_driver/features/wallet/presentation/view_model/earnings_cubit.dart';
+import 'package:gebha_driver/features/wallet/presentation/view_model/earnings_entries_cubit.dart';
 import 'package:gebha_driver/features/wallet/presentation/view_model/frozen_cubit.dart';
 import 'package:gebha_driver/features/wallet/presentation/view_model/settlement_cubit.dart';
 import 'package:gebha_driver/features/wallet/presentation/view_model/statement_cubit.dart';
 import 'package:gebha_driver/features/wallet/presentation/view_model/wallet_cubit.dart';
+import 'package:gebha_driver/features/wallet/presentation/view_model/wallet_requests_cubit.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Builds the screen of every route in [AppRoutes].
@@ -156,6 +163,7 @@ abstract final class AppRouter {
         ),
         BlocProvider(create: (_) => serviceLocator<ErrandsCubit>()),
         BlocProvider(create: (_) => serviceLocator<WalletCubit>()..load()),
+        BlocProvider(create: (_) => serviceLocator<DebtCubit>()..load()),
       ],
       child: const AppUpdateNotice(
         child: PushListener(child: AppSectionScreen()),
@@ -253,6 +261,30 @@ abstract final class AppRouter {
         BlocProvider(create: (_) => serviceLocator<FrozenCubit>()..load()),
       ],
       child: const StatementScreen(),
+    ),
+    AppRoutes.earnings: (_) => MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (_) => serviceLocator<EarningsCubit>()..load()),
+        BlocProvider(
+          create: (_) => serviceLocator<EarningsEntriesCubit>()..load(),
+        ),
+      ],
+      child: const EarningsScreen(),
+    ),
+    AppRoutes.deposit: (context) => MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (_) => serviceLocator<DepositCubit>()),
+        BlocProvider(create: (_) => serviceLocator<DebtCubit>()..load()),
+        BlocProvider(
+          create: (_) => serviceLocator<WalletRequestsCubit>()..load(),
+        ),
+      ],
+      child: DepositScreen(
+        amount: switch (ModalRoute.settingsOf(context)?.arguments) {
+          final int amount => amount,
+          _ => null,
+        },
+      ),
     ),
     AppRoutes.frozen: (_) => BlocProvider(
       create: (_) => serviceLocator<FrozenCubit>()..load(),

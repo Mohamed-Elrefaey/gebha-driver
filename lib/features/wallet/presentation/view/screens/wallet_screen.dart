@@ -11,9 +11,11 @@ import 'package:gebha_driver/core/widgets/empty_state.dart';
 import 'package:gebha_driver/core/widgets/tab_status.dart';
 import 'package:gebha_driver/features/orders/presentation/view/widget/order_section.dart';
 import 'package:gebha_driver/features/wallet/presentation/view/widget/balance_card.dart';
+import 'package:gebha_driver/features/wallet/presentation/view/widget/debt_notice.dart';
 import 'package:gebha_driver/features/wallet/presentation/view/widget/frozen_card.dart';
 import 'package:gebha_driver/features/wallet/presentation/view/widget/ledger_entry_card.dart';
 import 'package:gebha_driver/features/wallet/presentation/view/widget/wallet_skeletons.dart';
+import 'package:gebha_driver/features/wallet/presentation/view_model/debt_cubit.dart';
 import 'package:gebha_driver/features/wallet/presentation/view_model/wallet_cubit.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -27,7 +29,10 @@ class WalletScreen extends StatelessWidget {
     return SafeArea(
       bottom: false,
       child: RefreshIndicator(
-        onRefresh: cubit.refresh,
+        onRefresh: () {
+          context.read<DebtCubit>().load();
+          return cubit.refresh();
+        },
         child: BlocBuilder<WalletCubit, BaseState<WalletView>?>(
           builder: (context, state) => ListView(
             physics: const AlwaysScrollableScrollPhysics(),
@@ -58,6 +63,18 @@ class WalletScreen extends StatelessWidget {
     };
     return [
       BalanceCard(wallet: wallet),
+      const SizedBox(height: AppSpacing.card),
+      const DebtNotice(),
+      CustomButton(
+        title: context.l10n.walletDeposit,
+        onTap: () => Navigator.pushNamed(context, AppRoutes.deposit),
+      ),
+      const SizedBox(height: AppSpacing.md),
+      CustomButton(
+        title: context.l10n.earningsTitle,
+        kind: ButtonKind.secondary,
+        onTap: () => Navigator.pushNamed(context, AppRoutes.earnings),
+      ),
       const SizedBox(height: AppSpacing.card),
       // Decided by the entries: the amount is zero for jobs that moved none.
       if (view.frozen.isNotEmpty) ...[

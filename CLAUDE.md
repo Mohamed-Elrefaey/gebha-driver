@@ -57,6 +57,12 @@ python tool/build_icons.py      # launcher icons, needs Pillow
 - Names of collections, fields and photo paths are in `core/constants/backend_names.dart`.
 - The 320 px tests loop over `screenVariants`: both themes in Arabic, and English.
 - Money is an integer number of piasters.
+- Days that the server counts are Cairo's: `core/utils/cairo_time.dart`.
+- `DebtCubit` compares what the driver owes with `settings/wallet`, as `driver_debt.ts` of
+  `gebha` does. When that document cannot be read, only the amount shows. `/deposit` sends
+  `requestMyDeposit`, and `/earnings` shows `getMyEarnings` (366 days at most).
+- Photos come from the camera only, except the proof of a payment to the company, which is
+  usually a screenshot: `PhotoCamera.pick`.
 - Tests use hand-written fakes.
 
 ## Firebase

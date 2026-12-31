@@ -21,6 +21,8 @@ import 'package:gebha_driver/features/orders/presentation/view/widget/order_skel
 import 'package:gebha_driver/features/orders/presentation/view_model/orders_board_cubit.dart';
 import 'package:gebha_driver/features/tracking/presentation/view/widget/location_card.dart';
 import 'package:gebha_driver/features/tracking/presentation/view_model/location_cubit.dart';
+import 'package:gebha_driver/features/wallet/presentation/view/widget/debt_notice.dart';
+import 'package:gebha_driver/features/wallet/presentation/view_model/debt_cubit.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The first tab. It stays under every other screen, so it is also what tells
@@ -51,10 +53,13 @@ class _OrdersBoardScreenState extends State<OrdersBoardScreen> {
     super.dispose();
   }
 
-  Future<void> _refresh() => Future.wait([
-    context.read<OrdersBoardCubit>().refresh(),
-    _location.load(),
-  ]);
+  Future<void> _refresh() {
+    context.read<DebtCubit>().load();
+    return Future.wait([
+      context.read<OrdersBoardCubit>().refresh(),
+      _location.load(),
+    ]);
+  }
 
   void _followOpenOrders(BuildContext context, BaseState<OrdersBoard>? state) {
     if (state case SuccessState(:final data)) {
@@ -129,6 +134,7 @@ class _OrdersBoardScreenState extends State<OrdersBoardScreen> {
     };
     final isOnline = watchIsOnline(context);
     return [
+      const DebtNotice(),
       const OnlineSwitch(),
       const SizedBox(height: AppSpacing.md),
       LocationCard(hasOpenOrder: board.mine.isNotEmpty),

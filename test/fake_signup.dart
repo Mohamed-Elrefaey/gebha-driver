@@ -131,6 +131,9 @@ class FakePhotoCamera implements PhotoCamera {
   }
 
   @override
+  Future<String?> pick() async => null;
+
+  @override
   Future<String?> takeLost() async => lost;
 }
 

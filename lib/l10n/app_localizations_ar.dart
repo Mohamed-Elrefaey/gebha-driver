@@ -1919,6 +1919,177 @@ class AppLocalizationsAr extends AppLocalizations {
   String get seeSettlementEntries => 'شوف حركات التسوية';
 
   @override
+  String errorWalletDebt(String amount) {
+    return 'عليك $amount للشركة. سدّدهم من المحفظة علشان تستقبل طلبات جديدة';
+  }
+
+  @override
+  String get errorWalletDebtUnknown =>
+      'عليك فلوس للشركة. سدّدها من المحفظة علشان تستقبل طلبات جديدة';
+
+  @override
+  String get errorAccountBusy => 'لسه عندك شغل مفتوح، خلّصه الأول وجرّب تاني';
+
+  @override
+  String get debtStopsTitle => 'الطلبات الجديدة واقفة عندك';
+
+  @override
+  String debtStopsMessage(String amount) {
+    return 'عليك $amount للشركة. سدّدهم علشان تستقبل طلبات جديدة تاني. الطلبات اللي معاك كمّلها عادي.';
+  }
+
+  @override
+  String get payDebt => 'سدّد المديونية';
+
+  @override
+  String debtNotice(String amount, String limit) {
+    return 'عليك $amount للشركة. لو المبلغ وصل $limit، الطلبات الجديدة هتقف لحد ما تسدّد.';
+  }
+
+  @override
+  String debtNoticeNoLimit(String amount) {
+    return 'عليك $amount للشركة، سدّدهم علشان الطلبات الجديدة ما تقفش.';
+  }
+
+  @override
+  String get bonus => 'مكافأة';
+
+  @override
+  String get walletDeposit => 'شحن المحفظة';
+
+  @override
+  String depositNoteOf(String note) {
+    return 'الملاحظة: $note';
+  }
+
+  @override
+  String get depositPayTo => 'ادفع على';
+
+  @override
+  String get depositHowTitle => 'المسؤول بيراجع الطلب الأول';
+
+  @override
+  String get depositHowMessage =>
+      'بعد الموافقة، المبلغ بيسدّد اللي عليك الأول، والباقي بيفضل رصيد ليك للعمولات الجاية.';
+
+  @override
+  String get depositAmount => 'المبلغ اللي دفعته بالجنيه';
+
+  @override
+  String get depositAmountHint => 'مثلاً: 100';
+
+  @override
+  String get depositAmountInvalid => 'اكتب مبلغ صحيح أكبر من صفر';
+
+  @override
+  String get depositAmountTooBig => 'المبلغ ده أكبر من المسموح';
+
+  @override
+  String get depositNote => 'دفعت إزاي؟';
+
+  @override
+  String get depositNoteHint => 'مثلاً: تحويل من رقم محفظتي';
+
+  @override
+  String get depositNoteMissing => 'اكتب دفعت إزاي';
+
+  @override
+  String get depositPhoto => 'صورة إثبات الدفع';
+
+  @override
+  String get depositPhotoHint =>
+      'صورة التحويل أو الإيصال، والمبلغ والتاريخ ظاهرين';
+
+  @override
+  String get depositPhotoFirst => 'ضيف صورة إثبات الدفع الأول';
+
+  @override
+  String get depositFromCamera => 'صوّر بالكاميرا';
+
+  @override
+  String get depositFromGallery => 'اختار من الصور';
+
+  @override
+  String get depositSend => 'ابعت الطلب';
+
+  @override
+  String get depositSentToast => 'طلبك وصل، والمسؤول هيراجعه';
+
+  @override
+  String get depositRequests => 'طلبات الشحن';
+
+  @override
+  String get depositRequestsEmpty => 'مفيش طلبات شحن لسه';
+
+  @override
+  String get depositPending => 'بيتراجع';
+
+  @override
+  String get depositApproved => 'اتوافق عليه';
+
+  @override
+  String get depositRejected => 'اترفض';
+
+  @override
+  String depositRejectedWhy(String reason) {
+    return 'سبب الرفض: $reason';
+  }
+
+  @override
+  String get errorSendDeposit => 'مقدرناش نبعت طلب الشحن، جرّب تاني';
+
+  @override
+  String get errorDepositPhotoUsed =>
+      'الصورة دي مستخدمة في طلب شحن تاني. ضيف صورة إثبات الدفعة دي';
+
+  @override
+  String get errorDepositSavedBefore =>
+      'ممكن تكون أول محاولة اتسجّلت ببيانات تانية. راجع طلبات الشحن تحت قبل ما تبعت تاني';
+
+  @override
+  String get errorLoadDeposits => 'مقدرناش نحمّل طلبات الشحن دلوقتي';
+
+  @override
+  String get errorOpenGallery =>
+      'مقدرناش نفتح الصور، اتأكد إنك سمحت للتطبيق بيها';
+
+  @override
+  String get earningsTitle => 'أرباحك';
+
+  @override
+  String get lastYear => 'آخر سنة';
+
+  @override
+  String get earningsNet => 'صافي ربحك';
+
+  @override
+  String get earningsOrders => 'طلبات خلّصتها';
+
+  @override
+  String get earningsErrands => 'خدمات خلّصتها';
+
+  @override
+  String get earningsDeliveryFees => 'التوصيل';
+
+  @override
+  String get earningsErrandsTotal => 'الخدمات';
+
+  @override
+  String get earningsBonuses => 'المكافآت';
+
+  @override
+  String get earningsCommission => 'عمولة التطبيق (بتتخصم)';
+
+  @override
+  String get earningsNote => 'من غير تمن الحاجات اللي دفعته للمحلات.';
+
+  @override
+  String get earningsJobs => 'الشغل اللي خلّصته';
+
+  @override
+  String get earningsJobsEmpty => 'مفيش شغل خلص في المدة دي';
+
+  @override
   String get missingConfigTitle => 'النسخة دي ناقصها إعدادات Firebase';
 
   @override

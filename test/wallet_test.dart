@@ -101,6 +101,11 @@ void main() {
     await tester.fling(find.text('ليك عند الشركة'), const Offset(0, 400), 1000);
     await tester.pumpAndSettle();
     expect(find.text('حسابك خالص'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('مفيش حركات لسه'),
+      200,
+      scrollable: find.byType(Scrollable).hitTestable().first,
+    );
     expect(find.text('مفيش حركات لسه'), findsOneWidget);
   });
 
@@ -635,7 +640,7 @@ void main() {
     expect(errand.title, 'مشوار');
 
     for (final bad in <Map<String, dynamic>>[
-      {...data, 'type': 'bonus'},
+      {...data, 'type': 'cashback'},
       {...data, 'type': 'errand'},
       {...data, 'orderId': ''},
       {...data, 'orderNumber': '7'},

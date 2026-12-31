@@ -38,6 +38,13 @@ abstract final class AppRoutes {
   /// The wallet's statement.
   static const String statement = '/statement';
 
+  /// What the driver earned in a period.
+  static const String earnings = '/earnings';
+
+  /// Telling about a payment. Opened with the amount to write in the form, in
+  /// piasters, or with nothing.
+  static const String deposit = '/deposit';
+
   /// The frozen jobs of the wallet.
   static const String frozen = '/frozen';
 

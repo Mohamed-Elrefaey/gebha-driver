@@ -3599,6 +3599,312 @@ abstract class AppLocalizations {
   /// **'شوف حركات التسوية'**
   String get seeSettlementEntries;
 
+  /// No description provided for @errorWalletDebt.
+  ///
+  /// In ar, this message translates to:
+  /// **'عليك {amount} للشركة. سدّدهم من المحفظة علشان تستقبل طلبات جديدة'**
+  String errorWalletDebt(String amount);
+
+  /// No description provided for @errorWalletDebtUnknown.
+  ///
+  /// In ar, this message translates to:
+  /// **'عليك فلوس للشركة. سدّدها من المحفظة علشان تستقبل طلبات جديدة'**
+  String get errorWalletDebtUnknown;
+
+  /// No description provided for @errorAccountBusy.
+  ///
+  /// In ar, this message translates to:
+  /// **'لسه عندك شغل مفتوح، خلّصه الأول وجرّب تاني'**
+  String get errorAccountBusy;
+
+  /// No description provided for @debtStopsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الطلبات الجديدة واقفة عندك'**
+  String get debtStopsTitle;
+
+  /// No description provided for @debtStopsMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'عليك {amount} للشركة. سدّدهم علشان تستقبل طلبات جديدة تاني. الطلبات اللي معاك كمّلها عادي.'**
+  String debtStopsMessage(String amount);
+
+  /// No description provided for @payDebt.
+  ///
+  /// In ar, this message translates to:
+  /// **'سدّد المديونية'**
+  String get payDebt;
+
+  /// No description provided for @debtNotice.
+  ///
+  /// In ar, this message translates to:
+  /// **'عليك {amount} للشركة. لو المبلغ وصل {limit}، الطلبات الجديدة هتقف لحد ما تسدّد.'**
+  String debtNotice(String amount, String limit);
+
+  /// No description provided for @debtNoticeNoLimit.
+  ///
+  /// In ar, this message translates to:
+  /// **'عليك {amount} للشركة، سدّدهم علشان الطلبات الجديدة ما تقفش.'**
+  String debtNoticeNoLimit(String amount);
+
+  /// No description provided for @bonus.
+  ///
+  /// In ar, this message translates to:
+  /// **'مكافأة'**
+  String get bonus;
+
+  /// No description provided for @walletDeposit.
+  ///
+  /// In ar, this message translates to:
+  /// **'شحن المحفظة'**
+  String get walletDeposit;
+
+  /// No description provided for @depositNoteOf.
+  ///
+  /// In ar, this message translates to:
+  /// **'الملاحظة: {note}'**
+  String depositNoteOf(String note);
+
+  /// No description provided for @depositPayTo.
+  ///
+  /// In ar, this message translates to:
+  /// **'ادفع على'**
+  String get depositPayTo;
+
+  /// No description provided for @depositHowTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'المسؤول بيراجع الطلب الأول'**
+  String get depositHowTitle;
+
+  /// No description provided for @depositHowMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'بعد الموافقة، المبلغ بيسدّد اللي عليك الأول، والباقي بيفضل رصيد ليك للعمولات الجاية.'**
+  String get depositHowMessage;
+
+  /// No description provided for @depositAmount.
+  ///
+  /// In ar, this message translates to:
+  /// **'المبلغ اللي دفعته بالجنيه'**
+  String get depositAmount;
+
+  /// No description provided for @depositAmountHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'مثلاً: 100'**
+  String get depositAmountHint;
+
+  /// No description provided for @depositAmountInvalid.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب مبلغ صحيح أكبر من صفر'**
+  String get depositAmountInvalid;
+
+  /// No description provided for @depositAmountTooBig.
+  ///
+  /// In ar, this message translates to:
+  /// **'المبلغ ده أكبر من المسموح'**
+  String get depositAmountTooBig;
+
+  /// No description provided for @depositNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'دفعت إزاي؟'**
+  String get depositNote;
+
+  /// No description provided for @depositNoteHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'مثلاً: تحويل من رقم محفظتي'**
+  String get depositNoteHint;
+
+  /// No description provided for @depositNoteMissing.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب دفعت إزاي'**
+  String get depositNoteMissing;
+
+  /// No description provided for @depositPhoto.
+  ///
+  /// In ar, this message translates to:
+  /// **'صورة إثبات الدفع'**
+  String get depositPhoto;
+
+  /// No description provided for @depositPhotoHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'صورة التحويل أو الإيصال، والمبلغ والتاريخ ظاهرين'**
+  String get depositPhotoHint;
+
+  /// No description provided for @depositPhotoFirst.
+  ///
+  /// In ar, this message translates to:
+  /// **'ضيف صورة إثبات الدفع الأول'**
+  String get depositPhotoFirst;
+
+  /// No description provided for @depositFromCamera.
+  ///
+  /// In ar, this message translates to:
+  /// **'صوّر بالكاميرا'**
+  String get depositFromCamera;
+
+  /// No description provided for @depositFromGallery.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختار من الصور'**
+  String get depositFromGallery;
+
+  /// No description provided for @depositSend.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابعت الطلب'**
+  String get depositSend;
+
+  /// No description provided for @depositSentToast.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلبك وصل، والمسؤول هيراجعه'**
+  String get depositSentToast;
+
+  /// No description provided for @depositRequests.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلبات الشحن'**
+  String get depositRequests;
+
+  /// No description provided for @depositRequestsEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفيش طلبات شحن لسه'**
+  String get depositRequestsEmpty;
+
+  /// No description provided for @depositPending.
+  ///
+  /// In ar, this message translates to:
+  /// **'بيتراجع'**
+  String get depositPending;
+
+  /// No description provided for @depositApproved.
+  ///
+  /// In ar, this message translates to:
+  /// **'اتوافق عليه'**
+  String get depositApproved;
+
+  /// No description provided for @depositRejected.
+  ///
+  /// In ar, this message translates to:
+  /// **'اترفض'**
+  String get depositRejected;
+
+  /// No description provided for @depositRejectedWhy.
+  ///
+  /// In ar, this message translates to:
+  /// **'سبب الرفض: {reason}'**
+  String depositRejectedWhy(String reason);
+
+  /// No description provided for @errorSendDeposit.
+  ///
+  /// In ar, this message translates to:
+  /// **'مقدرناش نبعت طلب الشحن، جرّب تاني'**
+  String get errorSendDeposit;
+
+  /// No description provided for @errorDepositPhotoUsed.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصورة دي مستخدمة في طلب شحن تاني. ضيف صورة إثبات الدفعة دي'**
+  String get errorDepositPhotoUsed;
+
+  /// No description provided for @errorDepositSavedBefore.
+  ///
+  /// In ar, this message translates to:
+  /// **'ممكن تكون أول محاولة اتسجّلت ببيانات تانية. راجع طلبات الشحن تحت قبل ما تبعت تاني'**
+  String get errorDepositSavedBefore;
+
+  /// No description provided for @errorLoadDeposits.
+  ///
+  /// In ar, this message translates to:
+  /// **'مقدرناش نحمّل طلبات الشحن دلوقتي'**
+  String get errorLoadDeposits;
+
+  /// No description provided for @errorOpenGallery.
+  ///
+  /// In ar, this message translates to:
+  /// **'مقدرناش نفتح الصور، اتأكد إنك سمحت للتطبيق بيها'**
+  String get errorOpenGallery;
+
+  /// No description provided for @earningsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'أرباحك'**
+  String get earningsTitle;
+
+  /// No description provided for @lastYear.
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر سنة'**
+  String get lastYear;
+
+  /// No description provided for @earningsNet.
+  ///
+  /// In ar, this message translates to:
+  /// **'صافي ربحك'**
+  String get earningsNet;
+
+  /// No description provided for @earningsOrders.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلبات خلّصتها'**
+  String get earningsOrders;
+
+  /// No description provided for @earningsErrands.
+  ///
+  /// In ar, this message translates to:
+  /// **'خدمات خلّصتها'**
+  String get earningsErrands;
+
+  /// No description provided for @earningsDeliveryFees.
+  ///
+  /// In ar, this message translates to:
+  /// **'التوصيل'**
+  String get earningsDeliveryFees;
+
+  /// No description provided for @earningsErrandsTotal.
+  ///
+  /// In ar, this message translates to:
+  /// **'الخدمات'**
+  String get earningsErrandsTotal;
+
+  /// No description provided for @earningsBonuses.
+  ///
+  /// In ar, this message translates to:
+  /// **'المكافآت'**
+  String get earningsBonuses;
+
+  /// No description provided for @earningsCommission.
+  ///
+  /// In ar, this message translates to:
+  /// **'عمولة التطبيق (بتتخصم)'**
+  String get earningsCommission;
+
+  /// No description provided for @earningsNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'من غير تمن الحاجات اللي دفعته للمحلات.'**
+  String get earningsNote;
+
+  /// No description provided for @earningsJobs.
+  ///
+  /// In ar, this message translates to:
+  /// **'الشغل اللي خلّصته'**
+  String get earningsJobs;
+
+  /// No description provided for @earningsJobsEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفيش شغل خلص في المدة دي'**
+  String get earningsJobsEmpty;
+
   /// No description provided for @missingConfigTitle.
   ///
   /// In ar, this message translates to:

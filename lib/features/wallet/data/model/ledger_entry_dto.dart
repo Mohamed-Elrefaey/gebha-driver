@@ -10,7 +10,7 @@ abstract final class LedgerEntryDto {
   static LedgerEntry? fromMap(String id, Map<String, dynamic> data) {
     final type = LedgerType.values.asNameMap()[data[FirestoreFields.type]];
     if (type == LedgerType.settlement) return _settlement(id, data);
-    if (type == LedgerType.correction) return _correction(id, data);
+    if (type != null && type.isBalanceOnly) return _change(id, type, data);
     final sourceId = switch (type) {
       LedgerType.order => data[FirestoreFields.orderId],
       LedgerType.errand => data[FirestoreFields.errandId],
@@ -48,7 +48,7 @@ abstract final class LedgerEntryDto {
     return _skip(id);
   }
 
-  /// A frozen job or correction: the fields of its entry, with the reason for
+  /// A frozen entry: the fields of its entry, with the reason for
   /// freezing it.
   static LedgerEntry? frozenFromMap(String id, Map<String, dynamic> data) {
     final job = fromMap(id, data);
@@ -73,7 +73,11 @@ abstract final class LedgerEntryDto {
     );
   }
 
-  static LedgerEntry? _correction(String id, Map<String, dynamic> data) {
+  static LedgerEntry? _change(
+    String id,
+    LedgerType type,
+    Map<String, dynamic> data,
+  ) {
     if (data case {
       FirestoreFields.amount: final int amount,
       FirestoreFields.createdAt: final Timestamp createdAt,
@@ -81,7 +85,7 @@ abstract final class LedgerEntryDto {
       final reason = data[FirestoreFields.reason];
       return LedgerEntry(
         id: id,
-        type: LedgerType.correction,
+        type: type,
         sourceId: id,
         amount: amount,
         createdAt: createdAt.toDate(),

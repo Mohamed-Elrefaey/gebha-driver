@@ -44,7 +44,7 @@
 	<key>NSCameraUsageDescription</key>
 	<string>بنستخدم الكاميرا علشان تصوّر مستنداتك والفواتير وإثبات التسليم.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>الصور بتتاخد من الكاميرا بس، ومش بنقرا معرض الصور.</string>
+	<string>بنقرا الصورة اللي بتختارها بس، علشان تبعت إثبات تحويل للمحفظة.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>بنستخدم مكانك علشان نرتّب لك الطلبات الأقرب، والعميل يتابع طلبه لحد ما يوصل.</string>
 	<key>LSRequiresIPhoneOS</key>
