@@ -20,6 +20,10 @@ abstract final class DriverProfileDto {
         preferences[FirestoreFields.newOrders] != false,
       _ => true,
     },
+    photo: switch (data?[FirestoreFields.photo]) {
+      final String path when path.isNotEmpty => path,
+      _ => null,
+    },
   );
 
   /// Only this choice, to be merged: the customer app keeps others beside it.

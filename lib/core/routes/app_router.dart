@@ -7,6 +7,7 @@ import 'package:gebha_driver/features/access/presentation/view/screens/waiting_a
 import 'package:gebha_driver/features/access/presentation/view_model/access_cubit.dart';
 import 'package:gebha_driver/features/access/presentation/view_model/application_cubit.dart';
 import 'package:gebha_driver/features/account/presentation/view_model/account_cubit.dart';
+import 'package:gebha_driver/features/account/presentation/view_model/profile_photo_cubit.dart';
 import 'package:gebha_driver/features/app_section/view/app_section_screen.dart';
 import 'package:gebha_driver/features/app_section/view_model/app_section_cubit.dart';
 import 'package:gebha_driver/features/app_update/presentation/view/widget/app_update_notice.dart';
@@ -150,6 +151,7 @@ abstract final class AppRouter {
         BlocProvider(create: (_) => serviceLocator<OrdersBoardCubit>()..load()),
         BlocProvider.value(value: serviceLocator<LocationCubit>()),
         BlocProvider(create: (_) => serviceLocator<AccountCubit>()..load()),
+        BlocProvider(create: (_) => serviceLocator<ProfilePhotoCubit>()),
         BlocProvider(create: (_) => serviceLocator<SignOutCubit>()),
         BlocProvider(create: (_) => serviceLocator<UnreadCountCubit>()..load()),
         BlocProvider(

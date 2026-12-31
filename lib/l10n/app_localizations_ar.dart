@@ -2047,10 +2047,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get errorLoadDeposits => 'مقدرناش نحمّل طلبات الشحن دلوقتي';
 
   @override
-  String get errorOpenGallery =>
-      'مقدرناش نفتح الصور، اتأكد إنك سمحت للتطبيق بيها';
-
-  @override
   String get earningsTitle => 'أرباحك';
 
   @override
@@ -2299,4 +2295,35 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get shopsDistance => 'المشوار على المحلات';
+
+  @override
+  String get addProfilePhoto => 'ضيف صورتك';
+
+  @override
+  String get changeProfilePhoto => 'غيّر صورتك';
+
+  @override
+  String get removeProfilePhoto => 'شيل الصورة';
+
+  @override
+  String get profilePhotoCamera => 'صوّر بالكاميرا';
+
+  @override
+  String get profilePhotoGallery => 'اختار من الصور';
+
+  @override
+  String get yourPhoto => 'صورتك';
+
+  @override
+  String get savingPhoto => 'بنحفظ صورتك';
+
+  @override
+  String get errorSavePhoto => 'مقدرناش نحفظ صورتك، جرّب تاني';
+
+  @override
+  String get errorRemovePhoto => 'مقدرناش نشيل صورتك، جرّب تاني';
+
+  @override
+  String get errorOpenGallery =>
+      'مقدرناش نفتح الصور، اتأكد إنك سمحت للتطبيق بيها';
 }

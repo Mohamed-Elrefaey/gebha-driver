@@ -55,6 +55,17 @@ class _Account implements AccountRepo {
   @override
   Future<ResultApi<void>> setNewOrders({required bool isOn}) async =>
       const Success(null);
+
+  @override
+  Future<ResultApi<String?>> takePhoto({required bool fromGallery}) async =>
+      const Success(null);
+
+  @override
+  Future<ResultApi<void>> setPhoto(String filePath) async =>
+      const Success(null);
+
+  @override
+  Future<ResultApi<void>> removePhoto() async => const Success(null);
 }
 
 /// Answers when the test says.

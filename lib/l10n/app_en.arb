@@ -621,7 +621,6 @@
   "errorDepositPhotoUsed": "This photo is already used in another request. Add the proof of this payment",
   "errorDepositSavedBefore": "Your first try may have been saved with other details. Check the requests below before you send again",
   "errorLoadDeposits": "We could not load your requests right now",
-  "errorOpenGallery": "We could not open your photos. Make sure the app is allowed to use them",
   "earningsTitle": "Your profit",
   "lastYear": "Last year",
   "earningsNet": "Your net profit",
@@ -690,5 +689,15 @@
   "showWholeRoute": "Show the whole route",
   "yourPlace": "Your place",
   "shopCount": "Shops",
-  "shopsDistance": "Way through the shops"
+  "shopsDistance": "Way through the shops",
+  "addProfilePhoto": "Add your photo",
+  "changeProfilePhoto": "Change your photo",
+  "removeProfilePhoto": "Remove photo",
+  "profilePhotoCamera": "Take a photo",
+  "profilePhotoGallery": "Choose from your photos",
+  "yourPhoto": "Your photo",
+  "savingPhoto": "Saving your photo",
+  "errorSavePhoto": "We couldn't save your photo. Try again",
+  "errorRemovePhoto": "We couldn't remove your photo. Try again",
+  "errorOpenGallery": "We couldn't open your photos. Check that the app is allowed to use them"
 }

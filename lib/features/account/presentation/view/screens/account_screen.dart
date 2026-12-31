@@ -6,11 +6,11 @@ import 'package:gebha_driver/core/theme/app_dimens.dart';
 import 'package:gebha_driver/core/theme/app_palette.dart';
 import 'package:gebha_driver/core/theme/theme_mode_cubit.dart';
 import 'package:gebha_driver/core/utils/egyptian_phone.dart';
-import 'package:gebha_driver/core/widgets/app_icon.dart';
 import 'package:gebha_driver/core/widgets/tab_status.dart';
 import 'package:gebha_driver/features/account/domain/entities/driver_profile.dart';
 import 'package:gebha_driver/features/account/presentation/view/widget/language_picker.dart';
 import 'package:gebha_driver/features/account/presentation/view/widget/online_switch.dart';
+import 'package:gebha_driver/features/account/presentation/view/widget/profile_photo.dart';
 import 'package:gebha_driver/features/account/presentation/view/widget/profile_skeleton.dart';
 import 'package:gebha_driver/features/account/presentation/view/widget/support_entry.dart';
 import 'package:gebha_driver/features/account/presentation/view/widget/theme_mode_picker.dart';
@@ -74,11 +74,7 @@ class _Profile extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        CircleAvatar(
-          radius: AppSpacing.xxl,
-          backgroundColor: context.colors.primarySoft,
-          child: AppIcon(AppIcons.user, color: context.colors.primaryDark),
-        ),
+        ProfilePhoto(path: profile.photo, name: profile.name),
         const SizedBox(height: AppSpacing.sm),
         Text(
           profile.name,

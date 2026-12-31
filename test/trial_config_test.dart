@@ -3,7 +3,9 @@ import 'dart:io';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:gebha_driver/core/networking/api_guard.dart';
 import 'package:gebha_driver/core/networking/callable_client.dart';
+import 'package:gebha_driver/core/networking/result_api.dart';
 import 'package:gebha_driver/core/networking/trial_config.dart';
 import 'package:gebha_driver/core/photos/trial_photos.dart';
 import 'package:http/http.dart' as http;
@@ -11,7 +13,12 @@ import 'package:http/testing.dart';
 
 class _Firestore extends Fake implements FirebaseFirestore {
   Map<String, dynamic>? data;
-  bool fails = false;
+
+  /// The code that a read from the server fails with.
+  String? failure;
+
+  /// The copy on the phone.
+  Map<String, dynamic>? onPhone;
   bool isFromCache = false;
   int reads = 0;
 
@@ -33,8 +40,16 @@ class _Document extends Fake
   Future<DocumentSnapshot<Map<String, dynamic>>> get([
     GetOptions? options,
   ]) async {
+    if (options?.source == Source.cache) {
+      if (_firestore.onPhone == null) {
+        throw FirebaseException(plugin: 'firestore', code: 'unavailable');
+      }
+      return _Snapshot(_firestore.onPhone, _Metadata(true));
+    }
     _firestore.reads++;
-    if (_firestore.fails) throw FirebaseException(plugin: 'firestore');
+    if (_firestore.failure case final code?) {
+      throw FirebaseException(plugin: 'firestore', code: code);
+    }
     return _Snapshot(_firestore.data, _Metadata(_firestore.isFromCache));
   }
 }
@@ -145,12 +160,35 @@ void main() {
   });
 
   test('a failed read is tried again at the next use', () async {
-    firestore.fails = true;
+    firestore.failure = 'permission-denied';
     expect((await trial.settings()).cloudinary, isNull);
     firestore
-      ..fails = false
+      ..failure = null
       ..data = {'cloudinaryCloud': 'c', 'cloudinaryPreset': 'p'};
     expect((await trial.settings()).cloudinary, (cloud: 'c', preset: 'p'));
+  });
+
+  test('without a connection the copy on the phone is used', () async {
+    firestore
+      ..failure = 'unavailable'
+      ..onPhone = {'cloudinaryCloud': 'c', 'cloudinaryPreset': 'p'};
+    expect((await trial.settings()).cloudinary, (cloud: 'c', preset: 'p'));
+  });
+
+  test('without a copy too, nothing goes to Firebase by mistake', () async {
+    firestore.failure = 'unavailable';
+    await expectLater(
+      callQuote(),
+      throwsA(
+        isA<FirebaseException>().having((e) => e.code, 'code', 'unavailable'),
+      ),
+    );
+    expect(functions.asked, isNull);
+    final photos = TrialPhotos(trial, client, () => fail('Storage was used'));
+    final result = await guardApi('getPhoto', () => photos.getPhoto('a.jpg'));
+    expect((result as AppError).type, AppErrorType.noInternet);
+    // The app opens anyway.
+    await trial.wake();
   });
 
   test('an old copy without the document is not kept', () async {

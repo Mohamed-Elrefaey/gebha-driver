@@ -42,9 +42,9 @@
 		</dict>
 	</array>
 	<key>NSCameraUsageDescription</key>
-	<string>بنستخدم الكاميرا علشان تصوّر مستنداتك والفواتير وإثبات التسليم.</string>
+	<string>بنستخدم الكاميرا علشان تصوّر صورة حسابك ومستنداتك والفواتير وإثبات التسليم.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>بنقرا الصورة اللي بتختارها بس، علشان تبعت إثبات تحويل للمحفظة.</string>
+	<string>بنقرا الصورة اللي بتختارها بس، علشان صورة حسابك أو إثبات تحويل للمحفظة.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>بنستخدم مكانك علشان نرتّب لك الطلبات الأقرب، والعميل يتابع طلبه لحد ما يوصل، والإدارة تشوف مكانك وأنت أونلاين.</string>
 	<key>LSRequiresIPhoneOS</key>

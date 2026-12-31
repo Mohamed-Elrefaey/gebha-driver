@@ -39,6 +39,7 @@ abstract final class AppSizes {
   static const double spinner = 20;
   static const double statusIcon = 18;
   static const double emptyIcon = 72;
+  static const double profilePhoto = 96;
 
   /// The map inside an order, and a stop on it.
   static const double map = 240;

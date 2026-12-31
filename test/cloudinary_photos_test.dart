@@ -2,6 +2,8 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:gebha_driver/core/networking/api_guard.dart';
+import 'package:gebha_driver/core/networking/result_api.dart';
 import 'package:gebha_driver/core/photos/cloudinary_photos.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -51,6 +53,41 @@ void main() {
         throwsException,
       );
     }
+  });
+
+  test('a lost connection is tried once more, a refusal is not', () async {
+    var tries = 0;
+    var drops = 1;
+    int? status;
+    final photos = CloudinaryPhotos(
+      MockClient((_) async {
+        tries++;
+        if (drops-- > 0) throw http.ClientException('Connection reset');
+        return http.Response(
+          '{"public_id":"orders/o1/chat/p1"}',
+          status ?? 200,
+        );
+      }),
+      cloud: 'cloud',
+      preset: 'preset',
+    );
+    Future<ResultApi<void>> upload() => guardApi(
+      'upload',
+      () => photos.upload(filePath: file.path, storagePath: path),
+    );
+
+    expect(await upload(), isA<Success<void>>());
+    expect(tries, 2);
+
+    tries = 0;
+    drops = 5;
+    expect((await upload() as AppError).type, AppErrorType.noInternet);
+    expect(tries, 2);
+
+    tries = drops = 0;
+    status = 500;
+    expect((await upload() as AppError).type, AppErrorType.server);
+    expect(tries, 1);
   });
 
   test('a photo is downloaded by its Storage path', () async {

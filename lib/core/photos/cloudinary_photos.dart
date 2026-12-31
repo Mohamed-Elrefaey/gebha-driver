@@ -9,6 +9,9 @@ import 'photo_uploader.dart';
 /// Keeps the photos while the project is tried out. Firebase Storage takes over
 /// with Blaze, see `docs/handoff.md` of the gebha repo. Whoever has the link of a photo sees it.
 ///
+/// A failed connection is a [http.ClientException], and an answer that refuses the
+/// photo is a [CloudinaryException].
+///
 /// A photo's public id is its Storage path without `.jpg`, so moving the files
 /// changes no document.
 class CloudinaryPhotos implements PhotoUploader {
@@ -34,6 +37,31 @@ class CloudinaryPhotos implements PhotoUploader {
     required String storagePath,
     void Function(double progress)? onProgress,
   }) async {
+    Future<http.Response> send() => _send(filePath, storagePath, onProgress);
+    http.Response response;
+    try {
+      response = await send();
+    } on http.ClientException {
+      // A weak network often drops one connection only. The same id again never
+      // makes a second photo.
+      response = await send();
+    }
+    if (response.statusCode != 200) {
+      throw CloudinaryException(response.statusCode, response.body);
+    }
+    // The settings of the preset can change the id, and then nobody finds it.
+    if (jsonDecode(response.body) case {'public_id': final saved}
+        when saved == _idOf(storagePath)) {
+      return;
+    }
+    throw const FormatException('The photo was saved under another name');
+  }
+
+  Future<http.Response> _send(
+    String filePath,
+    String storagePath,
+    void Function(double progress)? onProgress,
+  ) async {
     final id = _idOf(storagePath);
     final request =
         _Upload(
@@ -46,32 +74,37 @@ class CloudinaryPhotos implements PhotoUploader {
             'asset_folder': id.substring(0, id.lastIndexOf('/')),
           })
           ..files.add(await http.MultipartFile.fromPath('file', filePath));
-    final response = await _client
+    return _client
         .send(request)
         .then(http.Response.fromStream)
         .timeout(_uploadTimeout);
-    if (response.statusCode != 200) {
-      throw http.ClientException(
-        'Cloudinary answered ${response.statusCode}: ${response.body}',
-      );
-    }
-    // The settings of the preset can change the id, and then nobody finds it.
-    if (jsonDecode(response.body) case {'public_id': final saved}
-        when saved == id) {
-      return;
-    }
-    throw const FormatException('The photo was saved under another name');
   }
+
+  /// Deleting needs a signature, which only a server can make. The old file
+  /// stays until the move to Storage.
+  @override
+  Future<void> delete(String storagePath) async {}
 
   Future<Uint8List> download(String storagePath) async {
     final response = await _client.get(
       Uri.https('res.cloudinary.com', '/$cloud/image/upload/$storagePath'),
     );
     if (response.statusCode != 200) {
-      throw http.ClientException('The photo gave ${response.statusCode}');
+      throw CloudinaryException(response.statusCode, 'No photo');
     }
     return response.bodyBytes;
   }
+}
+
+/// The server was reached, and answered with an error.
+class CloudinaryException implements Exception {
+  const CloudinaryException(this.statusCode, this.message);
+
+  final int statusCode;
+  final String message;
+
+  @override
+  String toString() => 'Cloudinary answered $statusCode: $message';
 }
 
 class _Upload extends http.MultipartRequest {

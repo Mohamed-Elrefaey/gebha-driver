@@ -139,6 +139,9 @@ abstract final class FirestoreFields {
 
 /// Where the photos are kept. The rules check these paths.
 abstract final class StoragePaths {
+  static String profilePhoto(String userId, {required String name}) =>
+      'users/$userId/photo/$name.jpg';
+
   static String driverDocument(
     String userId, {
     required String document,

@@ -57,6 +57,9 @@ python tool/build_icons.py      # launcher icons, needs Pillow
   writes that file, without names of people or homes, because this repo is public.
 - Names of collections, fields and photo paths are in `core/constants/backend_names.dart`.
 - The 320 px tests loop over `screenVariants`: both themes in Arabic, and English.
+- Photos and callables need `TrialConfig.settings()`. It throws `unavailable` when neither the
+  server nor the phone has them, so nothing is sent to parts of Firebase that are not there.
+- The driver's own photo is `photo` of `users/{uid}`, shared with the customer app.
 - The route of a buy or pickup order is planned on the phone: `shortest_path.dart` and
   `order_route.dart` in `features/orders/domain/entities`. Distances are straight lines, so
   the UI says approximately. The server knows nothing about single shops, so the ones the
@@ -72,8 +75,8 @@ python tool/build_icons.py      # launcher icons, needs Pillow
 - `DebtCubit` compares what the driver owes with `settings/wallet`, as `driver_debt.ts` of
   `gebha` does. When that document cannot be read, only the amount shows. `/deposit` sends
   `requestMyDeposit`, and `/earnings` shows `getMyEarnings` (366 days at most).
-- Photos come from the camera only, except the proof of a payment to the company, which is
-  usually a screenshot: `PhotoCamera.pick`.
+- Photos come from the camera only, except the driver's own photo and the proof of a payment
+  to the company, which is usually a screenshot: `PhotoCamera.pick`.
 - Tests use hand-written fakes.
 
 ## Firebase
