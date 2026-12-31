@@ -29,6 +29,7 @@ abstract final class OrderFields {
             name: name,
             address: address,
             position: position(fields[FirestoreFields.location]),
+            orderNumber: text(fields[FirestoreFields.storeOrderNumber]),
           ),
   ];
 }

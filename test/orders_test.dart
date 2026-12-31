@@ -110,6 +110,35 @@ void main() {
           .onTap !=
       null;
 
+  testWidgets('a pickup from several shops shows each one', (tester) async {
+    await openOrder(
+      tester,
+      const DriverOrder(
+        id: '1',
+        number: 1,
+        type: OrderType.pickup,
+        status: OrderStatus.accepted,
+        storeName: 'الفرن، البقال',
+        shops: [
+          OrderShop(
+            name: 'الفرن',
+            address: 'السوق',
+            position: far,
+            orderNumber: '77',
+          ),
+          OrderShop(name: 'البقال', address: 'المحطة', position: near),
+        ],
+      ),
+    );
+    expect(find.text('الفرن'), findsOneWidget);
+    expect(find.text('البقال'), findsOneWidget);
+    expect(find.textContaining('77'), findsOneWidget);
+    expect(find.text('الاتجاهات للمحل'), findsNWidgets(2));
+    await tester.ensureVisible(find.text('الاتجاهات للمحل').last);
+    await tester.tap(find.text('الاتجاهات للمحل').last);
+    expect(app.phoneApps.ways, [near]);
+  });
+
   testWidgets('the driver calls the customer and opens the ways', (
     tester,
   ) async {

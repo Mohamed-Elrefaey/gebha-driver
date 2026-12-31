@@ -144,10 +144,17 @@ class _AvailableOrderScreenState extends State<AvailableOrderScreen> {
           OrderSection(
             title: context.l10n.pickUpFrom,
             children: [
-              if (order.title case final store?)
-                Text(store, style: context.text.bodyBold),
-              if (order.pickupAddress case final address?)
-                Text(PlaceTexts.show(address), style: context.text.body),
+              if (order.shops.isEmpty) ...[
+                if (order.title case final store?)
+                  Text(store, style: context.text.bodyBold),
+                if (order.pickupAddress case final address?)
+                  Text(PlaceTexts.show(address), style: context.text.body),
+              ] else
+                for (final shop in order.shops)
+                  OrderField(
+                    label: shop.name,
+                    value: PlaceTexts.show(shop.address),
+                  ),
               if (!order.isStorePaid)
                 OrderRow(
                   label: context.l10n.storeOrderPrice,

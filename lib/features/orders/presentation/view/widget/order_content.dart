@@ -52,22 +52,7 @@ class OrderContent extends StatelessWidget {
         ?_bill(context, order),
         ...switch (order.type) {
           OrderType.buy => [
-            OrderSection(
-              title: context.l10n.shopsInOrder,
-              children: [
-                for (final shop in order.shops) ...[
-                  OrderField(
-                    label: shop.name,
-                    value: PlaceTexts.show(shop.address),
-                  ),
-                  if (shop.position case final place? when order.status.isOpen)
-                    DirectionsButton(
-                      title: context.l10n.directionsToShop,
-                      place: place,
-                    ),
-                ],
-              ],
-            ),
+            _shops(context, order),
             OrderItemsSection(
               items: view.items,
               onChange: canChange ? onChangeItem : null,
@@ -78,27 +63,30 @@ class OrderContent extends StatelessWidget {
               StorePaidBanner(
                 hasOutstandingFee: (order.outstandingFee ?? 0) > 0,
               ),
-            OrderSection(
-              title: context.l10n.shop,
-              children: [
-                Text(
-                  order.storeName ?? order.title ?? '',
-                  style: context.text.bodyBold,
-                ),
-                if (order.pickupAddress case final address?)
-                  Text(PlaceTexts.show(address), style: context.text.body),
-                if (order.storeOrderNumber case final number?)
-                  OrderRow(
-                    label: context.l10n.storeOrderNumber,
-                    value: ltr(number),
+            if (order.shops.isNotEmpty)
+              _shops(context, order)
+            else
+              OrderSection(
+                title: context.l10n.shop,
+                children: [
+                  Text(
+                    order.storeName ?? order.title ?? '',
+                    style: context.text.bodyBold,
                   ),
-                if (order.pickup case final place? when order.status.isOpen)
-                  DirectionsButton(
-                    title: context.l10n.directionsToShop,
-                    place: place,
-                  ),
-              ],
-            ),
+                  if (order.pickupAddress case final address?)
+                    Text(PlaceTexts.show(address), style: context.text.body),
+                  if (order.storeOrderNumber case final number?)
+                    OrderRow(
+                      label: context.l10n.storeOrderNumber,
+                      value: ltr(number),
+                    ),
+                  if (order.pickup case final place? when order.status.isOpen)
+                    DirectionsButton(
+                      title: context.l10n.directionsToShop,
+                      place: place,
+                    ),
+                ],
+              ),
             if (order.pickupPhoto case final path?)
               OrderSection(
                 title: context.l10n.photoFromCustomer,
@@ -144,6 +132,19 @@ class OrderContent extends StatelessWidget {
       ],
     );
   }
+
+  Widget _shops(BuildContext context, DriverOrder order) => OrderSection(
+    title: context.l10n.shopsInOrder,
+    children: [
+      for (final shop in order.shops) ...[
+        OrderField(label: shop.name, value: PlaceTexts.show(shop.address)),
+        if (shop.orderNumber case final number?)
+          OrderRow(label: context.l10n.storeOrderNumber, value: ltr(number)),
+        if (shop.position case final place? when order.status.isOpen)
+          DirectionsButton(title: context.l10n.directionsToShop, place: place),
+      ],
+    ],
+  );
 
   Widget? _closed(BuildContext context, DriverOrder order) =>
       switch (order.status) {

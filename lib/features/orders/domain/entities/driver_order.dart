@@ -58,7 +58,8 @@ class DriverOrder {
   final GeoPosition? pickup;
   final GeoPosition? delivery;
 
-  /// Of a buy order, in the order to visit them.
+  /// Of a buy order, or a pickup one from several shops, in the order to visit
+  /// them.
   final List<OrderShop> shops;
   final String? storeName;
   final String? storeOrderNumber;
