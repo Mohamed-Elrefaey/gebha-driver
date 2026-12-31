@@ -29,20 +29,48 @@ class CallButton extends StatelessWidget {
 
 /// Opens the way to [place] in the maps app.
 class DirectionsButton extends StatelessWidget {
-  const DirectionsButton({super.key, required this.title, required this.place});
+  const DirectionsButton({
+    super.key,
+    required this.title,
+    required this.place,
+    this.kind = ButtonKind.primary,
+  });
 
   final String title;
   final GeoPosition place;
+  final ButtonKind kind;
 
   @override
   Widget build(BuildContext context) => CustomButton(
     title: title,
+    kind: kind,
     onTap: () => _open(
       context,
       serviceLocator<PhoneApps>().showWay(place),
       context.l10n.mapsFailed,
     ),
   );
+}
+
+/// Opens the way through all of [stops], or to the first where the maps app
+/// takes only one.
+class RouteButton extends StatelessWidget {
+  const RouteButton({super.key, required this.stops});
+
+  final List<GeoPosition> stops;
+
+  @override
+  Widget build(BuildContext context) {
+    final apps = serviceLocator<PhoneApps>();
+    return CustomButton(
+      title: apps.opensWholeRoute
+          ? context.l10n.openWholeRoute
+          : context.l10n.openNextStop,
+      kind: ButtonKind.secondary,
+      onTap: () =>
+          _open(context, apps.showRoute(stops), context.l10n.mapsFailed),
+    );
+  }
 }
 
 Future<void> _open(

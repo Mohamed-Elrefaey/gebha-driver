@@ -191,11 +191,14 @@ const List<(ThemeMode, Locale)> screenVariants = [
   (ThemeMode.light, LocaleCubit.english),
 ];
 
-/// The whole app on fakes.
 class FakePhoneApps implements PhoneApps {
   final List<String> dialed = [];
   final List<GeoPosition> ways = [];
+  final List<List<GeoPosition>> routes = [];
   bool canOpen = true;
+
+  @override
+  bool opensWholeRoute = true;
 
   @override
   Future<bool> dial(String phone) async {
@@ -208,11 +211,18 @@ class FakePhoneApps implements PhoneApps {
     ways.add(place);
     return canOpen;
   }
+
+  @override
+  Future<bool> showRoute(List<GeoPosition> stops) async {
+    routes.add(stops);
+    return canOpen;
+  }
 }
 
+/// The whole app on fakes.
 class DriverHarness {
   DriverHarness() {
-    registerOrders(orders, tracking);
+    registerOrders(orders, tracking, visitedStops, map);
     registerAccess(
       session,
       navigation,
@@ -271,6 +281,8 @@ class DriverHarness {
   final FakePushRepo push = FakePushRepo();
   final FakeOrdersRepo orders = FakeOrdersRepo();
   final FakeTrackingRepo tracking = FakeTrackingRepo();
+  final FakeVisitedStops visitedStops = FakeVisitedStops();
+  final FakeRouteMap map = FakeRouteMap();
   final FakeErrandsRepo errands = FakeErrandsRepo();
   final FakeWalletRepo wallet = FakeWalletRepo();
   final FakeChatDataSource chat = FakeChatDataSource();

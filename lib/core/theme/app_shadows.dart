@@ -12,6 +12,14 @@ abstract final class AppShadows {
     BoxShadow(color: Color(0x24111815), blurRadius: 24, offset: Offset(0, 8)),
   ];
 
+  /// The highlight of the open tab, and while a finger holds it.
+  static const List<BoxShadow> lens = [
+    BoxShadow(color: Color(0x14111815), blurRadius: 8, offset: Offset(0, 2)),
+  ];
+  static const List<BoxShadow> lensHeld = [
+    BoxShadow(color: Color(0x29111815), blurRadius: 14, offset: Offset(0, 2)),
+  ];
+
   static const List<BoxShadow> sheet = [
     BoxShadow(color: Color(0x1F111815), blurRadius: 24, offset: Offset(0, -4)),
   ];

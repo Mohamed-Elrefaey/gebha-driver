@@ -769,9 +769,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get callRecipient => 'اتصل بالمستلم';
 
   @override
-  String get directionsToShop => 'الاتجاهات للمحل';
-
-  @override
   String get directionsToPickup => 'الاتجاهات لمكان الاستلام';
 
   @override
@@ -1757,14 +1754,14 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get locationForCustomerMessage =>
-      'العميل بيتابعك على الخريطة لحد ما الطلب يوصل. بنبعت مكانك والتطبيق مفتوح بس، وبنوقف أول ما الطلب يخلص.';
+      'العميل بيتابعك على الخريطة لحد ما الطلب يوصل، وبنوقف نبعتله مكانك أول ما الطلب يخلص. والإدارة بتشوف مكانك طول ما أنت أونلاين. كل ده والتطبيق مفتوح بس.';
 
   @override
   String get locationForOrdersTitle => 'شوف الأقرب ليك الأول';
 
   @override
   String get locationForOrdersMessage =>
-      'محتاجين مكانك علشان نرتّب لك الطلبات من الأقرب للأبعد.';
+      'محتاجين مكانك علشان نرتّب لك الطلبات من الأقرب للأبعد. والإدارة بتشوفه طول ما أنت أونلاين والتطبيق مفتوح.';
 
   @override
   String get openAppSettings => 'افتح إعدادات التطبيق';
@@ -1986,7 +1983,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get offline => 'أوفلاين';
 
   @override
-  String get onlineHint => 'بتستقبل الطلبات والخدمات الجديدة';
+  String get onlineHint =>
+      'بتستقبل الطلبات والخدمات الجديدة، والإدارة بتشوف مكانك طول ما أنت أونلاين والتطبيق مفتوح';
 
   @override
   String get offlineHint => 'مش هيجيلك طلبات جديدة، وطلباتك الشغالة مكملة عادي';
@@ -2039,4 +2037,95 @@ class AppLocalizationsAr extends AppLocalizations {
   String nextToPlace(String place) {
     return 'جنب $place';
   }
+
+  @override
+  String get routeTitle => 'خط سيرك';
+
+  @override
+  String get refreshRoute => 'رتّب المحلات من مكاني دلوقتي';
+
+  @override
+  String get routeRefreshed => 'رتبنالك أقصر طريق من مكانك دلوقتي';
+
+  @override
+  String get routeRefreshedNoPlace =>
+      'مش عارفين مكانك دلوقتي، فرتبنا المحلات لحد العميل بس';
+
+  @override
+  String get routeLineNote => 'الخط بيوضح الترتيب بس، مش الشوارع';
+
+  @override
+  String routeTotal(String distance) {
+    return 'الطريق كله حوالي $distance';
+  }
+
+  @override
+  String stopFromYou(String distance) {
+    return 'حوالي $distance من مكانك';
+  }
+
+  @override
+  String stopFromLast(String distance) {
+    return 'حوالي $distance من اللي قبله';
+  }
+
+  @override
+  String shopOrdinal(String number) {
+    String _temp0 = intl.Intl.selectLogic(number, {
+      '1': 'أول محل',
+      '2': 'تاني محل',
+      '3': 'تالت محل',
+      '4': 'رابع محل',
+      '5': 'خامس محل',
+      '6': 'سادس محل',
+      '7': 'سابع محل',
+      'other': 'محل رقم $number',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get customerHome => 'بيت العميل';
+
+  @override
+  String get nextStop => 'المحطة الجاية';
+
+  @override
+  String get stopVisited => 'خلصته';
+
+  @override
+  String get markStop => 'خلصت المحل ده';
+
+  @override
+  String get unmarkStop => 'لسه مخلصتوش';
+
+  @override
+  String get stopWithoutPlace => 'مكانه مش متحدد على الخريطة، امشي بالعنوان';
+
+  @override
+  String get directions => 'اتجاهات';
+
+  @override
+  String get openWholeRoute => 'افتح المسار كله';
+
+  @override
+  String get openNextStop => 'افتح طريق المحطة الجاية';
+
+  @override
+  String get zoomIn => 'قرّب الخريطة';
+
+  @override
+  String get zoomOut => 'بعّد الخريطة';
+
+  @override
+  String get showWholeRoute => 'اعرض المسار كله';
+
+  @override
+  String get yourPlace => 'مكانك';
+
+  @override
+  String get shopCount => 'عدد المحلات';
+
+  @override
+  String get shopsDistance => 'المشوار على المحلات';
 }

@@ -41,6 +41,10 @@ class LocationCubit extends Cubit<BaseState<DriverLocation>?> {
   final WatchPositionUseCase _watchPosition;
   final SharePositionUseCase _sharePosition;
 
+  /// The newest place, for the map. The state changes only after a longer move.
+  ValueListenable<GeoPosition?> get here => _here;
+  final ValueNotifier<GeoPosition?> _here = ValueNotifier(null);
+
   StreamSubscription<void>? _positions;
   LocationAccess? _access;
   GeoPosition? _place;
@@ -73,7 +77,7 @@ class LocationCubit extends Cubit<BaseState<DriverLocation>?> {
     final result = await _getPosition();
     if (isClosed) return;
     if (result case Success(data: final position)) {
-      _place = position.place;
+      _place = _here.value = position.place;
       _show();
     }
   }
@@ -114,6 +118,7 @@ class LocationCubit extends Cubit<BaseState<DriverLocation>?> {
   }
 
   void _onPosition(DriverPosition position) {
+    _here.value = position.place;
     final shown = _place;
     if (shown == null || shown.metersTo(position.place) >= _visibleMoveMeters) {
       _place = position.place;
@@ -144,6 +149,7 @@ class LocationCubit extends Cubit<BaseState<DriverLocation>?> {
   @override
   Future<void> close() {
     _stop();
+    _here.dispose();
     return super.close();
   }
 }

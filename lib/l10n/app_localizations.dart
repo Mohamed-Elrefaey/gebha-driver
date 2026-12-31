@@ -1463,12 +1463,6 @@ abstract class AppLocalizations {
   /// **'اتصل بالمستلم'**
   String get callRecipient;
 
-  /// No description provided for @directionsToShop.
-  ///
-  /// In ar, this message translates to:
-  /// **'الاتجاهات للمحل'**
-  String get directionsToShop;
-
   /// No description provided for @directionsToPickup.
   ///
   /// In ar, this message translates to:
@@ -3314,7 +3308,7 @@ abstract class AppLocalizations {
   /// No description provided for @locationForCustomerMessage.
   ///
   /// In ar, this message translates to:
-  /// **'العميل بيتابعك على الخريطة لحد ما الطلب يوصل. بنبعت مكانك والتطبيق مفتوح بس، وبنوقف أول ما الطلب يخلص.'**
+  /// **'العميل بيتابعك على الخريطة لحد ما الطلب يوصل، وبنوقف نبعتله مكانك أول ما الطلب يخلص. والإدارة بتشوف مكانك طول ما أنت أونلاين. كل ده والتطبيق مفتوح بس.'**
   String get locationForCustomerMessage;
 
   /// No description provided for @locationForOrdersTitle.
@@ -3326,7 +3320,7 @@ abstract class AppLocalizations {
   /// No description provided for @locationForOrdersMessage.
   ///
   /// In ar, this message translates to:
-  /// **'محتاجين مكانك علشان نرتّب لك الطلبات من الأقرب للأبعد.'**
+  /// **'محتاجين مكانك علشان نرتّب لك الطلبات من الأقرب للأبعد. والإدارة بتشوفه طول ما أنت أونلاين والتطبيق مفتوح.'**
   String get locationForOrdersMessage;
 
   /// No description provided for @openAppSettings.
@@ -3698,7 +3692,7 @@ abstract class AppLocalizations {
   /// No description provided for @onlineHint.
   ///
   /// In ar, this message translates to:
-  /// **'بتستقبل الطلبات والخدمات الجديدة'**
+  /// **'بتستقبل الطلبات والخدمات الجديدة، والإدارة بتشوف مكانك طول ما أنت أونلاين والتطبيق مفتوح'**
   String get onlineHint;
 
   /// No description provided for @offlineHint.
@@ -3796,6 +3790,150 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'جنب {place}'**
   String nextToPlace(String place);
+
+  /// No description provided for @routeTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'خط سيرك'**
+  String get routeTitle;
+
+  /// No description provided for @refreshRoute.
+  ///
+  /// In ar, this message translates to:
+  /// **'رتّب المحلات من مكاني دلوقتي'**
+  String get refreshRoute;
+
+  /// No description provided for @routeRefreshed.
+  ///
+  /// In ar, this message translates to:
+  /// **'رتبنالك أقصر طريق من مكانك دلوقتي'**
+  String get routeRefreshed;
+
+  /// No description provided for @routeRefreshedNoPlace.
+  ///
+  /// In ar, this message translates to:
+  /// **'مش عارفين مكانك دلوقتي، فرتبنا المحلات لحد العميل بس'**
+  String get routeRefreshedNoPlace;
+
+  /// No description provided for @routeLineNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'الخط بيوضح الترتيب بس، مش الشوارع'**
+  String get routeLineNote;
+
+  /// No description provided for @routeTotal.
+  ///
+  /// In ar, this message translates to:
+  /// **'الطريق كله حوالي {distance}'**
+  String routeTotal(String distance);
+
+  /// No description provided for @stopFromYou.
+  ///
+  /// In ar, this message translates to:
+  /// **'حوالي {distance} من مكانك'**
+  String stopFromYou(String distance);
+
+  /// No description provided for @stopFromLast.
+  ///
+  /// In ar, this message translates to:
+  /// **'حوالي {distance} من اللي قبله'**
+  String stopFromLast(String distance);
+
+  /// No description provided for @shopOrdinal.
+  ///
+  /// In ar, this message translates to:
+  /// **'{number, select, 1{أول محل} 2{تاني محل} 3{تالت محل} 4{رابع محل} 5{خامس محل} 6{سادس محل} 7{سابع محل} other{محل رقم {number}}}'**
+  String shopOrdinal(String number);
+
+  /// No description provided for @customerHome.
+  ///
+  /// In ar, this message translates to:
+  /// **'بيت العميل'**
+  String get customerHome;
+
+  /// No description provided for @nextStop.
+  ///
+  /// In ar, this message translates to:
+  /// **'المحطة الجاية'**
+  String get nextStop;
+
+  /// No description provided for @stopVisited.
+  ///
+  /// In ar, this message translates to:
+  /// **'خلصته'**
+  String get stopVisited;
+
+  /// No description provided for @markStop.
+  ///
+  /// In ar, this message translates to:
+  /// **'خلصت المحل ده'**
+  String get markStop;
+
+  /// No description provided for @unmarkStop.
+  ///
+  /// In ar, this message translates to:
+  /// **'لسه مخلصتوش'**
+  String get unmarkStop;
+
+  /// No description provided for @stopWithoutPlace.
+  ///
+  /// In ar, this message translates to:
+  /// **'مكانه مش متحدد على الخريطة، امشي بالعنوان'**
+  String get stopWithoutPlace;
+
+  /// No description provided for @directions.
+  ///
+  /// In ar, this message translates to:
+  /// **'اتجاهات'**
+  String get directions;
+
+  /// No description provided for @openWholeRoute.
+  ///
+  /// In ar, this message translates to:
+  /// **'افتح المسار كله'**
+  String get openWholeRoute;
+
+  /// No description provided for @openNextStop.
+  ///
+  /// In ar, this message translates to:
+  /// **'افتح طريق المحطة الجاية'**
+  String get openNextStop;
+
+  /// No description provided for @zoomIn.
+  ///
+  /// In ar, this message translates to:
+  /// **'قرّب الخريطة'**
+  String get zoomIn;
+
+  /// No description provided for @zoomOut.
+  ///
+  /// In ar, this message translates to:
+  /// **'بعّد الخريطة'**
+  String get zoomOut;
+
+  /// No description provided for @showWholeRoute.
+  ///
+  /// In ar, this message translates to:
+  /// **'اعرض المسار كله'**
+  String get showWholeRoute;
+
+  /// No description provided for @yourPlace.
+  ///
+  /// In ar, this message translates to:
+  /// **'مكانك'**
+  String get yourPlace;
+
+  /// No description provided for @shopCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'عدد المحلات'**
+  String get shopCount;
+
+  /// No description provided for @shopsDistance.
+  ///
+  /// In ar, this message translates to:
+  /// **'المشوار على المحلات'**
+  String get shopsDistance;
 }
 
 class _AppLocalizationsDelegate

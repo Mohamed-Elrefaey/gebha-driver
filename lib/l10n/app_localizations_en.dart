@@ -799,9 +799,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get callRecipient => 'Call the recipient';
 
   @override
-  String get directionsToShop => 'Directions to the shop';
-
-  @override
   String get directionsToPickup => 'Directions to the pickup';
 
   @override
@@ -1831,14 +1828,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get locationForCustomerMessage =>
-      'The customer follows you on the map until the order arrives. We only share your location while the app is open, and stop as soon as the order is finished.';
+      'The customer follows you on the map until the order arrives, and stops seeing you as soon as it is finished. The management sees where you are while you are online. Both are only while the app is open.';
 
   @override
   String get locationForOrdersTitle => 'See the nearest orders first';
 
   @override
   String get locationForOrdersMessage =>
-      'We need your location to sort the orders from nearest to farthest.';
+      'We need your location to sort the orders from nearest to farthest. The management also sees it while you are online and the app is open.';
 
   @override
   String get openAppSettings => 'Open the app\'s settings';
@@ -2066,7 +2063,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get offline => 'Offline';
 
   @override
-  String get onlineHint => 'You get new orders and errands';
+  String get onlineHint =>
+      'You get new orders and errands, and the management sees where you are while you are online and the app is open';
 
   @override
   String get offlineHint =>
@@ -2119,4 +2117,96 @@ class AppLocalizationsEn extends AppLocalizations {
   String nextToPlace(String place) {
     return 'next to $place';
   }
+
+  @override
+  String get routeTitle => 'Your route';
+
+  @override
+  String get refreshRoute => 'Sort the stops from where I am now';
+
+  @override
+  String get routeRefreshed => 'Sorted by the shortest way from where you are';
+
+  @override
+  String get routeRefreshedNoPlace =>
+      'We do not know where you are, so this is only from the shops to the customer';
+
+  @override
+  String get routeLineNote => 'The line shows only the order, not the streets';
+
+  @override
+  String routeTotal(String distance) {
+    return 'About $distance in all';
+  }
+
+  @override
+  String stopFromYou(String distance) {
+    return 'About $distance from you';
+  }
+
+  @override
+  String stopFromLast(String distance) {
+    return 'About $distance from the one before';
+  }
+
+  @override
+  String shopOrdinal(String number) {
+    String _temp0 = intl.Intl.selectLogic(number, {
+      '1': 'First shop',
+      '2': 'Second shop',
+      '3': 'Third shop',
+      '4': 'Fourth shop',
+      '5': 'Fifth shop',
+      '6': 'Sixth shop',
+      '7': 'Seventh shop',
+      'other': 'Shop $number',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get customerHome => 'The customer';
+
+  @override
+  String get nextStop => 'Next stop';
+
+  @override
+  String get stopVisited => 'Done';
+
+  @override
+  String get markStop => 'Done with this shop';
+
+  @override
+  String get unmarkStop => 'Not done yet';
+
+  @override
+  String get stopWithoutPlace =>
+      'It has no place on the map, so follow the address';
+
+  @override
+  String get directions => 'Directions';
+
+  @override
+  String get openWholeRoute => 'Open the whole route';
+
+  @override
+  String get openNextStop => 'Open the way to the next stop';
+
+  @override
+  String get zoomIn => 'Zoom in';
+
+  @override
+  String get zoomOut => 'Zoom out';
+
+  @override
+  String get showWholeRoute => 'Show the whole route';
+
+  @override
+  String get yourPlace => 'Your place';
+
+  @override
+  String get shopCount => 'Shops';
+
+  @override
+  String get shopsDistance => 'Way through the shops';
 }

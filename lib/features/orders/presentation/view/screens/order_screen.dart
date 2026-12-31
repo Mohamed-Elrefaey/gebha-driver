@@ -18,7 +18,10 @@ import 'package:gebha_driver/features/orders/presentation/view/widget/order_labe
 import 'package:gebha_driver/features/orders/presentation/view/widget/order_skeletons.dart';
 import 'package:gebha_driver/features/orders/presentation/view_model/order_action_cubit.dart';
 import 'package:gebha_driver/features/orders/presentation/view_model/order_cubit.dart';
+import 'package:gebha_driver/features/orders/presentation/view_model/route_cubit.dart';
+import 'package:gebha_driver/features/tracking/domain/entities/driver_location.dart';
 import 'package:gebha_driver/features/tracking/presentation/view/widget/location_card.dart';
+import 'package:gebha_driver/features/tracking/presentation/view_model/location_cubit.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// An order the driver accepted, with the buttons for its status.
@@ -40,6 +43,14 @@ class _OrderScreenState extends State<OrderScreen> {
     _load();
   }
 
+  /// Plans the way again if the stops or the known place changed.
+  void _showRoute() {
+    final state = context.read<OrderCubit>().state;
+    if (state is! SuccessState<OrderView>) return;
+    final place = context.read<LocationCubit>().here.value;
+    context.read<RouteCubit>().show(state.data.order, place);
+  }
+
   Future<void> _proposeChange(OrderItem item) async {
     final proposal = await askForItemChange(
       context,
@@ -55,44 +66,54 @@ class _OrderScreenState extends State<OrderScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return OrderActionListener(
-      child: Scaffold(
-        body: SafeArea(
-          child: BlocBuilder<OrderCubit, BaseState<OrderView>?>(
-            builder: (context, state) => Column(
-              children: [
-                ScreenHeader(title: context.l10n.orderDetailsTitle),
-                Expanded(
-                  child: SingleChildScrollView(
-                    padding: const EdgeInsets.all(AppSpacing.xl),
-                    child: switch (state) {
-                      null || LoadingState() => const OrderSkeleton(),
-                      ErrorState(:final error) => TabError(
-                        message: error,
-                        onRetry: _load,
-                      ),
-                      SuccessState(:final data) => Column(
-                        children: [
-                          if (data.order.status.isOpen)
-                            const LocationCard(hasOpenOrder: true),
-                          OrderContent(
-                            view: data,
-                            onChangeItem: _proposeChange,
-                          ),
-                          const SizedBox(height: AppSpacing.md),
-                          _chat(context),
-                        ],
-                      ),
-                    },
+    return MultiBlocListener(
+      listeners: [
+        BlocListener<OrderCubit, BaseState<OrderView>?>(
+          listener: (_, _) => _showRoute(),
+        ),
+        BlocListener<LocationCubit, BaseState<DriverLocation>?>(
+          listener: (_, _) => _showRoute(),
+        ),
+      ],
+      child: OrderActionListener(
+        child: Scaffold(
+          body: SafeArea(
+            child: BlocBuilder<OrderCubit, BaseState<OrderView>?>(
+              builder: (context, state) => Column(
+                children: [
+                  ScreenHeader(title: context.l10n.orderDetailsTitle),
+                  Expanded(
+                    child: SingleChildScrollView(
+                      padding: const EdgeInsets.all(AppSpacing.xl),
+                      child: switch (state) {
+                        null || LoadingState() => const OrderSkeleton(),
+                        ErrorState(:final error) => TabError(
+                          message: error,
+                          onRetry: _load,
+                        ),
+                        SuccessState(:final data) => Column(
+                          children: [
+                            if (data.order.status.isOpen)
+                              const LocationCard(hasOpenOrder: true),
+                            OrderContent(
+                              view: data,
+                              onChangeItem: _proposeChange,
+                            ),
+                            const SizedBox(height: AppSpacing.md),
+                            _chat(context),
+                          ],
+                        ),
+                      },
+                    ),
                   ),
-                ),
-                if (state case SuccessState(:final data)
-                    when data.order.status.isOpen)
-                  Padding(
-                    padding: const EdgeInsets.all(AppSpacing.xl),
-                    child: _buttons(context, data.order),
-                  ),
-              ],
+                  if (state case SuccessState(:final data)
+                      when data.order.status.isOpen)
+                    Padding(
+                      padding: const EdgeInsets.all(AppSpacing.xl),
+                      child: _buttons(context, data.order),
+                    ),
+                ],
+              ),
             ),
           ),
         ),

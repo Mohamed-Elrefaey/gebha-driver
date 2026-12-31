@@ -51,6 +51,7 @@ import 'package:gebha_driver/features/orders/presentation/view_model/order_actio
 import 'package:gebha_driver/features/orders/presentation/view_model/order_cubit.dart';
 import 'package:gebha_driver/features/orders/presentation/view_model/order_photo_cubit.dart';
 import 'package:gebha_driver/features/orders/presentation/view_model/orders_board_cubit.dart';
+import 'package:gebha_driver/features/orders/presentation/view_model/route_cubit.dart';
 import 'package:gebha_driver/features/signup/presentation/view/screens/signup_screen.dart';
 import 'package:gebha_driver/features/signup/presentation/view_model/save_draft_cubit.dart';
 import 'package:gebha_driver/features/signup/presentation/view_model/signup_cubit.dart';
@@ -176,6 +177,7 @@ abstract final class AppRouter {
     AppRoutes.availableOrder: (context) => MultiBlocProvider(
       providers: [
         BlocProvider(create: (_) => serviceLocator<AvailableOrderCubit>()),
+        BlocProvider.value(value: serviceLocator<LocationCubit>()),
         _orderActions,
       ],
       child: _withArguments<Object>(
@@ -193,6 +195,7 @@ abstract final class AppRouter {
     AppRoutes.order: (context) => MultiBlocProvider(
       providers: [
         BlocProvider(create: (_) => serviceLocator<OrderCubit>()),
+        BlocProvider(create: (_) => serviceLocator<RouteCubit>()),
         BlocProvider.value(value: serviceLocator<LocationCubit>()),
         _orderActions,
       ],

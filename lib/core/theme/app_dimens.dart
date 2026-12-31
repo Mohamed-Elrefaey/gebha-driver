@@ -40,6 +40,11 @@ abstract final class AppSizes {
   static const double statusIcon = 18;
   static const double emptyIcon = 72;
 
+  /// The map inside an order, and a stop on it.
+  static const double map = 240;
+  static const double mapMarker = 34;
+  static const double borderActive = 2;
+
   /// Marks an unread notification.
   static const double dot = 8;
 }

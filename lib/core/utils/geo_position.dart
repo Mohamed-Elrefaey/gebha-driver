@@ -19,4 +19,13 @@ class GeoPosition {
             haversine(radians(other.longitude - longitude));
     return 2 * earthRadius * asin(min(1, sqrt(a)));
   }
+
+  @override
+  bool operator ==(Object other) =>
+      other is GeoPosition &&
+      other.latitude == latitude &&
+      other.longitude == longitude;
+
+  @override
+  int get hashCode => Object.hash(latitude, longitude);
 }

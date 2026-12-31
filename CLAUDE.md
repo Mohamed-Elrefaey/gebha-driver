@@ -29,7 +29,8 @@ flutter gen-l10n                # after changing a text in lib/l10n/*.arb
 flutter analyze
 flutter test
 flutter build apk --debug       # the prod flavor
-flutter run   # photos and the server come from appConfig/trial, see docs/trial_server.md of gebha
+flutter run --dart-define-from-file=secrets/driver.json   # with the map of the order's route
+flutter run   # without it, only the list of stops; photos and the server come from appConfig/trial, see docs/trial_server.md of gebha
 python tool/build_icons.py      # launcher icons, needs Pillow
 # The support sheet shows a phone and email only when a build gets them with
 # --dart-define=SUPPORT_PHONE=... --dart-define=SUPPORT_EMAIL=...
@@ -56,6 +57,16 @@ python tool/build_icons.py      # launcher icons, needs Pillow
   writes that file, without names of people or homes, because this repo is public.
 - Names of collections, fields and photo paths are in `core/constants/backend_names.dart`.
 - The 320 px tests loop over `screenVariants`: both themes in Arabic, and English.
+- The route of a buy or pickup order is planned on the phone: `shortest_path.dart` and
+  `order_route.dart` in `features/orders/domain/entities`. Distances are straight lines, so
+  the UI says approximately. The server knows nothing about single shops, so the ones the
+  driver ticked are saved on the phone only (`VisitedStops`).
+- The map is behind `RouteMap`. Its tiles are TomTom's, and need `TOMTOM_MAPS_KEY`
+  from `--dart-define`. Never write the key; without it the map is hidden.
+- Directions go through `PhoneApps` and `MapLinks`: Apple Maps on an iPhone, Google Maps on
+  Android, then the browser. They only use `launchUrl`, so neither manifest lists the apps.
+- `PresenceReporter` writes `presence/{uid}_driver` while the app is open, with the place only
+  while the driver is online and has allowed the location before. It never asks.
 - Money is an integer number of piasters.
 - Tests use hand-written fakes.
 

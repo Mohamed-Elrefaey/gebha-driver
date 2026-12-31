@@ -12,6 +12,7 @@ import 'package:gebha_driver/core/widgets/custom_button.dart';
 import 'package:gebha_driver/core/widgets/screen_header.dart';
 import 'package:gebha_driver/core/widgets/tab_status.dart';
 import 'package:gebha_driver/features/orders/domain/entities/available_order.dart';
+import 'package:gebha_driver/features/orders/domain/entities/order_route.dart';
 import 'package:gebha_driver/features/orders/domain/entities/order_type.dart';
 import 'package:gebha_driver/features/orders/presentation/view/widget/order_action_listener.dart';
 import 'package:gebha_driver/features/orders/presentation/view/widget/order_heading.dart';
@@ -20,6 +21,7 @@ import 'package:gebha_driver/features/orders/presentation/view/widget/order_skel
 import 'package:gebha_driver/features/orders/presentation/view/widget/store_paid_banner.dart';
 import 'package:gebha_driver/features/orders/presentation/view_model/available_order_cubit.dart';
 import 'package:gebha_driver/features/orders/presentation/view_model/order_action_cubit.dart';
+import 'package:gebha_driver/features/tracking/presentation/view_model/location_cubit.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The summary of an order, with the button to accept it.
@@ -177,6 +179,21 @@ class _AvailableOrderScreenState extends State<AvailableOrderScreen> {
       OrderSection(
         title: context.l10n.trip,
         children: [
+          if (order.shops.length > 1) ...[
+            OrderRow(
+              label: context.l10n.shopCount,
+              value: '${order.shops.length}',
+            ),
+            if (metersThroughShops(
+                  order.shops,
+                  context.watch<LocationCubit>().here.value,
+                )
+                case final meters?)
+              OrderRow(
+                label: context.l10n.shopsDistance,
+                value: context.l10n.aboutDistance(formatDistance(meters)),
+              ),
+          ],
           if (order.distanceMeters case final meters?)
             OrderRow(
               label: context.l10n.distance,

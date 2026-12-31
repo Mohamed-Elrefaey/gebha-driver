@@ -19,6 +19,7 @@ abstract final class FirestoreCollections {
   static const String wallets = 'wallets';
   static const String ledger = 'ledger';
   static const String ledgerStates = 'ledgerStates';
+  static const String presence = 'presence';
 }
 
 /// Paths and ids of documents that always have the same place.
@@ -108,6 +109,7 @@ abstract final class FirestoreFields {
   static const String rejection = 'rejection';
   static const String reviewedAt = 'reviewedAt';
   static const String revision = 'revision';
+  static const String seenAt = 'seenAt';
   static const String senderId = 'senderId';
   static const String serviceFee = 'serviceFee';
   static const String settlementId = 'settlementId';

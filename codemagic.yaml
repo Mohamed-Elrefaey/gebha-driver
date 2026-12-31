@@ -2,8 +2,11 @@
 # Developer account. A tool such as Sideloadly signs the .ipa with the owner's
 # own Apple ID while installing it. It cannot go to TestFlight or the App Store.
 #
-# Started by hand only, to save build minutes. It needs no settings in Codemagic:
-# the app reads where the photos and the server are from Firestore.
+# Started by hand only, to save build minutes. The app reads where the photos and
+# the server are from Firestore. The map of an order needs TOMTOM_MAPS_KEY, kept as
+# a secret in a variable group of Codemagic and never written here: in `shorebird`
+# for the Shorebird workflows, and in a group added to `groups` for driver-ios.
+# Without it the app builds and works, and only that map is hidden.
 
 workflows:
   driver-ios:
@@ -25,7 +28,8 @@ workflows:
       - name: Build
         script: |
           flutter build ios --release --no-codesign --flavor prod \
-            --build-number="$PROJECT_BUILD_NUMBER"
+            --build-number="$PROJECT_BUILD_NUMBER" \
+            --dart-define=TOMTOM_MAPS_KEY="$TOMTOM_MAPS_KEY"
       - name: Pack the app as an .ipa
         script: |
           set -e
@@ -74,7 +78,8 @@ workflows:
       - name: Release
         script: |
           shorebird release android --artifact apk --flavor prod \
-            --flutter-version=3.50.3
+            --flutter-version=3.50.3 \
+            --dart-define=TOMTOM_MAPS_KEY="$TOMTOM_MAPS_KEY"
     artifacts:
       - build/app/outputs/flutter-apk/*.apk
       - build/app/outputs/bundle/**/*.aab
@@ -107,7 +112,8 @@ workflows:
         script: |
           shorebird patch android --flavor prod \
             --release-version="${{ inputs.release_version }}" \
-            --track="${{ inputs.track }}"
+            --track="${{ inputs.track }}" \
+            --dart-define=TOMTOM_MAPS_KEY="$TOMTOM_MAPS_KEY"
 
   shorebird-release-ios:
     name: Shorebird release, driver iPhone (unsigned ipa)
@@ -121,7 +127,8 @@ workflows:
       - name: Release
         script: |
           shorebird release ios --no-codesign --flavor prod \
-            --flutter-version=3.50.3
+            --flutter-version=3.50.3 \
+            --dart-define=TOMTOM_MAPS_KEY="$TOMTOM_MAPS_KEY"
       - name: Pack the app as an .ipa
         script: |
           # Without signing, Shorebird makes only the archive.
@@ -151,4 +158,5 @@ workflows:
         script: |
           shorebird patch ios --no-codesign --flavor prod \
             --release-version="${{ inputs.release_version }}" \
-            --track="${{ inputs.track }}"
+            --track="${{ inputs.track }}" \
+            --dart-define=TOMTOM_MAPS_KEY="$TOMTOM_MAPS_KEY"
