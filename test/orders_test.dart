@@ -135,9 +135,11 @@ void main() {
     expect(find.text('الفرن'), findsOneWidget);
     expect(find.text('البقال'), findsOneWidget);
     expect(find.textContaining('77'), findsOneWidget);
-    expect(find.text('الاتجاهات للمحل'), findsNWidgets(2));
-    await tester.ensureVisible(find.text('الاتجاهات للمحل').last);
-    await tester.tap(find.text('الاتجاهات للمحل').last);
+    // One for each shop. The customer's place is not known.
+    expect(find.text('اتجاهات'), findsNWidgets(2));
+    // The nearest shop is the first stop.
+    await tester.ensureVisible(find.text('اتجاهات').first);
+    await tester.tap(find.text('اتجاهات').first);
     expect(app.phoneApps.ways, [near]);
   });
 
@@ -159,22 +161,22 @@ void main() {
       pickup: far,
       delivery: near,
     );
-    Future<void> tap(String title) async {
-      await tester.ensureVisible(find.text(title));
-      await tester.tap(find.text(title));
+    Future<void> tap(String title, {int index = 0}) async {
+      await tester.ensureVisible(find.text(title).at(index));
+      await tester.tap(find.text(title).at(index));
       await tester.pump();
     }
 
     await openOrder(tester, order(OrderType.buy, OrderStatus.accepted));
     expect(find.textContaining('0100 123 4567'), findsOneWidget);
-    await tap('الاتجاهات للمحل');
-    await tap('الاتجاهات للعميل');
+    await tap('اتجاهات');
+    await tap('اتجاهات', index: 1);
     await tap('اتصل بالعميل');
     expect(app.phoneApps.ways, [far, near]);
     expect(app.phoneApps.dialed, ['+201001234567']);
 
     app.phoneApps.canOpen = false;
-    await tap('الاتجاهات للعميل');
+    await tap('اتجاهات', index: 1);
     await tester.pump(const Duration(seconds: 1));
     expect(find.textContaining('مقدرناش نفتح الخريطة'), findsOneWidget);
     AppToast.hide();
@@ -194,7 +196,7 @@ void main() {
       () => app.orders.mine['1'] = order(OrderType.buy, OrderStatus.delivered),
     );
     await tester.pumpAndSettle();
-    expect(find.textContaining('الاتجاهات'), findsNothing);
+    expect(find.textContaining('اتجاهات'), findsNothing);
     expect(find.text('اتصل بالعميل'), findsNothing);
   });
 

@@ -16,6 +16,7 @@ import 'package:gebha_driver/core/theme/app_theme.dart';
 import 'package:gebha_driver/core/theme/theme_mode_cubit.dart';
 import 'package:gebha_driver/features/app_update/presentation/view_model/app_update_cubit.dart';
 import 'package:gebha_driver/features/notifications/domain/use_case/unregister_device_use_case.dart';
+import 'package:gebha_driver/features/tracking/presentation/presence_reporter.dart';
 import 'package:gebha_driver/missing_config_app.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -39,6 +40,7 @@ Future<void> main() async {
     if (user != null) unawaited(trial.wake());
   });
   AppLifecycleListener(onResume: trial.wake);
+  serviceLocator<PresenceReporter>().start();
   final appUpdate = serviceLocator<AppUpdateCubit>();
   AppLifecycleListener(onResume: appUpdate.check);
   runApp(

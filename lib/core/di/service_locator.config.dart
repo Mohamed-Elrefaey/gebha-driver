@@ -232,6 +232,8 @@ import 'package:gebha_driver/features/orders/data/repo/orders_data_source_imp.da
     as _i97;
 import 'package:gebha_driver/features/orders/data/repo/orders_repo_imp.dart'
     as _i574;
+import 'package:gebha_driver/features/orders/data/repo/visited_stops_imp.dart'
+    as _i847;
 import 'package:gebha_driver/features/orders/domain/repo/order_photos_data_source_interface.dart'
     as _i584;
 import 'package:gebha_driver/features/orders/domain/repo/order_photos_repo_interface.dart'
@@ -240,6 +242,8 @@ import 'package:gebha_driver/features/orders/domain/repo/orders_data_source_inte
     as _i947;
 import 'package:gebha_driver/features/orders/domain/repo/orders_repo_interface.dart'
     as _i615;
+import 'package:gebha_driver/features/orders/domain/repo/visited_stops_interface.dart'
+    as _i811;
 import 'package:gebha_driver/features/orders/domain/use_case/accept_order_use_case.dart'
     as _i575;
 import 'package:gebha_driver/features/orders/domain/use_case/add_delivery_proof_use_case.dart'
@@ -250,10 +254,14 @@ import 'package:gebha_driver/features/orders/domain/use_case/confirm_delivery_us
     as _i128;
 import 'package:gebha_driver/features/orders/domain/use_case/get_order_photo_use_case.dart'
     as _i1055;
+import 'package:gebha_driver/features/orders/domain/use_case/get_visited_stops_use_case.dart'
+    as _i151;
 import 'package:gebha_driver/features/orders/domain/use_case/propose_item_change_use_case.dart'
     as _i429;
 import 'package:gebha_driver/features/orders/domain/use_case/report_locked_code_use_case.dart'
-    as _i60;
+    as _i61;
+import 'package:gebha_driver/features/orders/domain/use_case/save_visited_stops_use_case.dart'
+    as _i67;
 import 'package:gebha_driver/features/orders/domain/use_case/submit_bill_use_case.dart'
     as _i273;
 import 'package:gebha_driver/features/orders/domain/use_case/take_lost_photo_use_case.dart'
@@ -274,6 +282,10 @@ import 'package:gebha_driver/features/orders/domain/use_case/watch_order_use_cas
     as _i119;
 import 'package:gebha_driver/features/orders/domain/use_case/withdraw_item_change_use_case.dart'
     as _i753;
+import 'package:gebha_driver/features/orders/presentation/view/map/route_map.dart'
+    as _i17;
+import 'package:gebha_driver/features/orders/presentation/view/map/tile_route_map.dart'
+    as _i439;
 import 'package:gebha_driver/features/orders/presentation/view_model/available_order_cubit.dart'
     as _i550;
 import 'package:gebha_driver/features/orders/presentation/view_model/order_action_cubit.dart'
@@ -284,6 +296,8 @@ import 'package:gebha_driver/features/orders/presentation/view_model/order_photo
     as _i78;
 import 'package:gebha_driver/features/orders/presentation/view_model/orders_board_cubit.dart'
     as _i890;
+import 'package:gebha_driver/features/orders/presentation/view_model/route_cubit.dart'
+    as _i60;
 import 'package:gebha_driver/features/orders/presentation/view_model/saved_photo_cubit.dart'
     as _i792;
 import 'package:gebha_driver/features/signup/data/repo/signup_data_source_imp.dart'
@@ -326,12 +340,16 @@ import 'package:gebha_driver/features/signup/presentation/view_model/submit_appl
     as _i696;
 import 'package:gebha_driver/features/tracking/data/repo/device_location_imp.dart'
     as _i353;
+import 'package:gebha_driver/features/tracking/data/repo/presence_data_source_imp.dart'
+    as _i543;
 import 'package:gebha_driver/features/tracking/data/repo/tracking_data_source_imp.dart'
     as _i1067;
 import 'package:gebha_driver/features/tracking/data/repo/tracking_repo_imp.dart'
     as _i520;
 import 'package:gebha_driver/features/tracking/domain/repo/device_location_interface.dart'
     as _i659;
+import 'package:gebha_driver/features/tracking/domain/repo/presence_data_source_interface.dart'
+    as _i910;
 import 'package:gebha_driver/features/tracking/domain/repo/tracking_data_source_interface.dart'
     as _i975;
 import 'package:gebha_driver/features/tracking/domain/repo/tracking_repo_interface.dart'
@@ -346,6 +364,8 @@ import 'package:gebha_driver/features/tracking/domain/use_case/share_position_us
     as _i484;
 import 'package:gebha_driver/features/tracking/domain/use_case/watch_position_use_case.dart'
     as _i822;
+import 'package:gebha_driver/features/tracking/presentation/presence_reporter.dart'
+    as _i108;
 import 'package:gebha_driver/features/tracking/presentation/view_model/location_cubit.dart'
     as _i678;
 import 'package:gebha_driver/features/wallet/data/repo/wallet_data_source_imp.dart'
@@ -429,6 +449,7 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i974.FirebaseFirestore>(),
       ),
     );
+    gh.lazySingleton<_i17.RouteMap>(() => const _i439.TileRouteMap());
     gh.lazySingleton<_i37.NotificationsDataSource>(
       () => _i547.FirebaseNotificationsDataSource(
         gh<_i59.FirebaseAuth>(),
@@ -439,6 +460,12 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i87.CallableClient(
         gh<_i809.FirebaseFunctions>(),
         gh<_i911.TrialConfig>(),
+      ),
+    );
+    gh.lazySingleton<_i910.PresenceDataSource>(
+      () => _i543.FirestorePresenceDataSource(
+        gh<_i59.FirebaseAuth>(),
+        gh<_i974.FirebaseFirestore>(),
       ),
     );
     gh.lazySingleton<_i270.SignupDataSource>(
@@ -499,6 +526,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i100.WatchApplicationUseCase>(
       () => _i100.WatchApplicationUseCase(gh<_i310.ApplicationRepo>()),
+    );
+    gh.lazySingleton<_i811.VisitedStops>(
+      () => _i847.DeviceVisitedStops(gh<_i59.FirebaseAuth>()),
     );
     gh.lazySingleton<_i685.ChatOutbox>(
       () => _i797.DeviceChatOutbox(gh<_i59.FirebaseAuth>()),
@@ -608,6 +638,12 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i937.AppUpdateRepoImpl(gh<_i53.AppUpdateDataSource>()),
     );
     gh.factory<_i794.AccessCubit>(() => _i794.AccessCubit(gh<_i215.Session>()));
+    gh.factory<_i151.GetVisitedStopsUseCase>(
+      () => _i151.GetVisitedStopsUseCase(gh<_i811.VisitedStops>()),
+    );
+    gh.factory<_i67.SaveVisitedStopsUseCase>(
+      () => _i67.SaveVisitedStopsUseCase(gh<_i811.VisitedStops>()),
+    );
     gh.lazySingleton<_i398.PushRepo>(
       () => _i948.PushRepoImpl(gh<_i1072.PushDataSource>()),
     );
@@ -760,6 +796,12 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i931.WithdrawOfferUseCase>(
       () => _i931.WithdrawOfferUseCase(gh<_i455.ErrandsRepo>()),
     );
+    gh.factory<_i60.RouteCubit>(
+      () => _i60.RouteCubit(
+        gh<_i151.GetVisitedStopsUseCase>(),
+        gh<_i67.SaveVisitedStopsUseCase>(),
+      ),
+    );
     gh.lazySingleton<_i495.SignupRepo>(
       () => _i331.SignupRepoImpl(
         gh<_i270.SignupDataSource>(),
@@ -796,8 +838,8 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i429.ProposeItemChangeUseCase>(
       () => _i429.ProposeItemChangeUseCase(gh<_i615.OrdersRepo>()),
     );
-    gh.factory<_i60.ReportLockedCodeUseCase>(
-      () => _i60.ReportLockedCodeUseCase(gh<_i615.OrdersRepo>()),
+    gh.factory<_i61.ReportLockedCodeUseCase>(
+      () => _i61.ReportLockedCodeUseCase(gh<_i615.OrdersRepo>()),
     );
     gh.factory<_i273.SubmitBillUseCase>(
       () => _i273.SubmitBillUseCase(gh<_i615.OrdersRepo>()),
@@ -913,6 +955,16 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i508.WatchOrderItemsUseCase>(),
       ),
     );
+    gh.lazySingleton<_i108.PresenceReporter>(
+      () => _i108.PresenceReporter(
+        gh<_i910.PresenceDataSource>(),
+        gh<_i215.Session>(),
+        gh<_i123.WatchProfileUseCase>(),
+        gh<_i284.CheckLocationAccessUseCase>(),
+        gh<_i781.GetPositionUseCase>(),
+      ),
+      dispose: (i) => i.dispose(),
+    );
     gh.factory<_i686.ErrandActionCubit>(
       () => _i686.ErrandActionCubit(
         gh<_i124.MakeOfferUseCase>(),
@@ -969,7 +1021,7 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i429.ProposeItemChangeUseCase>(),
         gh<_i753.WithdrawItemChangeUseCase>(),
         gh<_i128.ConfirmDeliveryUseCase>(),
-        gh<_i60.ReportLockedCodeUseCase>(),
+        gh<_i61.ReportLockedCodeUseCase>(),
       ),
     );
     gh.factory<_i550.AvailableOrderCubit>(

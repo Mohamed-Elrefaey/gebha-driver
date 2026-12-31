@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:gebha_driver/core/di/service_locator.dart';
 import 'package:gebha_driver/core/networking/result_api.dart';
 import 'package:gebha_driver/core/utils/geo_position.dart';
@@ -10,6 +11,11 @@ import 'package:gebha_driver/features/orders/domain/entities/order_photo.dart';
 import 'package:gebha_driver/features/orders/domain/entities/item_change.dart';
 import 'package:gebha_driver/features/orders/domain/entities/order_status.dart';
 import 'package:gebha_driver/features/orders/domain/repo/orders_repo_interface.dart';
+import 'package:gebha_driver/features/orders/domain/repo/visited_stops_interface.dart';
+import 'package:gebha_driver/features/orders/domain/use_case/get_visited_stops_use_case.dart';
+import 'package:gebha_driver/features/orders/domain/use_case/save_visited_stops_use_case.dart';
+import 'package:gebha_driver/features/orders/presentation/view/map/route_map.dart';
+import 'package:gebha_driver/features/orders/presentation/view_model/route_cubit.dart';
 import 'package:gebha_driver/features/orders/domain/use_case/accept_order_use_case.dart';
 import 'package:gebha_driver/features/orders/domain/use_case/add_delivery_proof_use_case.dart';
 import 'package:gebha_driver/features/orders/domain/use_case/advance_order_use_case.dart';
@@ -40,6 +46,7 @@ import 'package:gebha_driver/features/tracking/domain/use_case/request_location_
 import 'package:gebha_driver/features/tracking/domain/use_case/share_position_use_case.dart';
 import 'package:gebha_driver/features/tracking/domain/use_case/watch_position_use_case.dart';
 import 'package:gebha_driver/features/tracking/presentation/view_model/location_cubit.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Holds the orders as the server does, and sends every change to who listens.
 class FakeOrdersRepo implements OrdersRepo {
@@ -255,8 +262,51 @@ LocationCubit locationCubitOf(TrackingRepo repo) => LocationCubit(
   SharePositionUseCase(repo),
 );
 
-void registerOrders(OrdersRepo orders, TrackingRepo tracking) {
+class FakeVisitedStops implements VisitedStops {
+  final Map<String, List<String>> saved = {};
+
+  @override
+  Future<List<String>> read(String orderId) async => saved[orderId] ?? const [];
+
+  @override
+  Future<void> save(String orderId, List<String> stopIds) async =>
+      saved[orderId] = stopIds;
+}
+
+/// Records what the map would draw.
+class FakeRouteMap implements RouteMap {
+  @override
+  bool isAvailable = true;
+
+  List<RouteMarker> stops = const [];
+  ValueListenable<GeoPosition?>? driver;
+
+  @override
+  Widget build({
+    required List<RouteMarker> stops,
+    required ValueListenable<GeoPosition?> driver,
+  }) {
+    this
+      ..stops = stops
+      ..driver = driver;
+    return const Placeholder();
+  }
+}
+
+void registerOrders(
+  OrdersRepo orders,
+  TrackingRepo tracking,
+  VisitedStops visitedStops,
+  RouteMap map,
+) {
   serviceLocator
+    ..registerSingleton<RouteMap>(map)
+    ..registerFactory(
+      () => RouteCubit(
+        GetVisitedStopsUseCase(visitedStops),
+        SaveVisitedStopsUseCase(visitedStops),
+      ),
+    )
     ..registerFactory(
       () => OrdersBoardCubit(
         WatchAvailableOrdersUseCase(orders),

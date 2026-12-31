@@ -406,7 +406,6 @@
   "customerPhoneCopied": "نسخنا رقم العميل",
   "callCustomer": "اتصل بالعميل",
   "callRecipient": "اتصل بالمستلم",
-  "directionsToShop": "الاتجاهات للمحل",
   "directionsToPickup": "الاتجاهات لمكان الاستلام",
   "directionsToCustomer": "الاتجاهات للعميل",
   "directionsToRecipient": "الاتجاهات للمستلم",
@@ -871,9 +870,9 @@
   "vehicleChangeTitle": "ممكن تغيّر نوع التوصيل قبل ما تبعت",
   "vehicleChangeMessage": "بس لازم ترفع مستندات النوع الجديد",
   "locationForCustomerTitle": "خلّي العميل يشوف مكانك",
-  "locationForCustomerMessage": "العميل بيتابعك على الخريطة لحد ما الطلب يوصل. بنبعت مكانك والتطبيق مفتوح بس، وبنوقف أول ما الطلب يخلص.",
+  "locationForCustomerMessage": "العميل بيتابعك على الخريطة لحد ما الطلب يوصل، وبنوقف نبعتله مكانك أول ما الطلب يخلص. والإدارة بتشوف مكانك طول ما أنت أونلاين. كل ده والتطبيق مفتوح بس.",
   "locationForOrdersTitle": "شوف الأقرب ليك الأول",
-  "locationForOrdersMessage": "محتاجين مكانك علشان نرتّب لك الطلبات من الأقرب للأبعد.",
+  "locationForOrdersMessage": "محتاجين مكانك علشان نرتّب لك الطلبات من الأقرب للأبعد. والإدارة بتشوفه طول ما أنت أونلاين والتطبيق مفتوح.",
   "openAppSettings": "افتح إعدادات التطبيق",
   "turnOnLocation": "شغّل الموقع في الموبايل",
   "allowLocation": "اسمح بالموقع",
@@ -1165,7 +1164,7 @@
   "filterOrders": "الطلبات",
   "online": "أونلاين",
   "offline": "أوفلاين",
-  "onlineHint": "بتستقبل الطلبات والخدمات الجديدة",
+  "onlineHint": "بتستقبل الطلبات والخدمات الجديدة، والإدارة بتشوف مكانك طول ما أنت أونلاين والتطبيق مفتوح",
   "offlineHint": "مش هيجيلك طلبات جديدة، وطلباتك الشغالة مكملة عادي",
   "offlineTitle": "أنت أوفلاين دلوقتي",
   "offlineMessage": "ارجع أونلاين عشان تشوف الطلبات والخدمات الجديدة",
@@ -1188,5 +1187,57 @@
         "type": "String"
       }
     }
-  }
+  },
+  "routeTitle": "خط سيرك",
+  "refreshRoute": "رتّب المحلات من مكاني دلوقتي",
+  "routeRefreshed": "رتبنالك أقصر طريق من مكانك دلوقتي",
+  "routeRefreshedNoPlace": "مش عارفين مكانك دلوقتي، فرتبنا المحلات لحد العميل بس",
+  "routeLineNote": "الخط بيوضح الترتيب بس، مش الشوارع",
+  "routeTotal": "الطريق كله حوالي {distance}",
+  "@routeTotal": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "stopFromYou": "حوالي {distance} من مكانك",
+  "@stopFromYou": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "stopFromLast": "حوالي {distance} من اللي قبله",
+  "@stopFromLast": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "shopOrdinal": "{number, select, 1{أول محل} 2{تاني محل} 3{تالت محل} 4{رابع محل} 5{خامس محل} 6{سادس محل} 7{سابع محل} other{محل رقم {number}}}",
+  "@shopOrdinal": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "customerHome": "بيت العميل",
+  "nextStop": "المحطة الجاية",
+  "stopVisited": "خلصته",
+  "markStop": "خلصت المحل ده",
+  "unmarkStop": "لسه مخلصتوش",
+  "stopWithoutPlace": "مكانه مش متحدد على الخريطة، امشي بالعنوان",
+  "directions": "اتجاهات",
+  "openWholeRoute": "افتح المسار كله",
+  "openNextStop": "افتح طريق المحطة الجاية",
+  "zoomIn": "قرّب الخريطة",
+  "zoomOut": "بعّد الخريطة",
+  "showWholeRoute": "اعرض المسار كله",
+  "yourPlace": "مكانك",
+  "shopCount": "عدد المحلات",
+  "shopsDistance": "المشوار على المحلات"
 }

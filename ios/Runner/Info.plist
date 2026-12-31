@@ -46,7 +46,7 @@
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>بنقرا الصورة اللي بتختارها بس، علشان تبعت إثبات تحويل للمحفظة.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>بنستخدم مكانك علشان نرتّب لك الطلبات الأقرب، والعميل يتابع طلبه لحد ما يوصل.</string>
+	<string>بنستخدم مكانك علشان نرتّب لك الطلبات الأقرب، والعميل يتابع طلبه لحد ما يوصل، والإدارة تشوف مكانك وأنت أونلاين.</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>UIApplicationSceneManifest</key>

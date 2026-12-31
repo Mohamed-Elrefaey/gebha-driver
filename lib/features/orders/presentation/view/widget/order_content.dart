@@ -10,12 +10,14 @@ import 'package:gebha_driver/core/widgets/phone_app_buttons.dart';
 import 'package:gebha_driver/core/widgets/status_chip.dart';
 import 'package:gebha_driver/features/orders/domain/entities/driver_order.dart';
 import 'package:gebha_driver/features/orders/domain/entities/item_change.dart';
+import 'package:gebha_driver/features/orders/domain/entities/order_route.dart';
 import 'package:gebha_driver/features/orders/domain/entities/order_status.dart';
 import 'package:gebha_driver/features/orders/domain/entities/order_type.dart';
 import 'package:gebha_driver/features/orders/presentation/view/widget/order_heading.dart';
 import 'package:gebha_driver/features/orders/presentation/view/widget/order_items_section.dart';
 import 'package:gebha_driver/features/orders/presentation/view/widget/order_labels.dart';
 import 'package:gebha_driver/features/orders/presentation/view/widget/order_section.dart';
+import 'package:gebha_driver/features/orders/presentation/view/widget/route_section.dart';
 import 'package:gebha_driver/features/orders/presentation/view/widget/saved_photo.dart';
 import 'package:gebha_driver/features/orders/presentation/view/widget/store_paid_banner.dart';
 import 'package:material_ui/material_ui.dart';
@@ -52,7 +54,8 @@ class OrderContent extends StatelessWidget {
         ?_bill(context, order),
         ...switch (order.type) {
           OrderType.buy => [
-            _shops(context, order),
+            if (hasRoute(order)) const RouteSection(),
+            if (!_hasShopsInRoute(order)) _shops(context, order),
             OrderItemsSection(
               items: view.items,
               onChange: canChange ? onChangeItem : null,
@@ -63,30 +66,8 @@ class OrderContent extends StatelessWidget {
               StorePaidBanner(
                 hasOutstandingFee: (order.outstandingFee ?? 0) > 0,
               ),
-            if (order.shops.isNotEmpty)
-              _shops(context, order)
-            else
-              OrderSection(
-                title: context.l10n.shop,
-                children: [
-                  Text(
-                    order.storeName ?? order.title ?? '',
-                    style: context.text.bodyBold,
-                  ),
-                  if (order.pickupAddress case final address?)
-                    Text(PlaceTexts.show(address), style: context.text.body),
-                  if (order.storeOrderNumber case final number?)
-                    OrderRow(
-                      label: context.l10n.storeOrderNumber,
-                      value: ltr(number),
-                    ),
-                  if (order.pickup case final place? when order.status.isOpen)
-                    DirectionsButton(
-                      title: context.l10n.directionsToShop,
-                      place: place,
-                    ),
-                ],
-              ),
+            if (hasRoute(order)) const RouteSection(),
+            if (!_hasShopsInRoute(order)) _shops(context, order),
             if (order.pickupPhoto case final path?)
               OrderSection(
                 title: context.l10n.photoFromCustomer,
@@ -133,18 +114,45 @@ class OrderContent extends StatelessWidget {
     );
   }
 
-  Widget _shops(BuildContext context, DriverOrder order) => OrderSection(
-    title: context.l10n.shopsInOrder,
-    children: [
-      for (final shop in order.shops) ...[
-        OrderField(label: shop.name, value: PlaceTexts.show(shop.address)),
-        if (shop.orderNumber case final number?)
-          OrderRow(label: context.l10n.storeOrderNumber, value: ltr(number)),
-        if (shop.position case final place? when order.status.isOpen)
-          DirectionsButton(title: context.l10n.directionsToShop, place: place),
-      ],
-    ],
-  );
+  /// Until the driver has everything, the route shows the shops.
+  static bool _hasShopsInRoute(DriverOrder order) =>
+      hasRoute(order) && order.status != OrderStatus.onTheWay;
+
+  /// A pickup from one shop has it in the order itself.
+  Widget _shops(BuildContext context, DriverOrder order) =>
+      order.shops.isEmpty && order.type == OrderType.pickup
+      ? OrderSection(
+          title: context.l10n.shop,
+          children: [
+            Text(
+              order.storeName ?? order.title ?? '',
+              style: context.text.bodyBold,
+            ),
+            if (order.pickupAddress case final address?)
+              Text(PlaceTexts.show(address), style: context.text.body),
+            if (order.storeOrderNumber case final number?)
+              OrderRow(
+                label: context.l10n.storeOrderNumber,
+                value: ltr(number),
+              ),
+          ],
+        )
+      : OrderSection(
+          title: context.l10n.shopsInOrder,
+          children: [
+            for (final shop in order.shops) ...[
+              OrderField(
+                label: shop.name,
+                value: PlaceTexts.show(shop.address),
+              ),
+              if (shop.orderNumber case final number?)
+                OrderRow(
+                  label: context.l10n.storeOrderNumber,
+                  value: ltr(number),
+                ),
+            ],
+          ],
+        );
 
   Widget? _closed(BuildContext context, DriverOrder order) =>
       switch (order.status) {
@@ -238,11 +246,11 @@ class OrderContent extends StatelessWidget {
         ..._customerPhone(context, order)
       else if (order.recipientPhone case final phone? when order.status.isOpen)
         CallButton(title: context.l10n.callRecipient, phone: phone),
-      if (order.delivery case final place? when order.status.isOpen)
+      // The route has the customer's own button.
+      if (order.delivery case final place?
+          when order.status.isOpen && !hasRoute(order))
         DirectionsButton(
-          title: order.type == OrderType.send
-              ? context.l10n.directionsToRecipient
-              : context.l10n.directionsToCustomer,
+          title: context.l10n.directionsToRecipient,
           place: place,
         ),
     ],

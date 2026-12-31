@@ -35,8 +35,7 @@ class _FloatingTabBarState extends State<FloatingTabBar> {
   static const double _height = 62;
   static const double _blur = 20;
   static const double _glassOpacity = 0.72;
-  static const double _selectionOpacity = 0.08;
-  static const double _heldOpacity = 0.16;
+  static const double _lensBlur = 12;
   static const BorderRadius _shape = BorderRadius.all(
     Radius.circular(AppRadius.pill),
   );
@@ -126,16 +125,7 @@ class _FloatingTabBarState extends State<FloatingTabBar> {
                           child: FractionallySizedBox(
                             widthFactor: 1 / tabs.length,
                             heightFactor: 1,
-                            child: DecoratedBox(
-                              decoration: BoxDecoration(
-                                borderRadius: _shape,
-                                color: colors.inkPrimary.withValues(
-                                  alpha: _held == null
-                                      ? _selectionOpacity
-                                      : _heldOpacity,
-                                ),
-                              ),
-                            ),
+                            child: _lens(isHeld: _held != null),
                           ),
                         ),
                         Material(
@@ -153,6 +143,43 @@ class _FloatingTabBarState extends State<FloatingTabBar> {
                   ),
                 ),
               ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// The highlight: a drop of clear glass (the owner's choice), lit from above,
+  /// that blurs what is under it.
+  Widget _lens({required bool isHeld}) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final colors = context.colors;
+    // The brightest color of either theme.
+    Color light(double onLight, double onDark) => isDark
+        ? colors.inkPrimary.withValues(alpha: onDark)
+        : colors.surface.withValues(alpha: onLight);
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: _shape,
+        boxShadow: isHeld ? AppShadows.lensHeld : AppShadows.lens,
+      ),
+      child: ClipRRect(
+        borderRadius: _shape,
+        child: BackdropFilter(
+          filter: ImageFilter.blur(sigmaX: _lensBlur, sigmaY: _lensBlur),
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              borderRadius: _shape,
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [
+                  light(0.75, isHeld ? 0.2 : 0.14),
+                  light(0.3, isHeld ? 0.1 : 0.05),
+                ],
+              ),
+              border: Border.all(color: light(0.9, 0.24)),
             ),
           ),
         ),
