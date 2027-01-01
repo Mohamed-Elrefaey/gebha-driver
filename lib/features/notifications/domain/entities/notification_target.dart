@@ -18,12 +18,16 @@ class NotificationTarget {
     required this.type,
     this.orderId,
     this.errandId,
+    this.supportChatId,
     this.notificationId,
   });
 
   final NotificationType type;
   final String? orderId;
   final String? errandId;
+
+  /// Of a chat with the support, which is about no order.
+  final String? supportChatId;
 
   /// The inbox entry of a push message.
   final String? notificationId;

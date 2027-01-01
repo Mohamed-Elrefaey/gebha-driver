@@ -2185,6 +2185,28 @@ class AppLocalizationsAr extends AppLocalizations {
   String get support => 'الدعم';
 
   @override
+  String get talkToSupport => 'كلّم الدعم';
+
+  @override
+  String get supportContacts => 'بيانات التواصل';
+
+  @override
+  String get gebhaTeam => 'فريق جبها';
+
+  @override
+  String get supportEmptyTitle => 'أهلًا بيك! نقدر نساعدك في إيه؟';
+
+  @override
+  String get supportEmptyMessage =>
+      'اكتب سؤالك أو مشكلتك، وفريق جبها هيرد عليك هنا.';
+
+  @override
+  String get supportClosedNote => 'المحادثة دي خلصت، فبقت للقراءة بس';
+
+  @override
+  String get newSupportChat => 'ابدأ محادثة جديدة';
+
+  @override
   String get supportHint =>
       'لو في مشكلة كلّمنا. بيانات التواصل في موقعنا، اضغط على أي سطر علشان تنسخه.';
 

@@ -2267,6 +2267,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get support => 'Support';
 
   @override
+  String get talkToSupport => 'Chat with support';
+
+  @override
+  String get supportContacts => 'Contact details';
+
+  @override
+  String get gebhaTeam => 'Gebha team';
+
+  @override
+  String get supportEmptyTitle => 'Hello! How can we help?';
+
+  @override
+  String get supportEmptyMessage =>
+      'Write your question or problem, and the Gebha team will answer you here.';
+
+  @override
+  String get supportClosedNote => 'This chat has ended, so it is read-only now';
+
+  @override
+  String get newSupportChat => 'Start a new chat';
+
+  @override
   String get supportHint =>
       'Contact us if there\'s a problem. Our contacts are on the website. Tap a line to copy it.';
 

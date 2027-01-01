@@ -5,6 +5,7 @@ library;
 abstract final class FirestoreCollections {
   static const String registeredPhones = 'registered_phones';
   static const String closedDebts = 'closedDebts';
+  static const String complaints = 'complaints';
   static const String users = 'users';
   static const String devices = 'devices';
   static const String drivers = 'drivers';
@@ -51,6 +52,7 @@ abstract final class FirestoreFields {
   static const String cloudinaryCloud = 'cloudinaryCloud';
   static const String cloudinaryPreset = 'cloudinaryPreset';
   static const String commission = 'commission';
+  static const String complaintId = 'complaintId';
   static const String costMode = 'costMode';
   static const String createdAt = 'createdAt';
   static const String customerName = 'customerName';
@@ -75,6 +77,7 @@ abstract final class FirestoreFields {
   static const String itemChange = 'itemChange';
   static const String itemCount = 'itemCount';
   static const String itemsTotal = 'itemsTotal';
+  static const String kind = 'kind';
   static const String language = 'language';
   static const String notificationPreferences = 'notificationPreferences';
   static const String newOrders = 'newOrders';
@@ -111,6 +114,7 @@ abstract final class FirestoreFields {
   static const String recipientPhone = 'recipientPhone';
   static const String registeredAt = 'registeredAt';
   static const String rejection = 'rejection';
+  static const String requestId = 'requestId';
   static const String reviewNote = 'reviewNote';
   static const String reviewedAt = 'reviewedAt';
   static const String revision = 'revision';

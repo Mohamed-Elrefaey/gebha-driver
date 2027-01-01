@@ -4055,6 +4055,48 @@ abstract class AppLocalizations {
   /// **'الدعم'**
   String get support;
 
+  /// No description provided for @talkToSupport.
+  ///
+  /// In ar, this message translates to:
+  /// **'كلّم الدعم'**
+  String get talkToSupport;
+
+  /// No description provided for @supportContacts.
+  ///
+  /// In ar, this message translates to:
+  /// **'بيانات التواصل'**
+  String get supportContacts;
+
+  /// No description provided for @gebhaTeam.
+  ///
+  /// In ar, this message translates to:
+  /// **'فريق جبها'**
+  String get gebhaTeam;
+
+  /// No description provided for @supportEmptyTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'أهلًا بيك! نقدر نساعدك في إيه؟'**
+  String get supportEmptyTitle;
+
+  /// No description provided for @supportEmptyMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب سؤالك أو مشكلتك، وفريق جبها هيرد عليك هنا.'**
+  String get supportEmptyMessage;
+
+  /// No description provided for @supportClosedNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'المحادثة دي خلصت، فبقت للقراءة بس'**
+  String get supportClosedNote;
+
+  /// No description provided for @newSupportChat.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابدأ محادثة جديدة'**
+  String get newSupportChat;
+
   /// No description provided for @supportHint.
   ///
   /// In ar, this message translates to:

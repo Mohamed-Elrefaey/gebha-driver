@@ -30,6 +30,9 @@ class NotificationOpener {
       _navigation.isOnTop(_routeOf(target));
 
   static RouteSettings _routeOf(NotificationTarget target) => switch (target) {
+    NotificationTarget(supportChatId: String()) => const RouteSettings(
+      name: AppRoutes.supportChat,
+    ),
     NotificationTarget(type: NotificationType.chat, :final orderId?) =>
       RouteSettings(name: AppRoutes.chat, arguments: orderId),
     NotificationTarget(type: NotificationType.errand, :final errandId?) =>

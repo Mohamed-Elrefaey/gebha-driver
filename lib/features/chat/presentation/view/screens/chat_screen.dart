@@ -12,6 +12,7 @@ import 'package:gebha_driver/features/chat/domain/entities/chat_view.dart';
 import 'package:gebha_driver/features/chat/presentation/view/widget/chat_composer.dart';
 import 'package:gebha_driver/features/chat/presentation/view/widget/chat_messages.dart';
 import 'package:gebha_driver/features/chat/presentation/view/widget/chat_skeleton.dart';
+import 'package:gebha_driver/features/chat/presentation/view/widget/read_only_note.dart';
 import 'package:gebha_driver/features/chat/presentation/view_model/chat_cubit.dart';
 
 /// The driver's chat with the customer of one order.
@@ -92,7 +93,7 @@ class _ChatScreenState extends State<ChatScreen> {
         if (chat.isOpen)
           ChatComposer(onSend: cubit.send)
         else
-          _ReadOnlyNote(context.l10n.chatReadOnly),
+          ReadOnlyNote(context.l10n.chatReadOnly),
       ],
     );
   }
@@ -131,17 +132,4 @@ class _OrderBar extends StatelessWidget {
       ),
     );
   }
-}
-
-class _ReadOnlyNote extends StatelessWidget {
-  const _ReadOnlyNote(this.text);
-
-  final String text;
-
-  @override
-  Widget build(BuildContext context) => Container(
-    color: context.colors.muted,
-    padding: const EdgeInsets.all(AppSpacing.lg),
-    child: Text(text, style: context.text.caption, textAlign: TextAlign.center),
-  );
 }

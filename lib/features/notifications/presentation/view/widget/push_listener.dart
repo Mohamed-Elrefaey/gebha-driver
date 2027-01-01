@@ -53,7 +53,8 @@ class PushListener extends StatelessWidget {
   void _show(BuildContext context, PushMessage message) {
     final push = context.read<PushCubit>();
     // The chat on the screen shows the message itself.
-    if (message.target.type == NotificationType.chat &&
+    if ((message.target.type == NotificationType.chat ||
+            message.target.supportChatId != null) &&
         serviceLocator<NotificationOpener>().isShowing(message.target)) {
       return push.markRead(message.target);
     }

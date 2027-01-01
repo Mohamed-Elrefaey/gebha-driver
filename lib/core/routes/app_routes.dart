@@ -30,6 +30,9 @@ abstract final class AppRoutes {
   /// Opened with the order's id.
   static const String chat = '/chat';
 
+  /// The chat with the team, which is about no order.
+  static const String supportChat = '/support-chat';
+
   /// Opened with the errand's id, also from a notification.
   static const String errand = '/errand';
   static const String errandProof = '/errand-proof';

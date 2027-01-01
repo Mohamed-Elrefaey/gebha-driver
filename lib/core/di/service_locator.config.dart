@@ -346,6 +346,28 @@ import 'package:gebha_driver/features/signup/presentation/view_model/signup_phot
     as _i195;
 import 'package:gebha_driver/features/signup/presentation/view_model/submit_application_cubit.dart'
     as _i696;
+import 'package:gebha_driver/features/support/data/repo/support_data_source_imp.dart'
+    as _i426;
+import 'package:gebha_driver/features/support/data/repo/support_repo_imp.dart'
+    as _i1056;
+import 'package:gebha_driver/features/support/domain/repo/support_data_source_interface.dart'
+    as _i452;
+import 'package:gebha_driver/features/support/domain/repo/support_repo_interface.dart'
+    as _i704;
+import 'package:gebha_driver/features/support/domain/use_case/forget_unsent_support_use_case.dart'
+    as _i337;
+import 'package:gebha_driver/features/support/domain/use_case/get_unsent_support_use_case.dart'
+    as _i908;
+import 'package:gebha_driver/features/support/domain/use_case/mark_support_read_use_case.dart'
+    as _i902;
+import 'package:gebha_driver/features/support/domain/use_case/send_support_message_use_case.dart'
+    as _i559;
+import 'package:gebha_driver/features/support/domain/use_case/watch_support_chat_use_case.dart'
+    as _i726;
+import 'package:gebha_driver/features/support/domain/use_case/watch_support_messages_use_case.dart'
+    as _i412;
+import 'package:gebha_driver/features/support/presentation/view_model/support_chat_cubit.dart'
+    as _i338;
 import 'package:gebha_driver/features/tracking/data/repo/device_location_imp.dart'
     as _i353;
 import 'package:gebha_driver/features/tracking/data/repo/presence_data_source_imp.dart'
@@ -573,6 +595,13 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i102.NotificationsRepo>(
       () => _i440.NotificationsRepoImpl(gh<_i37.NotificationsDataSource>()),
     );
+    gh.lazySingleton<_i452.SupportDataSource>(
+      () => _i426.FirebaseSupportDataSource(
+        gh<_i59.FirebaseAuth>(),
+        gh<_i974.FirebaseFirestore>(),
+        gh<_i87.CallableClient>(),
+      ),
+    );
     gh.factory<_i784.MarkAllReadUseCase>(
       () => _i784.MarkAllReadUseCase(gh<_i102.NotificationsRepo>()),
     );
@@ -702,6 +731,12 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i1022.WatchReceivedPushUseCase>(
       () => _i1022.WatchReceivedPushUseCase(gh<_i398.PushRepo>()),
     );
+    gh.lazySingleton<_i704.SupportRepo>(
+      () => _i1056.SupportRepoImpl(
+        gh<_i452.SupportDataSource>(),
+        gh<_i685.ChatOutbox>(),
+      ),
+    );
     gh.factory<_i14.ApplicationCubit>(
       () => _i14.ApplicationCubit(
         gh<_i100.WatchApplicationUseCase>(),
@@ -814,6 +849,24 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i148.ResetPasswordCubit>(
       () => _i148.ResetPasswordCubit(gh<_i715.ResetPasswordUseCase>()),
+    );
+    gh.factory<_i337.ForgetUnsentSupportUseCase>(
+      () => _i337.ForgetUnsentSupportUseCase(gh<_i704.SupportRepo>()),
+    );
+    gh.factory<_i908.GetUnsentSupportUseCase>(
+      () => _i908.GetUnsentSupportUseCase(gh<_i704.SupportRepo>()),
+    );
+    gh.factory<_i902.MarkSupportReadUseCase>(
+      () => _i902.MarkSupportReadUseCase(gh<_i704.SupportRepo>()),
+    );
+    gh.factory<_i559.SendSupportMessageUseCase>(
+      () => _i559.SendSupportMessageUseCase(gh<_i704.SupportRepo>()),
+    );
+    gh.factory<_i726.WatchSupportChatUseCase>(
+      () => _i726.WatchSupportChatUseCase(gh<_i704.SupportRepo>()),
+    );
+    gh.factory<_i412.WatchSupportMessagesUseCase>(
+      () => _i412.WatchSupportMessagesUseCase(gh<_i704.SupportRepo>()),
     );
     gh.factory<_i997.OfferErrandCubit>(
       () => _i997.OfferErrandCubit(gh<_i6.WatchErrandUseCase>()),
@@ -1048,6 +1101,16 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i300.AccountCubit(
         gh<_i123.WatchProfileUseCase>(),
         gh<_i571.SetNewOrdersUseCase>(),
+      ),
+    );
+    gh.factory<_i338.SupportChatCubit>(
+      () => _i338.SupportChatCubit(
+        gh<_i726.WatchSupportChatUseCase>(),
+        gh<_i412.WatchSupportMessagesUseCase>(),
+        gh<_i559.SendSupportMessageUseCase>(),
+        gh<_i908.GetUnsentSupportUseCase>(),
+        gh<_i337.ForgetUnsentSupportUseCase>(),
+        gh<_i902.MarkSupportReadUseCase>(),
       ),
     );
     gh.factory<_i550.AvailableOrderCubit>(

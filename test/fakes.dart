@@ -51,6 +51,7 @@ import 'fake_errands.dart';
 import 'fake_wallet.dart';
 import 'fake_orders.dart';
 import 'fake_saved_photos.dart';
+import 'fake_support.dart';
 
 class FakeSession implements Session {
   @override
@@ -265,6 +266,7 @@ class DriverHarness {
     registerErrands(errands);
     registerWallet(wallet);
     registerChat(orders, chat, chatOutbox);
+    registerSupport(support, chatOutbox);
     registerSavedPhotos(photos);
     serviceLocator
       ..registerSingleton<PhoneApps>(phoneApps)
@@ -326,6 +328,7 @@ class DriverHarness {
   final FakeWalletRepo wallet = FakeWalletRepo();
   final FakeChatDataSource chat = FakeChatDataSource();
   final FakeChatOutbox chatOutbox = FakeChatOutbox();
+  final FakeSupportDataSource support = FakeSupportDataSource();
   final FakeOrderPhotosRepo photos = FakeOrderPhotosRepo();
   final FakePhoneApps phoneApps = FakePhoneApps();
   late ThemeModeCubit themeMode;

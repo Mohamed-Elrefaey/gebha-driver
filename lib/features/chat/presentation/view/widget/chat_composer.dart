@@ -7,9 +7,16 @@ import 'package:material_ui/material_ui.dart';
 const int _maxLength = 500;
 
 class ChatComposer extends StatefulWidget {
-  const ChatComposer({super.key, required this.onSend});
+  const ChatComposer({
+    super.key,
+    required this.onSend,
+    this.isForCustomer = true,
+  });
 
   final ValueChanged<String> onSend;
+
+  /// Adds the quick question and the note about the customer's privacy.
+  final bool isForCustomer;
 
   @override
   State<ChatComposer> createState() => _ChatComposerState();
@@ -37,19 +44,21 @@ class _ChatComposerState extends State<ChatComposer> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: AppSpacing.sm,
         children: [
-          Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: ActionChip(
-              label: Text(context.l10n.chatCodeQuestion),
-              onPressed: () => widget.onSend(context.l10n.chatCodeQuestion),
+          if (widget.isForCustomer)
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: ActionChip(
+                label: Text(context.l10n.chatCodeQuestion),
+                onPressed: () => widget.onSend(context.l10n.chatCodeQuestion),
+              ),
             ),
-          ),
           _field(context),
-          Text(
-            context.l10n.chatPrivacyNote,
-            style: context.text.micro,
-            textAlign: TextAlign.center,
-          ),
+          if (widget.isForCustomer)
+            Text(
+              context.l10n.chatPrivacyNote,
+              style: context.text.micro,
+              textAlign: TextAlign.center,
+            ),
         ],
       ),
     );

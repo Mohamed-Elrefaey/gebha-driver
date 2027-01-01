@@ -56,6 +56,8 @@ class AccountScreen extends StatelessWidget {
           const SizedBox(height: AppSpacing.sm),
           LanguagePicker(locale: locale.state, onChanged: locale.choose),
           const SizedBox(height: AppSpacing.xxl),
+          const SupportChatEntry(),
+          const SizedBox(height: AppSpacing.sm),
           const SupportEntry(),
           const SizedBox(height: AppSpacing.lg),
           const SignOutButton(),

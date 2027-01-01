@@ -1,5 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:gebha_driver/core/l10n/l10n.dart';
+import 'package:gebha_driver/core/routes/app_routes.dart';
 import 'package:gebha_driver/core/theme/app_dimens.dart';
 import 'package:gebha_driver/core/theme/app_palette.dart';
 import 'package:gebha_driver/core/widgets/app_banner.dart';
@@ -8,7 +9,25 @@ import 'package:gebha_driver/core/widgets/app_card.dart';
 import 'package:gebha_driver/core/widgets/app_toast.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Opens the ways to reach the support.
+/// Opens the chat with the support.
+class SupportChatEntry extends StatelessWidget {
+  const SupportChatEntry({super.key});
+
+  @override
+  Widget build(BuildContext context) => AppCard(
+    onTap: () => Navigator.pushNamed(context, AppRoutes.supportChat),
+    child: Row(
+      children: [
+        Expanded(
+          child: Text(context.l10n.talkToSupport, style: context.text.bodyBold),
+        ),
+        Icon(Icons.support_agent, color: context.colors.primaryDark),
+      ],
+    ),
+  );
+}
+
+/// Opens the other ways to reach the support.
 class SupportEntry extends StatelessWidget {
   const SupportEntry({super.key});
 
@@ -17,15 +36,18 @@ class SupportEntry extends StatelessWidget {
     return AppCard(
       onTap: () => AppBottomSheet.show<void>(
         context,
-        title: context.l10n.support,
+        title: context.l10n.supportContacts,
         builder: (_) => const SupportContacts(),
       ),
       child: Row(
         children: [
           Expanded(
-            child: Text(context.l10n.support, style: context.text.bodyBold),
+            child: Text(
+              context.l10n.supportContacts,
+              style: context.text.bodyBold,
+            ),
           ),
-          Icon(Icons.support_agent, color: context.colors.primaryDark),
+          Icon(Icons.contact_phone_outlined, color: context.colors.primaryDark),
         ],
       ),
     );

@@ -7,6 +7,7 @@ import 'package:gebha_driver/core/l10n/app_texts.dart';
 import 'package:gebha_driver/features/notifications/domain/entities/app_notification.dart';
 import 'package:gebha_driver/features/notifications/domain/entities/notification_target.dart';
 import 'package:gebha_driver/features/notifications/domain/entities/push_message.dart';
+import 'package:gebha_driver/features/support/data/model/support_chat_dto.dart';
 
 abstract final class AppNotificationDto {
   /// This app's value in the field `app` of devices and notifications. The other
@@ -72,6 +73,9 @@ abstract final class AppNotificationDto {
         NotificationType.general,
     orderId: _id(data[FirestoreFields.orderId]),
     errandId: _id(data[FirestoreFields.errandId]),
+    supportChatId: data[FirestoreFields.kind] == SupportChatDto.kind
+        ? _id(data[FirestoreFields.complaintId])
+        : null,
     notificationId: notificationId ?? _id(data[FirestoreFields.notificationId]),
   );
 

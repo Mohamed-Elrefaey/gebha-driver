@@ -75,6 +75,9 @@ python tool/build_icons.py      # launcher icons, needs Pillow
 - `DebtCubit` compares what the driver owes with `settings/wallet`, as `driver_debt.ts` of
   `gebha` does. When that document cannot be read, only the amount shows. `/deposit` sends
   `requestMyDeposit`, and `/earnings` shows `getMyEarnings` (366 days at most).
+- `features/support` is the chat with the team about no order, from the account («كلّم الدعم»). It
+  shares the widgets and the outbox of `features/chat`, and always sends with `startSupportChat`,
+  which finds the open chat or starts one. A closed chat is only read.
 - Photos come from the camera only, except the driver's own photo and the proof of a payment
   to the company, which is usually a screenshot: `PhotoCamera.pick`.
 - Tests use hand-written fakes.

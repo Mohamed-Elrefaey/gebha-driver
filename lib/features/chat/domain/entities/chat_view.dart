@@ -9,7 +9,8 @@ class ChatView {
     required this.unsent,
   });
 
-  final int orderNumber;
+  /// Null, like [customerName], in the chat with the support.
+  final int? orderNumber;
   final String? customerName;
 
   /// False once the order is finished, so the chat can only be read.

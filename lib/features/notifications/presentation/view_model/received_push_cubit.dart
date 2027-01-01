@@ -74,7 +74,9 @@ class ReceivedPushCubit extends Cubit<BaseState<PushMessage>?> {
     final key = switch (target.notificationId) {
       // A chat has one entry for all its messages.
       final id? => '$id ${message.body}',
-      null => '${target.type.name} ${target.orderId} ${target.errandId}',
+      null =>
+        '${target.type.name} ${target.orderId} ${target.errandId} '
+            '${target.supportChatId}',
     };
     if (_shown.containsKey(key)) return;
     _shown[key] = now;

@@ -60,6 +60,8 @@ import 'package:gebha_driver/features/signup/presentation/view_model/signup_phot
 import 'package:gebha_driver/features/signup/presentation/view_model/submit_application_cubit.dart';
 import 'package:gebha_driver/features/tracking/presentation/view_model/location_cubit.dart';
 import 'package:gebha_driver/features/splash/presentation/view/screens/splash_screen.dart';
+import 'package:gebha_driver/features/support/presentation/view/screens/support_chat_screen.dart';
+import 'package:gebha_driver/features/support/presentation/view_model/support_chat_cubit.dart';
 import 'package:gebha_driver/features/wallet/domain/entities/ledger_entry.dart';
 import 'package:gebha_driver/features/wallet/presentation/view/screens/deposit_screen.dart';
 import 'package:gebha_driver/features/wallet/presentation/view/screens/earnings_screen.dart';
@@ -241,6 +243,10 @@ abstract final class AppRouter {
         context,
         (orderId) => ChatScreen(orderId: orderId),
       ),
+    ),
+    AppRoutes.supportChat: (_) => BlocProvider(
+      create: (_) => serviceLocator<SupportChatCubit>(),
+      child: const SupportChatScreen(),
     ),
     AppRoutes.errand: (context) => MultiBlocProvider(
       providers: [

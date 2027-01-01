@@ -11,10 +11,14 @@ class ChatBubble extends StatelessWidget {
     required this.isMine,
     required this.footer,
     this.photo,
+    this.otherSide,
   });
 
   final String text;
   final bool isMine;
+
+  /// Who wrote a message that is not mine. The customer when null.
+  final String? otherSide;
 
   /// Its path in Storage. Shown above the text, which may then be empty.
   final String? photo;
@@ -56,7 +60,9 @@ class ChatBubble extends StatelessWidget {
               spacing: AppSpacing.xxs,
               children: [
                 Semantics(
-                  label: isMine ? context.l10n.you : context.l10n.customer,
+                  label: isMine
+                      ? context.l10n.you
+                      : otherSide ?? context.l10n.customer,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     spacing: AppSpacing.xs,

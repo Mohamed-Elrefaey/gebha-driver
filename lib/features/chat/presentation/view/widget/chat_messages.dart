@@ -14,9 +14,23 @@ import 'package:gebha_driver/features/chat/presentation/view/widget/chat_bubble.
 
 /// Opens at the newest message, which is at the bottom.
 class ChatMessages extends StatelessWidget {
-  const ChatMessages({super.key, required this.chat, required this.onRetry});
+  const ChatMessages({
+    super.key,
+    required this.chat,
+    required this.onRetry,
+    this.otherSide,
+    this.emptyTitle,
+    this.emptyMessage,
+  });
 
   final ChatView chat;
+
+  /// The customer when null.
+  final String? otherSide;
+
+  /// Instead of the words about an order, before the first message.
+  final String? emptyTitle;
+  final String? emptyMessage;
   final ValueChanged<UnsentMessage> onRetry;
 
   @override
@@ -27,8 +41,10 @@ class ChatMessages extends StatelessWidget {
         child: SingleChildScrollView(
           child: EmptyState(
             icon: AppIcons.user,
-            title: context.l10n.chatEmptyTitle,
-            message: isOpen ? context.l10n.chatEmptyMessage : null,
+            title: emptyTitle ?? context.l10n.chatEmptyTitle,
+            message: isOpen
+                ? emptyMessage ?? context.l10n.chatEmptyMessage
+                : null,
           ),
         ),
       );
@@ -57,6 +73,7 @@ class ChatMessages extends StatelessWidget {
     text: message.text,
     photo: message.photo,
     isMine: message.isMine,
+    otherSide: otherSide,
     footer: Row(
       mainAxisSize: MainAxisSize.min,
       spacing: AppSpacing.xs,
