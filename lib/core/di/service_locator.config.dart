@@ -22,6 +22,7 @@ import 'package:gebha_driver/core/photos/photo_camera.dart' as _i105;
 import 'package:gebha_driver/core/photos/photo_uploader.dart' as _i283;
 import 'package:gebha_driver/core/photos/trial_photos.dart' as _i1063;
 import 'package:gebha_driver/core/routes/app_navigation.dart' as _i478;
+import 'package:gebha_driver/core/session/fleet_session.dart' as _i944;
 import 'package:gebha_driver/core/session/session.dart' as _i215;
 import 'package:gebha_driver/core/utils/phone_apps.dart' as _i509;
 import 'package:gebha_driver/features/access/data/repo/application_data_source_imp.dart'
@@ -468,6 +469,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i183.ImagePicker>(() => registerModule.imagePicker);
     gh.lazySingleton<_i519.Client>(() => registerModule.httpClient);
     gh.lazySingleton<_i478.AppNavigation>(() => _i478.AppNavigation());
+    gh.lazySingleton<_i944.FleetSessionStore>(
+      () => const _i944.FleetSessionStore(),
+    );
     gh.lazySingleton<_i509.PhoneApps>(() => const _i509.PhoneApps());
     gh.lazySingleton<_i911.TrialConfig>(
       () =>
@@ -521,6 +525,12 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i87.CallableClient>(),
       ),
     );
+    gh.lazySingleton<_i215.Session>(
+      () => _i215.FirebaseSession(
+        gh<_i59.FirebaseAuth>(),
+        gh<_i944.FleetSessionStore>(),
+      ),
+    );
     gh.lazySingleton<_i287.AuthDataSource>(
       () => _i104.FirebaseAuthDataSource(
         gh<_i59.FirebaseAuth>(),
@@ -533,6 +543,7 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i584.OrderPhotosDataSource>(
       () => registerModule.orderPhotos(gh<_i1063.TrialPhotos>()),
     );
+    gh.factory<_i794.AccessCubit>(() => _i794.AccessCubit(gh<_i215.Session>()));
     gh.lazySingleton<_i310.ApplicationRepo>(
       () => _i294.ApplicationRepoImpl(gh<_i1073.ApplicationDataSource>()),
     );
@@ -551,6 +562,12 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i975.TrackingDataSource>(
       () => _i1067.FirestoreTrackingDataSource(gh<_i974.FirebaseFirestore>()),
     );
+    gh.factory<_i14.ApplicationCubit>(
+      () => _i14.ApplicationCubit(
+        gh<_i100.WatchApplicationUseCase>(),
+        gh<_i215.Session>(),
+      ),
+    );
     gh.lazySingleton<_i105.PhotoCamera>(
       () => _i105.DevicePhotoCamera(gh<_i183.ImagePicker>()),
     );
@@ -558,15 +575,18 @@ extension GetItInjectableX on _i174.GetIt {
       () =>
           _i996.ChatRepoImpl(gh<_i22.ChatDataSource>(), gh<_i685.ChatOutbox>()),
     );
+    gh.factory<_i551.NotificationOpener>(
+      () => _i551.NotificationOpener(
+        gh<_i215.Session>(),
+        gh<_i478.AppNavigation>(),
+      ),
+    );
     gh.lazySingleton<_i1072.PushDataSource>(
       () => _i914.FirebasePushDataSource(
         gh<_i59.FirebaseAuth>(),
         gh<_i974.FirebaseFirestore>(),
         gh<_i892.FirebaseMessaging>(),
       ),
-    );
-    gh.lazySingleton<_i215.Session>(
-      () => _i215.FirebaseSession(gh<_i59.FirebaseAuth>()),
     );
     gh.lazySingleton<_i963.SignupPhotoDataSource>(
       () => _i855.DeviceSignupPhotoDataSource(
@@ -661,7 +681,6 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i480.AppUpdateRepo>(
       () => _i937.AppUpdateRepoImpl(gh<_i53.AppUpdateDataSource>()),
     );
-    gh.factory<_i794.AccessCubit>(() => _i794.AccessCubit(gh<_i215.Session>()));
     gh.factory<_i151.GetVisitedStopsUseCase>(
       () => _i151.GetVisitedStopsUseCase(gh<_i811.VisitedStops>()),
     );
@@ -737,12 +756,6 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i685.ChatOutbox>(),
       ),
     );
-    gh.factory<_i14.ApplicationCubit>(
-      () => _i14.ApplicationCubit(
-        gh<_i100.WatchApplicationUseCase>(),
-        gh<_i215.Session>(),
-      ),
-    );
     gh.factory<_i1048.SignOutUseCase>(
       () => _i1048.SignOutUseCase(
         gh<_i215.Session>(),
@@ -755,12 +768,6 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i597.WatchNotificationsUseCase>(),
         gh<_i295.MarkNotificationReadUseCase>(),
         gh<_i784.MarkAllReadUseCase>(),
-      ),
-    );
-    gh.factory<_i551.NotificationOpener>(
-      () => _i551.NotificationOpener(
-        gh<_i215.Session>(),
-        gh<_i478.AppNavigation>(),
       ),
     );
     gh.factory<_i284.CheckLocationAccessUseCase>(

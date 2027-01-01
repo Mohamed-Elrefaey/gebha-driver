@@ -19,27 +19,36 @@ const Duration trialCallableTimeout = Duration(seconds: 90);
 /// turn what it throws into an [AppError] with [guardCallable].
 @lazySingleton
 class CallableClient {
-  const CallableClient(this._functions, this._trial);
+  CallableClient(this._functions, this._trial);
 
   final FirebaseFunctions _functions;
   final TrialConfig _trial;
+  final StreamController<DateTime> _sessionEnds = StreamController.broadcast();
 
+  /// Fires when any function says that the session of a driver of Gebha has
+  /// ended, with the time of that call. A slow answer may be about the session
+  /// before this one.
+  Stream<DateTime> get sessionEnds => _sessionEnds.stream;
+
+  /// [server] is for a call before sign-in, when `appConfig/trial` cannot be read.
   /// [requestId] is only for the log. A function that needs it gets it in
   /// [data] too.
   Future<Map<String, dynamic>> call(
     String name,
     Map<String, Object?> data, {
     required String requestId,
+    Uri? server,
   }) async {
+    final startedAt = DateTime.now();
     final watch = Stopwatch()..start();
     try {
-      final server = (await _trial.settings()).functionsUrl;
-      final timeout = server == null ? callableTimeout : trialCallableTimeout;
+      final url = server ?? (await _trial.settings()).functionsUrl;
+      final timeout = url == null ? callableTimeout : trialCallableTimeout;
       final options = HttpsCallableOptions(timeout: timeout);
-      final callable = server == null
+      final callable = url == null
           ? _functions.httpsCallable(name, options: options)
           : _functions.httpsCallableFromUri(
-              server.replace(path: '/$name'),
+              url.replace(path: '/$name'),
               options: options,
             );
       final result = await callable
@@ -53,6 +62,9 @@ class CallableClient {
         '$name [$requestId] failed after ${watch.elapsedMilliseconds} ms',
         error: error,
       );
+      if (callableDetails(error)?['reason'] == 'session-ended') {
+        _sessionEnds.add(startedAt);
+      }
       rethrow;
     }
   }

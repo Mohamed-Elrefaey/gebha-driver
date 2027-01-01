@@ -2431,4 +2431,8 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get errorOpenGallery =>
       'We couldn\'t open your photos. Check that the app is allowed to use them';
+
+  @override
+  String get fleetSessionEnded =>
+      'You are no longer signed in on this phone. If your shift is still open, ask the management for a new code';
 }

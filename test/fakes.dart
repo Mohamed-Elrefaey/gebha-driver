@@ -9,6 +9,7 @@ import 'package:gebha_driver/core/l10n/app_texts.dart';
 import 'package:gebha_driver/core/l10n/locale_cubit.dart';
 import 'package:gebha_driver/core/networking/result_api.dart';
 import 'package:gebha_driver/core/routes/app_navigation.dart';
+import 'package:gebha_driver/core/session/fleet_session.dart';
 import 'package:gebha_driver/core/session/session.dart';
 import 'package:gebha_driver/core/theme/theme_mode_cubit.dart';
 import 'package:gebha_driver/features/access/presentation/view_model/access_cubit.dart';
@@ -63,6 +64,12 @@ class FakeSession implements Session {
   /// Fails the next reads when not null.
   String? error;
   int refreshes = 0;
+
+  @override
+  FleetSession? get fleet => access == AccountAccess.fleetDriver
+      ? const FleetSession(shiftId: 's1', sessionId: 'n1')
+      : null;
+
   ResultApi<void> signOutResult = const Success(null);
 
   final StreamController<void> _end = StreamController.broadcast();
@@ -82,7 +89,8 @@ class FakeSession implements Session {
   }
 
   /// Ends the session as the server does.
-  void end(String message) {
+  @override
+  Future<void> end(String message) async {
     endMessage = message;
     access = AccountAccess.signedOut;
     _end.add(null);

@@ -51,6 +51,13 @@ abstract final class AppRoutes {
   /// The frozen jobs of the wallet.
   static const String frozen = '/frozen';
 
+  /// Signing in with the code of a shift, for Gebha's own drivers.
+  static const String shiftCode = '/shift-code';
+
+  /// The first screen of Gebha's own drivers, and its settings.
+  static const String shift = '/shift';
+  static const String shiftSettings = '/shift-settings';
+
   /// Opened with the settlement's entry in the statement.
   static const String settlement = '/settlement';
 
@@ -61,5 +68,6 @@ abstract final class AppRoutes {
     AccountAccess.unknown => opening,
     AccountAccess.notDriver => waitingApproval,
     AccountAccess.driver => home,
+    AccountAccess.fleetDriver => shift,
   };
 }

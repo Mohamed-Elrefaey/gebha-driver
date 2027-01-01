@@ -325,7 +325,7 @@ abstract final class AppRouter {
     child: SplashScreen(duration: duration),
   );
 
-  /// A route that is not listed here is only for drivers.
+  /// A route that is not listed here is only for independent drivers.
   static bool _isAllowed(String? name, AccountAccess access) => switch (name) {
     AppRoutes.splash ||
     AppRoutes.opening ||
@@ -333,11 +333,15 @@ abstract final class AppRouter {
     AppRoutes.password ||
     AppRoutes.verifyPhone ||
     AppRoutes.verifyReset ||
+    AppRoutes.shiftCode ||
     AppRoutes.terms => true,
-    AppRoutes.resetPassword => access != AccountAccess.signedOut,
+    AppRoutes.resetPassword =>
+      access != AccountAccess.signedOut && access != AccountAccess.fleetDriver,
     AppRoutes.completeProfile => access == AccountAccess.newUser,
     AppRoutes.waitingApproval ||
     AppRoutes.signup => access == AccountAccess.notDriver,
+    AppRoutes.shift ||
+    AppRoutes.shiftSettings => access == AccountAccess.fleetDriver,
     _ => access == AccountAccess.driver,
   };
 

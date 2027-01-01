@@ -4336,6 +4336,12 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'مقدرناش نفتح الصور، اتأكد إنك سمحت للتطبيق بيها'**
   String get errorOpenGallery;
+
+  /// No description provided for @fleetSessionEnded.
+  ///
+  /// In ar, this message translates to:
+  /// **'دخولك على الموبايل ده انتهى. لو ورديتك لسه شغالة، اطلب كود جديد من الإدارة'**
+  String get fleetSessionEnded;
 }
 
 class _AppLocalizationsDelegate

@@ -2348,4 +2348,8 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get errorOpenGallery =>
       'مقدرناش نفتح الصور، اتأكد إنك سمحت للتطبيق بيها';
+
+  @override
+  String get fleetSessionEnded =>
+      'دخولك على الموبايل ده انتهى. لو ورديتك لسه شغالة، اطلب كود جديد من الإدارة';
 }
