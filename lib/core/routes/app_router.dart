@@ -53,6 +53,9 @@ import 'package:gebha_driver/features/orders/presentation/view_model/order_cubit
 import 'package:gebha_driver/features/orders/presentation/view_model/order_photo_cubit.dart';
 import 'package:gebha_driver/features/orders/presentation/view_model/orders_board_cubit.dart';
 import 'package:gebha_driver/features/orders/presentation/view_model/route_cubit.dart';
+import 'package:gebha_driver/features/fleet/presentation/view/screens/shift_code_screen.dart';
+import 'package:gebha_driver/features/fleet/presentation/view_model/fleet_enabled_cubit.dart';
+import 'package:gebha_driver/features/fleet/presentation/view_model/shift_code_cubit.dart';
 import 'package:gebha_driver/features/signup/presentation/view/screens/signup_screen.dart';
 import 'package:gebha_driver/features/signup/presentation/view_model/save_draft_cubit.dart';
 import 'package:gebha_driver/features/signup/presentation/view_model/signup_cubit.dart';
@@ -84,9 +87,18 @@ abstract final class AppRouter {
   static final Map<String, WidgetBuilder> _routes = {
     AppRoutes.splash: (_) => _splash(const Duration(seconds: 2)),
     AppRoutes.opening: (_) => _splash(Duration.zero),
-    AppRoutes.login: (context) => BlocProvider(
-      create: (_) => serviceLocator<LoginCubit>(),
+    AppRoutes.login: (context) => MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (_) => serviceLocator<LoginCubit>()),
+        BlocProvider(
+          create: (_) => serviceLocator<FleetEnabledCubit>()..load(),
+        ),
+      ],
       child: LoginScreen(notice: serviceLocator<Session>().endMessage),
+    ),
+    AppRoutes.shiftCode: (_) => BlocProvider(
+      create: (_) => serviceLocator<ShiftCodeCubit>(),
+      child: const ShiftCodeScreen(),
     ),
     AppRoutes.password: (context) => BlocProvider(
       create: (_) => serviceLocator<PasswordCubit>(),

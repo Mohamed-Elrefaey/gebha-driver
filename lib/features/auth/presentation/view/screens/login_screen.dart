@@ -13,6 +13,7 @@ import 'package:gebha_driver/core/widgets/custom_button.dart';
 import 'package:gebha_driver/core/widgets/text_form_field_widget.dart';
 import 'package:gebha_driver/features/auth/domain/entities/phone_verification.dart';
 import 'package:gebha_driver/features/auth/presentation/view_model/login_cubit.dart';
+import 'package:gebha_driver/features/fleet/presentation/view/widget/fleet_login_button.dart';
 import 'package:material_ui/material_ui.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -127,6 +128,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           onTap: _submit,
                         ),
                         const Spacer(),
+                        const FleetLoginButton(),
                         TextButton(
                           onPressed: () =>
                               Navigator.pushNamed(context, AppRoutes.terms),

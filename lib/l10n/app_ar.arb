@@ -1256,5 +1256,51 @@
   "errorSavePhoto": "مقدرناش نحفظ صورتك، جرّب تاني",
   "errorRemovePhoto": "مقدرناش نشيل صورتك، جرّب تاني",
   "errorOpenGallery": "مقدرناش نفتح الصور، اتأكد إنك سمحت للتطبيق بيها",
-  "fleetSessionEnded": "دخولك على الموبايل ده انتهى. لو ورديتك لسه شغالة، اطلب كود جديد من الإدارة"
+  "fleetSessionEnded": "دخولك على الموبايل ده انتهى. لو ورديتك لسه شغالة، اطلب كود جديد من الإدارة",
+  "fleetDrivers": "مناديب جبها",
+  "shiftCode": "كود الوردية",
+  "shiftCodeHint": "اكتب الكود اللي خدته من الإدارة عشان تبدأ ورديتك",
+  "shiftCodeEnter": "ادخل الوردية",
+  "shiftCodeOnceTitle": "الكود بيشتغل مرة واحدة",
+  "shiftCodeOnceMessage": "ومدته قصيرة. لو انتهى أو مش شغال، اطلب كود جديد من الإدارة",
+  "errorShiftCode": "الكود مش شغال، راجعه أو اطلب كود جديد من الإدارة",
+  "errorShiftCodeTriesLeft": "{left, plural, =0{الكود مش شغال، والمحاولات خلصت. اطلب كود جديد من الإدارة} =1{الكود مش شغال، راجعه. فاضل لك محاولة واحدة} =2{الكود مش شغال، راجعه. فاضل لك محاولتين} few{الكود مش شغال، راجعه. فاضل لك {left} محاولات} other{الكود مش شغال، راجعه. فاضل لك {left} محاولة}}",
+  "@errorShiftCodeTriesLeft": {
+    "placeholders": {
+      "left": {
+        "type": "int"
+      }
+    }
+  },
+  "errorShiftCodeLocked": "كتبت أكواد غلط كتير، استنى شوية وجرّب تاني",
+  "errorShiftCodeLockedUntil": "كتبت أكواد غلط كتير، جرّب تاني الساعة {time}",
+  "@errorShiftCodeLockedUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "errorFleetOff": "خدمة مناديب جبها مقفولة دلوقتي، كلّم الإدارة",
+  "errorOpenOrder": "معاك طلب لسه مفتوح، خلّصه الأول وبعدين سلّم المركبة",
+  "errorShiftChanged": "حالة الوردية اتغيّرت، راجع آخر حالة",
+  "errorShiftPhotoMissing": "فيه صورة ناقصة، صوّرها وابعت تاني",
+  "errorPhotosUnavailable": "رفع الصور مش متاح دلوقتي، كلّم الإدارة",
+  "errorOdometerLow": "قراءة العداد أقل من آخر قراءة ({km})، راجعها",
+  "@errorOdometerLow": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "errorOdometerJump": "قراءة العداد بعيدة عن آخر قراءة ({km})، راجعها وأكدها",
+  "@errorOdometerJump": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "errorOdometerWrong": "راجع قراءة العداد"
 }

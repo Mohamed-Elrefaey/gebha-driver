@@ -2435,4 +2435,82 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get fleetSessionEnded =>
       'You are no longer signed in on this phone. If your shift is still open, ask the management for a new code';
+
+  @override
+  String get fleetDrivers => 'Gebha\'s drivers';
+
+  @override
+  String get shiftCode => 'Shift code';
+
+  @override
+  String get shiftCodeHint =>
+      'Type the code the management gave you to start your shift';
+
+  @override
+  String get shiftCodeEnter => 'Start the shift';
+
+  @override
+  String get shiftCodeOnceTitle => 'The code works once';
+
+  @override
+  String get shiftCodeOnceMessage =>
+      'And only for a short time. If it ended or does not work, ask the management for a new one';
+
+  @override
+  String get errorShiftCode =>
+      'The code does not work. Check it, or ask the management for a new one';
+
+  @override
+  String errorShiftCodeTriesLeft(int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: 'The code does not work. Check it, you have $left tries left',
+      one: 'The code does not work. Check it, you have one try left',
+      zero: 'The code does not work, and you have no tries left. Ask the management for a new one',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get errorShiftCodeLocked =>
+      'Too many wrong codes. Wait a little and try again';
+
+  @override
+  String errorShiftCodeLockedUntil(String time) {
+    return 'Too many wrong codes. Try again at $time';
+  }
+
+  @override
+  String get errorFleetOff =>
+      'The service for Gebha\'s drivers is off now. Call the management';
+
+  @override
+  String get errorOpenOrder =>
+      'You still have an open order. Finish it, then hand in the vehicle';
+
+  @override
+  String get errorShiftChanged =>
+      'The shift has changed. Check where it is now';
+
+  @override
+  String get errorShiftPhotoMissing =>
+      'A photo is missing. Take it and send again';
+
+  @override
+  String get errorPhotosUnavailable =>
+      'Photos cannot be uploaded now. Call the management';
+
+  @override
+  String errorOdometerLow(String km) {
+    return 'The odometer reading is below the last one ($km). Check it';
+  }
+
+  @override
+  String errorOdometerJump(String km) {
+    return 'The odometer reading is far from the last one ($km). Check it and confirm';
+  }
+
+  @override
+  String get errorOdometerWrong => 'Check the odometer reading';
 }

@@ -4342,6 +4342,114 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'دخولك على الموبايل ده انتهى. لو ورديتك لسه شغالة، اطلب كود جديد من الإدارة'**
   String get fleetSessionEnded;
+
+  /// No description provided for @fleetDrivers.
+  ///
+  /// In ar, this message translates to:
+  /// **'مناديب جبها'**
+  String get fleetDrivers;
+
+  /// No description provided for @shiftCode.
+  ///
+  /// In ar, this message translates to:
+  /// **'كود الوردية'**
+  String get shiftCode;
+
+  /// No description provided for @shiftCodeHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب الكود اللي خدته من الإدارة عشان تبدأ ورديتك'**
+  String get shiftCodeHint;
+
+  /// No description provided for @shiftCodeEnter.
+  ///
+  /// In ar, this message translates to:
+  /// **'ادخل الوردية'**
+  String get shiftCodeEnter;
+
+  /// No description provided for @shiftCodeOnceTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكود بيشتغل مرة واحدة'**
+  String get shiftCodeOnceTitle;
+
+  /// No description provided for @shiftCodeOnceMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'ومدته قصيرة. لو انتهى أو مش شغال، اطلب كود جديد من الإدارة'**
+  String get shiftCodeOnceMessage;
+
+  /// No description provided for @errorShiftCode.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكود مش شغال، راجعه أو اطلب كود جديد من الإدارة'**
+  String get errorShiftCode;
+
+  /// No description provided for @errorShiftCodeTriesLeft.
+  ///
+  /// In ar, this message translates to:
+  /// **'{left, plural, =0{الكود مش شغال، والمحاولات خلصت. اطلب كود جديد من الإدارة} =1{الكود مش شغال، راجعه. فاضل لك محاولة واحدة} =2{الكود مش شغال، راجعه. فاضل لك محاولتين} few{الكود مش شغال، راجعه. فاضل لك {left} محاولات} other{الكود مش شغال، راجعه. فاضل لك {left} محاولة}}'**
+  String errorShiftCodeTriesLeft(int left);
+
+  /// No description provided for @errorShiftCodeLocked.
+  ///
+  /// In ar, this message translates to:
+  /// **'كتبت أكواد غلط كتير، استنى شوية وجرّب تاني'**
+  String get errorShiftCodeLocked;
+
+  /// No description provided for @errorShiftCodeLockedUntil.
+  ///
+  /// In ar, this message translates to:
+  /// **'كتبت أكواد غلط كتير، جرّب تاني الساعة {time}'**
+  String errorShiftCodeLockedUntil(String time);
+
+  /// No description provided for @errorFleetOff.
+  ///
+  /// In ar, this message translates to:
+  /// **'خدمة مناديب جبها مقفولة دلوقتي، كلّم الإدارة'**
+  String get errorFleetOff;
+
+  /// No description provided for @errorOpenOrder.
+  ///
+  /// In ar, this message translates to:
+  /// **'معاك طلب لسه مفتوح، خلّصه الأول وبعدين سلّم المركبة'**
+  String get errorOpenOrder;
+
+  /// No description provided for @errorShiftChanged.
+  ///
+  /// In ar, this message translates to:
+  /// **'حالة الوردية اتغيّرت، راجع آخر حالة'**
+  String get errorShiftChanged;
+
+  /// No description provided for @errorShiftPhotoMissing.
+  ///
+  /// In ar, this message translates to:
+  /// **'فيه صورة ناقصة، صوّرها وابعت تاني'**
+  String get errorShiftPhotoMissing;
+
+  /// No description provided for @errorPhotosUnavailable.
+  ///
+  /// In ar, this message translates to:
+  /// **'رفع الصور مش متاح دلوقتي، كلّم الإدارة'**
+  String get errorPhotosUnavailable;
+
+  /// No description provided for @errorOdometerLow.
+  ///
+  /// In ar, this message translates to:
+  /// **'قراءة العداد أقل من آخر قراءة ({km})، راجعها'**
+  String errorOdometerLow(String km);
+
+  /// No description provided for @errorOdometerJump.
+  ///
+  /// In ar, this message translates to:
+  /// **'قراءة العداد بعيدة عن آخر قراءة ({km})، راجعها وأكدها'**
+  String errorOdometerJump(String km);
+
+  /// No description provided for @errorOdometerWrong.
+  ///
+  /// In ar, this message translates to:
+  /// **'راجع قراءة العداد'**
+  String get errorOdometerWrong;
 }
 
 class _AppLocalizationsDelegate

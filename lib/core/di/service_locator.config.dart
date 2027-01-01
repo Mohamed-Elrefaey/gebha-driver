@@ -84,7 +84,7 @@ import 'package:gebha_driver/features/auth/data/repo/auth_repo_imp.dart'
 import 'package:gebha_driver/features/auth/domain/repo/auth_data_source_interface.dart'
     as _i287;
 import 'package:gebha_driver/features/auth/domain/repo/auth_repo_interface.dart'
-    as _i265;
+    as _i266;
 import 'package:gebha_driver/features/auth/domain/use_case/complete_profile_use_case.dart'
     as _i985;
 import 'package:gebha_driver/features/auth/domain/use_case/resend_code_use_case.dart'
@@ -185,6 +185,22 @@ import 'package:gebha_driver/features/errands/presentation/view_model/proof_cubi
     as _i504;
 import 'package:gebha_driver/features/errands/presentation/view_model/server_clock_cubit.dart'
     as _i387;
+import 'package:gebha_driver/features/fleet/data/repo/shift_code_data_source_imp.dart'
+    as _i984;
+import 'package:gebha_driver/features/fleet/data/repo/shift_code_repo_imp.dart'
+    as _i867;
+import 'package:gebha_driver/features/fleet/domain/repo/shift_code_data_source_interface.dart'
+    as _i262;
+import 'package:gebha_driver/features/fleet/domain/repo/shift_code_repo_interface.dart'
+    as _i88;
+import 'package:gebha_driver/features/fleet/domain/use_case/sign_in_with_shift_code_use_case.dart'
+    as _i265;
+import 'package:gebha_driver/features/fleet/domain/use_case/watch_fleet_enabled_use_case.dart'
+    as _i1059;
+import 'package:gebha_driver/features/fleet/presentation/view_model/fleet_enabled_cubit.dart'
+    as _i358;
+import 'package:gebha_driver/features/fleet/presentation/view_model/shift_code_cubit.dart'
+    as _i187;
 import 'package:gebha_driver/features/notifications/data/repo/notifications_data_source_imp.dart'
     as _i547;
 import 'package:gebha_driver/features/notifications/data/repo/notifications_repo_imp.dart'
@@ -544,6 +560,13 @@ extension GetItInjectableX on _i174.GetIt {
       () => registerModule.orderPhotos(gh<_i1063.TrialPhotos>()),
     );
     gh.factory<_i794.AccessCubit>(() => _i794.AccessCubit(gh<_i215.Session>()));
+    gh.lazySingleton<_i262.ShiftCodeDataSource>(
+      () => _i984.FirebaseShiftCodeDataSource(
+        gh<_i59.FirebaseAuth>(),
+        gh<_i974.FirebaseFirestore>(),
+        gh<_i87.CallableClient>(),
+      ),
+    );
     gh.lazySingleton<_i310.ApplicationRepo>(
       () => _i294.ApplicationRepoImpl(gh<_i1073.ApplicationDataSource>()),
     );
@@ -587,6 +610,9 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i974.FirebaseFirestore>(),
         gh<_i892.FirebaseMessaging>(),
       ),
+    );
+    gh.lazySingleton<_i88.ShiftCodeRepo>(
+      () => _i867.ShiftCodeRepoImpl(gh<_i262.ShiftCodeDataSource>()),
     );
     gh.lazySingleton<_i963.SignupPhotoDataSource>(
       () => _i855.DeviceSignupPhotoDataSource(
@@ -646,6 +672,12 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i639.UnreadCountCubit>(
       () => _i639.UnreadCountCubit(gh<_i893.WatchUnreadCountUseCase>()),
     );
+    gh.factory<_i265.SignInWithShiftCodeUseCase>(
+      () => _i265.SignInWithShiftCodeUseCase(gh<_i88.ShiftCodeRepo>()),
+    );
+    gh.factory<_i1059.WatchFleetEnabledUseCase>(
+      () => _i1059.WatchFleetEnabledUseCase(gh<_i88.ShiftCodeRepo>()),
+    );
     gh.lazySingleton<_i290.ErrandsDataSource>(
       () => _i673.FirebaseErrandsDataSource(
         gh<_i59.FirebaseAuth>(),
@@ -655,7 +687,7 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i283.PhotoUploader>(),
       ),
     );
-    gh.lazySingleton<_i265.AuthRepo>(
+    gh.lazySingleton<_i266.AuthRepo>(
       () => _i976.AuthRepoImpl(gh<_i287.AuthDataSource>()),
     );
     gh.lazySingleton<_i125.AccountDataSource>(
@@ -700,25 +732,25 @@ extension GetItInjectableX on _i174.GetIt {
       ),
     );
     gh.factory<_i985.CompleteProfileUseCase>(
-      () => _i985.CompleteProfileUseCase(gh<_i265.AuthRepo>()),
+      () => _i985.CompleteProfileUseCase(gh<_i266.AuthRepo>()),
     );
     gh.factory<_i208.ResendCodeUseCase>(
-      () => _i208.ResendCodeUseCase(gh<_i265.AuthRepo>()),
+      () => _i208.ResendCodeUseCase(gh<_i266.AuthRepo>()),
     );
     gh.factory<_i715.ResetPasswordUseCase>(
-      () => _i715.ResetPasswordUseCase(gh<_i265.AuthRepo>()),
+      () => _i715.ResetPasswordUseCase(gh<_i266.AuthRepo>()),
     );
     gh.factory<_i84.SendResetCodeUseCase>(
-      () => _i84.SendResetCodeUseCase(gh<_i265.AuthRepo>()),
+      () => _i84.SendResetCodeUseCase(gh<_i266.AuthRepo>()),
     );
     gh.factory<_i32.SignInWithPasswordUseCase>(
-      () => _i32.SignInWithPasswordUseCase(gh<_i265.AuthRepo>()),
+      () => _i32.SignInWithPasswordUseCase(gh<_i266.AuthRepo>()),
     );
     gh.factory<_i1021.StartLoginUseCase>(
-      () => _i1021.StartLoginUseCase(gh<_i265.AuthRepo>()),
+      () => _i1021.StartLoginUseCase(gh<_i266.AuthRepo>()),
     );
     gh.factory<_i96.VerifyCodeUseCase>(
-      () => _i96.VerifyCodeUseCase(gh<_i265.AuthRepo>()),
+      () => _i96.VerifyCodeUseCase(gh<_i266.AuthRepo>()),
     );
     gh.factory<_i711.VerifyPhoneCubit>(
       () => _i711.VerifyPhoneCubit(
@@ -839,11 +871,17 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i67.SaveVisitedStopsUseCase>(),
       ),
     );
+    gh.factory<_i187.ShiftCodeCubit>(
+      () => _i187.ShiftCodeCubit(gh<_i265.SignInWithShiftCodeUseCase>()),
+    );
     gh.lazySingleton<_i495.SignupRepo>(
       () => _i331.SignupRepoImpl(
         gh<_i270.SignupDataSource>(),
         gh<_i963.SignupPhotoDataSource>(),
       ),
+    );
+    gh.factory<_i358.FleetEnabledCubit>(
+      () => _i358.FleetEnabledCubit(gh<_i1059.WatchFleetEnabledUseCase>()),
     );
     gh.factory<_i387.ServerClockCubit>(
       () => _i387.ServerClockCubit(gh<_i1004.ReadServerClockUseCase>()),

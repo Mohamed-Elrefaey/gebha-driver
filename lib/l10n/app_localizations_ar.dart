@@ -2352,4 +2352,80 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get fleetSessionEnded =>
       'دخولك على الموبايل ده انتهى. لو ورديتك لسه شغالة، اطلب كود جديد من الإدارة';
+
+  @override
+  String get fleetDrivers => 'مناديب جبها';
+
+  @override
+  String get shiftCode => 'كود الوردية';
+
+  @override
+  String get shiftCodeHint =>
+      'اكتب الكود اللي خدته من الإدارة عشان تبدأ ورديتك';
+
+  @override
+  String get shiftCodeEnter => 'ادخل الوردية';
+
+  @override
+  String get shiftCodeOnceTitle => 'الكود بيشتغل مرة واحدة';
+
+  @override
+  String get shiftCodeOnceMessage =>
+      'ومدته قصيرة. لو انتهى أو مش شغال، اطلب كود جديد من الإدارة';
+
+  @override
+  String get errorShiftCode =>
+      'الكود مش شغال، راجعه أو اطلب كود جديد من الإدارة';
+
+  @override
+  String errorShiftCodeTriesLeft(int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: 'الكود مش شغال، راجعه. فاضل لك $left محاولة',
+      few: 'الكود مش شغال، راجعه. فاضل لك $left محاولات',
+      two: 'الكود مش شغال، راجعه. فاضل لك محاولتين',
+      one: 'الكود مش شغال، راجعه. فاضل لك محاولة واحدة',
+      zero: 'الكود مش شغال، والمحاولات خلصت. اطلب كود جديد من الإدارة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get errorShiftCodeLocked =>
+      'كتبت أكواد غلط كتير، استنى شوية وجرّب تاني';
+
+  @override
+  String errorShiftCodeLockedUntil(String time) {
+    return 'كتبت أكواد غلط كتير، جرّب تاني الساعة $time';
+  }
+
+  @override
+  String get errorFleetOff => 'خدمة مناديب جبها مقفولة دلوقتي، كلّم الإدارة';
+
+  @override
+  String get errorOpenOrder =>
+      'معاك طلب لسه مفتوح، خلّصه الأول وبعدين سلّم المركبة';
+
+  @override
+  String get errorShiftChanged => 'حالة الوردية اتغيّرت، راجع آخر حالة';
+
+  @override
+  String get errorShiftPhotoMissing => 'فيه صورة ناقصة، صوّرها وابعت تاني';
+
+  @override
+  String get errorPhotosUnavailable => 'رفع الصور مش متاح دلوقتي، كلّم الإدارة';
+
+  @override
+  String errorOdometerLow(String km) {
+    return 'قراءة العداد أقل من آخر قراءة ($km)، راجعها';
+  }
+
+  @override
+  String errorOdometerJump(String km) {
+    return 'قراءة العداد بعيدة عن آخر قراءة ($km)، راجعها وأكدها';
+  }
+
+  @override
+  String get errorOdometerWrong => 'راجع قراءة العداد';
 }
