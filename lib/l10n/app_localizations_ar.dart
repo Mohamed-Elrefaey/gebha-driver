@@ -2428,4 +2428,119 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get errorOdometerWrong => 'راجع قراءة العداد';
+
+  @override
+  String get myShift => 'ورديتي';
+
+  @override
+  String get shiftSettings => 'الإعدادات';
+
+  @override
+  String get shiftAwaitingPickup => 'مستنيين تستلم المركبة';
+
+  @override
+  String get shiftActive => 'ورديتك شغالة';
+
+  @override
+  String get shiftReturning => 'بتسلّم المركبة';
+
+  @override
+  String get shiftSettling => 'ورديتك بتتراجع';
+
+  @override
+  String get shiftClosed =>
+      'الإدارة قفلت ورديتك. لورديتك الجاية هتاخد كود جديد';
+
+  @override
+  String get shiftCancelled =>
+      'الوردية دي اتلغت. كلّم الإدارة لو محتاج كود جديد';
+
+  @override
+  String get shiftNextPickup =>
+      'الخطوة الجاية: تصوّر العداد والبنزين والمركبة من كل ناحية، وتأكد الاستلام';
+
+  @override
+  String get shiftNextWork =>
+      'لما تخلّص شغلك، افتح الإعدادات واضغط «تسليم المركبة»';
+
+  @override
+  String get shiftNextReturn =>
+      'الخطوة الجاية: تركن المركبة، وتصوّرها هي والعداد والبنزين، وتأكد التسليم';
+
+  @override
+  String get shiftNextReview =>
+      'سلّمت المركبة، والإدارة بتراجعها. هتخرج لوحدك لما الوردية تتقفل';
+
+  @override
+  String get shiftPhotosNotReadyTitle => 'خطوة التصوير لسه مش جاهزة';
+
+  @override
+  String get shiftPhotosNotReadyMessage =>
+      'مش هتقدر تصوّر أو تأكد من التطبيق دلوقتي. كلّم الإدارة وهي تقولك تعمل إيه';
+
+  @override
+  String get shiftStepPickup => 'استلام المركبة';
+
+  @override
+  String get shiftStepWork => 'الشغل';
+
+  @override
+  String get shiftStepReturn => 'تسليم المركبة';
+
+  @override
+  String get shiftStepReview => 'مراجعة الإدارة';
+
+  @override
+  String get shiftStepDone => 'خلص';
+
+  @override
+  String get shiftStepNow => 'دلوقتي';
+
+  @override
+  String get shiftStepLater => 'بعدين';
+
+  @override
+  String get shiftVehicle => 'المركبة';
+
+  @override
+  String get shiftVehicleType => 'النوع';
+
+  @override
+  String get shiftVehicleModel => 'الموديل';
+
+  @override
+  String get shiftLastKm => 'آخر قراءة للعداد';
+
+  @override
+  String get shiftStartKm => 'العداد عند الاستلام';
+
+  @override
+  String get shiftDriver => 'بياناتك';
+
+  @override
+  String get shiftDriverName => 'الاسم';
+
+  @override
+  String get shiftLicenseUntil => 'رخصتك سارية لحد';
+
+  @override
+  String get shiftStartedAt => 'بدأت الوردية';
+
+  @override
+  String get returnVehicle => 'تسليم المركبة';
+
+  @override
+  String get returnHint => 'لما تخلّص طلباتك كلها، ابدأ التسليم من هنا';
+
+  @override
+  String get returnBeforePickup => 'هتقدر تسلّم المركبة بعد ما تأكد استلامها';
+
+  @override
+  String get returnStartedHint => 'بدأت التسليم. لو هتكمّل شغل، ارجع للوردية';
+
+  @override
+  String get returnCancel => 'ارجع للوردية';
+
+  @override
+  String get shiftNoSignOut => 'هتفضل داخل لحد ما الإدارة تقفل الوردية';
 }

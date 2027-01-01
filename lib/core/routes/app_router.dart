@@ -54,8 +54,13 @@ import 'package:gebha_driver/features/orders/presentation/view_model/order_photo
 import 'package:gebha_driver/features/orders/presentation/view_model/orders_board_cubit.dart';
 import 'package:gebha_driver/features/orders/presentation/view_model/route_cubit.dart';
 import 'package:gebha_driver/features/fleet/presentation/view/screens/shift_code_screen.dart';
+import 'package:gebha_driver/features/fleet/presentation/view/screens/shift_screen.dart';
+import 'package:gebha_driver/features/fleet/presentation/view/screens/shift_settings_screen.dart';
+import 'package:gebha_driver/features/fleet/presentation/view_model/fleet_driver_cubit.dart';
 import 'package:gebha_driver/features/fleet/presentation/view_model/fleet_enabled_cubit.dart';
 import 'package:gebha_driver/features/fleet/presentation/view_model/shift_code_cubit.dart';
+import 'package:gebha_driver/features/fleet/presentation/view_model/shift_cubit.dart';
+import 'package:gebha_driver/features/fleet/presentation/view_model/vehicle_return_cubit.dart';
 import 'package:gebha_driver/features/signup/presentation/view/screens/signup_screen.dart';
 import 'package:gebha_driver/features/signup/presentation/view_model/save_draft_cubit.dart';
 import 'package:gebha_driver/features/signup/presentation/view_model/signup_cubit.dart';
@@ -99,6 +104,20 @@ abstract final class AppRouter {
     AppRoutes.shiftCode: (_) => BlocProvider(
       create: (_) => serviceLocator<ShiftCodeCubit>(),
       child: const ShiftCodeScreen(),
+    ),
+    AppRoutes.shift: (_) => MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (_) => serviceLocator<ShiftCubit>()..load()),
+        BlocProvider(create: (_) => serviceLocator<FleetDriverCubit>()..load()),
+      ],
+      child: const AppUpdateNotice(child: ShiftScreen()),
+    ),
+    AppRoutes.shiftSettings: (_) => MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (_) => serviceLocator<ShiftCubit>()..load()),
+        BlocProvider(create: (_) => serviceLocator<VehicleReturnCubit>()),
+      ],
+      child: const ShiftSettingsScreen(),
     ),
     AppRoutes.password: (context) => BlocProvider(
       create: (_) => serviceLocator<PasswordCubit>(),

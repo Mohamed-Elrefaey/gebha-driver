@@ -2513,4 +2513,122 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errorOdometerWrong => 'Check the odometer reading';
+
+  @override
+  String get myShift => 'My shift';
+
+  @override
+  String get shiftSettings => 'Settings';
+
+  @override
+  String get shiftAwaitingPickup => 'Waiting for you to take the vehicle';
+
+  @override
+  String get shiftActive => 'Your shift is on';
+
+  @override
+  String get shiftReturning => 'Handing the vehicle in';
+
+  @override
+  String get shiftSettling => 'Your shift is being reviewed';
+
+  @override
+  String get shiftClosed =>
+      'The management closed your shift. You get a new code for the next one';
+
+  @override
+  String get shiftCancelled =>
+      'This shift was cancelled. Call the management if you need a new code';
+
+  @override
+  String get shiftNextPickup =>
+      'Next: photograph the odometer, the fuel and every side of the vehicle, then confirm that you took it';
+
+  @override
+  String get shiftNextWork =>
+      'When you finish, open the settings and tap “Hand in the vehicle”';
+
+  @override
+  String get shiftNextReturn =>
+      'Next: park the vehicle, photograph it with the odometer and the fuel, then confirm that you handed it in';
+
+  @override
+  String get shiftNextReview =>
+      'You handed the vehicle in, and the management is checking it. You will be signed out when the shift is closed';
+
+  @override
+  String get shiftPhotosNotReadyTitle => 'The photos step is not ready yet';
+
+  @override
+  String get shiftPhotosNotReadyMessage =>
+      'You cannot take the photos or confirm from the app for now. Call the management, and they will tell you what to do';
+
+  @override
+  String get shiftStepPickup => 'Take the vehicle';
+
+  @override
+  String get shiftStepWork => 'Work';
+
+  @override
+  String get shiftStepReturn => 'Hand the vehicle in';
+
+  @override
+  String get shiftStepReview => 'Review by the management';
+
+  @override
+  String get shiftStepDone => 'Done';
+
+  @override
+  String get shiftStepNow => 'Now';
+
+  @override
+  String get shiftStepLater => 'Later';
+
+  @override
+  String get shiftVehicle => 'The vehicle';
+
+  @override
+  String get shiftVehicleType => 'Type';
+
+  @override
+  String get shiftVehicleModel => 'Model';
+
+  @override
+  String get shiftLastKm => 'Last odometer reading';
+
+  @override
+  String get shiftStartKm => 'Odometer when you took it';
+
+  @override
+  String get shiftDriver => 'Your details';
+
+  @override
+  String get shiftDriverName => 'Name';
+
+  @override
+  String get shiftLicenseUntil => 'Your license is valid until';
+
+  @override
+  String get shiftStartedAt => 'The shift started';
+
+  @override
+  String get returnVehicle => 'Hand in the vehicle';
+
+  @override
+  String get returnHint => 'When all your orders are finished, start from here';
+
+  @override
+  String get returnBeforePickup =>
+      'You can hand the vehicle in after you confirm that you took it';
+
+  @override
+  String get returnStartedHint =>
+      'You started handing it in. If you will go on working, go back to the shift';
+
+  @override
+  String get returnCancel => 'Back to the shift';
+
+  @override
+  String get shiftNoSignOut =>
+      'You stay signed in until the management closes the shift';
 }

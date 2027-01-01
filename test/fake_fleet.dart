@@ -3,11 +3,23 @@ import 'dart:async';
 import 'package:gebha_driver/core/di/service_locator.dart';
 import 'package:gebha_driver/core/networking/result_api.dart';
 import 'package:gebha_driver/core/session/session.dart';
+import 'package:gebha_driver/features/fleet/domain/entities/fleet_driver.dart';
+import 'package:gebha_driver/features/fleet/domain/entities/shift.dart';
 import 'package:gebha_driver/features/fleet/domain/repo/shift_code_repo_interface.dart';
+import 'package:gebha_driver/features/fleet/domain/repo/shift_repo_interface.dart';
+import 'package:gebha_driver/features/fleet/domain/use_case/cancel_return_use_case.dart';
 import 'package:gebha_driver/features/fleet/domain/use_case/sign_in_with_shift_code_use_case.dart';
+import 'package:gebha_driver/features/fleet/domain/use_case/start_return_use_case.dart';
+import 'package:gebha_driver/features/fleet/domain/use_case/watch_fleet_driver_use_case.dart';
 import 'package:gebha_driver/features/fleet/domain/use_case/watch_fleet_enabled_use_case.dart';
+import 'package:gebha_driver/features/fleet/domain/use_case/watch_session_ends_use_case.dart';
+import 'package:gebha_driver/features/fleet/domain/use_case/watch_shift_use_case.dart';
+import 'package:gebha_driver/features/fleet/presentation/view_model/fleet_driver_cubit.dart';
 import 'package:gebha_driver/features/fleet/presentation/view_model/fleet_enabled_cubit.dart';
 import 'package:gebha_driver/features/fleet/presentation/view_model/shift_code_cubit.dart';
+import 'package:gebha_driver/features/fleet/presentation/view_model/shift_cubit.dart';
+import 'package:gebha_driver/features/fleet/presentation/view_model/vehicle_return_cubit.dart';
+import 'package:gebha_driver/features/signup/domain/entities/driver_application.dart';
 
 import 'fakes.dart';
 
@@ -38,8 +50,102 @@ class FakeShiftCodeRepo implements ShiftCodeRepo {
   }
 }
 
-void registerFleet(FakeShiftCodeRepo codes) {
+const vehicle = ShiftVehicle(
+  type: DriverVehicle.motorcycle,
+  model: 'هوندا 150',
+  plateNumber: 'أ ب ج 1234',
+);
+
+/// An active shift unless a test changes it. The server sends each change.
+class FakeShiftRepo implements ShiftRepo {
+  ResultApi<Shift>? shift = Success(shiftIn(ShiftStatus.active));
+  ResultApi<FleetDriver>? driver = Success(
+    FleetDriver(phone: '00201001234567', licenseExpiry: DateTime(2028, 5, 1)),
+  );
+  final _changes = StreamController<void>.broadcast(sync: true);
+  final ends = StreamController<DateTime>.broadcast(sync: true);
+
+  /// Keeps the next action waiting when not null.
+  Completer<void>? gate;
+  ResultApi<void> answer = const Success(null);
+  final List<String> actions = [];
+
+  static Shift shiftIn(ShiftStatus status, {bool isMySession = true}) => Shift(
+    id: 's1',
+    status: status,
+    driverName: 'محمد أحمد',
+    vehicle: vehicle,
+    isMySession: isMySession,
+    lastOdometerKm: 44700,
+    startKm: status == ShiftStatus.awaitingPickup ? null : 44710,
+    startedAt: status == ShiftStatus.awaitingPickup
+        ? null
+        : DateTime(2027, 1, 1, 9),
+  );
+
+  void send(ResultApi<Shift> shift) {
+    this.shift = shift;
+    _changes.add(null);
+  }
+
+  void move(ShiftStatus status) => send(Success(shiftIn(status)));
+
+  @override
+  Stream<ResultApi<Shift>> watchShift() => Stream.multi((controller) {
+    void send() {
+      if (shift case final shift?) controller.add(shift);
+    }
+
+    send();
+    final subscription = _changes.stream.listen((_) => send());
+    controller.onCancel = subscription.cancel;
+  });
+
+  @override
+  Stream<ResultApi<FleetDriver>> watchDriver() => switch (driver) {
+    final driver? => Stream.value(driver),
+    null => StreamController<ResultApi<FleetDriver>>().stream,
+  };
+
+  @override
+  Stream<DateTime> get sessionEnds => ends.stream;
+
+  @override
+  Future<ResultApi<void>> startReturn() =>
+      _act('startReturn', ShiftStatus.returning);
+
+  @override
+  Future<ResultApi<void>> cancelReturn() =>
+      _act('cancelReturn', ShiftStatus.active);
+
+  Future<ResultApi<void>> _act(String action, ShiftStatus next) async {
+    actions.add(action);
+    await gate?.future;
+    if (answer is Success) move(next);
+    return answer;
+  }
+}
+
+void registerFleet(
+  Session session,
+  FakeShiftCodeRepo codes,
+  FakeShiftRepo shifts,
+) {
   serviceLocator
     ..registerFactory(() => FleetEnabledCubit(WatchFleetEnabledUseCase(codes)))
-    ..registerFactory(() => ShiftCodeCubit(SignInWithShiftCodeUseCase(codes)));
+    ..registerFactory(() => ShiftCodeCubit(SignInWithShiftCodeUseCase(codes)))
+    ..registerFactory(
+      () => ShiftCubit(
+        WatchShiftUseCase(shifts),
+        WatchSessionEndsUseCase(shifts),
+        session,
+      ),
+    )
+    ..registerFactory(() => FleetDriverCubit(WatchFleetDriverUseCase(shifts)))
+    ..registerFactory(
+      () => VehicleReturnCubit(
+        StartReturnUseCase(shifts),
+        CancelReturnUseCase(shifts),
+      ),
+    );
 }

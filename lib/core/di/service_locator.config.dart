@@ -189,18 +189,42 @@ import 'package:gebha_driver/features/fleet/data/repo/shift_code_data_source_imp
     as _i984;
 import 'package:gebha_driver/features/fleet/data/repo/shift_code_repo_imp.dart'
     as _i867;
+import 'package:gebha_driver/features/fleet/data/repo/shift_data_source_imp.dart'
+    as _i296;
+import 'package:gebha_driver/features/fleet/data/repo/shift_repo_imp.dart'
+    as _i745;
 import 'package:gebha_driver/features/fleet/domain/repo/shift_code_data_source_interface.dart'
     as _i262;
 import 'package:gebha_driver/features/fleet/domain/repo/shift_code_repo_interface.dart'
     as _i88;
+import 'package:gebha_driver/features/fleet/domain/repo/shift_data_source_interface.dart'
+    as _i281;
+import 'package:gebha_driver/features/fleet/domain/repo/shift_repo_interface.dart'
+    as _i992;
+import 'package:gebha_driver/features/fleet/domain/use_case/cancel_return_use_case.dart'
+    as _i368;
 import 'package:gebha_driver/features/fleet/domain/use_case/sign_in_with_shift_code_use_case.dart'
     as _i265;
+import 'package:gebha_driver/features/fleet/domain/use_case/start_return_use_case.dart'
+    as _i129;
+import 'package:gebha_driver/features/fleet/domain/use_case/watch_fleet_driver_use_case.dart'
+    as _i219;
 import 'package:gebha_driver/features/fleet/domain/use_case/watch_fleet_enabled_use_case.dart'
     as _i1059;
+import 'package:gebha_driver/features/fleet/domain/use_case/watch_session_ends_use_case.dart'
+    as _i311;
+import 'package:gebha_driver/features/fleet/domain/use_case/watch_shift_use_case.dart'
+    as _i576;
+import 'package:gebha_driver/features/fleet/presentation/view_model/fleet_driver_cubit.dart'
+    as _i522;
 import 'package:gebha_driver/features/fleet/presentation/view_model/fleet_enabled_cubit.dart'
     as _i358;
 import 'package:gebha_driver/features/fleet/presentation/view_model/shift_code_cubit.dart'
     as _i187;
+import 'package:gebha_driver/features/fleet/presentation/view_model/shift_cubit.dart'
+    as _i643;
+import 'package:gebha_driver/features/fleet/presentation/view_model/vehicle_return_cubit.dart'
+    as _i894;
 import 'package:gebha_driver/features/notifications/data/repo/notifications_data_source_imp.dart'
     as _i547;
 import 'package:gebha_driver/features/notifications/data/repo/notifications_repo_imp.dart'
@@ -707,6 +731,14 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i975.TrackingDataSource>(),
       ),
     );
+    gh.lazySingleton<_i281.ShiftDataSource>(
+      () => _i296.FirebaseShiftDataSource(
+        gh<_i215.Session>(),
+        gh<_i59.FirebaseAuth>(),
+        gh<_i974.FirebaseFirestore>(),
+        gh<_i87.CallableClient>(),
+      ),
+    );
     gh.factory<_i1055.GetOrderPhotoUseCase>(
       () => _i1055.GetOrderPhotoUseCase(gh<_i942.OrderPhotosRepo>()),
     );
@@ -964,6 +996,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i753.WithdrawItemChangeUseCase>(
       () => _i753.WithdrawItemChangeUseCase(gh<_i615.OrdersRepo>()),
     );
+    gh.lazySingleton<_i992.ShiftRepo>(
+      () => _i745.ShiftRepoImpl(gh<_i281.ShiftDataSource>()),
+    );
     gh.factory<_i565.ReceivedPushCubit>(
       () => _i565.ReceivedPushCubit(
         gh<_i1022.WatchReceivedPushUseCase>(),
@@ -1131,6 +1166,21 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i690.AddDeliveryProofUseCase>(),
       ),
     );
+    gh.factory<_i368.CancelReturnUseCase>(
+      () => _i368.CancelReturnUseCase(gh<_i992.ShiftRepo>()),
+    );
+    gh.factory<_i129.StartReturnUseCase>(
+      () => _i129.StartReturnUseCase(gh<_i992.ShiftRepo>()),
+    );
+    gh.factory<_i219.WatchFleetDriverUseCase>(
+      () => _i219.WatchFleetDriverUseCase(gh<_i992.ShiftRepo>()),
+    );
+    gh.factory<_i311.WatchSessionEndsUseCase>(
+      () => _i311.WatchSessionEndsUseCase(gh<_i992.ShiftRepo>()),
+    );
+    gh.factory<_i576.WatchShiftUseCase>(
+      () => _i576.WatchShiftUseCase(gh<_i992.ShiftRepo>()),
+    );
     gh.factory<_i462.OrderActionCubit>(
       () => _i462.OrderActionCubit(
         gh<_i575.AcceptOrderUseCase>(),
@@ -1146,6 +1196,13 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i300.AccountCubit(
         gh<_i123.WatchProfileUseCase>(),
         gh<_i571.SetNewOrdersUseCase>(),
+      ),
+    );
+    gh.factory<_i643.ShiftCubit>(
+      () => _i643.ShiftCubit(
+        gh<_i576.WatchShiftUseCase>(),
+        gh<_i311.WatchSessionEndsUseCase>(),
+        gh<_i215.Session>(),
       ),
     );
     gh.factory<_i338.SupportChatCubit>(
@@ -1244,6 +1301,12 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i511.WatchWalletSettingsUseCase>(),
       ),
     );
+    gh.factory<_i894.VehicleReturnCubit>(
+      () => _i894.VehicleReturnCubit(
+        gh<_i129.StartReturnUseCase>(),
+        gh<_i368.CancelReturnUseCase>(),
+      ),
+    );
     gh.factory<_i696.SubmitApplicationCubit>(
       () => _i696.SubmitApplicationCubit(gh<_i657.SubmitApplicationUseCase>()),
     );
@@ -1252,6 +1315,9 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i738.WatchApplicationUseCase>(),
         gh<_i113.SaveStepUseCase>(),
       ),
+    );
+    gh.factory<_i522.FleetDriverCubit>(
+      () => _i522.FleetDriverCubit(gh<_i219.WatchFleetDriverUseCase>()),
     );
     gh.factory<_i114.SettlementCubit>(
       () => _i114.SettlementCubit(gh<_i322.WatchSettledUseCase>()),

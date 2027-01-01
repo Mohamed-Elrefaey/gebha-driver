@@ -22,6 +22,8 @@ abstract final class FirestoreCollections {
   static const String ledgerStates = 'ledgerStates';
   static const String walletRequests = 'walletRequests';
   static const String presence = 'presence';
+  static const String shifts = 'shifts';
+  static const String fleetDrivers = 'fleetDrivers';
 }
 
 /// Paths and ids of documents that always have the same place.

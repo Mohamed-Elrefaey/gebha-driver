@@ -12,6 +12,7 @@ import 'package:gebha_driver/features/auth/presentation/view/screens/login_scree
 import 'package:gebha_driver/features/fleet/data/repo/shift_code_data_source_imp.dart';
 import 'package:gebha_driver/features/fleet/data/repo/shift_code_repo_imp.dart';
 import 'package:gebha_driver/features/fleet/presentation/view/screens/shift_code_screen.dart';
+import 'package:gebha_driver/features/fleet/presentation/view/screens/shift_screen.dart';
 import 'package:gebha_driver/features/fleet/presentation/view/widget/fleet_login_button.dart';
 import 'package:gebha_driver/features/fleet/presentation/view/widget/shift_code_field.dart';
 import 'package:http/testing.dart';
@@ -314,6 +315,7 @@ void main() {
       await tapText(tester, 'ادخل الوردية');
       expect(app.shiftCodes.codes, ['WXYZ6789', FakeShiftCodeRepo.rightCode]);
       expect(app.session.access, AccountAccess.fleetDriver);
+      expect(find.byType(ShiftScreen), findsOneWidget);
       expect(find.byType(LoginScreen), findsNothing);
       expect(find.byType(ShiftCodeScreen), findsNothing);
     });
