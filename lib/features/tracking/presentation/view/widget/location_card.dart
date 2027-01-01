@@ -11,10 +11,13 @@ import 'package:material_ui/material_ui.dart';
 /// Explains why the location is needed and asks for it. Takes no space once the
 /// driver has allowed it.
 class LocationCard extends StatelessWidget {
-  const LocationCard({super.key, required this.hasOpenOrder});
+  const LocationCard({super.key, required this.hasOpenOrder, this.reason});
 
   /// A customer is waiting to see the driver on the map.
   final bool hasOpenOrder;
+
+  /// The title and message in place of the ones about orders.
+  final (String, String)? reason;
 
   @override
   Widget build(BuildContext context) {
@@ -28,7 +31,9 @@ class LocationCard extends StatelessWidget {
       child: Column(
         spacing: AppSpacing.sm,
         children: [
-          if (hasOpenOrder)
+          if (reason case (final title, final message))
+            AppBanner(title: title, message: message)
+          else if (hasOpenOrder)
             AppBanner(
               title: context.l10n.locationForCustomerTitle,
               message: context.l10n.locationForCustomerMessage,

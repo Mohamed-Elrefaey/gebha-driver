@@ -2557,13 +2557,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'You handed the vehicle in, and the management is checking it. You will be signed out when the shift is closed';
 
   @override
-  String get shiftPhotosNotReadyTitle => 'The photos step is not ready yet';
-
-  @override
-  String get shiftPhotosNotReadyMessage =>
-      'You cannot take the photos or confirm from the app for now. Call the management, and they will tell you what to do';
-
-  @override
   String get shiftStepPickup => 'Take the vehicle';
 
   @override
@@ -2649,4 +2642,136 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get shiftWorkRefusedTitle => 'What you sent needs a check';
+
+  @override
+  String get vehiclePhotosPickup => 'Photograph the vehicle and take it';
+
+  @override
+  String get vehiclePhotosReturn => 'Photograph the vehicle and hand it in';
+
+  @override
+  String get vehicleConfirmPickup => 'Confirm the pickup';
+
+  @override
+  String get vehicleConfirmReturn => 'Confirm the return';
+
+  @override
+  String vehicleFormStep(int number, int count, String page) {
+    return 'Step $number of $count: $page';
+  }
+
+  @override
+  String get vehicleOdometer => 'Odometer';
+
+  @override
+  String get vehicleFuel => 'Fuel';
+
+  @override
+  String get vehicleSides => 'Every side of the vehicle';
+
+  @override
+  String get vehicleReview => 'Review';
+
+  @override
+  String get vehicleReviewHint =>
+      'Check the photos and numbers. Tap anything that is wrong to change it';
+
+  @override
+  String get vehiclePhotoOdometer => 'Photo of the odometer';
+
+  @override
+  String get vehiclePhotoOdometerHint => 'Get close enough to read every digit';
+
+  @override
+  String get vehiclePhotoFuel => 'Photo of the fuel gauge';
+
+  @override
+  String get vehiclePhotoFuelHint => 'Turn the key on so the gauge shows';
+
+  @override
+  String get vehiclePhotoFront => 'Photo of the front';
+
+  @override
+  String get vehiclePhotoBack => 'Photo of the back';
+
+  @override
+  String get vehiclePhotoLeft => 'Photo of the left side';
+
+  @override
+  String get vehiclePhotoRight => 'Photo of the right side';
+
+  @override
+  String get vehiclePhotoSideHint => 'Keep the whole side in the photo';
+
+  @override
+  String get vehiclePhotoPlace => 'Photo of the vehicle where it is parked';
+
+  @override
+  String get vehiclePhotoPlaceHint =>
+      'Park the vehicle, and show the place around it';
+
+  @override
+  String get vehicleOdometerReading => 'Odometer reading in kilometres';
+
+  @override
+  String get vehicleOdometerHint => 'Type the number as it shows';
+
+  @override
+  String get vehicleOdometerNeeded => 'Type the odometer reading first';
+
+  @override
+  String vehicleLastReading(String km) {
+    return 'Last reading: $km';
+  }
+
+  @override
+  String get vehicleReadingIsRight => 'It is right, send it';
+
+  @override
+  String get vehicleFuelQuestion => 'How much fuel is there?';
+
+  @override
+  String get vehicleFuelNeeded => 'Choose the fuel level first';
+
+  @override
+  String get fuelEmpty => 'Empty';
+
+  @override
+  String get fuelQuarter => '1/4';
+
+  @override
+  String get fuelHalf => '1/2';
+
+  @override
+  String get fuelThreeQuarters => '3/4';
+
+  @override
+  String get fuelFull => 'Full';
+
+  @override
+  String get vehicleFormSaved => 'Saved on the phone, and being sent now';
+
+  @override
+  String get locationForPhotosTitle => 'Show where the photos were taken';
+
+  @override
+  String get locationForPhotosMessage =>
+      'If you allow it, your location is saved with each photo you take here. You can take them without it';
+
+  @override
+  String get returnContinue => 'Go on with the return';
+
+  @override
+  String shiftWorkProgress(int sent, int total) {
+    return '$sent of $total photos sent';
+  }
+
+  @override
+  String get shiftWorkSendNow => 'Send now';
+
+  @override
+  String get shiftWorkCorrect => 'Check it and send again';
+
+  @override
+  String get vehiclePlace => 'Where it is parked';
 }

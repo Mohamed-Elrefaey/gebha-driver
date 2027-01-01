@@ -1,7 +1,22 @@
 import 'package:gebha_driver/core/utils/geo_position.dart';
 
 /// What the driver confirms with photos.
-enum ShiftStage { pickup, handIn }
+enum ShiftStage {
+  pickup([
+    ShiftPhotoKind.odometer,
+    ShiftPhotoKind.fuel,
+    ShiftPhotoKind.front,
+    ShiftPhotoKind.back,
+    ShiftPhotoKind.left,
+    ShiftPhotoKind.right,
+  ]),
+  handIn(ShiftPhotoKind.values);
+
+  const ShiftStage(this.photos);
+
+  /// One of each is needed.
+  final List<ShiftPhotoKind> photos;
+}
 
 /// The names are the values that the server takes.
 enum FuelLevel { empty, quarter, half, threeQuarters, full }
@@ -36,8 +51,8 @@ class ShiftPhoto {
   final String id;
   final ShiftPhotoKind kind;
 
-  /// Where the camera left it, and then its name in the app's own folder. The
-  /// path of that folder can change with an update.
+  /// Its name in the app's own folder. The path of that folder can change with an
+  /// update.
   final String file;
   final DateTime takenAt;
   final GeoPosition? location;
@@ -45,14 +60,15 @@ class ShiftPhoto {
   /// Null until it is uploaded.
   final UploadProof? proof;
 
-  ShiftPhoto copyWith({String? file, UploadProof? proof}) => ShiftPhoto(
-    id: id,
-    kind: kind,
-    file: file ?? this.file,
-    takenAt: takenAt,
-    location: location,
-    proof: proof ?? this.proof,
-  );
+  ShiftPhoto copyWith({GeoPosition? location, UploadProof? proof}) =>
+      ShiftPhoto(
+        id: id,
+        kind: kind,
+        file: file,
+        takenAt: takenAt,
+        location: location ?? this.location,
+        proof: proof ?? this.proof,
+      );
 }
 
 /// Why the server will not take a [ShiftWork] as it is. Trying again does not
@@ -82,6 +98,7 @@ class ShiftWork {
     this.confirmedJump = false,
     this.refusal,
     this.lastKm,
+    this.missing,
   });
 
   /// The same with every try, so that the server does it once.
@@ -102,6 +119,12 @@ class ShiftWork {
   /// The reading that the server compared with, when it refused this one.
   final int? lastKm;
 
+  /// The photo to take again, after [WorkRefusal.photoMissing].
+  final ShiftPhotoKind? missing;
+
+  /// How many photos the server can already see.
+  int get sentPhotos => photos.where((photo) => photo.proof != null).length;
+
   ShiftWork copyWith({List<ShiftPhoto>? photos}) => ShiftWork(
     requestId: requestId,
     shiftId: shiftId,
@@ -113,9 +136,14 @@ class ShiftWork {
     confirmedJump: confirmedJump,
     refusal: refusal,
     lastKm: lastKm,
+    missing: missing,
   );
 
-  ShiftWork refused(WorkRefusal refusal, {int? lastKm}) => ShiftWork(
+  ShiftWork refused(
+    WorkRefusal refusal, {
+    int? lastKm,
+    ShiftPhotoKind? missing,
+  }) => ShiftWork(
     requestId: requestId,
     shiftId: shiftId,
     stage: stage,
@@ -126,22 +154,6 @@ class ShiftWork {
     confirmedJump: confirmedJump,
     refusal: refusal,
     lastKm: lastKm,
-  );
-
-  /// After a refusal, with what the driver corrected. Other values need another
-  /// [requestId]. The photos that were uploaded stay so.
-  ShiftWork corrected({
-    required String requestId,
-    required int odometerKm,
-    required bool confirmedJump,
-  }) => ShiftWork(
-    requestId: requestId,
-    shiftId: shiftId,
-    stage: stage,
-    odometerKm: odometerKm,
-    fuel: fuel,
-    takenAt: takenAt,
-    photos: photos,
-    confirmedJump: confirmedJump,
+    missing: missing,
   );
 }

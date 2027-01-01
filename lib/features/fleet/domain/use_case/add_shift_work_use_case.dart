@@ -14,10 +14,12 @@ class AddShiftWorkUseCase {
     required int odometerKm,
     required FuelLevel fuel,
     required List<ShiftPhoto> photos,
+    bool confirmedJump = false,
   }) => _repo.add(
     stage: stage,
     odometerKm: odometerKm,
     fuel: fuel,
     photos: photos,
+    confirmedJump: confirmedJump,
   );
 }

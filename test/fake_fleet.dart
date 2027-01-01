@@ -27,6 +27,20 @@ import 'package:gebha_driver/features/fleet/presentation/view_model/shift_work_c
 import 'package:gebha_driver/features/fleet/presentation/view_model/vehicle_return_cubit.dart';
 import 'package:gebha_driver/features/signup/domain/entities/driver_application.dart';
 
+import 'package:gebha_driver/features/tracking/domain/repo/tracking_repo_interface.dart';
+import 'package:gebha_driver/features/tracking/domain/use_case/check_location_access_use_case.dart';
+import 'package:gebha_driver/features/tracking/domain/use_case/get_position_use_case.dart';
+import 'package:gebha_driver/features/fleet/domain/entities/vehicle_form.dart';
+import 'package:gebha_driver/features/fleet/domain/repo/vehicle_form_repo_interface.dart';
+import 'package:gebha_driver/features/fleet/domain/use_case/add_shift_work_use_case.dart';
+import 'package:gebha_driver/features/fleet/domain/use_case/open_vehicle_form_use_case.dart';
+import 'package:gebha_driver/features/fleet/domain/use_case/save_vehicle_form_use_case.dart';
+import 'package:gebha_driver/features/fleet/domain/use_case/take_vehicle_photo_use_case.dart';
+import 'package:gebha_driver/features/fleet/domain/use_case/take_lost_vehicle_photo_use_case.dart';
+import 'package:gebha_driver/features/fleet/domain/use_case/watch_shift_work_use_case.dart';
+import 'package:gebha_driver/features/fleet/presentation/view_model/submit_vehicle_form_cubit.dart';
+import 'package:gebha_driver/features/fleet/presentation/view_model/vehicle_form_cubit.dart';
+
 import 'fakes.dart';
 
 /// Closed unless a test opens it, as in production now.
@@ -141,6 +155,48 @@ class FakeShiftWorkRepo implements ShiftWorkRepo {
   int sends = 0;
   int forgets = 0;
 
+  final _changes = StreamController<ShiftWork?>.broadcast();
+
+  @override
+  Stream<ShiftWork?> get changes => _changes.stream;
+
+  /// Every form that was confirmed.
+  final List<ShiftWork> added = [];
+  String? addError;
+  final List<ShiftStage> discarded = [];
+
+  void change(ShiftWork? work) => _changes.add(waiting = work);
+
+  @override
+  Future<ResultApi<ShiftWork>> add({
+    required ShiftStage stage,
+    required int odometerKm,
+    required FuelLevel fuel,
+    required List<ShiftPhoto> photos,
+    bool confirmedJump = false,
+  }) async {
+    if (addError case final error?) return AppError(error);
+    final work = ShiftWork(
+      requestId: 'r${added.length}',
+      shiftId: 's1',
+      stage: stage,
+      odometerKm: odometerKm,
+      fuel: fuel,
+      takenAt: DateTime(2027),
+      photos: photos,
+      confirmedJump: confirmedJump,
+    );
+    added.add(work);
+    change(work);
+    return Success(work);
+  }
+
+  @override
+  Future<ResultApi<void>> discard(ShiftStage stage) async {
+    discarded.add(stage);
+    return const Success(null);
+  }
+
   @override
   Future<ResultApi<ShiftWork?>> getWaiting() async => Success(waiting);
 
@@ -158,9 +214,66 @@ class FakeShiftWorkRepo implements ShiftWorkRepo {
     waiting = null;
     return const Success(null);
   }
+}
+
+/// Keeps the form in memory. The camera always gives a photo unless a test
+/// changes it.
+class FakeVehicleFormRepo implements VehicleFormRepo {
+  final Map<ShiftStage, VehicleForm> forms = {};
+  final List<ShiftPhotoKind> taken = [];
+
+  /// What the camera answers with instead of a photo.
+  ResultApi<ShiftPhoto?>? camera;
+  ShiftPhoto? lost;
+
+  /// Fails the saves when not null.
+  String? saveError;
+
+  /// A form with nothing missing.
+  static VehicleForm filled(ShiftStage stage) => VehicleForm(
+    shiftId: 's1',
+    stage: stage,
+    folder: 'folder',
+    odometerKm: 44710,
+    fuel: FuelLevel.half,
+    photos: [for (final kind in stage.photos) photoOf(kind)],
+  );
+
+  static ShiftPhoto photoOf(ShiftPhotoKind kind, {String id = ''}) =>
+      ShiftPhoto(
+        id: '${kind.name}$id',
+        kind: kind,
+        file: '${kind.name}$id.jpg',
+        takenAt: DateTime(2027, 1, 1, 9),
+      );
 
   @override
-  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+  Future<ResultApi<VehicleForm>> open(ShiftStage stage) async => Success(
+    forms[stage] ?? VehicleForm(shiftId: 's1', stage: stage, folder: 'folder'),
+  );
+
+  @override
+  Future<ResultApi<void>> save(VehicleForm form) async {
+    if (saveError case final error?) return AppError(error);
+    forms[form.stage] = form;
+    return const Success(null);
+  }
+
+  @override
+  Future<ResultApi<ShiftPhoto?>> takePhoto(
+    ShiftStage stage,
+    ShiftPhotoKind kind,
+  ) async {
+    taken.add(kind);
+    return camera ?? Success(photoOf(kind, id: '${taken.length}'));
+  }
+
+  @override
+  Future<ResultApi<ShiftPhoto?>> takeLostPhoto(ShiftStage stage) async {
+    final photo = lost;
+    lost = null;
+    return Success(photo);
+  }
 }
 
 void registerFleet(
@@ -168,6 +281,8 @@ void registerFleet(
   FakeShiftCodeRepo codes,
   FakeShiftRepo shifts,
   FakeShiftWorkRepo work,
+  FakeVehicleFormRepo forms,
+  TrackingRepo tracking,
 ) {
   serviceLocator
     ..registerFactory(() => ForgetShiftWorkUseCase(work))
@@ -175,6 +290,19 @@ void registerFleet(
       () => ShiftWorkCubit(
         GetWaitingShiftWorkUseCase(work),
         SendShiftWorkUseCase(work),
+        WatchShiftWorkUseCase(work),
+      ),
+    )
+    ..registerFactory(() => SubmitVehicleFormCubit(AddShiftWorkUseCase(work)))
+    ..registerFactory(
+      () => VehicleFormCubit(
+        OpenVehicleFormUseCase(forms),
+        GetWaitingShiftWorkUseCase(work),
+        SaveVehicleFormUseCase(forms),
+        TakeVehiclePhotoUseCase(forms),
+        TakeLostVehiclePhotoUseCase(forms),
+        CheckLocationAccessUseCase(tracking),
+        GetPositionUseCase(tracking),
       ),
     )
     ..registerFactory(() => FleetEnabledCubit(WatchFleetEnabledUseCase(codes)))
@@ -189,8 +317,8 @@ void registerFleet(
     ..registerFactory(() => FleetDriverCubit(WatchFleetDriverUseCase(shifts)))
     ..registerFactory(
       () => VehicleReturnCubit(
-        StartReturnUseCase(shifts),
-        CancelReturnUseCase(shifts),
+        StartReturnUseCase(shifts, work),
+        CancelReturnUseCase(shifts, work),
       ),
     );
 }

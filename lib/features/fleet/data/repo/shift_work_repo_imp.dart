@@ -5,6 +5,7 @@ import 'package:gebha_driver/core/networking/callable_client.dart';
 import 'package:gebha_driver/core/networking/result_api.dart';
 import 'package:gebha_driver/core/session/session.dart';
 import 'package:gebha_driver/core/utils/request_id.dart';
+import 'package:gebha_driver/features/fleet/data/model/shift_work_dto.dart';
 import 'package:gebha_driver/features/fleet/data/repo/fleet_errors.dart';
 import 'package:gebha_driver/features/fleet/domain/entities/shift_work.dart';
 import 'package:gebha_driver/features/fleet/domain/repo/shift_outbox_interface.dart';
@@ -23,6 +24,11 @@ class ShiftWorkRepoImpl implements ShiftWorkRepo {
   /// The try that is going on. Everyone who sends meanwhile waits for it.
   Future<ResultApi<ShiftWork?>>? _sending;
 
+  final _changes = StreamController<ShiftWork?>.broadcast();
+
+  @override
+  Stream<ShiftWork?> get changes => _changes.stream;
+
   String? get _shiftId => _session.fleet?.shiftId;
 
   @override
@@ -31,23 +37,35 @@ class ShiftWorkRepoImpl implements ShiftWorkRepo {
     required int odometerKm,
     required FuelLevel fuel,
     required List<ShiftPhoto> photos,
+    bool confirmedJump = false,
   }) async {
     final shiftId = _shiftId;
     if (shiftId == null) return _ended();
     final result = await guardFleet('addShiftWork', () async {
-      final waiting = await _outbox.read(shiftId);
-      if (waiting != null && waiting.refusal == null) return null;
-      return _outbox.add(
-        ShiftWork(
-          requestId: newRequestId(),
-          shiftId: shiftId,
-          stage: stage,
-          odometerKm: odometerKm,
-          fuel: fuel,
-          takenAt: DateTime.now(),
-          photos: photos,
-        ),
+      final before = await _outbox.read(shiftId);
+      if (before != null && before.refusal == null) return null;
+      final proofs = {
+        // The server may have refused one of them. Uploading a photo again only
+        // gets the first one back.
+        if (before != null && before.refusal != WorkRefusal.invalid)
+          for (final photo in before.photos) photo.id: photo.proof,
+      };
+      // Other values need another request.
+      final work = ShiftWork(
+        requestId: newRequestId(),
+        shiftId: shiftId,
+        stage: stage,
+        odometerKm: odometerKm,
+        fuel: fuel,
+        takenAt: DateTime.now(),
+        photos: [
+          for (final photo in photos) photo.copyWith(proof: proofs[photo.id]),
+        ],
+        confirmedJump: confirmedJump,
       );
+      await _outbox.add(work);
+      _changes.add(work);
+      return work;
     }, fallback: texts.errorSaveShiftWork);
     return _orWaiting(result);
   }
@@ -78,7 +96,11 @@ class ShiftWorkRepoImpl implements ShiftWorkRepo {
           if (photo.proof != null) continue;
           final filePath = await _outbox.pathOf(work, photo);
           if (filePath == null) {
-            return await _refuse(work, WorkRefusal.photoMissing);
+            return await _refuse(
+              work,
+              WorkRefusal.photoMissing,
+              missing: photo.kind,
+            );
           }
           final proof = await _dataSource.upload(
             photo,
@@ -89,6 +111,7 @@ class ShiftWorkRepoImpl implements ShiftWorkRepo {
             photos: [...work.photos]..[index] = photo.copyWith(proof: proof),
           );
           if (!await _outbox.update(work)) return null;
+          _changes.add(work);
         }
         // The session may have ended, and another shift may be open.
         if (_shiftId != shiftId || !await _outbox.update(work)) return null;
@@ -98,9 +121,15 @@ class ShiftWorkRepoImpl implements ShiftWorkRepo {
         final refusal = _refusalOf(details?['reason']);
         if (refusal == null) rethrow;
         final lastKm = details?['lastKm'];
-        return _refuse(work, refusal, lastKm: lastKm is int ? lastKm : null);
+        return _refuse(
+          work,
+          refusal,
+          lastKm: lastKm is int ? lastKm : null,
+          missing: ShiftWorkDto.kindOf(details?['kind']),
+        );
       }
       await _outbox.remove(work);
+      _changes.add(null);
       return null;
     });
   }
@@ -109,9 +138,12 @@ class ShiftWorkRepoImpl implements ShiftWorkRepo {
     ShiftWork work,
     WorkRefusal refusal, {
     int? lastKm,
+    ShiftPhotoKind? missing,
   }) async {
-    final refused = work.refused(refusal, lastKm: lastKm);
-    return await _outbox.update(refused) ? refused : null;
+    final refused = work.refused(refusal, lastKm: lastKm, missing: missing);
+    if (!await _outbox.update(refused)) return null;
+    _changes.add(refused);
+    return refused;
   }
 
   /// Null for what another try can get past, such as an order that is still open.
@@ -125,48 +157,47 @@ class ShiftWorkRepoImpl implements ShiftWorkRepo {
   };
 
   @override
-  Future<ResultApi<ShiftWork>> correct({
-    required int odometerKm,
-    required bool confirmedJump,
-  }) async {
+  Future<ResultApi<void>> discard(ShiftStage stage) async {
     final shiftId = _shiftId;
     if (shiftId == null) return _ended();
-    final result = await guardFleet('correctShiftWork', () async {
-      final refused = await _outbox.read(shiftId);
-      if (refused?.refusal == null) return null;
-      final corrected = refused!.corrected(
-        requestId: newRequestId(),
-        odometerKm: odometerKm,
-        confirmedJump: confirmedJump,
-      );
-      final isSaved = await _outbox.update(
-        corrected,
-        replaces: refused.requestId,
-      );
-      return isSaved ? corrected : null;
-    }, fallback: texts.errorSaveShiftWork);
-    return _orWaiting(result);
+    final result = await guardFleet('discardShiftWork', () async {
+      final work = await _outbox.read(shiftId);
+      if (work?.stage == stage && work?.refusal == null) return false;
+      await _outbox.removeForm(shiftId, stage);
+      if (work?.stage == stage) _changes.add(null);
+      return true;
+    });
+    return switch (result) {
+      Success(data: true) => const Success(null),
+      Success() => _waiting(),
+      AppError(:final messageError, :final type) => AppError(
+        messageError,
+        type: type,
+      ),
+    };
   }
 
   @override
-  Future<ResultApi<void>> forget() =>
-      guardFleet('forgetShiftWork', _outbox.clear);
+  Future<ResultApi<void>> forget() => guardFleet('forgetShiftWork', () async {
+    await _outbox.clear();
+    _changes.add(null);
+  });
 
   /// Nothing was saved when there is no work: what is on the phone may reach the
   /// server as it is, so it must not change.
   static ResultApi<ShiftWork> _orWaiting(ResultApi<ShiftWork?> result) =>
       switch (result) {
         Success(data: final work?) => Success(work),
-        Success() => AppError(
-          texts.errorShiftWorkWaiting,
-          type: AppErrorType.badData,
-        ),
+        Success() => _waiting(),
         AppError(:final messageError, :final type) => AppError(
           messageError,
           type: type,
         ),
       };
 
-  static AppError<ShiftWork> _ended() =>
+  static AppError<T> _waiting<T>() =>
+      AppError(texts.errorShiftWorkWaiting, type: AppErrorType.badData);
+
+  static AppError<T> _ended<T>() =>
       AppError(texts.fleetSessionEnded, type: AppErrorType.unauthorized);
 }

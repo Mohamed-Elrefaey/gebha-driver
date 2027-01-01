@@ -9,6 +9,7 @@ import 'package:gebha_driver/core/di/service_locator.dart';
 import 'package:gebha_driver/core/networking/callable_client.dart';
 import 'package:gebha_driver/core/networking/result_api.dart';
 import 'package:gebha_driver/core/networking/trial_config.dart';
+import 'package:gebha_driver/core/photos/photo_camera.dart';
 import 'package:gebha_driver/core/session/fleet_session.dart';
 import 'package:gebha_driver/core/session/session.dart';
 import 'package:gebha_driver/core/utils/geo_position.dart';
@@ -16,13 +17,19 @@ import 'package:gebha_driver/features/auth/presentation/view/screens/login_scree
 import 'package:gebha_driver/features/fleet/data/repo/shift_outbox_imp.dart';
 import 'package:gebha_driver/features/fleet/data/repo/shift_work_data_source_imp.dart';
 import 'package:gebha_driver/features/fleet/data/repo/shift_work_repo_imp.dart';
+import 'package:gebha_driver/features/fleet/data/repo/vehicle_form_repo_imp.dart';
+import 'package:gebha_driver/features/fleet/data/repo/vehicle_photo_data_source_imp.dart';
+import 'package:gebha_driver/features/fleet/domain/entities/shift.dart';
 import 'package:gebha_driver/features/fleet/domain/entities/shift_work.dart';
+import 'package:gebha_driver/features/fleet/domain/entities/vehicle_form.dart';
 import 'package:gebha_driver/features/fleet/domain/repo/shift_work_data_source_interface.dart';
 import 'package:gebha_driver/features/fleet/presentation/view_model/shift_work_cubit.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
+import 'fake_fleet.dart';
 import 'fakes.dart';
 
 class _Outbox extends DeviceShiftOutbox {
@@ -88,7 +95,6 @@ FirebaseFunctionsException refused(Map<String, Object?> details) =>
 
 void main() {
   late Directory home;
-  late Directory camera;
   late _Session session;
   late _Server server;
   late ShiftWorkRepoImpl repo;
@@ -98,11 +104,7 @@ void main() {
 
   setUp(() async {
     home = await Directory.systemTemp.createTemp('home');
-    camera = await Directory.systemTemp.createTemp('camera');
     addTearDown(() => home.delete(recursive: true));
-    addTearDown(() async {
-      if (camera.existsSync()) await camera.delete(recursive: true);
-    });
     session = _Session();
     server = _Server();
     repo = ShiftWorkRepoImpl(session, _Outbox(home), server);
@@ -111,12 +113,20 @@ void main() {
   /// Closing the app keeps only what is on the disk.
   void reopen() => repo = ShiftWorkRepoImpl(session, _Outbox(home), server);
 
+  String keep(String id) {
+    File('${folderOf(session.shiftId ?? 's1').path}/$id.jpg')
+      ..createSync(recursive: true)
+      ..writeAsStringSync(id);
+    return '$id.jpg';
+  }
+
+  /// Photos that are kept for the shift already.
   List<ShiftPhoto> take([List<String> ids = const ['p1', 'p2']]) => [
     for (final (index, id) in ids.indexed)
       ShiftPhoto(
         id: id,
         kind: ShiftPhotoKind.values[index],
-        file: (File('${camera.path}/$id.jpg')..writeAsStringSync(id)).path,
+        file: keep(id),
         takenAt: DateTime(2027, 1, 1, 9, index),
         location: index == 0 ? const GeoPosition(30.46, 31.18) : null,
       ),
@@ -125,11 +135,14 @@ void main() {
   Future<ResultApi<ShiftWork>> add({
     ShiftStage stage = ShiftStage.pickup,
     List<String> ids = const ['p1', 'p2'],
+    int odometerKm = 44710,
+    bool confirmedJump = false,
   }) => repo.add(
     stage: stage,
-    odometerKm: 44710,
+    odometerKm: odometerKm,
     fuel: FuelLevel.half,
     photos: take(ids),
+    confirmedJump: confirmedJump,
   );
 
   Future<ShiftWork?> waiting() async =>
@@ -155,33 +168,29 @@ void main() {
       expect(server.calls, hasLength(1));
     });
 
-    test(
-      'goes on after the app was closed, without the camera files',
-      () async {
-        server.onUpload = (id) {
-          if (id == 'p2') throw http.ClientException('offline');
-        };
-        await add();
-        expect((await repo.send() as AppError).type, AppErrorType.noInternet);
-        final before = await waiting();
-        expect(server.calls, isEmpty);
+    test('goes on after the app was closed', () async {
+      server.onUpload = (id) {
+        if (id == 'p2') throw http.ClientException('offline');
+      };
+      await add();
+      expect((await repo.send() as AppError).type, AppErrorType.noInternet);
+      final before = await waiting();
+      expect(server.calls, isEmpty);
 
-        camera.deleteSync(recursive: true);
-        reopen();
-        final after = await waiting();
-        expect(after?.requestId, before?.requestId);
-        expect(after?.odometerKm, 44710);
-        expect(after?.fuel, FuelLevel.half);
-        expect(after?.photos.first.location, const GeoPosition(30.46, 31.18));
-        expect(after?.photos.last.takenAt, DateTime(2027, 1, 1, 9, 1));
+      reopen();
+      final after = await waiting();
+      expect(after?.requestId, before?.requestId);
+      expect(after?.odometerKm, 44710);
+      expect(after?.fuel, FuelLevel.half);
+      expect(after?.photos.first.location, const GeoPosition(30.46, 31.18));
+      expect(after?.photos.last.takenAt, DateTime(2027, 1, 1, 9, 1));
 
-        server.onUpload = null;
-        expect(await send(), isNull);
-        // The first photo is not uploaded again.
-        expect(server.uploads, ['p1', 'p2', 'p2']);
-        expect(server.calls.single.requestId, before?.requestId);
-      },
-    );
+      server.onUpload = null;
+      expect(await send(), isNull);
+      // The first photo is not uploaded again.
+      expect(server.uploads, ['p1', 'p2', 'p2']);
+      expect(server.calls.single.requestId, before?.requestId);
+    });
 
     test(
       'keeps its request while answers are lost, so it is done once',
@@ -220,10 +229,8 @@ void main() {
         isA<AppError<ShiftWork>>(),
       );
       expect((await waiting())?.requestId, first?.requestId);
-      expect(
-        await repo.correct(odometerKm: 1, confirmedJump: false),
-        isA<AppError<ShiftWork>>(),
-      );
+      expect(await repo.discard(ShiftStage.pickup), isA<AppError<void>>());
+      expect(await waiting(), isNotNull);
       await send();
       expect(await add(stage: ShiftStage.handIn, ids: ['p3']), isA<Success>());
     });
@@ -272,7 +279,7 @@ void main() {
         expect(server.calls, hasLength(1));
 
         server.onConfirm = null;
-        await repo.correct(odometerKm: 44720, confirmedJump: true);
+        await add(odometerKm: 44720, confirmedJump: true);
         expect((await waiting())?.refusal, isNull);
         expect(await send(), isNull);
         final [first, second] = server.calls;
@@ -283,6 +290,29 @@ void main() {
         expect(server.uploads, ['p1', 'p2']);
       },
     );
+
+    test('uploads the photos again only when the server refused one', () async {
+      await add();
+      server.onConfirm = (_) => throw refused({'reason': 'invalid-input'});
+      await send();
+      server.onConfirm = null;
+      await add();
+      expect(await send(), isNull);
+      // With the same ids, which get the first photos back.
+      expect(server.uploads, ['p1', 'p2', 'p1', 'p2']);
+    });
+
+    test('says how far it got', () async {
+      final sent = <int?>[];
+      final subscription = repo.changes.listen(
+        (work) => sent.add(work?.sentPhotos),
+      );
+      addTearDown(subscription.cancel);
+      await add();
+      await send();
+      await pumpEventQueue();
+      expect(sent, [0, 1, 2, null]);
+    });
 
     test('tells a refusal from what another try gets past', () async {
       for (final (reason, refusal) in [
@@ -308,6 +338,11 @@ void main() {
         );
         expect((await waiting())?.refusal, refusal, reason: reason);
       }
+      await repo.forget();
+      await add();
+      server.onConfirm = (_) =>
+          throw refused({'reason': 'photo-missing', 'kind': 'left'});
+      expect((await send())?.missing, ShiftPhotoKind.left);
     });
 
     test('new work takes the place of refused work', () async {
@@ -316,13 +351,6 @@ void main() {
       await send();
       server.onConfirm = null;
       await add(stage: ShiftStage.handIn, ids: ['p3']);
-      expect(
-        {
-          for (final file in folderOf('s1').listSync())
-            file.uri.pathSegments.last,
-        },
-        {'work.json', 'p3.jpg'},
-      );
       expect(await send(), isNull);
       expect(server.calls.last.stage, ShiftStage.handIn);
     });
@@ -330,7 +358,9 @@ void main() {
     test('a photo that is gone is asked for again', () async {
       await add();
       File('${folderOf('s1').path}/p2.jpg').deleteSync();
-      expect((await send())?.refusal, WorkRefusal.photoMissing);
+      final refused = await send();
+      expect(refused?.refusal, WorkRefusal.photoMissing);
+      expect(refused?.missing, ShiftPhotoKind.fuel);
       expect(server.calls, isEmpty);
     });
 
@@ -339,6 +369,143 @@ void main() {
       File('${folderOf('s1').path}/work.json').writeAsStringSync('{"a":');
       expect(await waiting(), isNull);
       expect(await add(), isA<Success<ShiftWork>>());
+    });
+  });
+
+  group('the form', () {
+    late _Camera camera;
+    late VehicleFormRepoImpl forms;
+
+    setUp(() {
+      SharedPreferences.setMockInitialValues({});
+      camera = _Camera(home);
+      forms = VehicleFormRepoImpl(
+        session,
+        _Outbox(home),
+        DeviceVehiclePhotoDataSource(camera),
+      );
+    });
+
+    Future<VehicleForm> open([ShiftStage stage = ShiftStage.pickup]) async =>
+        (await forms.open(stage) as Success<VehicleForm>).data;
+
+    Future<VehicleForm> shoot(VehicleForm form, ShiftPhotoKind kind) async {
+      final taken = await forms.takePhoto(form.stage, kind);
+      final next = form.withPhoto((taken as Success<ShiftPhoto?>).data!);
+      await forms.save(next);
+      return next;
+    }
+
+    Set<String> files() => {
+      for (final file in folderOf('s1').listSync()) file.uri.pathSegments.last,
+    };
+
+    test('is kept with its photos while the app is closed', () async {
+      var form = await open();
+      expect(form.photos, isEmpty);
+      form = await shoot(form, ShiftPhotoKind.odometer);
+      await forms.save(form.withOdometer(44710).withFuel(FuelLevel.half));
+      // The phone empties the folder of the camera whenever it wants.
+      camera.empty();
+
+      final again = await open();
+      expect(again.odometerKm, 44710);
+      expect(again.fuel, FuelLevel.half);
+      final photo = again.photos.single;
+      expect(photo.kind, ShiftPhotoKind.odometer);
+      expect(File('${again.folder}/${photo.file}').existsSync(), isTrue);
+      expect((await open(ShiftStage.handIn)).photos, isEmpty);
+    });
+
+    test('a photo that is taken again replaces the first one', () async {
+      final first = await shoot(await open(), ShiftPhotoKind.front);
+      final second = await shoot(first, ShiftPhotoKind.front);
+      expect(second.photos.single.id, isNot(first.photos.single.id));
+      expect(files(), {'pickup.json', second.photos.single.file});
+    });
+
+    test('a photo whose file is gone is asked for again', () async {
+      final form = await shoot(await open(), ShiftPhotoKind.front);
+      File('${form.folder}/${form.photos.single.file}').deleteSync();
+      expect((await open()).photos, isEmpty);
+    });
+
+    test('goes with its work once that arrived, and no other form', () async {
+      final pickup = await shoot(await open(), ShiftPhotoKind.odometer);
+      final handIn = await shoot(
+        await open(ShiftStage.handIn),
+        ShiftPhotoKind.place,
+      );
+      await repo.add(
+        stage: ShiftStage.pickup,
+        odometerKm: 44710,
+        fuel: FuelLevel.half,
+        photos: pickup.photos,
+      );
+      await send();
+      expect(files(), {'handIn.json', handIn.photos.single.file});
+    });
+
+    test('a return that starts again has no old photos', () async {
+      await shoot(await open(ShiftStage.handIn), ShiftPhotoKind.place);
+      expect(await repo.discard(ShiftStage.handIn), isA<Success<void>>());
+      expect(folderOf('s1').existsSync(), isFalse);
+      expect((await open(ShiftStage.handIn)).photos, isEmpty);
+    });
+
+    test('nothing is written after the session ended', () async {
+      final form = await open();
+      session.shiftId = null;
+      await forms.save(form.withOdometer(1));
+      expect(
+        await forms.takePhoto(ShiftStage.pickup, ShiftPhotoKind.fuel),
+        isA<AppError<ShiftPhoto?>>(),
+      );
+      session.shiftId = 's1';
+      // It ends while the camera is open.
+      camera.onTake = () => session.shiftId = 's2';
+      final taken = await forms.takePhoto(
+        ShiftStage.pickup,
+        ShiftPhotoKind.fuel,
+      );
+      expect((taken as Success<ShiftPhoto?>).data, isNull);
+      expect(Directory('${home.path}/fleet_outbox').existsSync(), isFalse);
+    });
+
+    test('a photo is found after Android closed the app', () async {
+      final openedAt = DateTime(2027, 1, 1, 9);
+      Future<void> leave(String shiftId, ShiftStage stage) async {
+        final preferences = await SharedPreferences.getInstance();
+        await preferences.setStringList('fleet_photo', [
+          shiftId,
+          stage.name,
+          'back',
+          '${openedAt.millisecondsSinceEpoch}',
+        ]);
+        camera.lost = camera.shoot();
+      }
+
+      Future<ShiftPhoto?> lost() async => (await forms.takeLostPhoto(
+        ShiftStage.pickup,
+      ) as Success<ShiftPhoto?>).data;
+
+      expect(await lost(), isNull);
+      await leave('s1', ShiftStage.pickup);
+      final photo = await lost();
+      expect(photo?.kind, ShiftPhotoKind.back);
+      expect(photo?.takenAt, openedAt);
+      expect(files(), {photo!.file});
+      expect(await lost(), isNull);
+
+      // Never in another shift or stage.
+      await leave('s0', ShiftStage.pickup);
+      expect(await lost(), isNull);
+      await leave('s1', ShiftStage.handIn);
+      expect(await lost(), isNull);
+      // And nothing is remembered once the camera closed.
+      await forms.takePhoto(ShiftStage.pickup, ShiftPhotoKind.fuel);
+      camera.lost = camera.shoot();
+      expect(await lost(), isNull);
     });
   });
 
@@ -370,7 +537,11 @@ void main() {
 
     Future<UploadProof> upload() {
       final photo = take(['p1']).single;
-      return source.upload(photo, shiftId: 's1', filePath: photo.file);
+      return source.upload(
+        photo,
+        shiftId: 's1',
+        filePath: '${folderOf('s1').path}/${photo.file}',
+      );
     }
 
     test('goes only to the place that the server signed', () async {
@@ -508,6 +679,9 @@ void main() {
             WorkRefusal.odometerLow,
             lastKm: 45000,
           );
+          app.shifts.shift = Success(
+            FakeShiftRepo.shiftIn(ShiftStatus.awaitingPickup),
+          );
           app.shiftWork
             ..waiting = refusedWork
             ..answers.add(Success(refusedWork));
@@ -525,6 +699,31 @@ void main() {
       );
     }
   });
+}
+
+/// Leaves its photos in a folder of its own.
+class _Camera extends Fake implements PhotoCamera {
+  _Camera(Directory home) : _folder = Directory('${home.path}/camera');
+
+  final Directory _folder;
+  int _count = 0;
+  void Function()? onTake;
+  String? lost;
+
+  String shoot() => (File(
+    '${_folder.path}/${_count++}.jpg',
+  )..createSync(recursive: true)).path;
+
+  void empty() => _folder.deleteSync(recursive: true);
+
+  @override
+  Future<String?> take({bool isSelfie = false}) async {
+    onTake?.call();
+    return shoot();
+  }
+
+  @override
+  Future<String?> takeLost() async => lost;
 }
 
 /// `appConfig/trial` has nothing, so calls go to Cloud Functions.

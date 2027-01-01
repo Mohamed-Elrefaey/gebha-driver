@@ -2472,13 +2472,6 @@ class AppLocalizationsAr extends AppLocalizations {
       'سلّمت المركبة، والإدارة بتراجعها. هتخرج لوحدك لما الوردية تتقفل';
 
   @override
-  String get shiftPhotosNotReadyTitle => 'خطوة التصوير لسه مش جاهزة';
-
-  @override
-  String get shiftPhotosNotReadyMessage =>
-      'مش هتقدر تصوّر أو تأكد من التطبيق دلوقتي. كلّم الإدارة وهي تقولك تعمل إيه';
-
-  @override
   String get shiftStepPickup => 'استلام المركبة';
 
   @override
@@ -2560,4 +2553,135 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get shiftWorkRefusedTitle => 'اللي بعته محتاج يتراجع';
+
+  @override
+  String get vehiclePhotosPickup => 'صوّر المركبة واستلمها';
+
+  @override
+  String get vehiclePhotosReturn => 'صوّر المركبة وسلّمها';
+
+  @override
+  String get vehicleConfirmPickup => 'أكد الاستلام';
+
+  @override
+  String get vehicleConfirmReturn => 'أكد التسليم';
+
+  @override
+  String vehicleFormStep(int number, int count, String page) {
+    return 'خطوة $number من $count: $page';
+  }
+
+  @override
+  String get vehicleOdometer => 'العداد';
+
+  @override
+  String get vehicleFuel => 'البنزين';
+
+  @override
+  String get vehicleSides => 'المركبة من كل ناحية';
+
+  @override
+  String get vehicleReview => 'مراجعة';
+
+  @override
+  String get vehicleReviewHint =>
+      'راجع الصور والأرقام. لو فيه حاجة غلط، دوس عليها وعدّلها';
+
+  @override
+  String get vehiclePhotoOdometer => 'صورة العداد';
+
+  @override
+  String get vehiclePhotoOdometerHint => 'قرّب لحد ما الأرقام تبان كلها';
+
+  @override
+  String get vehiclePhotoFuel => 'صورة مؤشر البنزين';
+
+  @override
+  String get vehiclePhotoFuelHint => 'شغّل الكونتاكت عشان المؤشر يبان';
+
+  @override
+  String get vehiclePhotoFront => 'صورة المركبة من قدام';
+
+  @override
+  String get vehiclePhotoBack => 'صورة المركبة من ورا';
+
+  @override
+  String get vehiclePhotoLeft => 'صورة الناحية الشمال';
+
+  @override
+  String get vehiclePhotoRight => 'صورة الناحية اليمين';
+
+  @override
+  String get vehiclePhotoSideHint => 'خلّي الناحية كلها تبان في الصورة';
+
+  @override
+  String get vehiclePhotoPlace => 'صورة المركبة في مكانها';
+
+  @override
+  String get vehiclePhotoPlaceHint => 'اركن المركبة، وبيّن المكان حواليها';
+
+  @override
+  String get vehicleOdometerReading => 'قراءة العداد بالكيلومتر';
+
+  @override
+  String get vehicleOdometerHint => 'اكتب الرقم زي ما هو على العداد';
+
+  @override
+  String get vehicleOdometerNeeded => 'اكتب قراءة العداد الأول';
+
+  @override
+  String vehicleLastReading(String km) {
+    return 'آخر قراءة: $km';
+  }
+
+  @override
+  String get vehicleReadingIsRight => 'القراءة صح، ابعت';
+
+  @override
+  String get vehicleFuelQuestion => 'البنزين قد إيه؟';
+
+  @override
+  String get vehicleFuelNeeded => 'اختار مستوى البنزين الأول';
+
+  @override
+  String get fuelEmpty => 'فاضي';
+
+  @override
+  String get fuelQuarter => 'ربع';
+
+  @override
+  String get fuelHalf => 'نص';
+
+  @override
+  String get fuelThreeQuarters => '3 ترباع';
+
+  @override
+  String get fuelFull => 'مليان';
+
+  @override
+  String get vehicleFormSaved => 'اتحفظت على الموبايل، وبنبعتها دلوقتي';
+
+  @override
+  String get locationForPhotosTitle => 'بيّن الصور اتاخدت فين';
+
+  @override
+  String get locationForPhotosMessage =>
+      'لو سمحت بالموقع، مكانك هيتسجل مع كل صورة تاخدها هنا. وتقدر تصوّر من غيره';
+
+  @override
+  String get returnContinue => 'كمّل التسليم';
+
+  @override
+  String shiftWorkProgress(int sent, int total) {
+    return 'اتبعت $sent من $total صور';
+  }
+
+  @override
+  String get shiftWorkSendNow => 'ابعت دلوقتي';
+
+  @override
+  String get shiftWorkCorrect => 'راجعها وابعت تاني';
+
+  @override
+  String get vehiclePlace => 'مكان المركبة';
 }

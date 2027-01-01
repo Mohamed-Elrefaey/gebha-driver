@@ -1,6 +1,7 @@
 import 'package:gebha_driver/core/constants/backend_names.dart';
 import 'package:gebha_driver/core/utils/geo_position.dart';
 import 'package:gebha_driver/features/fleet/domain/entities/shift_work.dart';
+import 'package:gebha_driver/features/fleet/domain/entities/vehicle_form.dart';
 
 /// How work is kept on the phone, and what the server gets.
 abstract final class ShiftWorkDto {
@@ -43,15 +44,43 @@ abstract final class ShiftWorkDto {
     'confirmedJump': work.confirmedJump,
     'refusal': work.refusal?.name,
     'lastKm': work.lastKm,
-    'photos': [
-      for (final photo in work.photos)
-        {
-          ..._photo(photo),
-          'file': photo.file,
-          if (photo.proof case final proof?) 'proof': _proof(proof),
-        },
-    ],
+    'missing': work.missing?.name,
+    'photos': _photosToPhone(work.photos),
   };
+
+  static List<Map<String, Object?>> _photosToPhone(List<ShiftPhoto> photos) => [
+    for (final photo in photos)
+      {
+        ..._photo(photo),
+        'file': photo.file,
+        if (photo.proof case final proof?) 'proof': _proof(proof),
+      },
+  ];
+
+  static Map<String, Object?> formToPhone(VehicleForm form) => {
+    'odometerKm': form.odometerKm,
+    'fuel': form.fuel?.name,
+    'photos': _photosToPhone(form.photos),
+  };
+
+  static VehicleForm formFromPhone(
+    Map<String, dynamic> map, {
+    required String shiftId,
+    required ShiftStage stage,
+    required String folder,
+  }) => VehicleForm(
+    shiftId: shiftId,
+    stage: stage,
+    folder: folder,
+    odometerKm: map['odometerKm'] as int?,
+    fuel: FuelLevel.values.asNameMap()[map['fuel']],
+    photos: _photosFromPhone(map['photos']),
+  );
+
+  static List<ShiftPhoto> _photosFromPhone(Object? photos) => [
+    for (final photo in photos! as List)
+      _photoFromPhone(photo as Map<String, dynamic>),
+  ];
 
   static ShiftWork fromPhone(Map<String, dynamic> map) => ShiftWork(
     requestId: map[FirestoreFields.requestId] as String,
@@ -66,11 +95,13 @@ abstract final class ShiftWorkDto {
       _ => null,
     },
     lastKm: map['lastKm'] as int?,
-    photos: [
-      for (final photo in map['photos'] as List)
-        _photoFromPhone(photo as Map<String, dynamic>),
-    ],
+    missing: kindOf(map['missing']),
+    photos: _photosFromPhone(map['photos']),
   );
+
+  /// Null for a name that is missing or not known.
+  static ShiftPhotoKind? kindOf(Object? name) =>
+      ShiftPhotoKind.values.asNameMap()[name];
 
   static ShiftPhoto _photoFromPhone(Map<String, dynamic> map) => ShiftPhoto(
     id: map['photoId'] as String,

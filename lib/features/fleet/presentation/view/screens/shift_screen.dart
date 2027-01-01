@@ -6,20 +6,23 @@ import 'package:gebha_driver/core/theme/app_dimens.dart';
 import 'package:gebha_driver/core/theme/app_palette.dart';
 import 'package:gebha_driver/core/utils/egyptian_phone.dart';
 import 'package:gebha_driver/core/utils/formatters.dart';
-import 'package:gebha_driver/core/widgets/app_banner.dart';
+import 'package:gebha_driver/core/widgets/custom_button.dart';
 import 'package:gebha_driver/core/widgets/inline_error.dart';
 import 'package:gebha_driver/core/widgets/skeleton.dart';
 import 'package:gebha_driver/core/widgets/tab_status.dart';
 import 'package:gebha_driver/features/access/presentation/view/widget/status_card.dart';
 import 'package:gebha_driver/features/fleet/domain/entities/fleet_driver.dart';
 import 'package:gebha_driver/features/fleet/domain/entities/shift.dart';
+import 'package:gebha_driver/features/fleet/domain/entities/shift_work.dart';
 import 'package:gebha_driver/features/fleet/presentation/view/widget/shift_card.dart';
 import 'package:gebha_driver/features/fleet/presentation/view/widget/shift_labels.dart';
 import 'package:gebha_driver/features/fleet/presentation/view/widget/shift_skeleton.dart';
 import 'package:gebha_driver/features/fleet/presentation/view/widget/shift_steps.dart';
 import 'package:gebha_driver/features/fleet/presentation/view/widget/shift_work_banner.dart';
+import 'package:gebha_driver/features/fleet/presentation/view/widget/vehicle_form_labels.dart';
 import 'package:gebha_driver/features/fleet/presentation/view_model/fleet_driver_cubit.dart';
 import 'package:gebha_driver/features/fleet/presentation/view_model/shift_cubit.dart';
+import 'package:gebha_driver/features/fleet/presentation/view_model/shift_work_cubit.dart';
 import 'package:gebha_driver/features/signup/presentation/view/widget/signup_labels.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -109,6 +112,10 @@ class _Shift extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final status = shift.status;
+    final workStage = switch (context.watch<ShiftWorkCubit>().state) {
+      SuccessState(:final data) => data.work?.stage,
+      _ => null,
+    };
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: AppSpacing.lg,
@@ -126,16 +133,29 @@ class _Shift extends StatelessWidget {
               ),
           ],
         ),
-        if (status.needsPhotos)
-          AppBanner(
-            tone: BannerTone.warning,
-            title: l10n.shiftPhotosNotReadyTitle,
-            message: l10n.shiftPhotosNotReadyMessage,
-          ),
+        // The banner has the work that was sent, and the button to correct it.
+        if (status.stage case final stage? when stage != workStage)
+          _PhotosButton(stage),
         ShiftSteps(status: status),
         _Vehicle(shift),
         _Driver(shift),
       ],
+    );
+  }
+}
+
+/// Starts the photos, or goes on with them.
+class _PhotosButton extends StatelessWidget {
+  const _PhotosButton(this.stage);
+
+  final ShiftStage stage;
+
+  @override
+  Widget build(BuildContext context) {
+    return CustomButton(
+      title: stage.start(context.l10n),
+      onTap: () =>
+          Navigator.pushNamed(context, AppRoutes.vehicleForm, arguments: stage),
     );
   }
 }

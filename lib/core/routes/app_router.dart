@@ -53,14 +53,18 @@ import 'package:gebha_driver/features/orders/presentation/view_model/order_cubit
 import 'package:gebha_driver/features/orders/presentation/view_model/order_photo_cubit.dart';
 import 'package:gebha_driver/features/orders/presentation/view_model/orders_board_cubit.dart';
 import 'package:gebha_driver/features/orders/presentation/view_model/route_cubit.dart';
+import 'package:gebha_driver/features/fleet/domain/entities/shift_work.dart';
 import 'package:gebha_driver/features/fleet/presentation/view/screens/shift_code_screen.dart';
 import 'package:gebha_driver/features/fleet/presentation/view/screens/shift_screen.dart';
 import 'package:gebha_driver/features/fleet/presentation/view/screens/shift_settings_screen.dart';
+import 'package:gebha_driver/features/fleet/presentation/view/screens/vehicle_form_screen.dart';
 import 'package:gebha_driver/features/fleet/presentation/view_model/fleet_driver_cubit.dart';
 import 'package:gebha_driver/features/fleet/presentation/view_model/fleet_enabled_cubit.dart';
 import 'package:gebha_driver/features/fleet/presentation/view_model/shift_code_cubit.dart';
 import 'package:gebha_driver/features/fleet/presentation/view_model/shift_cubit.dart';
 import 'package:gebha_driver/features/fleet/presentation/view_model/shift_work_cubit.dart';
+import 'package:gebha_driver/features/fleet/presentation/view_model/submit_vehicle_form_cubit.dart';
+import 'package:gebha_driver/features/fleet/presentation/view_model/vehicle_form_cubit.dart';
 import 'package:gebha_driver/features/fleet/presentation/view_model/vehicle_return_cubit.dart';
 import 'package:gebha_driver/features/signup/presentation/view/screens/signup_screen.dart';
 import 'package:gebha_driver/features/signup/presentation/view_model/save_draft_cubit.dart';
@@ -124,6 +128,20 @@ abstract final class AppRouter {
         BlocProvider(create: (_) => serviceLocator<VehicleReturnCubit>()),
       ],
       child: const ShiftSettingsScreen(),
+    ),
+    AppRoutes.vehicleForm: (context) => _withArguments<ShiftStage>(
+      context,
+      (stage) => MultiBlocProvider(
+        providers: [
+          BlocProvider.value(value: serviceLocator<LocationCubit>()),
+          BlocProvider(create: (_) => serviceLocator<ShiftCubit>()..load()),
+          BlocProvider(
+            create: (_) => serviceLocator<VehicleFormCubit>()..load(stage),
+          ),
+          BlocProvider(create: (_) => serviceLocator<SubmitVehicleFormCubit>()),
+        ],
+        child: VehicleFormScreen(stage: stage),
+      ),
     ),
     AppRoutes.password: (context) => BlocProvider(
       create: (_) => serviceLocator<PasswordCubit>(),
@@ -378,7 +396,8 @@ abstract final class AppRouter {
     AppRoutes.waitingApproval ||
     AppRoutes.signup => access == AccountAccess.notDriver,
     AppRoutes.shift ||
-    AppRoutes.shiftSettings => access == AccountAccess.fleetDriver,
+    AppRoutes.shiftSettings ||
+    AppRoutes.vehicleForm => access == AccountAccess.fleetDriver,
     _ => access == AccountAccess.driver,
   };
 

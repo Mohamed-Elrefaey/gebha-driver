@@ -277,7 +277,14 @@ class DriverHarness {
     registerChat(orders, chat, chatOutbox);
     registerSupport(support, chatOutbox);
     registerSavedPhotos(photos);
-    registerFleet(session, shiftCodes, shifts, shiftWork);
+    registerFleet(
+      session,
+      shiftCodes,
+      shifts,
+      shiftWork,
+      vehicleForms,
+      tracking,
+    );
     serviceLocator
       ..registerSingleton<PhoneApps>(phoneApps)
       ..registerSingleton<Session>(session)
@@ -329,6 +336,7 @@ class DriverHarness {
   late final FakeShiftCodeRepo shiftCodes = FakeShiftCodeRepo(session);
   final FakeShiftRepo shifts = FakeShiftRepo();
   final FakeShiftWorkRepo shiftWork = FakeShiftWorkRepo();
+  final FakeVehicleFormRepo vehicleForms = FakeVehicleFormRepo();
   final FakeAccountRepo account = FakeAccountRepo();
   final FakeApplicationRepo application = FakeApplicationRepo();
   final FakeNotificationsRepo notifications = FakeNotificationsRepo();

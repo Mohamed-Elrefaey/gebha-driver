@@ -12,8 +12,10 @@ import 'package:gebha_driver/features/auth/presentation/view/widget/sign_out_but
 import 'package:gebha_driver/features/fleet/data/model/shift_dto.dart';
 import 'package:gebha_driver/features/fleet/data/repo/fleet_errors.dart';
 import 'package:gebha_driver/features/fleet/domain/entities/shift.dart';
+import 'package:gebha_driver/features/fleet/domain/entities/shift_work.dart';
 import 'package:gebha_driver/features/fleet/presentation/view/screens/shift_screen.dart';
 import 'package:gebha_driver/features/fleet/presentation/view/screens/shift_settings_screen.dart';
+import 'package:gebha_driver/features/fleet/presentation/view/screens/vehicle_form_screen.dart';
 import 'package:gebha_driver/features/signup/domain/entities/driver_application.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -135,25 +137,29 @@ void main() {
     expect(find.textContaining('44,710'), findsOneWidget);
   });
 
-  testWidgets('follows the shift, and says that photos are not ready', (
+  testWidgets('follows the shift, and offers the photos it needs', (
     tester,
   ) async {
-    const notReady = 'خطوة التصوير لسه مش جاهزة';
     await open(tester);
-    for (final (status, title, needsPhotos) in [
-      (ShiftStatus.awaitingPickup, 'مستنيين تستلم المركبة', true),
-      (ShiftStatus.active, 'ورديتك شغالة', false),
-      (ShiftStatus.returning, 'بتسلّم المركبة', true),
-      (ShiftStatus.settling, 'ورديتك بتتراجع', false),
+    for (final (status, title, photos) in [
+      (
+        ShiftStatus.awaitingPickup,
+        'مستنيين تستلم المركبة',
+        'صوّر المركبة واستلمها',
+      ),
+      (ShiftStatus.active, 'ورديتك شغالة', null),
+      (ShiftStatus.returning, 'بتسلّم المركبة', 'صوّر المركبة وسلّمها'),
+      (ShiftStatus.settling, 'ورديتك بتتراجع', null),
     ]) {
       app.shifts.move(status);
       await tester.pumpAndSettle();
       expect(find.text(title), findsOneWidget);
-      expect(
-        find.text(notReady),
-        needsPhotos ? findsOneWidget : findsNothing,
-        reason: status.name,
+      final button = find.descendant(
+        of: find.byType(SingleChildScrollView),
+        matching: find.byType(CustomButton),
       );
+      expect(button, photos == null ? findsNothing : findsOneWidget);
+      if (photos != null) expect(find.text(photos), findsOneWidget);
       expect(find.text('دلوقتي'), findsOneWidget);
     }
   });
@@ -267,7 +273,13 @@ void main() {
     app.shifts.answer = const Success(null);
     await tester.tap(button);
     await tester.pumpAndSettle();
+    expect(find.byType(VehicleFormScreen), findsOneWidget);
+    // The photos of an earlier return are old.
+    expect(app.shiftWork.discarded, contains(ShiftStage.handIn));
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
     expect(button, findsNothing);
+    expect(find.text('كمّل التسليم'), findsOneWidget);
     await tapText(tester, 'ارجع للوردية');
     expect(button, findsOneWidget);
     expect(app.shifts.actions, ['startReturn', 'startReturn', 'cancelReturn']);

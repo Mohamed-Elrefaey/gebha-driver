@@ -1,3 +1,4 @@
+import 'package:gebha_driver/features/fleet/domain/entities/shift_work.dart';
 import 'package:gebha_driver/features/signup/domain/entities/driver_application.dart';
 
 /// The names are the values of `status` in `shifts/{id}`.
@@ -7,7 +8,14 @@ enum ShiftStatus {
   returning,
   settling,
   closed,
-  cancelled,
+  cancelled;
+
+  /// What the driver photographs the vehicle for now.
+  ShiftStage? get stage => switch (this) {
+    awaitingPickup => ShiftStage.pickup,
+    returning => ShiftStage.handIn,
+    _ => null,
+  };
 }
 
 /// What the driver drives, as it was when the shift was made.

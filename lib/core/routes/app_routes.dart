@@ -58,6 +58,9 @@ abstract final class AppRoutes {
   static const String shift = '/shift';
   static const String shiftSettings = '/shift-settings';
 
+  /// The photos of a pickup or a return. Opened with its stage.
+  static const String vehicleForm = '/vehicle-form';
+
   /// Opened with the settlement's entry in the statement.
   static const String settlement = '/settlement';
 

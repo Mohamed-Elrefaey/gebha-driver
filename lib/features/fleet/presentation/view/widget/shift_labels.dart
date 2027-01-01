@@ -37,8 +37,4 @@ extension ShiftStatusLabels on ShiftStatus {
     ShiftStatus.returning => ChipTone.brand,
     ShiftStatus.cancelled => ChipTone.danger,
   };
-
-  /// The vehicle is photographed now.
-  bool get needsPhotos =>
-      this == ShiftStatus.awaitingPickup || this == ShiftStatus.returning;
 }
