@@ -5,9 +5,14 @@ import 'package:gebha_driver/core/networking/result_api.dart';
 import 'package:gebha_driver/core/session/session.dart';
 import 'package:gebha_driver/features/fleet/domain/entities/fleet_driver.dart';
 import 'package:gebha_driver/features/fleet/domain/entities/shift.dart';
+import 'package:gebha_driver/features/fleet/domain/entities/shift_work.dart';
 import 'package:gebha_driver/features/fleet/domain/repo/shift_code_repo_interface.dart';
 import 'package:gebha_driver/features/fleet/domain/repo/shift_repo_interface.dart';
+import 'package:gebha_driver/features/fleet/domain/repo/shift_work_repo_interface.dart';
 import 'package:gebha_driver/features/fleet/domain/use_case/cancel_return_use_case.dart';
+import 'package:gebha_driver/features/fleet/domain/use_case/forget_shift_work_use_case.dart';
+import 'package:gebha_driver/features/fleet/domain/use_case/get_waiting_shift_work_use_case.dart';
+import 'package:gebha_driver/features/fleet/domain/use_case/send_shift_work_use_case.dart';
 import 'package:gebha_driver/features/fleet/domain/use_case/sign_in_with_shift_code_use_case.dart';
 import 'package:gebha_driver/features/fleet/domain/use_case/start_return_use_case.dart';
 import 'package:gebha_driver/features/fleet/domain/use_case/watch_fleet_driver_use_case.dart';
@@ -18,6 +23,7 @@ import 'package:gebha_driver/features/fleet/presentation/view_model/fleet_driver
 import 'package:gebha_driver/features/fleet/presentation/view_model/fleet_enabled_cubit.dart';
 import 'package:gebha_driver/features/fleet/presentation/view_model/shift_code_cubit.dart';
 import 'package:gebha_driver/features/fleet/presentation/view_model/shift_cubit.dart';
+import 'package:gebha_driver/features/fleet/presentation/view_model/shift_work_cubit.dart';
 import 'package:gebha_driver/features/fleet/presentation/view_model/vehicle_return_cubit.dart';
 import 'package:gebha_driver/features/signup/domain/entities/driver_application.dart';
 
@@ -126,12 +132,51 @@ class FakeShiftRepo implements ShiftRepo {
   }
 }
 
+/// Nothing waits unless a test puts it there.
+class FakeShiftWorkRepo implements ShiftWorkRepo {
+  ShiftWork? waiting;
+
+  /// What the next tries answer with. The work arrives when this is empty.
+  final List<ResultApi<ShiftWork?>> answers = [];
+  int sends = 0;
+  int forgets = 0;
+
+  @override
+  Future<ResultApi<ShiftWork?>> getWaiting() async => Success(waiting);
+
+  @override
+  Future<ResultApi<ShiftWork?>> send() async {
+    sends++;
+    if (answers.isNotEmpty) return answers.removeAt(0);
+    waiting = null;
+    return const Success(null);
+  }
+
+  @override
+  Future<ResultApi<void>> forget() async {
+    forgets++;
+    waiting = null;
+    return const Success(null);
+  }
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
 void registerFleet(
   Session session,
   FakeShiftCodeRepo codes,
   FakeShiftRepo shifts,
+  FakeShiftWorkRepo work,
 ) {
   serviceLocator
+    ..registerFactory(() => ForgetShiftWorkUseCase(work))
+    ..registerFactory(
+      () => ShiftWorkCubit(
+        GetWaitingShiftWorkUseCase(work),
+        SendShiftWorkUseCase(work),
+      ),
+    )
     ..registerFactory(() => FleetEnabledCubit(WatchFleetEnabledUseCase(codes)))
     ..registerFactory(() => ShiftCodeCubit(SignInWithShiftCodeUseCase(codes)))
     ..registerFactory(

@@ -17,6 +17,7 @@ import 'package:gebha_driver/features/fleet/presentation/view/widget/shift_card.
 import 'package:gebha_driver/features/fleet/presentation/view/widget/shift_labels.dart';
 import 'package:gebha_driver/features/fleet/presentation/view/widget/shift_skeleton.dart';
 import 'package:gebha_driver/features/fleet/presentation/view/widget/shift_steps.dart';
+import 'package:gebha_driver/features/fleet/presentation/view/widget/shift_work_banner.dart';
 import 'package:gebha_driver/features/fleet/presentation/view_model/fleet_driver_cubit.dart';
 import 'package:gebha_driver/features/fleet/presentation/view_model/shift_cubit.dart';
 import 'package:gebha_driver/features/signup/presentation/view/widget/signup_labels.dart';
@@ -33,6 +34,14 @@ class ShiftScreen extends StatelessWidget {
       child: Column(
         children: [
           const _TopBar(),
+          const ShiftWorkBanner(
+            padding: EdgeInsets.fromLTRB(
+              AppSpacing.xl,
+              AppSpacing.md,
+              AppSpacing.xl,
+              0,
+            ),
+          ),
           Expanded(
             child: SingleChildScrollView(
               padding: const EdgeInsets.all(AppSpacing.xl),

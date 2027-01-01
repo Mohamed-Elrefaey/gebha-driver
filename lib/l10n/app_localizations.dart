@@ -4666,6 +4666,36 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'هتفضل داخل لحد ما الإدارة تقفل الوردية'**
   String get shiftNoSignOut;
+
+  /// No description provided for @errorSaveShiftWork.
+  ///
+  /// In ar, this message translates to:
+  /// **'مقدرناش نحفظ الصور على الموبايل، اتأكد إن فيه مساحة وجرّب تاني'**
+  String get errorSaveShiftWork;
+
+  /// No description provided for @errorShiftWorkWaiting.
+  ///
+  /// In ar, this message translates to:
+  /// **'فيه صور لسه بتتبعت، استنى لما توصل'**
+  String get errorShiftWorkWaiting;
+
+  /// No description provided for @shiftWorkWaitingTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'صورك محفوظة على الموبايل'**
+  String get shiftWorkWaitingTitle;
+
+  /// No description provided for @shiftWorkWaitingMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'هنفضل نبعتها لوحدنا لحد ما توصل. متمسحش التطبيق'**
+  String get shiftWorkWaitingMessage;
+
+  /// No description provided for @shiftWorkRefusedTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'اللي بعته محتاج يتراجع'**
+  String get shiftWorkRefusedTitle;
 }
 
 class _AppLocalizationsDelegate

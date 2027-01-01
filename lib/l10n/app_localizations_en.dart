@@ -2631,4 +2631,22 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get shiftNoSignOut =>
       'You stay signed in until the management closes the shift';
+
+  @override
+  String get errorSaveShiftWork =>
+      'We couldn\'t save the photos on the phone. Check that it has space and try again';
+
+  @override
+  String get errorShiftWorkWaiting =>
+      'Photos are still being sent. Wait until they arrive';
+
+  @override
+  String get shiftWorkWaitingTitle => 'Your photos are saved on the phone';
+
+  @override
+  String get shiftWorkWaitingMessage =>
+      'We keep sending them until they arrive. Do not delete the app';
+
+  @override
+  String get shiftWorkRefusedTitle => 'What you sent needs a check';
 }

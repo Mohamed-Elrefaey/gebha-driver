@@ -2543,4 +2543,21 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get shiftNoSignOut => 'هتفضل داخل لحد ما الإدارة تقفل الوردية';
+
+  @override
+  String get errorSaveShiftWork =>
+      'مقدرناش نحفظ الصور على الموبايل، اتأكد إن فيه مساحة وجرّب تاني';
+
+  @override
+  String get errorShiftWorkWaiting => 'فيه صور لسه بتتبعت، استنى لما توصل';
+
+  @override
+  String get shiftWorkWaitingTitle => 'صورك محفوظة على الموبايل';
+
+  @override
+  String get shiftWorkWaitingMessage =>
+      'هنفضل نبعتها لوحدنا لحد ما توصل. متمسحش التطبيق';
+
+  @override
+  String get shiftWorkRefusedTitle => 'اللي بعته محتاج يتراجع';
 }

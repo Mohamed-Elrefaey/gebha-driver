@@ -60,6 +60,7 @@ import 'package:gebha_driver/features/fleet/presentation/view_model/fleet_driver
 import 'package:gebha_driver/features/fleet/presentation/view_model/fleet_enabled_cubit.dart';
 import 'package:gebha_driver/features/fleet/presentation/view_model/shift_code_cubit.dart';
 import 'package:gebha_driver/features/fleet/presentation/view_model/shift_cubit.dart';
+import 'package:gebha_driver/features/fleet/presentation/view_model/shift_work_cubit.dart';
 import 'package:gebha_driver/features/fleet/presentation/view_model/vehicle_return_cubit.dart';
 import 'package:gebha_driver/features/signup/presentation/view/screens/signup_screen.dart';
 import 'package:gebha_driver/features/signup/presentation/view_model/save_draft_cubit.dart';
@@ -109,6 +110,11 @@ abstract final class AppRouter {
       providers: [
         BlocProvider(create: (_) => serviceLocator<ShiftCubit>()..load()),
         BlocProvider(create: (_) => serviceLocator<FleetDriverCubit>()..load()),
+        BlocProvider(
+          // Sends what was left when the app was closed, whatever is on screen.
+          lazy: false,
+          create: (_) => serviceLocator<ShiftWorkCubit>()..send(),
+        ),
       ],
       child: const AppUpdateNotice(child: ShiftScreen()),
     ),

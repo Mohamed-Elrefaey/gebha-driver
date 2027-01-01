@@ -1338,5 +1338,10 @@
   "returnBeforePickup": "هتقدر تسلّم المركبة بعد ما تأكد استلامها",
   "returnStartedHint": "بدأت التسليم. لو هتكمّل شغل، ارجع للوردية",
   "returnCancel": "ارجع للوردية",
-  "shiftNoSignOut": "هتفضل داخل لحد ما الإدارة تقفل الوردية"
+  "shiftNoSignOut": "هتفضل داخل لحد ما الإدارة تقفل الوردية",
+  "errorSaveShiftWork": "مقدرناش نحفظ الصور على الموبايل، اتأكد إن فيه مساحة وجرّب تاني",
+  "errorShiftWorkWaiting": "فيه صور لسه بتتبعت، استنى لما توصل",
+  "shiftWorkWaitingTitle": "صورك محفوظة على الموبايل",
+  "shiftWorkWaitingMessage": "هنفضل نبعتها لوحدنا لحد ما توصل. متمسحش التطبيق",
+  "shiftWorkRefusedTitle": "اللي بعته محتاج يتراجع"
 }
