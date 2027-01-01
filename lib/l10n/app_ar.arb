@@ -1532,5 +1532,15 @@
   "monthDraft": "لسه بيتراجع",
   "correction": "تصحيح",
   "sharePaid": "النسبة اللي خدتها",
-  "cashReceived": "الكاش اللي سلّمته"
+  "cashReceived": "الكاش اللي سلّمته",
+  "errorScores": "مش قادرين نجيب تقييمك، جرّب تاني",
+  "scoresTitle": "تقييمك ومكافأتك",
+  "scoreTotal": "التقييم",
+  "scorePunctuality": "الالتزام بالمواعيد",
+  "scoreRating": "تقييم العملاء",
+  "scoreSpeed": "سرعة التوصيل",
+  "scoreAcceptance": "قبول الطلبات",
+  "scoreOrders": "طلبات سلّمتها",
+  "scoreNotMeasured": "مش محسوب",
+  "scoreBonusPending": "لسه بتتراجع"
 }

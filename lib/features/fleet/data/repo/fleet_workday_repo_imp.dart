@@ -1,3 +1,5 @@
+import 'package:gebha_driver/features/fleet/domain/entities/driver_score.dart';
+
 import 'dart:async';
 
 import 'package:gebha_driver/core/l10n/app_texts.dart';
@@ -74,6 +76,13 @@ class FleetWorkdayRepoImpl implements FleetWorkdayRepo {
     'getShiftMoney',
     _dataSource.getMoney,
     fallback: texts.errorShiftMoney,
+  );
+
+  @override
+  Future<ResultApi<List<DriverScore>>> getScores() => guardFleet(
+    'getMyScores',
+    _dataSource.getScores,
+    fallback: texts.errorScores,
   );
 
   @override

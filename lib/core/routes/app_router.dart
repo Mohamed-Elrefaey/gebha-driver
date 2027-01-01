@@ -61,6 +61,7 @@ import 'package:gebha_driver/features/fleet/presentation/view/screens/vehicle_fo
 import 'package:gebha_driver/features/fleet/presentation/view_model/fleet_driver_cubit.dart';
 import 'package:gebha_driver/features/fleet/presentation/view_model/fleet_enabled_cubit.dart';
 import 'package:gebha_driver/features/fleet/presentation/view_model/shift_code_cubit.dart';
+import 'package:gebha_driver/features/fleet/presentation/view_model/scores_cubit.dart';
 import 'package:gebha_driver/features/fleet/presentation/view_model/shift_cubit.dart';
 import 'package:gebha_driver/features/fleet/presentation/view_model/shift_work_cubit.dart';
 import 'package:gebha_driver/features/fleet/presentation/view_model/submit_vehicle_form_cubit.dart';
@@ -179,8 +180,11 @@ abstract final class AppRouter {
       ],
       child: const ExpenseFormScreen(),
     ),
-    AppRoutes.shiftStatements: (_) => BlocProvider(
-      create: (_) => serviceLocator<StatementsCubit>()..load(),
+    AppRoutes.shiftStatements: (_) => MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (_) => serviceLocator<StatementsCubit>()..load()),
+        BlocProvider(create: (_) => serviceLocator<ScoresCubit>()..load()),
+      ],
       child: const StatementsScreen(),
     ),
     AppRoutes.shiftSettings: (_) => MultiBlocProvider(

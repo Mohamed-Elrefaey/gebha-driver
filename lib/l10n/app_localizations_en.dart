@@ -3141,4 +3141,34 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cashReceived => 'Cash you handed over';
+
+  @override
+  String get errorScores => 'We couldn\'t get your score, try again';
+
+  @override
+  String get scoresTitle => 'Your score and bonus';
+
+  @override
+  String get scoreTotal => 'Score';
+
+  @override
+  String get scorePunctuality => 'On time';
+
+  @override
+  String get scoreRating => 'Customer rating';
+
+  @override
+  String get scoreSpeed => 'Delivery speed';
+
+  @override
+  String get scoreAcceptance => 'Orders accepted';
+
+  @override
+  String get scoreOrders => 'Orders delivered';
+
+  @override
+  String get scoreNotMeasured => 'Not measured';
+
+  @override
+  String get scoreBonusPending => 'Being checked';
 }

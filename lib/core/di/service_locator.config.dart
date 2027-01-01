@@ -257,6 +257,8 @@ import 'package:gebha_driver/features/fleet/domain/use_case/confirm_task_reading
     as _i839;
 import 'package:gebha_driver/features/fleet/domain/use_case/forget_shift_work_use_case.dart'
     as _i485;
+import 'package:gebha_driver/features/fleet/domain/use_case/get_my_scores_use_case.dart'
+    as _i844;
 import 'package:gebha_driver/features/fleet/domain/use_case/get_shift_money_use_case.dart'
     as _i468;
 import 'package:gebha_driver/features/fleet/domain/use_case/get_shift_tasks_use_case.dart'
@@ -321,6 +323,8 @@ import 'package:gebha_driver/features/fleet/presentation/view_model/fleet_enable
     as _i358;
 import 'package:gebha_driver/features/fleet/presentation/view_model/refuse_order_cubit.dart'
     as _i965;
+import 'package:gebha_driver/features/fleet/presentation/view_model/scores_cubit.dart'
+    as _i375;
 import 'package:gebha_driver/features/fleet/presentation/view_model/shift_code_cubit.dart'
     as _i187;
 import 'package:gebha_driver/features/fleet/presentation/view_model/shift_cubit.dart'
@@ -977,6 +981,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i89.ConfirmSettlementUseCase>(
       () => _i89.ConfirmSettlementUseCase(gh<_i438.FleetWorkdayRepo>()),
     );
+    gh.factory<_i844.GetMyScoresUseCase>(
+      () => _i844.GetMyScoresUseCase(gh<_i438.FleetWorkdayRepo>()),
+    );
     gh.factory<_i468.GetShiftMoneyUseCase>(
       () => _i468.GetShiftMoneyUseCase(gh<_i438.FleetWorkdayRepo>()),
     );
@@ -1024,6 +1031,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i96.VerifyCodeUseCase>(
       () => _i96.VerifyCodeUseCase(gh<_i266.AuthRepo>()),
+    );
+    gh.factory<_i375.ScoresCubit>(
+      () => _i375.ScoresCubit(gh<_i844.GetMyScoresUseCase>()),
     );
     gh.factory<_i711.VerifyPhoneCubit>(
       () => _i711.VerifyPhoneCubit(

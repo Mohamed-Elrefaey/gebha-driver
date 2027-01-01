@@ -1,3 +1,5 @@
+import 'package:gebha_driver/features/fleet/data/model/driver_score_dto.dart';
+import 'package:gebha_driver/features/fleet/domain/entities/driver_score.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:gebha_driver/core/constants/backend_names.dart';
 import 'package:gebha_driver/core/networking/callable_client.dart';
@@ -112,6 +114,11 @@ class FirebaseFleetWorkdayDataSource implements FleetWorkdayDataSource {
   @override
   Future<ShiftMoney> getMoney() async => ShiftRecordDto.money(
     await _client.call('getShiftMoney', const {}, requestId: newRequestId()),
+  );
+
+  @override
+  Future<List<DriverScore>> getScores() async => DriverScoreDto.fromAnswer(
+    await _client.call('getMyScores', const {}, requestId: newRequestId()),
   );
 
   @override

@@ -1,3 +1,6 @@
+import 'package:gebha_driver/features/fleet/domain/entities/driver_score.dart';
+import 'package:gebha_driver/features/fleet/domain/use_case/get_my_scores_use_case.dart';
+import 'package:gebha_driver/features/fleet/presentation/view_model/scores_cubit.dart';
 import 'package:gebha_driver/features/fleet/domain/entities/shift_money.dart';
 import 'package:gebha_driver/features/fleet/domain/entities/shift_records.dart';
 import 'package:gebha_driver/features/fleet/domain/entities/shift_task.dart';
@@ -353,6 +356,11 @@ class FakeFleetWorkdayRepo implements FleetWorkdayRepo {
     return sums;
   }
 
+  ResultApi<List<DriverScore>> scores = const Success([]);
+
+  @override
+  Future<ResultApi<List<DriverScore>>> getScores() async => scores;
+
   @override
   Future<ResultApi<void>> confirmSettlement(ShiftMoney seen) async {
     confirmed.add(seen);
@@ -500,6 +508,7 @@ void registerFleet(
     ..registerFactory(() => ShiftOrdersCubit(WatchFleetOrdersUseCase(day)))
     ..registerFactory(() => ShiftRecordsCubit(WatchShiftRecordsUseCase(day)))
     ..registerFactory(() => StatementsCubit(WatchStatementsUseCase(day)))
+    ..registerFactory(() => ScoresCubit(GetMyScoresUseCase(day)))
     ..registerFactory(() => ShiftMoneyCubit(GetShiftMoneyUseCase(day)))
     ..registerFactory(
       () => ConfirmSettlementCubit(ConfirmSettlementUseCase(day)),

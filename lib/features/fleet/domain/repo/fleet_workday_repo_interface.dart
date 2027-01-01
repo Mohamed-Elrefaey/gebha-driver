@@ -1,3 +1,4 @@
+import 'package:gebha_driver/features/fleet/domain/entities/driver_score.dart';
 import 'package:gebha_driver/core/networking/result_api.dart';
 import 'package:gebha_driver/features/fleet/domain/entities/shift_money.dart';
 import 'package:gebha_driver/features/fleet/domain/entities/shift_records.dart';
@@ -11,6 +12,9 @@ abstract interface class FleetWorkdayRepo {
 
   /// Added up by the server now.
   Future<ResultApi<ShiftMoney>> getMoney();
+
+  /// The last months, the newest first.
+  Future<ResultApi<List<DriverScore>>> getScores();
 
   /// The driver agrees to the numbers in [seen], and to no others.
   Future<ResultApi<void>> confirmSettlement(ShiftMoney seen);

@@ -8,6 +8,7 @@ import 'package:gebha_driver/core/widgets/screen_header.dart';
 import 'package:gebha_driver/core/widgets/skeleton.dart';
 import 'package:gebha_driver/core/widgets/tab_status.dart';
 import 'package:gebha_driver/features/fleet/domain/entities/shift_records.dart';
+import 'package:gebha_driver/features/fleet/presentation/view/widget/scores_section.dart';
 import 'package:gebha_driver/features/fleet/presentation/view/widget/shift_card.dart';
 import 'package:gebha_driver/features/fleet/presentation/view_model/statements_cubit.dart';
 import 'package:material_ui/material_ui.dart';
@@ -29,6 +30,8 @@ class StatementsScreen extends StatelessWidget {
                 builder: (context, state) => ListView(
                   padding: const EdgeInsets.all(AppSpacing.xl),
                   children: [
+                    const ScoresSection(),
+                    const SizedBox(height: AppSpacing.xl),
                     ...switch (state) {
                       null || LoadingState() => const [
                         Skeleton(
