@@ -110,7 +110,14 @@ class PresenceReporter {
   }
 
   Future<GeoPosition?> _place() async {
-    if (!_isOnline || _session.access != AccountAccess.driver) return null;
+    // One of Gebha's own drivers has no switch: their shift is what puts them on,
+    // and the server gives an order to the nearest of them.
+    final isOn = switch (_session.access) {
+      AccountAccess.fleetDriver => true,
+      AccountAccess.driver => _isOnline,
+      _ => false,
+    };
+    if (!isOn) return null;
     if (await _checkAccess() != LocationAccess.granted) return null;
     return switch (await _getPosition()) {
       Success(:final data) => data.place,

@@ -1,3 +1,35 @@
+import 'package:gebha_driver/features/fleet/domain/entities/shift_money.dart';
+import 'package:gebha_driver/features/fleet/domain/entities/shift_records.dart';
+import 'package:gebha_driver/features/fleet/domain/entities/shift_task.dart';
+import 'package:gebha_driver/features/fleet/domain/repo/fleet_workday_repo_interface.dart';
+import 'package:gebha_driver/features/fleet/domain/repo/shift_task_repo_interface.dart';
+import 'package:gebha_driver/features/fleet/domain/use_case/watch_fleet_orders_use_case.dart';
+import 'package:gebha_driver/features/fleet/domain/use_case/watch_shift_records_use_case.dart';
+import 'package:gebha_driver/features/fleet/domain/use_case/watch_statements_use_case.dart';
+import 'package:gebha_driver/features/fleet/domain/use_case/get_shift_money_use_case.dart';
+import 'package:gebha_driver/features/fleet/domain/use_case/confirm_settlement_use_case.dart';
+import 'package:gebha_driver/features/fleet/domain/use_case/refuse_fleet_order_use_case.dart';
+import 'package:gebha_driver/features/fleet/domain/use_case/watch_task_changes_use_case.dart';
+import 'package:gebha_driver/features/fleet/domain/use_case/get_shift_tasks_use_case.dart';
+import 'package:gebha_driver/features/fleet/domain/use_case/add_shift_task_use_case.dart';
+import 'package:gebha_driver/features/fleet/domain/use_case/send_shift_tasks_use_case.dart';
+import 'package:gebha_driver/features/fleet/domain/use_case/remove_shift_task_use_case.dart';
+import 'package:gebha_driver/features/fleet/domain/use_case/confirm_task_reading_use_case.dart';
+import 'package:gebha_driver/features/fleet/domain/use_case/open_expense_draft_use_case.dart';
+import 'package:gebha_driver/features/fleet/domain/use_case/save_expense_draft_use_case.dart';
+import 'package:gebha_driver/features/fleet/domain/use_case/take_expense_photo_use_case.dart';
+import 'package:gebha_driver/features/fleet/domain/use_case/take_lost_expense_photo_use_case.dart';
+import 'package:gebha_driver/features/fleet/presentation/view_model/add_shift_task_cubit.dart';
+import 'package:gebha_driver/features/fleet/presentation/view_model/confirm_settlement_cubit.dart';
+import 'package:gebha_driver/features/fleet/presentation/view_model/expense_form_cubit.dart';
+import 'package:gebha_driver/features/fleet/presentation/view_model/refuse_order_cubit.dart';
+import 'package:gebha_driver/features/fleet/presentation/view_model/shift_money_cubit.dart';
+import 'package:gebha_driver/features/fleet/presentation/view_model/shift_orders_cubit.dart';
+import 'package:gebha_driver/features/fleet/presentation/view_model/shift_records_cubit.dart';
+import 'package:gebha_driver/features/fleet/presentation/view_model/shift_tasks_cubit.dart';
+import 'package:gebha_driver/features/fleet/presentation/view_model/statements_cubit.dart';
+import 'package:gebha_driver/features/orders/domain/entities/driver_order.dart';
+
 import 'dart:async';
 
 import 'package:gebha_driver/core/di/service_locator.dart';
@@ -276,14 +308,154 @@ class FakeVehicleFormRepo implements VehicleFormRepo {
   }
 }
 
+const money = ShiftMoney(
+  openingFloat: 10000,
+  cashFares: 5000,
+  walletFares: 0,
+  cashFees: 500,
+  cashDiscounts: 1000,
+  goodsCollected: 0,
+  goodsPaid: 0,
+  fuel: 0,
+  otherExpenses: 0,
+  deposited: 0,
+  expectedCash: 14500,
+  driverShare: 1500,
+  settlement: 13000,
+);
+
+/// Nothing is in the shift unless a test puts it there.
+class FakeFleetWorkdayRepo implements FleetWorkdayRepo {
+  List<DriverOrder> orders = const [];
+  ShiftRecords records = const ShiftRecords();
+  Statements statements = const Statements();
+  ResultApi<ShiftMoney> sums = const Success(money);
+  ResultApi<void> answer = const Success(null);
+  final List<ShiftMoney> confirmed = [];
+  final List<(String, String, String)> refused = [];
+  int moneyCalls = 0;
+
+  @override
+  Stream<ResultApi<List<DriverOrder>>> watchOrders() =>
+      Stream.value(Success(orders));
+
+  @override
+  Stream<ResultApi<ShiftRecords>> watchRecords() =>
+      Stream.value(Success(records));
+
+  @override
+  Stream<ResultApi<Statements>> watchStatements() =>
+      Stream.value(Success(statements));
+
+  @override
+  Future<ResultApi<ShiftMoney>> getMoney() async {
+    moneyCalls++;
+    return sums;
+  }
+
+  @override
+  Future<ResultApi<void>> confirmSettlement(ShiftMoney seen) async {
+    confirmed.add(seen);
+    return answer;
+  }
+
+  @override
+  Future<ResultApi<void>> refuseOrder(
+    String orderId,
+    String reason, {
+    required String requestId,
+  }) async {
+    refused.add((orderId, reason, requestId));
+    return answer;
+  }
+}
+
+/// Keeps the queue in memory. Everything arrives at the next try, unless
+/// [sendError] or a refusal is set.
+class FakeShiftTaskRepo implements ShiftTaskRepo {
+  final List<ShiftTask> tasks = [];
+  final List<ShiftTask> added = [];
+  String? sendError;
+  ExpenseDraft draft = const ExpenseDraft(folder: 'folder');
+  final _changes = StreamController<void>.broadcast();
+
+  @override
+  Stream<void> get changes => _changes.stream;
+
+  @override
+  Future<ResultApi<List<ShiftTask>>> getAll() async => Success([...tasks]);
+
+  @override
+  Future<ResultApi<void>> add(ShiftTask task) async {
+    final kept = task.copyWith(requestId: 'q${added.length}', shiftId: 's1');
+    added.add(kept);
+    tasks.add(kept);
+    _changes.add(null);
+    return const Success(null);
+  }
+
+  @override
+  Future<ResultApi<void>> send() async {
+    if (sendError case final error?) return AppError(error);
+    if (tasks.any((task) => task.refusal == null)) {
+      tasks.removeWhere((task) => task.refusal == null);
+      _changes.add(null);
+    }
+    return const Success(null);
+  }
+
+  @override
+  Future<ResultApi<void>> remove(String requestId) async {
+    tasks.removeWhere((task) => task.requestId == requestId);
+    _changes.add(null);
+    return const Success(null);
+  }
+
+  @override
+  Future<ResultApi<void>> confirmJump(String requestId) async {
+    final index = tasks.indexWhere((task) => task.requestId == requestId);
+    tasks[index] = tasks[index].copyWith(
+      confirmedJump: true,
+      isCorrected: true,
+    );
+    _changes.add(null);
+    return const Success(null);
+  }
+
+  @override
+  Future<ResultApi<ExpenseDraft>> openDraft() async => Success(draft);
+
+  @override
+  Future<ResultApi<void>> saveDraft(ExpenseDraft draft) async {
+    this.draft = draft;
+    return const Success(null);
+  }
+
+  @override
+  Future<ResultApi<TaskPhoto?>> takePhoto(ExpensePhotoKind kind) async =>
+      Success(
+        TaskPhoto(
+          id: kind.name,
+          kind: kind,
+          file: '${kind.name}.jpg',
+          takenAt: DateTime(2027),
+        ),
+      );
+
+  @override
+  Future<ResultApi<TaskPhoto?>> takeLostPhoto() async => const Success(null);
+}
+
 void registerFleet(
   Session session,
   FakeShiftCodeRepo codes,
   FakeShiftRepo shifts,
   FakeShiftWorkRepo work,
   FakeVehicleFormRepo forms,
-  TrackingRepo tracking,
-) {
+  TrackingRepo tracking, {
+  FakeFleetWorkdayRepo? workday,
+  FakeShiftTaskRepo? tasks,
+}) {
   serviceLocator
     ..registerFactory(() => ForgetShiftWorkUseCase(work))
     ..registerFactory(
@@ -319,6 +491,38 @@ void registerFleet(
       () => VehicleReturnCubit(
         StartReturnUseCase(shifts, work),
         CancelReturnUseCase(shifts, work),
+      ),
+    );
+
+  final day = workday ?? FakeFleetWorkdayRepo();
+  final queue = tasks ?? FakeShiftTaskRepo();
+  serviceLocator
+    ..registerFactory(() => ShiftOrdersCubit(WatchFleetOrdersUseCase(day)))
+    ..registerFactory(() => ShiftRecordsCubit(WatchShiftRecordsUseCase(day)))
+    ..registerFactory(() => StatementsCubit(WatchStatementsUseCase(day)))
+    ..registerFactory(() => ShiftMoneyCubit(GetShiftMoneyUseCase(day)))
+    ..registerFactory(
+      () => ConfirmSettlementCubit(ConfirmSettlementUseCase(day)),
+    )
+    ..registerFactory(() => RefuseOrderCubit(RefuseFleetOrderUseCase(day)))
+    ..registerFactory(() => AddShiftTaskCubit(AddShiftTaskUseCase(queue)))
+    ..registerFactory(
+      () => ShiftTasksCubit(
+        GetShiftTasksUseCase(queue),
+        SendShiftTasksUseCase(queue),
+        RemoveShiftTaskUseCase(queue),
+        ConfirmTaskReadingUseCase(queue),
+        WatchTaskChangesUseCase(queue),
+      ),
+    )
+    ..registerFactory(
+      () => ExpenseFormCubit(
+        OpenExpenseDraftUseCase(queue),
+        SaveExpenseDraftUseCase(queue),
+        TakeExpensePhotoUseCase(queue),
+        TakeLostExpensePhotoUseCase(queue),
+        CheckLocationAccessUseCase(tracking),
+        GetPositionUseCase(tracking),
       ),
     );
 }

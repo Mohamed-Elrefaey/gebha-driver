@@ -2774,4 +2774,371 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get vehiclePlace => 'Where it is parked';
+
+  @override
+  String get errorShiftMoney => 'We couldn\'t get the shift\'s sums, try again';
+
+  @override
+  String get errorRefuseOrder => 'We couldn\'t give the order back, try again';
+
+  @override
+  String get errorExpensePending => 'An expense is still waiting for review';
+
+  @override
+  String get errorDepositPending =>
+      'Cash you handed in is still waiting for review';
+
+  @override
+  String get errorAmountChanged =>
+      'The numbers changed, check them and confirm again';
+
+  @override
+  String get fleetOrders => 'Orders of this shift';
+
+  @override
+  String get fleetNoOpenOrder =>
+      'No order with you now. It will come by itself.';
+
+  @override
+  String fleetDeliveredCount(int count) {
+    return 'Delivered in this shift: $count';
+  }
+
+  @override
+  String get refuseOrder => 'Refuse the order';
+
+  @override
+  String get refuseOrderReason => 'Why you refuse it';
+
+  @override
+  String get refuseOrderReasonHint => 'For example: the vehicle has a problem';
+
+  @override
+  String get orderRefusedToast => 'The order was given back';
+
+  @override
+  String get writeReason => 'Write the reason';
+
+  @override
+  String get fleetCodeLockedMessage =>
+      'No tries left. Call the management, who will check the order and confirm the delivery. Don\'t leave before you agree with them.';
+
+  @override
+  String get moneyTitle => 'Cash and expenses';
+
+  @override
+  String get moneyCard => 'Shift account';
+
+  @override
+  String get moneyExpectedCash => 'Cash you should be holding';
+
+  @override
+  String get moneyCashLimit => 'Most cash you may hold';
+
+  @override
+  String get cashNearTitle => 'Near the cash limit';
+
+  @override
+  String get cashNearMessage => 'Hand cash in before you reach the limit.';
+
+  @override
+  String get cashFullTitle => 'Cash limit reached';
+
+  @override
+  String get cashFullMessage =>
+      'No cash orders come until you hand cash in and it is confirmed.';
+
+  @override
+  String get moneyOpeningFloat => 'Opening cash';
+
+  @override
+  String get moneyFares => 'Delivery fares';
+
+  @override
+  String get moneyWalletFares => 'Fares paid from wallets';
+
+  @override
+  String get moneyFees => 'Fees';
+
+  @override
+  String get moneyDiscounts => 'Customer discounts';
+
+  @override
+  String get moneyGoodsCollected => 'Goods collected';
+
+  @override
+  String get moneyGoodsPaid => 'Goods you paid';
+
+  @override
+  String get moneyFuel => 'Approved fuel';
+
+  @override
+  String get moneyOtherExpenses => 'Other approved expenses';
+
+  @override
+  String get moneyDeposited => 'Cash handed in';
+
+  @override
+  String get moneyShare => 'Your share';
+
+  @override
+  String get moneyYouPay => 'You hand over';
+
+  @override
+  String get moneyYouGet => 'The company pays you';
+
+  @override
+  String moneyPending(int expenses, int deposits) {
+    return 'Waiting for review: $expenses expenses, $deposits cash hand-ins';
+  }
+
+  @override
+  String get confirmAccounts => 'Confirm these numbers';
+
+  @override
+  String get confirmedAccounts =>
+      'You confirmed. The management will close the shift.';
+
+  @override
+  String get addExpense => 'Add an expense';
+
+  @override
+  String get askApproval => 'Ask for approval of an expense';
+
+  @override
+  String get handCash => 'Hand cash in';
+
+  @override
+  String get expensesSection => 'Expenses';
+
+  @override
+  String get approvalsSection => 'Approval requests';
+
+  @override
+  String get depositsSection => 'Cash handed in';
+
+  @override
+  String get nothingYet => 'Nothing yet';
+
+  @override
+  String get recordPending => 'Waiting for review';
+
+  @override
+  String get recordApproved => 'Approved';
+
+  @override
+  String get recordRejected => 'Rejected';
+
+  @override
+  String get recordCancelled => 'Cancelled';
+
+  @override
+  String get recordUsed => 'Used';
+
+  @override
+  String get cashDeposit => 'Cash hand-in';
+
+  @override
+  String get expenseFuel => 'Fuel';
+
+  @override
+  String get expenseMaintenance => 'Maintenance';
+
+  @override
+  String get expenseTyres => 'Tyres';
+
+  @override
+  String get expenseWash => 'Wash';
+
+  @override
+  String get expenseOther => 'Other';
+
+  @override
+  String get expenseType => 'Kind of expense';
+
+  @override
+  String get amountInPounds => 'Amount in pounds';
+
+  @override
+  String get amountHint => 'For example 150';
+
+  @override
+  String get writeAmount => 'Write a valid amount';
+
+  @override
+  String get litres => 'Litres';
+
+  @override
+  String get litresHint => 'For example 5.5';
+
+  @override
+  String get writeLitres => 'Write the litres';
+
+  @override
+  String get expenseNote => 'Note';
+
+  @override
+  String get expenseNoteHint => 'Optional';
+
+  @override
+  String get photoBefore => 'The gauge before filling';
+
+  @override
+  String get photoPump => 'The pump\'s meter';
+
+  @override
+  String get photoAfter => 'The gauge after filling';
+
+  @override
+  String get photoReceipt => 'The receipt';
+
+  @override
+  String get photoExpenseHint => 'Take it with the camera, clearly';
+
+  @override
+  String get noBeforeReason => 'Why is there no photo from before?';
+
+  @override
+  String get noBeforeReasonHint => 'Write it if there is no photo from before';
+
+  @override
+  String get expensePhotosMissing => 'Take all the photos that are needed';
+
+  @override
+  String get sendExpense => 'Send the expense';
+
+  @override
+  String get expenseSaved => 'The expense is saved and will be sent';
+
+  @override
+  String get expenseApprovalUsed => 'It uses an approval of the management';
+
+  @override
+  String get approvalNote => 'What is it for?';
+
+  @override
+  String get approvalNoteHint => 'For example: a new back tyre';
+
+  @override
+  String get sendRequest => 'Send the request';
+
+  @override
+  String get requestSaved => 'The request is saved and will be sent';
+
+  @override
+  String get depositHint => 'Write what you hand to the management';
+
+  @override
+  String get taskWaiting => 'Waiting to be sent';
+
+  @override
+  String get taskRefused => 'Not received';
+
+  @override
+  String get taskRemove => 'Remove it';
+
+  @override
+  String get taskConfirmReading => 'The reading is right, send it';
+
+  @override
+  String get taskApprovalNeeded =>
+      'This amount needs an approval first. Ask for one, then add it again.';
+
+  @override
+  String taskApprovalAbove(String amount) {
+    return 'An expense above $amount needs an approval first. Ask for one and add it again.';
+  }
+
+  @override
+  String get taskPhotoMissing => 'A photo is missing, add it again';
+
+  @override
+  String get taskShiftChanged => 'The shift moved on before it arrived';
+
+  @override
+  String get taskInvalid => 'The server did not accept it, add it again';
+
+  @override
+  String get emergency => 'Emergency';
+
+  @override
+  String get emergencyReport => 'Report an emergency';
+
+  @override
+  String get emergencyIntro =>
+      'Your place goes to the management at once, and no new order comes.';
+
+  @override
+  String get emergencyAccident => 'Accident';
+
+  @override
+  String get emergencyBreakdown => 'Breakdown';
+
+  @override
+  String get emergencyTheft => 'Theft';
+
+  @override
+  String get emergencyNote => 'What happened?';
+
+  @override
+  String get emergencySend => 'Send the report';
+
+  @override
+  String get emergencySaved => 'The report is saved and is being sent';
+
+  @override
+  String get emergencyOpenTitle => 'The management has your report';
+
+  @override
+  String get emergencyOpenMessage =>
+      'No new order comes until the management closes it.';
+
+  @override
+  String get emergencyWaitingTitle => 'The report has not arrived yet';
+
+  @override
+  String get emergencyWaitingMessage =>
+      'It is sent when the network is back. If it is urgent, call the management.';
+
+  @override
+  String get statementsTitle => 'Your statements';
+
+  @override
+  String get monthStatements => 'Monthly statements';
+
+  @override
+  String get closedShifts => 'Closed shifts';
+
+  @override
+  String get monthSalary => 'Salary';
+
+  @override
+  String get monthBonus => 'Bonus';
+
+  @override
+  String get monthCarried => 'Carried difference';
+
+  @override
+  String get monthTotal => 'Total';
+
+  @override
+  String get monthSharesPaid => 'Shares you already got';
+
+  @override
+  String get monthShiftCount => 'Shifts';
+
+  @override
+  String get monthPaid => 'Paid';
+
+  @override
+  String get monthDraft => 'Being checked';
+
+  @override
+  String get correction => 'Correction';
+
+  @override
+  String get sharePaid => 'Share you got';
+
+  @override
+  String get cashReceived => 'Cash you handed over';
 }

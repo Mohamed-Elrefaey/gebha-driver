@@ -26,9 +26,13 @@ import 'package:material_ui/material_ui.dart';
 
 /// An order the driver accepted, with the buttons for its status.
 class OrderScreen extends StatefulWidget {
-  const OrderScreen({super.key, required this.orderId});
+  const OrderScreen({super.key, required this.orderId, this.refuse});
 
   final String orderId;
+
+  /// For one of Gebha's own drivers, who can give back an order that they have
+  /// not started.
+  final Widget? refuse;
 
   @override
   State<OrderScreen> createState() => _OrderScreenState();
@@ -189,6 +193,7 @@ class _OrderScreenState extends State<OrderScreen> {
           OrderStatus.delivered ||
           OrderStatus.cancelled => const SizedBox.shrink(),
         },
+        if (order.status == OrderStatus.accepted) ?widget.refuse,
       ],
     );
   }

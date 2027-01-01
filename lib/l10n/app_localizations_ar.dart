@@ -2684,4 +2684,367 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get vehiclePlace => 'مكان المركبة';
+
+  @override
+  String get errorShiftMoney => 'مش قادرين نجيب حساب الوردية، جرّب تاني';
+
+  @override
+  String get errorRefuseOrder => 'مش قادرين نرجّع الطلب، جرّب تاني';
+
+  @override
+  String get errorExpensePending => 'في مصروف لسه الإدارة ماراجعتهوش';
+
+  @override
+  String get errorDepositPending => 'في كاش سلّمته ولسه ماتأكدش';
+
+  @override
+  String get errorAmountChanged => 'الأرقام اتغيرت، راجعها وأكد تاني';
+
+  @override
+  String get fleetOrders => 'طلبات الوردية';
+
+  @override
+  String get fleetNoOpenOrder => 'مفيش طلب معاك دلوقتي. الطلب هييجي لوحده.';
+
+  @override
+  String fleetDeliveredCount(int count) {
+    return 'سلّمت في الوردية دي: $count';
+  }
+
+  @override
+  String get refuseOrder => 'ارفض الطلب';
+
+  @override
+  String get refuseOrderReason => 'سبب الرفض';
+
+  @override
+  String get refuseOrderReasonHint => 'مثلًا: المركبة فيها مشكلة';
+
+  @override
+  String get orderRefusedToast => 'رجّعنا الطلب للإدارة';
+
+  @override
+  String get writeReason => 'اكتب السبب';
+
+  @override
+  String get fleetCodeLockedMessage =>
+      'المحاولات خلصت. كلّم الإدارة وهما هيراجعوا الطلب ويأكّدوا التسليم. ماتمشيش من غير ما تتفق معاهم.';
+
+  @override
+  String get moneyTitle => 'الكاش والمصاريف';
+
+  @override
+  String get moneyCard => 'حساب الوردية';
+
+  @override
+  String get moneyExpectedCash => 'الكاش اللي المفروض معاك';
+
+  @override
+  String get moneyCashLimit => 'أقصى كاش معاك';
+
+  @override
+  String get cashNearTitle => 'قربت من حد الكاش';
+
+  @override
+  String get cashNearMessage => 'سلّم كاش للإدارة قبل ما توصل للحد.';
+
+  @override
+  String get cashFullTitle => 'وصلت حد الكاش';
+
+  @override
+  String get cashFullMessage =>
+      'مش هييجيلك طلبات كاش لحد ما تسلّم كاش والإدارة تأكده.';
+
+  @override
+  String get moneyOpeningFloat => 'العهدة أول الوردية';
+
+  @override
+  String get moneyFares => 'أجرة التوصيل';
+
+  @override
+  String get moneyWalletFares => 'أجرة مدفوعة من المحفظة';
+
+  @override
+  String get moneyFees => 'رسوم';
+
+  @override
+  String get moneyDiscounts => 'خصومات للعملاء';
+
+  @override
+  String get moneyGoodsCollected => 'تمن مشتريات حصّلته';
+
+  @override
+  String get moneyGoodsPaid => 'تمن مشتريات دفعته';
+
+  @override
+  String get moneyFuel => 'بنزين معتمد';
+
+  @override
+  String get moneyOtherExpenses => 'مصاريف تانية معتمدة';
+
+  @override
+  String get moneyDeposited => 'كاش سلّمته';
+
+  @override
+  String get moneyShare => 'نسبتك';
+
+  @override
+  String get moneyYouPay => 'هتسلّم للإدارة';
+
+  @override
+  String get moneyYouGet => 'ليك عند الإدارة';
+
+  @override
+  String moneyPending(int expenses, int deposits) {
+    return 'مستني مراجعة الإدارة: $expenses مصاريف، $deposits تسليم كاش';
+  }
+
+  @override
+  String get confirmAccounts => 'أأكد الأرقام دي';
+
+  @override
+  String get confirmedAccounts => 'أكدت الحساب. الإدارة هتقفل الوردية.';
+
+  @override
+  String get addExpense => 'سجّل مصروف';
+
+  @override
+  String get askApproval => 'اطلب موافقة على مصروف';
+
+  @override
+  String get handCash => 'سلّم كاش';
+
+  @override
+  String get expensesSection => 'المصاريف';
+
+  @override
+  String get approvalsSection => 'طلبات الموافقة';
+
+  @override
+  String get depositsSection => 'الكاش المسلّم';
+
+  @override
+  String get nothingYet => 'مفيش حاجة لسه';
+
+  @override
+  String get recordPending => 'مستني المراجعة';
+
+  @override
+  String get recordApproved => 'اتقبل';
+
+  @override
+  String get recordRejected => 'اترفض';
+
+  @override
+  String get recordCancelled => 'اتلغى';
+
+  @override
+  String get recordUsed => 'اتصرف';
+
+  @override
+  String get cashDeposit => 'تسليم كاش';
+
+  @override
+  String get expenseFuel => 'بنزين';
+
+  @override
+  String get expenseMaintenance => 'صيانة';
+
+  @override
+  String get expenseTyres => 'كاوتش';
+
+  @override
+  String get expenseWash => 'غسيل';
+
+  @override
+  String get expenseOther => 'مصروف تاني';
+
+  @override
+  String get expenseType => 'نوع المصروف';
+
+  @override
+  String get amountInPounds => 'المبلغ بالجنيه';
+
+  @override
+  String get amountHint => 'مثلًا 150';
+
+  @override
+  String get writeAmount => 'اكتب مبلغ صح';
+
+  @override
+  String get litres => 'عدد اللترات';
+
+  @override
+  String get litresHint => 'مثلًا 5.5';
+
+  @override
+  String get writeLitres => 'اكتب عدد اللترات';
+
+  @override
+  String get expenseNote => 'ملاحظة';
+
+  @override
+  String get expenseNoteHint => 'اختياري';
+
+  @override
+  String get photoBefore => 'العداد قبل التموين';
+
+  @override
+  String get photoPump => 'عداد الماكينة';
+
+  @override
+  String get photoAfter => 'العداد بعد التموين';
+
+  @override
+  String get photoReceipt => 'الإيصال';
+
+  @override
+  String get photoExpenseHint => 'صوّرها بالكاميرا وتكون واضحة';
+
+  @override
+  String get noBeforeReason => 'ماصورتش قبل التموين ليه؟';
+
+  @override
+  String get noBeforeReasonHint => 'اكتبه لو مفيش صورة قبل التموين';
+
+  @override
+  String get expensePhotosMissing => 'صوّر كل الصور المطلوبة';
+
+  @override
+  String get sendExpense => 'ابعت المصروف';
+
+  @override
+  String get expenseSaved => 'حفظنا المصروف، وهيتبعت للإدارة';
+
+  @override
+  String get expenseApprovalUsed => 'هيتسجل على موافقة الإدارة';
+
+  @override
+  String get approvalNote => 'هتصرف في إيه؟';
+
+  @override
+  String get approvalNoteHint => 'مثلًا: تغيير كاوتش ورا';
+
+  @override
+  String get sendRequest => 'ابعت الطلب';
+
+  @override
+  String get requestSaved => 'حفظنا الطلب، وهيتبعت للإدارة';
+
+  @override
+  String get depositHint => 'اكتب المبلغ اللي هتسلّمه للإدارة';
+
+  @override
+  String get taskWaiting => 'مستني يتبعت';
+
+  @override
+  String get taskRefused => 'الإدارة ماستلمتهوش';
+
+  @override
+  String get taskRemove => 'امسحه';
+
+  @override
+  String get taskConfirmReading => 'القراءة صح، ابعتها';
+
+  @override
+  String get taskApprovalNeeded =>
+      'المبلغ محتاج موافقة قبل ما تدفعه. اطلب موافقة وبعدين سجّله تاني.';
+
+  @override
+  String taskApprovalAbove(String amount) {
+    return 'أي مصروف فوق $amount محتاج موافقة قبلها. اطلب موافقة وسجّله تاني.';
+  }
+
+  @override
+  String get taskPhotoMissing => 'صورة ناقصة، سجّله تاني';
+
+  @override
+  String get taskShiftChanged => 'الوردية اتغيرت قبل ما يوصل';
+
+  @override
+  String get taskInvalid => 'البيانات مش مقبولة، سجّله تاني';
+
+  @override
+  String get emergency => 'طوارئ';
+
+  @override
+  String get emergencyReport => 'بلّغ عن طوارئ';
+
+  @override
+  String get emergencyIntro =>
+      'هنبعت مكانك للإدارة على طول، ومش هييجيلك طلبات جديدة.';
+
+  @override
+  String get emergencyAccident => 'حادثة';
+
+  @override
+  String get emergencyBreakdown => 'عطل';
+
+  @override
+  String get emergencyTheft => 'سرقة';
+
+  @override
+  String get emergencyNote => 'إيه اللي حصل؟';
+
+  @override
+  String get emergencySend => 'ابعت البلاغ';
+
+  @override
+  String get emergencySaved => 'حفظنا البلاغ، وهيتبعت حالًا';
+
+  @override
+  String get emergencyOpenTitle => 'بلاغك وصل للإدارة';
+
+  @override
+  String get emergencyOpenMessage =>
+      'مش هييجيلك طلبات جديدة لحد ما الإدارة تقفل البلاغ.';
+
+  @override
+  String get emergencyWaitingTitle => 'البلاغ لسه ماوصلش';
+
+  @override
+  String get emergencyWaitingMessage =>
+      'هنبعته أول ما النت يرجع. لو الأمر عاجل، اتصل بالإدارة.';
+
+  @override
+  String get statementsTitle => 'كشف حسابك';
+
+  @override
+  String get monthStatements => 'الكشف الشهري';
+
+  @override
+  String get closedShifts => 'الورديات المقفولة';
+
+  @override
+  String get monthSalary => 'المرتب';
+
+  @override
+  String get monthBonus => 'المكافأة';
+
+  @override
+  String get monthCarried => 'فرق مرحّل';
+
+  @override
+  String get monthTotal => 'الإجمالي';
+
+  @override
+  String get monthSharesPaid => 'نِسب خدتها في الورديات';
+
+  @override
+  String get monthShiftCount => 'عدد الورديات';
+
+  @override
+  String get monthPaid => 'اتدفع';
+
+  @override
+  String get monthDraft => 'لسه بيتراجع';
+
+  @override
+  String get correction => 'تصحيح';
+
+  @override
+  String get sharePaid => 'النسبة اللي خدتها';
+
+  @override
+  String get cashReceived => 'الكاش اللي سلّمته';
 }

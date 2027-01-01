@@ -4930,6 +4930,708 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'مكان المركبة'**
   String get vehiclePlace;
+
+  /// No description provided for @errorShiftMoney.
+  ///
+  /// In ar, this message translates to:
+  /// **'مش قادرين نجيب حساب الوردية، جرّب تاني'**
+  String get errorShiftMoney;
+
+  /// No description provided for @errorRefuseOrder.
+  ///
+  /// In ar, this message translates to:
+  /// **'مش قادرين نرجّع الطلب، جرّب تاني'**
+  String get errorRefuseOrder;
+
+  /// No description provided for @errorExpensePending.
+  ///
+  /// In ar, this message translates to:
+  /// **'في مصروف لسه الإدارة ماراجعتهوش'**
+  String get errorExpensePending;
+
+  /// No description provided for @errorDepositPending.
+  ///
+  /// In ar, this message translates to:
+  /// **'في كاش سلّمته ولسه ماتأكدش'**
+  String get errorDepositPending;
+
+  /// No description provided for @errorAmountChanged.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأرقام اتغيرت، راجعها وأكد تاني'**
+  String get errorAmountChanged;
+
+  /// No description provided for @fleetOrders.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلبات الوردية'**
+  String get fleetOrders;
+
+  /// No description provided for @fleetNoOpenOrder.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفيش طلب معاك دلوقتي. الطلب هييجي لوحده.'**
+  String get fleetNoOpenOrder;
+
+  /// No description provided for @fleetDeliveredCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'سلّمت في الوردية دي: {count}'**
+  String fleetDeliveredCount(int count);
+
+  /// No description provided for @refuseOrder.
+  ///
+  /// In ar, this message translates to:
+  /// **'ارفض الطلب'**
+  String get refuseOrder;
+
+  /// No description provided for @refuseOrderReason.
+  ///
+  /// In ar, this message translates to:
+  /// **'سبب الرفض'**
+  String get refuseOrderReason;
+
+  /// No description provided for @refuseOrderReasonHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'مثلًا: المركبة فيها مشكلة'**
+  String get refuseOrderReasonHint;
+
+  /// No description provided for @orderRefusedToast.
+  ///
+  /// In ar, this message translates to:
+  /// **'رجّعنا الطلب للإدارة'**
+  String get orderRefusedToast;
+
+  /// No description provided for @writeReason.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب السبب'**
+  String get writeReason;
+
+  /// No description provided for @fleetCodeLockedMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'المحاولات خلصت. كلّم الإدارة وهما هيراجعوا الطلب ويأكّدوا التسليم. ماتمشيش من غير ما تتفق معاهم.'**
+  String get fleetCodeLockedMessage;
+
+  /// No description provided for @moneyTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكاش والمصاريف'**
+  String get moneyTitle;
+
+  /// No description provided for @moneyCard.
+  ///
+  /// In ar, this message translates to:
+  /// **'حساب الوردية'**
+  String get moneyCard;
+
+  /// No description provided for @moneyExpectedCash.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكاش اللي المفروض معاك'**
+  String get moneyExpectedCash;
+
+  /// No description provided for @moneyCashLimit.
+  ///
+  /// In ar, this message translates to:
+  /// **'أقصى كاش معاك'**
+  String get moneyCashLimit;
+
+  /// No description provided for @cashNearTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'قربت من حد الكاش'**
+  String get cashNearTitle;
+
+  /// No description provided for @cashNearMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'سلّم كاش للإدارة قبل ما توصل للحد.'**
+  String get cashNearMessage;
+
+  /// No description provided for @cashFullTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'وصلت حد الكاش'**
+  String get cashFullTitle;
+
+  /// No description provided for @cashFullMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'مش هييجيلك طلبات كاش لحد ما تسلّم كاش والإدارة تأكده.'**
+  String get cashFullMessage;
+
+  /// No description provided for @moneyOpeningFloat.
+  ///
+  /// In ar, this message translates to:
+  /// **'العهدة أول الوردية'**
+  String get moneyOpeningFloat;
+
+  /// No description provided for @moneyFares.
+  ///
+  /// In ar, this message translates to:
+  /// **'أجرة التوصيل'**
+  String get moneyFares;
+
+  /// No description provided for @moneyWalletFares.
+  ///
+  /// In ar, this message translates to:
+  /// **'أجرة مدفوعة من المحفظة'**
+  String get moneyWalletFares;
+
+  /// No description provided for @moneyFees.
+  ///
+  /// In ar, this message translates to:
+  /// **'رسوم'**
+  String get moneyFees;
+
+  /// No description provided for @moneyDiscounts.
+  ///
+  /// In ar, this message translates to:
+  /// **'خصومات للعملاء'**
+  String get moneyDiscounts;
+
+  /// No description provided for @moneyGoodsCollected.
+  ///
+  /// In ar, this message translates to:
+  /// **'تمن مشتريات حصّلته'**
+  String get moneyGoodsCollected;
+
+  /// No description provided for @moneyGoodsPaid.
+  ///
+  /// In ar, this message translates to:
+  /// **'تمن مشتريات دفعته'**
+  String get moneyGoodsPaid;
+
+  /// No description provided for @moneyFuel.
+  ///
+  /// In ar, this message translates to:
+  /// **'بنزين معتمد'**
+  String get moneyFuel;
+
+  /// No description provided for @moneyOtherExpenses.
+  ///
+  /// In ar, this message translates to:
+  /// **'مصاريف تانية معتمدة'**
+  String get moneyOtherExpenses;
+
+  /// No description provided for @moneyDeposited.
+  ///
+  /// In ar, this message translates to:
+  /// **'كاش سلّمته'**
+  String get moneyDeposited;
+
+  /// No description provided for @moneyShare.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسبتك'**
+  String get moneyShare;
+
+  /// No description provided for @moneyYouPay.
+  ///
+  /// In ar, this message translates to:
+  /// **'هتسلّم للإدارة'**
+  String get moneyYouPay;
+
+  /// No description provided for @moneyYouGet.
+  ///
+  /// In ar, this message translates to:
+  /// **'ليك عند الإدارة'**
+  String get moneyYouGet;
+
+  /// No description provided for @moneyPending.
+  ///
+  /// In ar, this message translates to:
+  /// **'مستني مراجعة الإدارة: {expenses} مصاريف، {deposits} تسليم كاش'**
+  String moneyPending(int expenses, int deposits);
+
+  /// No description provided for @confirmAccounts.
+  ///
+  /// In ar, this message translates to:
+  /// **'أأكد الأرقام دي'**
+  String get confirmAccounts;
+
+  /// No description provided for @confirmedAccounts.
+  ///
+  /// In ar, this message translates to:
+  /// **'أكدت الحساب. الإدارة هتقفل الوردية.'**
+  String get confirmedAccounts;
+
+  /// No description provided for @addExpense.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل مصروف'**
+  String get addExpense;
+
+  /// No description provided for @askApproval.
+  ///
+  /// In ar, this message translates to:
+  /// **'اطلب موافقة على مصروف'**
+  String get askApproval;
+
+  /// No description provided for @handCash.
+  ///
+  /// In ar, this message translates to:
+  /// **'سلّم كاش'**
+  String get handCash;
+
+  /// No description provided for @expensesSection.
+  ///
+  /// In ar, this message translates to:
+  /// **'المصاريف'**
+  String get expensesSection;
+
+  /// No description provided for @approvalsSection.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلبات الموافقة'**
+  String get approvalsSection;
+
+  /// No description provided for @depositsSection.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكاش المسلّم'**
+  String get depositsSection;
+
+  /// No description provided for @nothingYet.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفيش حاجة لسه'**
+  String get nothingYet;
+
+  /// No description provided for @recordPending.
+  ///
+  /// In ar, this message translates to:
+  /// **'مستني المراجعة'**
+  String get recordPending;
+
+  /// No description provided for @recordApproved.
+  ///
+  /// In ar, this message translates to:
+  /// **'اتقبل'**
+  String get recordApproved;
+
+  /// No description provided for @recordRejected.
+  ///
+  /// In ar, this message translates to:
+  /// **'اترفض'**
+  String get recordRejected;
+
+  /// No description provided for @recordCancelled.
+  ///
+  /// In ar, this message translates to:
+  /// **'اتلغى'**
+  String get recordCancelled;
+
+  /// No description provided for @recordUsed.
+  ///
+  /// In ar, this message translates to:
+  /// **'اتصرف'**
+  String get recordUsed;
+
+  /// No description provided for @cashDeposit.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسليم كاش'**
+  String get cashDeposit;
+
+  /// No description provided for @expenseFuel.
+  ///
+  /// In ar, this message translates to:
+  /// **'بنزين'**
+  String get expenseFuel;
+
+  /// No description provided for @expenseMaintenance.
+  ///
+  /// In ar, this message translates to:
+  /// **'صيانة'**
+  String get expenseMaintenance;
+
+  /// No description provided for @expenseTyres.
+  ///
+  /// In ar, this message translates to:
+  /// **'كاوتش'**
+  String get expenseTyres;
+
+  /// No description provided for @expenseWash.
+  ///
+  /// In ar, this message translates to:
+  /// **'غسيل'**
+  String get expenseWash;
+
+  /// No description provided for @expenseOther.
+  ///
+  /// In ar, this message translates to:
+  /// **'مصروف تاني'**
+  String get expenseOther;
+
+  /// No description provided for @expenseType.
+  ///
+  /// In ar, this message translates to:
+  /// **'نوع المصروف'**
+  String get expenseType;
+
+  /// No description provided for @amountInPounds.
+  ///
+  /// In ar, this message translates to:
+  /// **'المبلغ بالجنيه'**
+  String get amountInPounds;
+
+  /// No description provided for @amountHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'مثلًا 150'**
+  String get amountHint;
+
+  /// No description provided for @writeAmount.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب مبلغ صح'**
+  String get writeAmount;
+
+  /// No description provided for @litres.
+  ///
+  /// In ar, this message translates to:
+  /// **'عدد اللترات'**
+  String get litres;
+
+  /// No description provided for @litresHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'مثلًا 5.5'**
+  String get litresHint;
+
+  /// No description provided for @writeLitres.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب عدد اللترات'**
+  String get writeLitres;
+
+  /// No description provided for @expenseNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملاحظة'**
+  String get expenseNote;
+
+  /// No description provided for @expenseNoteHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختياري'**
+  String get expenseNoteHint;
+
+  /// No description provided for @photoBefore.
+  ///
+  /// In ar, this message translates to:
+  /// **'العداد قبل التموين'**
+  String get photoBefore;
+
+  /// No description provided for @photoPump.
+  ///
+  /// In ar, this message translates to:
+  /// **'عداد الماكينة'**
+  String get photoPump;
+
+  /// No description provided for @photoAfter.
+  ///
+  /// In ar, this message translates to:
+  /// **'العداد بعد التموين'**
+  String get photoAfter;
+
+  /// No description provided for @photoReceipt.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإيصال'**
+  String get photoReceipt;
+
+  /// No description provided for @photoExpenseHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'صوّرها بالكاميرا وتكون واضحة'**
+  String get photoExpenseHint;
+
+  /// No description provided for @noBeforeReason.
+  ///
+  /// In ar, this message translates to:
+  /// **'ماصورتش قبل التموين ليه؟'**
+  String get noBeforeReason;
+
+  /// No description provided for @noBeforeReasonHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتبه لو مفيش صورة قبل التموين'**
+  String get noBeforeReasonHint;
+
+  /// No description provided for @expensePhotosMissing.
+  ///
+  /// In ar, this message translates to:
+  /// **'صوّر كل الصور المطلوبة'**
+  String get expensePhotosMissing;
+
+  /// No description provided for @sendExpense.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابعت المصروف'**
+  String get sendExpense;
+
+  /// No description provided for @expenseSaved.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظنا المصروف، وهيتبعت للإدارة'**
+  String get expenseSaved;
+
+  /// No description provided for @expenseApprovalUsed.
+  ///
+  /// In ar, this message translates to:
+  /// **'هيتسجل على موافقة الإدارة'**
+  String get expenseApprovalUsed;
+
+  /// No description provided for @approvalNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'هتصرف في إيه؟'**
+  String get approvalNote;
+
+  /// No description provided for @approvalNoteHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'مثلًا: تغيير كاوتش ورا'**
+  String get approvalNoteHint;
+
+  /// No description provided for @sendRequest.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابعت الطلب'**
+  String get sendRequest;
+
+  /// No description provided for @requestSaved.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظنا الطلب، وهيتبعت للإدارة'**
+  String get requestSaved;
+
+  /// No description provided for @depositHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب المبلغ اللي هتسلّمه للإدارة'**
+  String get depositHint;
+
+  /// No description provided for @taskWaiting.
+  ///
+  /// In ar, this message translates to:
+  /// **'مستني يتبعت'**
+  String get taskWaiting;
+
+  /// No description provided for @taskRefused.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإدارة ماستلمتهوش'**
+  String get taskRefused;
+
+  /// No description provided for @taskRemove.
+  ///
+  /// In ar, this message translates to:
+  /// **'امسحه'**
+  String get taskRemove;
+
+  /// No description provided for @taskConfirmReading.
+  ///
+  /// In ar, this message translates to:
+  /// **'القراءة صح، ابعتها'**
+  String get taskConfirmReading;
+
+  /// No description provided for @taskApprovalNeeded.
+  ///
+  /// In ar, this message translates to:
+  /// **'المبلغ محتاج موافقة قبل ما تدفعه. اطلب موافقة وبعدين سجّله تاني.'**
+  String get taskApprovalNeeded;
+
+  /// No description provided for @taskApprovalAbove.
+  ///
+  /// In ar, this message translates to:
+  /// **'أي مصروف فوق {amount} محتاج موافقة قبلها. اطلب موافقة وسجّله تاني.'**
+  String taskApprovalAbove(String amount);
+
+  /// No description provided for @taskPhotoMissing.
+  ///
+  /// In ar, this message translates to:
+  /// **'صورة ناقصة، سجّله تاني'**
+  String get taskPhotoMissing;
+
+  /// No description provided for @taskShiftChanged.
+  ///
+  /// In ar, this message translates to:
+  /// **'الوردية اتغيرت قبل ما يوصل'**
+  String get taskShiftChanged;
+
+  /// No description provided for @taskInvalid.
+  ///
+  /// In ar, this message translates to:
+  /// **'البيانات مش مقبولة، سجّله تاني'**
+  String get taskInvalid;
+
+  /// No description provided for @emergency.
+  ///
+  /// In ar, this message translates to:
+  /// **'طوارئ'**
+  String get emergency;
+
+  /// No description provided for @emergencyReport.
+  ///
+  /// In ar, this message translates to:
+  /// **'بلّغ عن طوارئ'**
+  String get emergencyReport;
+
+  /// No description provided for @emergencyIntro.
+  ///
+  /// In ar, this message translates to:
+  /// **'هنبعت مكانك للإدارة على طول، ومش هييجيلك طلبات جديدة.'**
+  String get emergencyIntro;
+
+  /// No description provided for @emergencyAccident.
+  ///
+  /// In ar, this message translates to:
+  /// **'حادثة'**
+  String get emergencyAccident;
+
+  /// No description provided for @emergencyBreakdown.
+  ///
+  /// In ar, this message translates to:
+  /// **'عطل'**
+  String get emergencyBreakdown;
+
+  /// No description provided for @emergencyTheft.
+  ///
+  /// In ar, this message translates to:
+  /// **'سرقة'**
+  String get emergencyTheft;
+
+  /// No description provided for @emergencyNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'إيه اللي حصل؟'**
+  String get emergencyNote;
+
+  /// No description provided for @emergencySend.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابعت البلاغ'**
+  String get emergencySend;
+
+  /// No description provided for @emergencySaved.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظنا البلاغ، وهيتبعت حالًا'**
+  String get emergencySaved;
+
+  /// No description provided for @emergencyOpenTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'بلاغك وصل للإدارة'**
+  String get emergencyOpenTitle;
+
+  /// No description provided for @emergencyOpenMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'مش هييجيلك طلبات جديدة لحد ما الإدارة تقفل البلاغ.'**
+  String get emergencyOpenMessage;
+
+  /// No description provided for @emergencyWaitingTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'البلاغ لسه ماوصلش'**
+  String get emergencyWaitingTitle;
+
+  /// No description provided for @emergencyWaitingMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'هنبعته أول ما النت يرجع. لو الأمر عاجل، اتصل بالإدارة.'**
+  String get emergencyWaitingMessage;
+
+  /// No description provided for @statementsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'كشف حسابك'**
+  String get statementsTitle;
+
+  /// No description provided for @monthStatements.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكشف الشهري'**
+  String get monthStatements;
+
+  /// No description provided for @closedShifts.
+  ///
+  /// In ar, this message translates to:
+  /// **'الورديات المقفولة'**
+  String get closedShifts;
+
+  /// No description provided for @monthSalary.
+  ///
+  /// In ar, this message translates to:
+  /// **'المرتب'**
+  String get monthSalary;
+
+  /// No description provided for @monthBonus.
+  ///
+  /// In ar, this message translates to:
+  /// **'المكافأة'**
+  String get monthBonus;
+
+  /// No description provided for @monthCarried.
+  ///
+  /// In ar, this message translates to:
+  /// **'فرق مرحّل'**
+  String get monthCarried;
+
+  /// No description provided for @monthTotal.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإجمالي'**
+  String get monthTotal;
+
+  /// No description provided for @monthSharesPaid.
+  ///
+  /// In ar, this message translates to:
+  /// **'نِسب خدتها في الورديات'**
+  String get monthSharesPaid;
+
+  /// No description provided for @monthShiftCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'عدد الورديات'**
+  String get monthShiftCount;
+
+  /// No description provided for @monthPaid.
+  ///
+  /// In ar, this message translates to:
+  /// **'اتدفع'**
+  String get monthPaid;
+
+  /// No description provided for @monthDraft.
+  ///
+  /// In ar, this message translates to:
+  /// **'لسه بيتراجع'**
+  String get monthDraft;
+
+  /// No description provided for @correction.
+  ///
+  /// In ar, this message translates to:
+  /// **'تصحيح'**
+  String get correction;
+
+  /// No description provided for @sharePaid.
+  ///
+  /// In ar, this message translates to:
+  /// **'النسبة اللي خدتها'**
+  String get sharePaid;
+
+  /// No description provided for @cashReceived.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكاش اللي سلّمته'**
+  String get cashReceived;
 }
 
 class _AppLocalizationsDelegate

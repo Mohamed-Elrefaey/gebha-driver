@@ -66,6 +66,18 @@ import 'package:gebha_driver/features/fleet/presentation/view_model/shift_work_c
 import 'package:gebha_driver/features/fleet/presentation/view_model/submit_vehicle_form_cubit.dart';
 import 'package:gebha_driver/features/fleet/presentation/view_model/vehicle_form_cubit.dart';
 import 'package:gebha_driver/features/fleet/presentation/view_model/vehicle_return_cubit.dart';
+import 'package:gebha_driver/features/fleet/presentation/view/screens/expense_form_screen.dart';
+import 'package:gebha_driver/features/fleet/presentation/view/screens/shift_money_screen.dart';
+import 'package:gebha_driver/features/fleet/presentation/view/screens/statements_screen.dart';
+import 'package:gebha_driver/features/fleet/presentation/view/widget/refuse_order_button.dart';
+import 'package:gebha_driver/features/fleet/presentation/view_model/add_shift_task_cubit.dart';
+import 'package:gebha_driver/features/fleet/presentation/view_model/confirm_settlement_cubit.dart';
+import 'package:gebha_driver/features/fleet/presentation/view_model/expense_form_cubit.dart';
+import 'package:gebha_driver/features/fleet/presentation/view_model/shift_money_cubit.dart';
+import 'package:gebha_driver/features/fleet/presentation/view_model/shift_orders_cubit.dart';
+import 'package:gebha_driver/features/fleet/presentation/view_model/shift_records_cubit.dart';
+import 'package:gebha_driver/features/fleet/presentation/view_model/shift_tasks_cubit.dart';
+import 'package:gebha_driver/features/fleet/presentation/view_model/statements_cubit.dart';
 import 'package:gebha_driver/features/signup/presentation/view/screens/signup_screen.dart';
 import 'package:gebha_driver/features/signup/presentation/view_model/save_draft_cubit.dart';
 import 'package:gebha_driver/features/signup/presentation/view_model/signup_cubit.dart';
@@ -119,8 +131,57 @@ abstract final class AppRouter {
           lazy: false,
           create: (_) => serviceLocator<ShiftWorkCubit>()..send(),
         ),
+        BlocProvider.value(value: serviceLocator<LocationCubit>()),
+        BlocProvider(create: (_) => serviceLocator<ShiftOrdersCubit>()),
+        BlocProvider(create: (_) => serviceLocator<ShiftMoneyCubit>()),
+        BlocProvider(
+          lazy: false,
+          create: (_) => serviceLocator<ShiftTasksCubit>()..send(),
+        ),
+        BlocProvider(create: (_) => serviceLocator<AddShiftTaskCubit>()),
+        BlocProvider(
+          lazy: false,
+          create: (_) => serviceLocator<PushCubit>()
+            ..start()
+            ..askPermission(),
+        ),
+        BlocProvider(
+          lazy: false,
+          create: (_) => serviceLocator<ReceivedPushCubit>()..start(),
+        ),
       ],
-      child: const AppUpdateNotice(child: ShiftScreen()),
+      child: const AppUpdateNotice(child: PushListener(child: ShiftScreen())),
+    ),
+    AppRoutes.shiftMoney: (_) => MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (_) => serviceLocator<ShiftCubit>()..load()),
+        BlocProvider(create: (_) => serviceLocator<ShiftMoneyCubit>()..load()),
+        BlocProvider(
+          create: (_) => serviceLocator<ShiftRecordsCubit>()..load(),
+        ),
+        BlocProvider(create: (_) => serviceLocator<ShiftTasksCubit>()..send()),
+        BlocProvider(create: (_) => serviceLocator<AddShiftTaskCubit>()),
+        BlocProvider(create: (_) => serviceLocator<ConfirmSettlementCubit>()),
+      ],
+      child: const ShiftMoneyScreen(),
+    ),
+    AppRoutes.shiftExpense: (_) => MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (_) => serviceLocator<ExpenseFormCubit>()..load()),
+        BlocProvider(
+          create: (_) => serviceLocator<ShiftRecordsCubit>()..load(),
+        ),
+        BlocProvider(
+          lazy: false,
+          create: (_) => serviceLocator<ShiftTasksCubit>()..send(),
+        ),
+        BlocProvider(create: (_) => serviceLocator<AddShiftTaskCubit>()),
+      ],
+      child: const ExpenseFormScreen(),
+    ),
+    AppRoutes.shiftStatements: (_) => BlocProvider(
+      create: (_) => serviceLocator<StatementsCubit>()..load(),
+      child: const StatementsScreen(),
     ),
     AppRoutes.shiftSettings: (_) => MultiBlocProvider(
       providers: [
@@ -268,7 +329,10 @@ abstract final class AppRouter {
       ],
       child: _withArguments<String>(
         context,
-        (orderId) => OrderScreen(orderId: orderId),
+        (orderId) => OrderScreen(
+          orderId: orderId,
+          refuse: _isFleetDriver ? RefuseOrderButton(orderId: orderId) : null,
+        ),
       ),
     ),
     AppRoutes.orderBill: (context) => MultiBlocProvider(
@@ -289,7 +353,11 @@ abstract final class AppRouter {
       ],
       child: _withArguments<String>(
         context,
-        (orderId) => ConfirmDeliveryScreen(orderId: orderId),
+        (orderId) => ConfirmDeliveryScreen(
+          orderId: orderId,
+          // The support chat and complaints are closed to Gebha's drivers.
+          canTellSupport: !_isFleetDriver,
+        ),
       ),
     ),
     AppRoutes.chat: (context) => BlocProvider(
@@ -380,6 +448,9 @@ abstract final class AppRouter {
     child: SplashScreen(duration: duration),
   );
 
+  static bool get _isFleetDriver =>
+      serviceLocator<Session>().access == AccountAccess.fleetDriver;
+
   /// A route that is not listed here is only for independent drivers.
   static bool _isAllowed(String? name, AccountAccess access) => switch (name) {
     AppRoutes.splash ||
@@ -397,7 +468,15 @@ abstract final class AppRouter {
     AppRoutes.signup => access == AccountAccess.notDriver,
     AppRoutes.shift ||
     AppRoutes.shiftSettings ||
-    AppRoutes.vehicleForm => access == AccountAccess.fleetDriver,
+    AppRoutes.vehicleForm ||
+    AppRoutes.shiftMoney ||
+    AppRoutes.shiftExpense ||
+    AppRoutes.shiftStatements => access == AccountAccess.fleetDriver,
+    AppRoutes.order ||
+    AppRoutes.orderBill ||
+    AppRoutes.confirmDelivery ||
+    AppRoutes.chat =>
+      access == AccountAccess.driver || access == AccountAccess.fleetDriver,
     _ => access == AccountAccess.driver,
   };
 
