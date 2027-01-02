@@ -11,6 +11,7 @@ class ShiftCard extends StatelessWidget {
     required this.title,
     this.details = const [],
     this.child,
+    this.onTap,
   });
 
   final IconData icon;
@@ -22,11 +23,14 @@ class ShiftCard extends StatelessWidget {
   /// Under the details.
   final Widget? child;
 
+  /// Opens more of the subject, with an arrow that says so.
+  final VoidCallback? onTap;
+
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
     return AppCard(
-      onTap: null,
+      onTap: onTap,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: AppSpacing.sm,
@@ -36,6 +40,9 @@ class ShiftCard extends StatelessWidget {
             children: [
               ExcludeSemantics(child: Icon(icon, color: colors.primaryDark)),
               Expanded(child: Text(title, style: context.text.heading)),
+              if (onTap != null)
+                // Mirrored in RTL.
+                Icon(Icons.chevron_right, color: colors.inkTertiary),
             ],
           ),
           for (final (name, value) in details)

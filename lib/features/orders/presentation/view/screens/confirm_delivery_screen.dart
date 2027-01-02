@@ -16,9 +16,16 @@ import 'package:material_ui/material_ui.dart';
 
 /// The customer, or whoever receives a package, says the code.
 class ConfirmDeliveryScreen extends StatefulWidget {
-  const ConfirmDeliveryScreen({super.key, required this.orderId});
+  const ConfirmDeliveryScreen({
+    super.key,
+    required this.orderId,
+    this.canTellSupport = true,
+  });
 
   final String orderId;
+
+  /// False for one of Gebha's own drivers, who calls the management.
+  final bool canTellSupport;
 
   @override
   State<ConfirmDeliveryScreen> createState() => _ConfirmDeliveryScreenState();
@@ -104,17 +111,23 @@ class _ConfirmDeliveryScreenState extends State<ConfirmDeliveryScreen> {
                       if (isLocked) ...[
                         AppBanner(
                           title: context.l10n.codeLockedTitle,
-                          message: context.l10n.codeLockedMessage,
+                          message: widget.canTellSupport
+                              ? context.l10n.codeLockedMessage
+                              : context.l10n.fleetCodeLockedMessage,
                           tone: BannerTone.danger,
                         ),
-                        CustomButton(
-                          title: context.l10n.tellSupport,
-                          isLoading: isLoading,
-                          onTap: switch (actions.state) {
-                            SuccessState(data: OrderAction.supportTold) => null,
-                            _ => () => actions.reportLockedCode(widget.orderId),
-                          },
-                        ),
+                        if (widget.canTellSupport)
+                          CustomButton(
+                            title: context.l10n.tellSupport,
+                            isLoading: isLoading,
+                            onTap: switch (actions.state) {
+                              SuccessState(data: OrderAction.supportTold) =>
+                                null,
+                              _ => () => actions.reportLockedCode(
+                                widget.orderId,
+                              ),
+                            },
+                          ),
                       ] else
                         ListenableBuilder(
                           listenable: _code,

@@ -1,3 +1,5 @@
+import 'package:gebha_driver/core/routes/app_routes.dart';
+import 'package:gebha_driver/core/widgets/custom_button.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gebha_driver/core/l10n/l10n.dart';
 import 'package:gebha_driver/core/l10n/locale_cubit.dart';
@@ -31,6 +33,13 @@ class ShiftSettingsScreen extends StatelessWidget {
                 padding: const EdgeInsets.all(AppSpacing.xl),
                 children: [
                   const VehicleReturnCard(),
+                  const SizedBox(height: AppSpacing.lg),
+                  CustomButton(
+                    title: l10n.statementsTitle,
+                    kind: ButtonKind.secondary,
+                    onTap: () =>
+                        Navigator.pushNamed(context, AppRoutes.shiftStatements),
+                  ),
                   const SizedBox(height: AppSpacing.xxl),
                   Text(l10n.appearance, style: context.text.heading),
                   const SizedBox(height: AppSpacing.sm),

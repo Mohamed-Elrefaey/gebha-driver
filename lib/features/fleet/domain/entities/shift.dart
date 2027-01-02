@@ -39,6 +39,7 @@ class Shift {
     this.lastOdometerKm,
     this.startKm,
     this.startedAt,
+    this.hasEmergency = false,
   });
 
   final String id;
@@ -55,4 +56,7 @@ class Shift {
   /// What the driver read at the pickup.
   final int? startKm;
   final DateTime? startedAt;
+
+  /// One that the management has not closed yet. No new order comes until then.
+  final bool hasEmergency;
 }

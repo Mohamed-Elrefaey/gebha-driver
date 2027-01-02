@@ -35,6 +35,7 @@ abstract final class ShiftDto {
       lastOdometerKm: (map['lastOdometerKm'] as num?)?.toInt(),
       startKm: (map['startKm'] as num?)?.toInt(),
       startedAt: (map['startedAt'] as Timestamp?)?.toDate(),
+      hasEmergency: map['emergencyId'] != null,
     );
   }
 }

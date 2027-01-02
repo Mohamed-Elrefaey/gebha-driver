@@ -34,6 +34,9 @@ AppError<T> toFleetError<T>(Object error, {String? fallback}) {
     'photos-unavailable' => texts.errorPhotosUnavailable,
     'odometer-low' => _lowOdometer(details?['lastKm']),
     'odometer-jump' => _odometerJump(details?['lastKm']),
+    'expense-pending' => texts.errorExpensePending,
+    'deposit-pending' => texts.errorDepositPending,
+    'amount-changed' => texts.errorAmountChanged,
     _ => null,
   };
   if (message == null) return toCallableError(error, fallback: fallback);

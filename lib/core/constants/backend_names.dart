@@ -24,6 +24,11 @@ abstract final class FirestoreCollections {
   static const String presence = 'presence';
   static const String shifts = 'shifts';
   static const String fleetDrivers = 'fleetDrivers';
+  static const String fleetExpenses = 'fleetExpenses';
+  static const String expenseApprovals = 'expenseApprovals';
+  static const String cashDeposits = 'cashDeposits';
+  static const String shiftSettlements = 'shiftSettlements';
+  static const String payrollEntries = 'payrollEntries';
 }
 
 /// Paths and ids of documents that always have the same place.
@@ -40,6 +45,12 @@ abstract final class FirestorePaths {
 }
 
 abstract final class FirestoreFields {
+  static const String companyId = 'companyId';
+  static const String shiftId = 'shiftId';
+
+  /// The one company of `fleet.ts` in the gebha repo.
+  static const String gebhaCompany = 'gebha';
+
   static const String address = 'address';
   static const String amount = 'amount';
   static const String app = 'app';

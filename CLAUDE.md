@@ -88,6 +88,13 @@ python tool/build_icons.py      # launcher icons, needs Pillow
   app's own folder (`ShiftOutbox`) until the server has them or the session ends. Those photos go
   only to the private place that the server signs (`createFleetPhotoUpload`), never through
   `PhotoUploader`.
+- After the pickup, `ShiftWorkday` shows the orders, the money and the emergency, by
+  `docs/fleet_api_b.md` of `gebha`. The server adds up every sum (`getShiftMoney`): the app never does.
+  Such a driver opens the order screens too, may give an order back before it is prepared, and has no
+  support chat or complaint.
+- Expenses, approval requests, cash handed in and emergencies are `ShiftTask`s: one file each in the
+  shift's folder (`ShiftTaskOutbox`), sent oldest first with the same `requestId` until the server
+  answers. What it refuses stays until the driver removes it.
 - Tests use hand-written fakes.
 
 ## Firebase

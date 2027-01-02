@@ -19,6 +19,7 @@ import 'package:gebha_driver/features/fleet/presentation/view/widget/shift_label
 import 'package:gebha_driver/features/fleet/presentation/view/widget/shift_skeleton.dart';
 import 'package:gebha_driver/features/fleet/presentation/view/widget/shift_steps.dart';
 import 'package:gebha_driver/features/fleet/presentation/view/widget/shift_work_banner.dart';
+import 'package:gebha_driver/features/fleet/presentation/view/widget/shift_workday.dart';
 import 'package:gebha_driver/features/fleet/presentation/view/widget/vehicle_form_labels.dart';
 import 'package:gebha_driver/features/fleet/presentation/view_model/fleet_driver_cubit.dart';
 import 'package:gebha_driver/features/fleet/presentation/view_model/shift_cubit.dart';
@@ -136,6 +137,7 @@ class _Shift extends StatelessWidget {
         // The banner has the work that was sent, and the button to correct it.
         if (status.stage case final stage? when stage != workStage)
           _PhotosButton(stage),
+        if (status != ShiftStatus.awaitingPickup) ShiftWorkday(shift: shift),
         ShiftSteps(status: status),
         _Vehicle(shift),
         _Driver(shift),

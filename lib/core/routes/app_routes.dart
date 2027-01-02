@@ -61,6 +61,13 @@ abstract final class AppRoutes {
   /// The photos of a pickup or a return. Opened with its stage.
   static const String vehicleForm = '/vehicle-form';
 
+  /// The sums of the shift, its expenses and its confirmation.
+  static const String shiftMoney = '/shift-money';
+  static const String shiftExpense = '/shift-expense';
+
+  /// The monthly statements of one of Gebha's own drivers.
+  static const String shiftStatements = '/shift-statements';
+
   /// Opened with the settlement's entry in the statement.
   static const String settlement = '/settlement';
 

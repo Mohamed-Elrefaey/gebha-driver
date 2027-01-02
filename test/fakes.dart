@@ -284,6 +284,8 @@ class DriverHarness {
       shiftWork,
       vehicleForms,
       tracking,
+      workday: fleetDay,
+      tasks: fleetTasks,
     );
     serviceLocator
       ..registerSingleton<PhoneApps>(phoneApps)
@@ -337,6 +339,8 @@ class DriverHarness {
   final FakeShiftRepo shifts = FakeShiftRepo();
   final FakeShiftWorkRepo shiftWork = FakeShiftWorkRepo();
   final FakeVehicleFormRepo vehicleForms = FakeVehicleFormRepo();
+  final fleetDay = FakeFleetWorkdayRepo();
+  final fleetTasks = FakeShiftTaskRepo();
   final FakeAccountRepo account = FakeAccountRepo();
   final FakeApplicationRepo application = FakeApplicationRepo();
   final FakeNotificationsRepo notifications = FakeNotificationsRepo();
