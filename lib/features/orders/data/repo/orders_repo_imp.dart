@@ -72,10 +72,16 @@ class OrdersRepoImpl implements OrdersRepo {
   Future<ResultApi<BillStatus>> submitBill(
     String orderId,
     int itemsTotal,
-    String photo,
-  ) => guardCallable(
+    String photo, {
+    int? shopIndex,
+  }) => guardCallable(
     'submitBill',
-    () => _dataSource.submitBill(orderId, itemsTotal, photo),
+    () => _dataSource.submitBill(
+      orderId,
+      itemsTotal,
+      photo,
+      shopIndex: shopIndex,
+    ),
     fallback: texts.errorSubmitBill,
   );
 

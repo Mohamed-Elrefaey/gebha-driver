@@ -116,11 +116,13 @@ class FirebaseOrdersDataSource implements OrdersDataSource {
   Future<BillStatus> submitBill(
     String orderId,
     int itemsTotal,
-    String photo,
-  ) async {
+    String photo, {
+    int? shopIndex,
+  }) async {
     final answer = await _call('submitBill', orderId, {
       'itemsTotal': itemsTotal,
       'photo': photo,
+      'shopIndex': ?shopIndex,
     });
     return BillStatus.values.byName(answer['billStatus'] as String);
   }

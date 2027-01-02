@@ -17,6 +17,7 @@ import 'package:gebha_driver/features/orders/presentation/view/widget/order_head
 import 'package:gebha_driver/features/orders/presentation/view/widget/order_items_section.dart';
 import 'package:gebha_driver/features/orders/presentation/view/widget/order_labels.dart';
 import 'package:gebha_driver/features/orders/presentation/view/widget/order_section.dart';
+import 'package:gebha_driver/features/orders/presentation/view/widget/pickup_shop_card.dart';
 import 'package:gebha_driver/features/orders/presentation/view/widget/route_section.dart';
 import 'package:gebha_driver/features/orders/presentation/view/widget/saved_photo.dart';
 import 'package:gebha_driver/features/orders/presentation/view/widget/store_paid_banner.dart';
@@ -25,10 +26,18 @@ import 'package:material_ui/material_ui.dart';
 /// Everything about an order the driver accepted. The middle sections depend on
 /// its type.
 class OrderContent extends StatelessWidget {
-  const OrderContent({super.key, required this.view, this.onChangeItem});
+  const OrderContent({
+    super.key,
+    required this.view,
+    this.onChangeItem,
+    this.onBill,
+  });
 
   final OrderView view;
   final ValueChanged<OrderItem>? onChangeItem;
+
+  /// Opens the bill of a shop, by its place in the order.
+  final ValueChanged<int>? onBill;
 
   @override
   Widget build(BuildContext context) {
@@ -68,7 +77,15 @@ class OrderContent extends StatelessWidget {
               ),
             if (hasRoute(order)) const RouteSection(),
             if (!_hasShopsInRoute(order)) _shops(context, order),
-            if (order.pickupPhoto case final path?)
+            if (order.hasOwnCosts)
+              for (final (index, shop) in order.shops.indexed)
+                PickupShopCard(
+                  shop: shop,
+                  onBill: shop.needsBill && order.canEditBill && onBill != null
+                      ? () => onBill!(index)
+                      : null,
+                ),
+            if (order.pickupPhoto case final path? when !order.hasOwnCosts)
               OrderSection(
                 title: context.l10n.photoFromCustomer,
                 children: [
@@ -96,7 +113,7 @@ class OrderContent extends StatelessWidget {
           ],
           OrderType.errand => const <Widget>[],
         },
-        if (order.description case final description?)
+        if (order.description case final description? when !order.hasOwnCosts)
           OrderSection(
             title: order.type == OrderType.send
                 ? context.l10n.parcel
@@ -196,6 +213,11 @@ class OrderContent extends StatelessWidget {
       ? null
       : switch (order.billStatus) {
           null => null,
+          BillStatus.partial => AppBanner(
+            title: context.l10n.billPartialTitle,
+            message: context.l10n.billPartialMessage,
+            tone: BannerTone.warning,
+          ),
           BillStatus.open => AppBanner(
             title: context.l10n.billReceived,
             message: context.l10n.billOpenMessage,

@@ -19,6 +19,7 @@ enum OrderAction {
   accepted,
   advanced,
   billSent,
+  billPartial,
   billOverBudget,
   changeProposed,
   changeWithdrawn,
@@ -63,11 +64,18 @@ class OrderActionCubit extends Cubit<BaseState<OrderAction>?> {
   Future<void> advance(String orderId, OrderStatus status) =>
       _run(() => _advanceOrder(orderId, status), (_) => OrderAction.advanced);
 
-  Future<void> submitBill(String orderId, int itemsTotal, String photo) => _run(
-    () => _submitBill(orderId, itemsTotal, photo),
-    (status) => status == BillStatus.overBudget
-        ? OrderAction.billOverBudget
-        : OrderAction.billSent,
+  Future<void> submitBill(
+    String orderId,
+    int itemsTotal,
+    String photo, {
+    int? shopIndex,
+  }) => _run(
+    () => _submitBill(orderId, itemsTotal, photo, shopIndex: shopIndex),
+    (status) => switch (status) {
+      BillStatus.overBudget => OrderAction.billOverBudget,
+      BillStatus.partial => OrderAction.billPartial,
+      _ => OrderAction.billSent,
+    },
   );
 
   Future<void> proposeItemChange(ItemProposal proposal) => _run(

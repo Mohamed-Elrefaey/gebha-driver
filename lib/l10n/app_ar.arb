@@ -1412,5 +1412,18 @@
   },
   "shiftWorkSendNow": "ابعت دلوقتي",
   "shiftWorkCorrect": "راجعها وابعت تاني",
-  "vehiclePlace": "مكان المركبة"
+  "vehiclePlace": "مكان المركبة",
+  "payShop": "ادفع للمحل",
+  "costNotKnown": "مش معروف",
+  "enterBillOf": "صوّر فاتورة {shop}",
+  "@enterBillOf": {
+    "placeholders": {
+      "shop": {
+        "type": "String"
+      }
+    }
+  },
+  "billPartialTitle": "لسه فيه محل من غير فاتورة",
+  "billPartialMessage": "صوّر فاتورة كل محل تمنه مش معروف واكتب سعرها، علشان الإجمالي يطلع للعميل وتقدر تتحرك.",
+  "billPartialToast": "الفاتورة اتحفظت، فاضل باقي المحلات"
 }

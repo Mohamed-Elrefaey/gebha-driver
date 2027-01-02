@@ -9,6 +9,7 @@ import 'package:gebha_driver/core/widgets/app_icon.dart';
 import 'package:gebha_driver/core/widgets/custom_button.dart';
 import 'package:gebha_driver/core/widgets/screen_header.dart';
 import 'package:gebha_driver/core/widgets/tab_status.dart';
+import 'package:gebha_driver/features/orders/domain/entities/bill_request.dart';
 import 'package:gebha_driver/features/orders/domain/entities/driver_order.dart';
 import 'package:gebha_driver/features/orders/domain/entities/order_status.dart';
 import 'package:gebha_driver/features/orders/presentation/view/widget/item_change_sheet.dart';
@@ -61,6 +62,12 @@ class _OrderScreenState extends State<OrderScreen> {
     await context.read<OrderActionCubit>().proposeItemChange(proposal);
   }
 
+  void _openBill(int? shopIndex) => Navigator.pushNamed(
+    context,
+    AppRoutes.orderBill,
+    arguments: BillRequest(widget.orderId, shopIndex: shopIndex),
+  );
+
   void _open(String route) =>
       Navigator.pushNamed(context, route, arguments: widget.orderId);
 
@@ -98,6 +105,7 @@ class _OrderScreenState extends State<OrderScreen> {
                             OrderContent(
                               view: data,
                               onChangeItem: _proposeChange,
+                              onBill: _openBill,
                             ),
                             const SizedBox(height: AppSpacing.md),
                             _chat(context),
@@ -161,15 +169,18 @@ class _OrderScreenState extends State<OrderScreen> {
             isLoading: isLoading,
             onTap: () => cubit.withdrawItemChange(order.id, change.id),
           ),
-        if (order.canEditBill)
+        // A bill that was sent is corrected from the card of its shop.
+        if (order.canEditBill && (!order.hasOwnCosts || order.nextBill != null))
           CustomButton(
-            title: order.billStatus == null
-                ? context.l10n.enterBill
-                : context.l10n.editBill,
+            title: switch (order.nextBill) {
+              final index? => context.l10n.enterBillOf(order.shops[index].name),
+              null when order.billStatus == null => context.l10n.enterBill,
+              null => context.l10n.editBill,
+            },
             kind: order.billAllowsDelivery
                 ? ButtonKind.secondary
                 : ButtonKind.primary,
-            onTap: isLoading ? null : () => _open(AppRoutes.orderBill),
+            onTap: isLoading ? null : () => _openBill(order.nextBill),
           ),
         switch (order.status) {
           OrderStatus.accepted => next(

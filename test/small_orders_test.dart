@@ -6,6 +6,7 @@ import 'package:gebha_driver/core/session/session.dart';
 import 'package:gebha_driver/core/utils/geo_position.dart';
 import 'package:gebha_driver/core/widgets/app_toast.dart';
 import 'package:gebha_driver/features/orders/domain/entities/available_order.dart';
+import 'package:gebha_driver/features/orders/domain/entities/bill_request.dart';
 import 'package:gebha_driver/features/orders/domain/entities/driver_order.dart';
 import 'package:gebha_driver/features/orders/domain/entities/item_change.dart';
 import 'package:gebha_driver/features/orders/domain/entities/order_shop.dart';
@@ -179,7 +180,34 @@ void main() {
           bill: BillStatus.objected,
         ),
       };
-      await visit(AppRoutes.orderBill, '1', 'bill form');
+      await visit(AppRoutes.orderBill, const BillRequest('1'), 'bill form');
+      app.orders.mine = {
+        '1': const DriverOrder(
+          id: '1',
+          number: 123456,
+          type: OrderType.pickup,
+          status: OrderStatus.preparing,
+          needsBill: true,
+          billStatus: BillStatus.partial,
+          shops: [
+            OrderShop(
+              name: long,
+              address: long,
+              cost: ShopCost.known,
+              itemsTotal: 1234550,
+              description: long,
+            ),
+            OrderShop(name: long, address: long, cost: ShopCost.unknown),
+            OrderShop(name: long, address: long, cost: ShopCost.paid),
+          ],
+        ),
+      };
+      await visit(AppRoutes.order, '1', 'bills of shops');
+      await visit(
+        AppRoutes.orderBill,
+        const BillRequest('1', shopIndex: 1),
+        'bill of a shop',
+      );
       await visit(AppRoutes.confirmDelivery, '1', 'confirm delivery');
       app.orders.mine = {'1': order(OrderType.buy, OrderStatus.preparing)};
       await visit(AppRoutes.order, '1', 'buying');

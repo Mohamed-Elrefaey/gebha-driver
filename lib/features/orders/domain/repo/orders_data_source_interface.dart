@@ -18,7 +18,14 @@ abstract interface class OrdersDataSource {
 
   Future<void> accept(String orderId, {required DateTime? seenEditedAt});
   Future<void> advance(String orderId, OrderStatus status);
-  Future<BillStatus> submitBill(String orderId, int itemsTotal, String photo);
+
+  /// [shopIndex] says which shop of a pickup order the bill is of.
+  Future<BillStatus> submitBill(
+    String orderId,
+    int itemsTotal,
+    String photo, {
+    int? shopIndex,
+  });
   Future<void> proposeItemChange(ItemProposal proposal);
   Future<void> withdrawItemChange(String orderId, String changeId);
   Future<CodeCheck> confirmDelivery(String orderId, String code);

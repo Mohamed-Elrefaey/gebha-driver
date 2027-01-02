@@ -13,6 +13,7 @@ import 'package:gebha_driver/core/widgets/custom_button.dart';
 import 'package:gebha_driver/core/widgets/six_digit_field.dart';
 import 'package:gebha_driver/features/orders/data/model/driver_order_dto.dart';
 import 'package:gebha_driver/features/orders/domain/entities/code_check.dart';
+import 'package:gebha_driver/features/orders/domain/entities/bill_request.dart';
 import 'package:gebha_driver/features/orders/domain/entities/driver_order.dart';
 import 'package:gebha_driver/features/orders/domain/entities/order_status.dart';
 import 'package:gebha_driver/features/orders/domain/entities/order_type.dart';
@@ -46,6 +47,7 @@ void main() {
     DriverOrder order, {
     ThemeMode theme = ThemeMode.light,
     Locale language = LocaleCubit.arabic,
+    int? shopIndex,
   }) async {
     app.orders.mine = {'1': order};
     await app.open(
@@ -54,7 +56,12 @@ void main() {
       theme: theme,
       language: language,
     );
-    app.navigation.navigatorKey.currentState!.pushNamed(route, arguments: '1');
+    app.navigation.navigatorKey.currentState!.pushNamed(
+      route,
+      arguments: route == AppRoutes.orderBill
+          ? BillRequest('1', shopIndex: shopIndex)
+          : '1',
+    );
     await tester.pumpAndSettle();
   }
 
@@ -220,6 +227,115 @@ void main() {
       await tapText(tester, 'تأكيد الفاتورة');
       expect(app.orders.uploads.single.$1, 'lost.jpg');
       await endToast(tester);
+    });
+  });
+
+  group('the bills of a pickup order', () {
+    Map<String, Object?> data({int? pharmacy, int? market, String? bill}) => {
+      'type': 'pickup',
+      'status': 'preparing',
+      'number': 1,
+      'storeName': 'الفرن، الصيدلية، العطار',
+      'costMode': 'unknown',
+      'needsBill': true,
+      'description': 'لتطبيق قديم',
+      'pickupPhoto': 'orders/1/pickup/a.jpg',
+      'billStatus': ?bill,
+      'shops': [
+        {
+          'name': 'الفرن',
+          'address': 'السوق',
+          'costMode': 'known',
+          'itemsTotal': 12000,
+          'description': 'عيش',
+        },
+        {
+          'name': 'الصيدلية',
+          'address': 'المحطة',
+          'costMode': 'unknown',
+          'itemsTotal': ?pharmacy,
+          if (pharmacy != null) 'billPhoto': 'orders/1/bill/old.jpg',
+        },
+        {
+          'name': 'العطار',
+          'address': 'الفلل',
+          'costMode': 'unknown',
+          'itemsTotal': ?market,
+        },
+        {'name': 'المكتبة', 'address': 'الفلل', 'costMode': 'paid'},
+      ],
+    };
+    DriverOrder order({int? pharmacy, int? market, String? bill}) =>
+        DriverOrderDto.fromMap(
+          '1',
+          data(pharmacy: pharmacy, market: market, bill: bill),
+        )!;
+
+    testWidgets('each shop shows what to take and to pay', (tester) async {
+      await open(tester, AppRoutes.order, order());
+      expect(find.text('عيش'), findsOneWidget);
+      expect(find.textContaining('120\u2069'), findsOneWidget);
+      expect(find.text('مش معروف'), findsNWidgets(2));
+      expect(find.text('الحساب مدفوع، متدفعش حاجة للمحل'), findsOneWidget);
+      // These are for older apps.
+      expect(find.text('لتطبيق قديم'), findsNothing);
+      // Only the two shops whose cost nobody knew.
+      expect(find.text('صوّر الفاتورة'), findsNWidgets(2));
+      expect(isEnabled(tester, 'استلمت الأوردر، رايح للعميل'), isFalse);
+    });
+
+    testWidgets('are sent shop by shop', (tester) async {
+      app.orders.billAnswer = BillStatus.partial;
+      await open(tester, AppRoutes.order, order());
+      await tapText(tester, 'صوّر فاتورة الصيدلية');
+      expect(find.text('الصيدلية'), findsOneWidget);
+      await tapText(tester, 'صوّر الفاتورة');
+      await typeAmount(tester, '30');
+      await tapText(tester, 'تأكيد الفاتورة');
+      expect(app.orders.actions, [('bill', '1', 3000)]);
+      expect(app.orders.billShops, [1]);
+      expect(find.text('الفاتورة اتحفظت، فاضل باقي المحلات'), findsOneWidget);
+      await endToast(tester);
+
+      app.orders.change(
+        () => app.orders.mine = {'1': order(pharmacy: 3000, bill: 'partial')},
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('لسه فيه محل من غير فاتورة'), findsOneWidget);
+      expect(find.text('صوّر فاتورة العطار'), findsOneWidget);
+    });
+
+    testWidgets('let the order leave once they are complete', (tester) async {
+      final complete = order(pharmacy: 3000, market: 1500, bill: 'open');
+      expect(complete.nextBill, isNull);
+      await open(tester, AppRoutes.order, complete);
+      expect(isEnabled(tester, 'استلمت الأوردر، رايح للعميل'), isTrue);
+      // Each one can be corrected from its card.
+      expect(find.text('عدّل الحساب'), findsNWidgets(2));
+    });
+
+    testWidgets('a corrected one keeps the photo of its shop', (tester) async {
+      await open(
+        tester,
+        AppRoutes.orderBill,
+        order(pharmacy: 3000, market: 1500, bill: 'open'),
+        shopIndex: 1,
+      );
+      await typeAmount(tester, '25');
+      await tapText(tester, 'تأكيد الفاتورة');
+      expect(app.orders.billPhotos, ['orders/1/bill/old.jpg']);
+      expect(app.orders.billShops, [1]);
+      await endToast(tester);
+    });
+
+    test('an order from before them needs none', () {
+      final old = DriverOrderDto.fromMap('1', {
+        ...data(),
+        'needsBill': null,
+        'shops': null,
+      })!;
+      expect(old.billAllowsDelivery, isTrue);
+      expect(old.canEditBill, isFalse);
     });
   });
 

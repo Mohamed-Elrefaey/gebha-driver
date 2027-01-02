@@ -42,6 +42,7 @@ class OrderActionListener extends StatelessWidget {
     OrderAction.accepted => (l10n.orderAcceptedToast, BannerTone.success),
     OrderAction.advanced => (l10n.orderAdvancedToast, BannerTone.success),
     OrderAction.billSent => (l10n.billReceived, BannerTone.success),
+    OrderAction.billPartial => (l10n.billPartialToast, BannerTone.success),
     OrderAction.billOverBudget => (
       l10n.billOverBudgetToast,
       BannerTone.warning,

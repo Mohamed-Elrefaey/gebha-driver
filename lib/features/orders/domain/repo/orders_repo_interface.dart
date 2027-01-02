@@ -29,8 +29,9 @@ abstract interface class OrdersRepo {
   Future<ResultApi<BillStatus>> submitBill(
     String orderId,
     int itemsTotal,
-    String photo,
-  );
+    String photo, {
+    int? shopIndex,
+  });
   Future<ResultApi<void>> proposeItemChange(ItemProposal proposal);
   Future<ResultApi<void>> withdrawItemChange(String orderId, String changeId);
   Future<ResultApi<CodeCheck>> confirmDelivery(String orderId, String code);

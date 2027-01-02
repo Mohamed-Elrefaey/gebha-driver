@@ -4930,6 +4930,42 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'مكان المركبة'**
   String get vehiclePlace;
+
+  /// No description provided for @payShop.
+  ///
+  /// In ar, this message translates to:
+  /// **'ادفع للمحل'**
+  String get payShop;
+
+  /// No description provided for @costNotKnown.
+  ///
+  /// In ar, this message translates to:
+  /// **'مش معروف'**
+  String get costNotKnown;
+
+  /// No description provided for @enterBillOf.
+  ///
+  /// In ar, this message translates to:
+  /// **'صوّر فاتورة {shop}'**
+  String enterBillOf(String shop);
+
+  /// No description provided for @billPartialTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'لسه فيه محل من غير فاتورة'**
+  String get billPartialTitle;
+
+  /// No description provided for @billPartialMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'صوّر فاتورة كل محل تمنه مش معروف واكتب سعرها، علشان الإجمالي يطلع للعميل وتقدر تتحرك.'**
+  String get billPartialMessage;
+
+  /// No description provided for @billPartialToast.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفاتورة اتحفظت، فاضل باقي المحلات'**
+  String get billPartialToast;
 }
 
 class _AppLocalizationsDelegate

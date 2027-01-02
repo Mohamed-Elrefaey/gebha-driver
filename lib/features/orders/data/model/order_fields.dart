@@ -30,6 +30,11 @@ abstract final class OrderFields {
             address: address,
             position: position(fields[FirestoreFields.location]),
             orderNumber: text(fields[FirestoreFields.storeOrderNumber]),
+            cost: ShopCost.values.asNameMap()[fields[FirestoreFields.costMode]],
+            itemsTotal: amount(fields[FirestoreFields.itemsTotal]),
+            description: text(fields[FirestoreFields.description]),
+            photo: text(fields[FirestoreFields.photo]),
+            billPhoto: text(fields[FirestoreFields.billPhoto]),
           ),
   ];
 }

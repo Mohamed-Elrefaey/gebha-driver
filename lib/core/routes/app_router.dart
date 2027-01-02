@@ -45,6 +45,7 @@ import 'package:gebha_driver/features/errands/presentation/view_model/server_clo
 import 'package:gebha_driver/features/orders/domain/entities/available_order.dart';
 import 'package:gebha_driver/features/orders/presentation/view/screens/available_order_screen.dart';
 import 'package:gebha_driver/features/orders/presentation/view/screens/confirm_delivery_screen.dart';
+import 'package:gebha_driver/features/orders/domain/entities/bill_request.dart';
 import 'package:gebha_driver/features/orders/presentation/view/screens/order_bill_screen.dart';
 import 'package:gebha_driver/features/orders/presentation/view/screens/order_screen.dart';
 import 'package:gebha_driver/features/orders/presentation/view_model/available_order_cubit.dart';
@@ -277,9 +278,9 @@ abstract final class AppRouter {
         BlocProvider(create: (_) => serviceLocator<OrderPhotoCubit>()),
         _orderActions,
       ],
-      child: _withArguments<String>(
+      child: _withArguments<BillRequest>(
         context,
-        (orderId) => OrderBillScreen(orderId: orderId),
+        (request) => OrderBillScreen(request: request),
       ),
     ),
     AppRoutes.confirmDelivery: (context) => MultiBlocProvider(

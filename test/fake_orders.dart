@@ -136,13 +136,18 @@ class FakeOrdersRepo implements OrdersRepo {
   /// The photo paths sent with the bills.
   final List<String> billPhotos = [];
 
+  /// The shop of each bill, null for the whole order.
+  final List<int?> billShops = [];
+
   @override
   Future<ResultApi<BillStatus>> submitBill(
     String orderId,
     int itemsTotal,
-    String photo,
-  ) {
+    String photo, {
+    int? shopIndex,
+  }) {
     billPhotos.add(photo);
+    billShops.add(shopIndex);
     return _act(('bill', orderId, itemsTotal), billAnswer);
   }
 

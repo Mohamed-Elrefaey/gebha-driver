@@ -805,5 +805,11 @@
   "shiftWorkProgress": "{sent} of {total} photos sent",
   "shiftWorkSendNow": "Send now",
   "shiftWorkCorrect": "Check it and send again",
-  "vehiclePlace": "Where it is parked"
+  "vehiclePlace": "Where it is parked",
+  "payShop": "Pay the shop",
+  "costNotKnown": "Not known",
+  "enterBillOf": "Photograph the receipt of {shop}",
+  "billPartialTitle": "A shop still has no receipt",
+  "billPartialMessage": "Photograph the receipt of every shop whose price isn't known and enter its price, so that the customer sees the total and you can leave.",
+  "billPartialToast": "The receipt is saved. The other shops are left"
 }

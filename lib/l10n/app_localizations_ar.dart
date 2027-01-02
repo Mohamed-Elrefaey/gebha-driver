@@ -2684,4 +2684,25 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get vehiclePlace => 'مكان المركبة';
+
+  @override
+  String get payShop => 'ادفع للمحل';
+
+  @override
+  String get costNotKnown => 'مش معروف';
+
+  @override
+  String enterBillOf(String shop) {
+    return 'صوّر فاتورة $shop';
+  }
+
+  @override
+  String get billPartialTitle => 'لسه فيه محل من غير فاتورة';
+
+  @override
+  String get billPartialMessage =>
+      'صوّر فاتورة كل محل تمنه مش معروف واكتب سعرها، علشان الإجمالي يطلع للعميل وتقدر تتحرك.';
+
+  @override
+  String get billPartialToast => 'الفاتورة اتحفظت، فاضل باقي المحلات';
 }

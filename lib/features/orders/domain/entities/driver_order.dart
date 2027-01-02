@@ -28,6 +28,7 @@ class DriverOrder {
     this.budget,
     this.itemsTotal,
     this.isStorePaid = false,
+    this.needsBill = false,
     this.deliveryFee,
     this.serviceFee,
     this.outstandingFee,
@@ -73,6 +74,9 @@ class DriverOrder {
   /// The customer already paid the store, so the driver pays it nothing.
   final bool isStorePaid;
 
+  /// Of a pickup order, whose cost the customer did not know.
+  final bool needsBill;
+
   final int? deliveryFee;
   final int? serviceFee;
 
@@ -97,17 +101,32 @@ class DriverOrder {
   /// The Storage path of the customer's photo of what to pick up.
   final String? pickupPhoto;
 
+  /// Each shop of a pickup order has its own cost, details and photos. Those of
+  /// the order are then only for older apps.
+  bool get hasOwnCosts =>
+      type == OrderType.pickup && shops.any((shop) => shop.cost != null);
+
+  /// The first shop whose bill is still missing, or null.
+  int? get nextBill {
+    final index = shops.indexWhere(
+      (shop) => shop.needsBill && shop.itemsTotal == null,
+    );
+    return index < 0 ? null : index;
+  }
+
+  bool get _hasBill => type == OrderType.buy || needsBill;
+
   bool get hasPendingChange => itemChange?.status == ItemChangeStatus.pending;
 
   /// The server checks the same before the order leaves or is delivered.
   bool get billAllowsDelivery =>
-      type != OrderType.buy ||
+      !_hasBill ||
       billStatus == BillStatus.open ||
       billStatus == BillStatus.approved;
 
   /// The driver can enter the cost, or correct it until the customer approves.
   bool get canEditBill =>
-      type == OrderType.buy &&
+      _hasBill &&
       (status == OrderStatus.preparing || status == OrderStatus.onTheWay) &&
       billStatus != BillStatus.approved &&
       !hasPendingChange;
@@ -120,7 +139,14 @@ class DriverOrder {
 }
 
 /// The names are stored in Firestore as an order's `billStatus`.
-enum BillStatus { open, overBudget, approved, objected }
+enum BillStatus {
+  /// The bill of another shop is still missing.
+  partial,
+  open,
+  overBudget,
+  approved,
+  objected,
+}
 
 class OrderItem {
   const OrderItem({

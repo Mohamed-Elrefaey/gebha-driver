@@ -42,6 +42,7 @@ abstract final class DriverOrderDto {
       budget: OrderFields.amount(data[FirestoreFields.budget]),
       itemsTotal: OrderFields.amount(data[FirestoreFields.itemsTotal]),
       isStorePaid: data[FirestoreFields.costMode] == 'paid',
+      needsBill: data[FirestoreFields.needsBill] == true,
       deliveryFee: OrderFields.amount(data[FirestoreFields.deliveryFee]),
       serviceFee: OrderFields.amount(data[FirestoreFields.serviceFee]),
       outstandingFee: OrderFields.amount(data[FirestoreFields.outstandingFee]),

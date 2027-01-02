@@ -10,10 +10,12 @@ import 'package:gebha_driver/core/widgets/custom_button.dart';
 import 'package:gebha_driver/core/widgets/screen_header.dart';
 import 'package:gebha_driver/core/widgets/tab_status.dart';
 import 'package:gebha_driver/core/widgets/text_form_field_widget.dart';
+import 'package:gebha_driver/features/orders/domain/entities/bill_request.dart';
 import 'package:gebha_driver/features/orders/domain/entities/driver_order.dart';
 import 'package:gebha_driver/features/orders/domain/entities/order_photo.dart';
 import 'package:gebha_driver/features/orders/presentation/view/widget/order_action_listener.dart';
 import 'package:gebha_driver/features/orders/presentation/view/widget/order_items_section.dart';
+import 'package:gebha_driver/features/orders/presentation/view/widget/order_section.dart';
 import 'package:gebha_driver/features/orders/presentation/view/widget/order_skeletons.dart';
 import 'package:gebha_driver/features/orders/presentation/view/widget/photo_box.dart';
 import 'package:gebha_driver/features/orders/presentation/view_model/order_action_cubit.dart';
@@ -23,9 +25,9 @@ import 'package:material_ui/material_ui.dart';
 
 /// The driver enters what the shops were paid.
 class OrderBillScreen extends StatefulWidget {
-  const OrderBillScreen({super.key, required this.orderId});
+  const OrderBillScreen({super.key, required this.request});
 
-  final String orderId;
+  final BillRequest request;
 
   @override
   State<OrderBillScreen> createState() => _OrderBillScreenState();
@@ -35,10 +37,12 @@ class _OrderBillScreenState extends State<OrderBillScreen> {
   /// The largest amount the server accepts, in piasters.
   static const int _maxAmount = 100000000;
 
+  String get _orderId => widget.request.orderId;
+
   final _formKey = GlobalKey<FormState>();
   final _amount = TextEditingController();
 
-  void _load() => context.read<OrderCubit>().load(widget.orderId);
+  void _load() => context.read<OrderCubit>().load(_orderId);
 
   @override
   void initState() {
@@ -66,10 +70,15 @@ class _OrderBillScreenState extends State<OrderBillScreen> {
     final actions = context.read<OrderActionCubit>();
     // A photo taken now takes the place of the one the order has.
     final photo = photos.state is SuccessState<OrderPhoto>
-        ? await photos.upload(widget.orderId, OrderPhotoKind.bill)
+        ? await photos.upload(_orderId, OrderPhotoKind.bill)
         : savedPhoto;
     if (photo == null || !mounted) return;
-    await actions.submitBill(widget.orderId, amount, photo);
+    await actions.submitBill(
+      _orderId,
+      amount,
+      photo,
+      shopIndex: widget.request.shopIndex,
+    );
   }
 
   @override
@@ -105,6 +114,13 @@ class _OrderBillScreenState extends State<OrderBillScreen> {
 
   Widget _form(BuildContext context, OrderView view) {
     final order = view.order;
+    final shop = switch (widget.request.shopIndex) {
+      final index? => order.shops.elementAtOrNull(index),
+      null => null,
+    };
+    // What this bill said before.
+    final billPhoto = shop == null ? order.billPhoto : shop.billPhoto;
+    final amountBefore = shop == null ? order.itemsTotal : shop.itemsTotal;
     final budget = order.budget;
     final photos = context.watch<OrderPhotoCubit>();
     final (photo, cameraError) = switch (photos.state) {
@@ -115,7 +131,7 @@ class _OrderBillScreenState extends State<OrderBillScreen> {
     final isSending =
         (photo?.isSending ?? false) ||
         context.watch<OrderActionCubit>().state is LoadingState;
-    final hasPhoto = photo != null || order.billPhoto != null;
+    final hasPhoto = photo != null || billPhoto != null;
     return Form(
       key: _formKey,
       child: Column(
@@ -128,12 +144,22 @@ class _OrderBillScreenState extends State<OrderBillScreen> {
               message: objection,
               tone: BannerTone.danger,
             ),
-          OrderItemsSection(items: view.items),
+          if (shop != null)
+            OrderSection(
+              title: context.l10n.shop,
+              children: [
+                Text(shop.name, style: context.text.bodyBold),
+                if (shop.description case final description?)
+                  Text(description, style: context.text.body),
+              ],
+            )
+          else if (view.items.isNotEmpty)
+            OrderItemsSection(items: view.items),
           PhotoBox(
-            title: order.billPhoto == null
+            title: billPhoto == null
                 ? context.l10n.billPhotoTake
                 : context.l10n.billPhotoTakeAnother,
-            hint: order.billPhoto == null
+            hint: billPhoto == null
                 ? context.l10n.billPhotoHint
                 : context.l10n.billPhotoReceived,
             photo: photo,
@@ -143,7 +169,7 @@ class _OrderBillScreenState extends State<OrderBillScreen> {
           TextFormFieldWidget(
             controller: _amount,
             label: context.l10n.billAmount,
-            hintText: switch (order.itemsTotal) {
+            hintText: switch (amountBefore) {
               final before? => context.l10n.billAmountBefore(
                 typedPrice(before),
               ),
@@ -181,7 +207,7 @@ class _OrderBillScreenState extends State<OrderBillScreen> {
             title: context.l10n.confirmBill,
             isLoading: isSending,
             onTap: order.canEditBill && hasPhoto
-                ? () => _send(order.billPhoto)
+                ? () => _send(billPhoto)
                 : null,
           ),
         ],

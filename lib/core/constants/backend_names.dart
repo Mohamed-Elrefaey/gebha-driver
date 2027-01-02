@@ -81,6 +81,7 @@ abstract final class FirestoreFields {
   static const String itemChange = 'itemChange';
   static const String itemCount = 'itemCount';
   static const String itemsTotal = 'itemsTotal';
+  static const String needsBill = 'needsBill';
   static const String kind = 'kind';
   static const String language = 'language';
   static const String notificationPreferences = 'notificationPreferences';

@@ -2774,4 +2774,26 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get vehiclePlace => 'Where it is parked';
+
+  @override
+  String get payShop => 'Pay the shop';
+
+  @override
+  String get costNotKnown => 'Not known';
+
+  @override
+  String enterBillOf(String shop) {
+    return 'Photograph the receipt of $shop';
+  }
+
+  @override
+  String get billPartialTitle => 'A shop still has no receipt';
+
+  @override
+  String get billPartialMessage =>
+      'Photograph the receipt of every shop whose price isn\'t known and enter its price, so that the customer sees the total and you can leave.';
+
+  @override
+  String get billPartialToast =>
+      'The receipt is saved. The other shops are left';
 }
