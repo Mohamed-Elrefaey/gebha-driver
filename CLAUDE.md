@@ -80,6 +80,14 @@ python tool/build_icons.py      # launcher icons, needs Pillow
   which finds the open chat or starts one. A closed chat is only read.
 - Photos come from the camera only, except the driver's own photo and the proof of a payment
   to the company, which is usually a screenshot: `PhotoCamera.pick`.
+- `features/fleet` is for Gebha's own drivers, role `fleetDriver`, who sign in with the code of a
+  shift and see `ShiftScreen` in place of the tabs. Its login button shows only when the public
+  `appConfig/fleet` says so. The contract is `docs/fleet_api.md` of `gebha`; keep its numbers out
+  of this repo. The session ends only when the server says so, never because the phone is offline.
+- The form of a pickup or a return, its photos and the work that waits for the server are in the
+  app's own folder (`ShiftOutbox`) until the server has them or the session ends. Those photos go
+  only to the private place that the server signs (`createFleetPhotoUpload`), never through
+  `PhotoUploader`.
 - Tests use hand-written fakes.
 
 ## Firebase

@@ -22,11 +22,14 @@ abstract final class FirestoreCollections {
   static const String ledgerStates = 'ledgerStates';
   static const String walletRequests = 'walletRequests';
   static const String presence = 'presence';
+  static const String shifts = 'shifts';
+  static const String fleetDrivers = 'fleetDrivers';
 }
 
 /// Paths and ids of documents that always have the same place.
 abstract final class FirestorePaths {
   static const String trialSettings = 'appConfig/trial';
+  static const String fleetConfig = 'appConfig/fleet';
   static const String walletSettings = 'settings/wallet';
 
   /// In `errands/{id}/private`.
@@ -66,6 +69,7 @@ abstract final class FirestoreFields {
   static const String documents = 'documents';
   static const String driverId = 'driverId';
   static const String earned = 'earned';
+  static const String enabled = 'enabled';
   static const String errandId = 'errandId';
   static const String expiresAt = 'expiresAt';
   static const String serviceAt = 'serviceAt';

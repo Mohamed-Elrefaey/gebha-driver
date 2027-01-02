@@ -1255,5 +1255,162 @@
   "savingPhoto": "بنحفظ صورتك",
   "errorSavePhoto": "مقدرناش نحفظ صورتك، جرّب تاني",
   "errorRemovePhoto": "مقدرناش نشيل صورتك، جرّب تاني",
-  "errorOpenGallery": "مقدرناش نفتح الصور، اتأكد إنك سمحت للتطبيق بيها"
+  "errorOpenGallery": "مقدرناش نفتح الصور، اتأكد إنك سمحت للتطبيق بيها",
+  "fleetSessionEnded": "دخولك على الموبايل ده انتهى. لو ورديتك لسه شغالة، اطلب كود جديد من الإدارة",
+  "fleetDrivers": "مناديب جبها",
+  "shiftCode": "كود الوردية",
+  "shiftCodeHint": "اكتب الكود اللي خدته من الإدارة عشان تبدأ ورديتك",
+  "shiftCodeEnter": "ادخل الوردية",
+  "shiftCodeOnceTitle": "الكود بيشتغل مرة واحدة",
+  "shiftCodeOnceMessage": "ومدته قصيرة. لو انتهى أو مش شغال، اطلب كود جديد من الإدارة",
+  "errorShiftCode": "الكود مش شغال، راجعه أو اطلب كود جديد من الإدارة",
+  "errorShiftCodeTriesLeft": "{left, plural, =0{الكود مش شغال، والمحاولات خلصت. اطلب كود جديد من الإدارة} =1{الكود مش شغال، راجعه. فاضل لك محاولة واحدة} =2{الكود مش شغال، راجعه. فاضل لك محاولتين} few{الكود مش شغال، راجعه. فاضل لك {left} محاولات} other{الكود مش شغال، راجعه. فاضل لك {left} محاولة}}",
+  "@errorShiftCodeTriesLeft": {
+    "placeholders": {
+      "left": {
+        "type": "int"
+      }
+    }
+  },
+  "errorShiftCodeLocked": "كتبت أكواد غلط كتير، استنى شوية وجرّب تاني",
+  "errorShiftCodeLockedUntil": "كتبت أكواد غلط كتير، جرّب تاني الساعة {time}",
+  "@errorShiftCodeLockedUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "errorFleetOff": "خدمة مناديب جبها مقفولة دلوقتي، كلّم الإدارة",
+  "errorOpenOrder": "معاك طلب لسه مفتوح، خلّصه الأول وبعدين سلّم المركبة",
+  "errorShiftChanged": "حالة الوردية اتغيّرت، راجع آخر حالة",
+  "errorShiftPhotoMissing": "فيه صورة ناقصة، صوّرها وابعت تاني",
+  "errorPhotosUnavailable": "رفع الصور مش متاح دلوقتي، كلّم الإدارة",
+  "errorOdometerLow": "قراءة العداد أقل من آخر قراءة ({km})، راجعها",
+  "@errorOdometerLow": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "errorOdometerJump": "قراءة العداد بعيدة عن آخر قراءة ({km})، راجعها وأكدها",
+  "@errorOdometerJump": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "errorOdometerWrong": "راجع قراءة العداد",
+  "myShift": "ورديتي",
+  "shiftSettings": "الإعدادات",
+  "shiftAwaitingPickup": "مستنيين تستلم المركبة",
+  "shiftActive": "ورديتك شغالة",
+  "shiftReturning": "بتسلّم المركبة",
+  "shiftSettling": "ورديتك بتتراجع",
+  "shiftClosed": "الإدارة قفلت ورديتك. لورديتك الجاية هتاخد كود جديد",
+  "shiftCancelled": "الوردية دي اتلغت. كلّم الإدارة لو محتاج كود جديد",
+  "shiftNextPickup": "الخطوة الجاية: تصوّر العداد والبنزين والمركبة من كل ناحية، وتأكد الاستلام",
+  "shiftNextWork": "لما تخلّص شغلك، افتح الإعدادات واضغط «تسليم المركبة»",
+  "shiftNextReturn": "الخطوة الجاية: تركن المركبة، وتصوّرها هي والعداد والبنزين، وتأكد التسليم",
+  "shiftNextReview": "سلّمت المركبة، والإدارة بتراجعها. هتخرج لوحدك لما الوردية تتقفل",
+  "shiftStepPickup": "استلام المركبة",
+  "shiftStepWork": "الشغل",
+  "shiftStepReturn": "تسليم المركبة",
+  "shiftStepReview": "مراجعة الإدارة",
+  "shiftStepDone": "خلص",
+  "shiftStepNow": "دلوقتي",
+  "shiftStepLater": "بعدين",
+  "shiftVehicle": "المركبة",
+  "shiftVehicleType": "النوع",
+  "shiftVehicleModel": "الموديل",
+  "shiftLastKm": "آخر قراءة للعداد",
+  "shiftStartKm": "العداد عند الاستلام",
+  "shiftDriver": "بياناتك",
+  "shiftDriverName": "الاسم",
+  "shiftLicenseUntil": "رخصتك سارية لحد",
+  "shiftStartedAt": "بدأت الوردية",
+  "returnVehicle": "تسليم المركبة",
+  "returnHint": "لما تخلّص طلباتك كلها، ابدأ التسليم من هنا",
+  "returnBeforePickup": "هتقدر تسلّم المركبة بعد ما تأكد استلامها",
+  "returnStartedHint": "بدأت التسليم. لو هتكمّل شغل، ارجع للوردية",
+  "returnCancel": "ارجع للوردية",
+  "shiftNoSignOut": "هتفضل داخل لحد ما الإدارة تقفل الوردية",
+  "errorSaveShiftWork": "مقدرناش نحفظ الصور على الموبايل، اتأكد إن فيه مساحة وجرّب تاني",
+  "errorShiftWorkWaiting": "فيه صور لسه بتتبعت، استنى لما توصل",
+  "shiftWorkWaitingTitle": "صورك محفوظة على الموبايل",
+  "shiftWorkWaitingMessage": "هنفضل نبعتها لوحدنا لحد ما توصل. متمسحش التطبيق",
+  "shiftWorkRefusedTitle": "اللي بعته محتاج يتراجع",
+  "vehiclePhotosPickup": "صوّر المركبة واستلمها",
+  "vehiclePhotosReturn": "صوّر المركبة وسلّمها",
+  "vehicleConfirmPickup": "أكد الاستلام",
+  "vehicleConfirmReturn": "أكد التسليم",
+  "vehicleFormStep": "خطوة {number} من {count}: {page}",
+  "@vehicleFormStep": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      },
+      "page": {
+        "type": "String"
+      }
+    }
+  },
+  "vehicleOdometer": "العداد",
+  "vehicleFuel": "البنزين",
+  "vehicleSides": "المركبة من كل ناحية",
+  "vehicleReview": "مراجعة",
+  "vehicleReviewHint": "راجع الصور والأرقام. لو فيه حاجة غلط، دوس عليها وعدّلها",
+  "vehiclePhotoOdometer": "صورة العداد",
+  "vehiclePhotoOdometerHint": "قرّب لحد ما الأرقام تبان كلها",
+  "vehiclePhotoFuel": "صورة مؤشر البنزين",
+  "vehiclePhotoFuelHint": "شغّل الكونتاكت عشان المؤشر يبان",
+  "vehiclePhotoFront": "صورة المركبة من قدام",
+  "vehiclePhotoBack": "صورة المركبة من ورا",
+  "vehiclePhotoLeft": "صورة الناحية الشمال",
+  "vehiclePhotoRight": "صورة الناحية اليمين",
+  "vehiclePhotoSideHint": "خلّي الناحية كلها تبان في الصورة",
+  "vehiclePhotoPlace": "صورة المركبة في مكانها",
+  "vehiclePhotoPlaceHint": "اركن المركبة، وبيّن المكان حواليها",
+  "vehicleOdometerReading": "قراءة العداد بالكيلومتر",
+  "vehicleOdometerHint": "اكتب الرقم زي ما هو على العداد",
+  "vehicleOdometerNeeded": "اكتب قراءة العداد الأول",
+  "vehicleLastReading": "آخر قراءة: {km}",
+  "@vehicleLastReading": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "vehicleReadingIsRight": "القراءة صح، ابعت",
+  "vehicleFuelQuestion": "البنزين قد إيه؟",
+  "vehicleFuelNeeded": "اختار مستوى البنزين الأول",
+  "fuelEmpty": "فاضي",
+  "fuelQuarter": "ربع",
+  "fuelHalf": "نص",
+  "fuelThreeQuarters": "3 ترباع",
+  "fuelFull": "مليان",
+  "vehicleFormSaved": "اتحفظت على الموبايل، وبنبعتها دلوقتي",
+  "locationForPhotosTitle": "بيّن الصور اتاخدت فين",
+  "locationForPhotosMessage": "لو سمحت بالموقع، مكانك هيتسجل مع كل صورة تاخدها هنا. وتقدر تصوّر من غيره",
+  "returnContinue": "كمّل التسليم",
+  "shiftWorkProgress": "اتبعت {sent} من {total} صور",
+  "@shiftWorkProgress": {
+    "placeholders": {
+      "sent": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "shiftWorkSendNow": "ابعت دلوقتي",
+  "shiftWorkCorrect": "راجعها وابعت تاني",
+  "vehiclePlace": "مكان المركبة"
 }

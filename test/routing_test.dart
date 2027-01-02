@@ -7,6 +7,7 @@ import 'package:gebha_driver/features/access/presentation/view/screens/waiting_a
 import 'package:gebha_driver/features/app_section/view/app_section_screen.dart';
 import 'package:gebha_driver/features/auth/presentation/view/screens/complete_profile_screen.dart';
 import 'package:gebha_driver/features/auth/presentation/view/screens/login_screen.dart';
+import 'package:gebha_driver/features/fleet/presentation/view/screens/shift_screen.dart';
 import 'package:gebha_driver/features/splash/presentation/view/screens/splash_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -23,6 +24,7 @@ void main() {
     AccountAccess.newUser: CompleteProfileScreen,
     AccountAccess.notDriver: WaitingApprovalScreen,
     AccountAccess.driver: AppSectionScreen,
+    AccountAccess.fleetDriver: ShiftScreen,
   };
 
   for (final MapEntry(key: access, value: screen) in screens.entries) {
@@ -48,6 +50,7 @@ void main() {
         AppRoutes.home,
         AppRoutes.waitingApproval,
         AppRoutes.completeProfile,
+        AppRoutes.shift,
         '/something-new',
       ]..remove(AppRoutes.startOf(access));
       for (final route in others) {

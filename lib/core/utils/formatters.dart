@@ -1,4 +1,5 @@
 import 'package:gebha_driver/core/l10n/app_texts.dart';
+import 'package:intl/intl.dart';
 
 /// [piasters] in pounds, such as `205 ج.م` or `20.50 ج.م`.
 String formatPrice(int piasters) =>
@@ -53,6 +54,11 @@ String typedPrice(int piasters) {
 
 /// Keeps a code, number or price in its own order inside Arabic text.
 String ltr(String text) => '\u2066$text\u2069';
+
+/// Such as `44,700 كم`.
+String formatOdometer(int km) => texts.distanceInKilometers(
+  ltr(NumberFormat.decimalPattern('en').format(km)),
+);
 
 /// Such as `450 متر` or `3.2 كم`.
 String formatDistance(num meters) => meters < 950

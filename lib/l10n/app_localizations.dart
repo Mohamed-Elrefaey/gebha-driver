@@ -4336,6 +4336,600 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'مقدرناش نفتح الصور، اتأكد إنك سمحت للتطبيق بيها'**
   String get errorOpenGallery;
+
+  /// No description provided for @fleetSessionEnded.
+  ///
+  /// In ar, this message translates to:
+  /// **'دخولك على الموبايل ده انتهى. لو ورديتك لسه شغالة، اطلب كود جديد من الإدارة'**
+  String get fleetSessionEnded;
+
+  /// No description provided for @fleetDrivers.
+  ///
+  /// In ar, this message translates to:
+  /// **'مناديب جبها'**
+  String get fleetDrivers;
+
+  /// No description provided for @shiftCode.
+  ///
+  /// In ar, this message translates to:
+  /// **'كود الوردية'**
+  String get shiftCode;
+
+  /// No description provided for @shiftCodeHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب الكود اللي خدته من الإدارة عشان تبدأ ورديتك'**
+  String get shiftCodeHint;
+
+  /// No description provided for @shiftCodeEnter.
+  ///
+  /// In ar, this message translates to:
+  /// **'ادخل الوردية'**
+  String get shiftCodeEnter;
+
+  /// No description provided for @shiftCodeOnceTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكود بيشتغل مرة واحدة'**
+  String get shiftCodeOnceTitle;
+
+  /// No description provided for @shiftCodeOnceMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'ومدته قصيرة. لو انتهى أو مش شغال، اطلب كود جديد من الإدارة'**
+  String get shiftCodeOnceMessage;
+
+  /// No description provided for @errorShiftCode.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكود مش شغال، راجعه أو اطلب كود جديد من الإدارة'**
+  String get errorShiftCode;
+
+  /// No description provided for @errorShiftCodeTriesLeft.
+  ///
+  /// In ar, this message translates to:
+  /// **'{left, plural, =0{الكود مش شغال، والمحاولات خلصت. اطلب كود جديد من الإدارة} =1{الكود مش شغال، راجعه. فاضل لك محاولة واحدة} =2{الكود مش شغال، راجعه. فاضل لك محاولتين} few{الكود مش شغال، راجعه. فاضل لك {left} محاولات} other{الكود مش شغال، راجعه. فاضل لك {left} محاولة}}'**
+  String errorShiftCodeTriesLeft(int left);
+
+  /// No description provided for @errorShiftCodeLocked.
+  ///
+  /// In ar, this message translates to:
+  /// **'كتبت أكواد غلط كتير، استنى شوية وجرّب تاني'**
+  String get errorShiftCodeLocked;
+
+  /// No description provided for @errorShiftCodeLockedUntil.
+  ///
+  /// In ar, this message translates to:
+  /// **'كتبت أكواد غلط كتير، جرّب تاني الساعة {time}'**
+  String errorShiftCodeLockedUntil(String time);
+
+  /// No description provided for @errorFleetOff.
+  ///
+  /// In ar, this message translates to:
+  /// **'خدمة مناديب جبها مقفولة دلوقتي، كلّم الإدارة'**
+  String get errorFleetOff;
+
+  /// No description provided for @errorOpenOrder.
+  ///
+  /// In ar, this message translates to:
+  /// **'معاك طلب لسه مفتوح، خلّصه الأول وبعدين سلّم المركبة'**
+  String get errorOpenOrder;
+
+  /// No description provided for @errorShiftChanged.
+  ///
+  /// In ar, this message translates to:
+  /// **'حالة الوردية اتغيّرت، راجع آخر حالة'**
+  String get errorShiftChanged;
+
+  /// No description provided for @errorShiftPhotoMissing.
+  ///
+  /// In ar, this message translates to:
+  /// **'فيه صورة ناقصة، صوّرها وابعت تاني'**
+  String get errorShiftPhotoMissing;
+
+  /// No description provided for @errorPhotosUnavailable.
+  ///
+  /// In ar, this message translates to:
+  /// **'رفع الصور مش متاح دلوقتي، كلّم الإدارة'**
+  String get errorPhotosUnavailable;
+
+  /// No description provided for @errorOdometerLow.
+  ///
+  /// In ar, this message translates to:
+  /// **'قراءة العداد أقل من آخر قراءة ({km})، راجعها'**
+  String errorOdometerLow(String km);
+
+  /// No description provided for @errorOdometerJump.
+  ///
+  /// In ar, this message translates to:
+  /// **'قراءة العداد بعيدة عن آخر قراءة ({km})، راجعها وأكدها'**
+  String errorOdometerJump(String km);
+
+  /// No description provided for @errorOdometerWrong.
+  ///
+  /// In ar, this message translates to:
+  /// **'راجع قراءة العداد'**
+  String get errorOdometerWrong;
+
+  /// No description provided for @myShift.
+  ///
+  /// In ar, this message translates to:
+  /// **'ورديتي'**
+  String get myShift;
+
+  /// No description provided for @shiftSettings.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإعدادات'**
+  String get shiftSettings;
+
+  /// No description provided for @shiftAwaitingPickup.
+  ///
+  /// In ar, this message translates to:
+  /// **'مستنيين تستلم المركبة'**
+  String get shiftAwaitingPickup;
+
+  /// No description provided for @shiftActive.
+  ///
+  /// In ar, this message translates to:
+  /// **'ورديتك شغالة'**
+  String get shiftActive;
+
+  /// No description provided for @shiftReturning.
+  ///
+  /// In ar, this message translates to:
+  /// **'بتسلّم المركبة'**
+  String get shiftReturning;
+
+  /// No description provided for @shiftSettling.
+  ///
+  /// In ar, this message translates to:
+  /// **'ورديتك بتتراجع'**
+  String get shiftSettling;
+
+  /// No description provided for @shiftClosed.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإدارة قفلت ورديتك. لورديتك الجاية هتاخد كود جديد'**
+  String get shiftClosed;
+
+  /// No description provided for @shiftCancelled.
+  ///
+  /// In ar, this message translates to:
+  /// **'الوردية دي اتلغت. كلّم الإدارة لو محتاج كود جديد'**
+  String get shiftCancelled;
+
+  /// No description provided for @shiftNextPickup.
+  ///
+  /// In ar, this message translates to:
+  /// **'الخطوة الجاية: تصوّر العداد والبنزين والمركبة من كل ناحية، وتأكد الاستلام'**
+  String get shiftNextPickup;
+
+  /// No description provided for @shiftNextWork.
+  ///
+  /// In ar, this message translates to:
+  /// **'لما تخلّص شغلك، افتح الإعدادات واضغط «تسليم المركبة»'**
+  String get shiftNextWork;
+
+  /// No description provided for @shiftNextReturn.
+  ///
+  /// In ar, this message translates to:
+  /// **'الخطوة الجاية: تركن المركبة، وتصوّرها هي والعداد والبنزين، وتأكد التسليم'**
+  String get shiftNextReturn;
+
+  /// No description provided for @shiftNextReview.
+  ///
+  /// In ar, this message translates to:
+  /// **'سلّمت المركبة، والإدارة بتراجعها. هتخرج لوحدك لما الوردية تتقفل'**
+  String get shiftNextReview;
+
+  /// No description provided for @shiftStepPickup.
+  ///
+  /// In ar, this message translates to:
+  /// **'استلام المركبة'**
+  String get shiftStepPickup;
+
+  /// No description provided for @shiftStepWork.
+  ///
+  /// In ar, this message translates to:
+  /// **'الشغل'**
+  String get shiftStepWork;
+
+  /// No description provided for @shiftStepReturn.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسليم المركبة'**
+  String get shiftStepReturn;
+
+  /// No description provided for @shiftStepReview.
+  ///
+  /// In ar, this message translates to:
+  /// **'مراجعة الإدارة'**
+  String get shiftStepReview;
+
+  /// No description provided for @shiftStepDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'خلص'**
+  String get shiftStepDone;
+
+  /// No description provided for @shiftStepNow.
+  ///
+  /// In ar, this message translates to:
+  /// **'دلوقتي'**
+  String get shiftStepNow;
+
+  /// No description provided for @shiftStepLater.
+  ///
+  /// In ar, this message translates to:
+  /// **'بعدين'**
+  String get shiftStepLater;
+
+  /// No description provided for @shiftVehicle.
+  ///
+  /// In ar, this message translates to:
+  /// **'المركبة'**
+  String get shiftVehicle;
+
+  /// No description provided for @shiftVehicleType.
+  ///
+  /// In ar, this message translates to:
+  /// **'النوع'**
+  String get shiftVehicleType;
+
+  /// No description provided for @shiftVehicleModel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الموديل'**
+  String get shiftVehicleModel;
+
+  /// No description provided for @shiftLastKm.
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر قراءة للعداد'**
+  String get shiftLastKm;
+
+  /// No description provided for @shiftStartKm.
+  ///
+  /// In ar, this message translates to:
+  /// **'العداد عند الاستلام'**
+  String get shiftStartKm;
+
+  /// No description provided for @shiftDriver.
+  ///
+  /// In ar, this message translates to:
+  /// **'بياناتك'**
+  String get shiftDriver;
+
+  /// No description provided for @shiftDriverName.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاسم'**
+  String get shiftDriverName;
+
+  /// No description provided for @shiftLicenseUntil.
+  ///
+  /// In ar, this message translates to:
+  /// **'رخصتك سارية لحد'**
+  String get shiftLicenseUntil;
+
+  /// No description provided for @shiftStartedAt.
+  ///
+  /// In ar, this message translates to:
+  /// **'بدأت الوردية'**
+  String get shiftStartedAt;
+
+  /// No description provided for @returnVehicle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسليم المركبة'**
+  String get returnVehicle;
+
+  /// No description provided for @returnHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'لما تخلّص طلباتك كلها، ابدأ التسليم من هنا'**
+  String get returnHint;
+
+  /// No description provided for @returnBeforePickup.
+  ///
+  /// In ar, this message translates to:
+  /// **'هتقدر تسلّم المركبة بعد ما تأكد استلامها'**
+  String get returnBeforePickup;
+
+  /// No description provided for @returnStartedHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'بدأت التسليم. لو هتكمّل شغل، ارجع للوردية'**
+  String get returnStartedHint;
+
+  /// No description provided for @returnCancel.
+  ///
+  /// In ar, this message translates to:
+  /// **'ارجع للوردية'**
+  String get returnCancel;
+
+  /// No description provided for @shiftNoSignOut.
+  ///
+  /// In ar, this message translates to:
+  /// **'هتفضل داخل لحد ما الإدارة تقفل الوردية'**
+  String get shiftNoSignOut;
+
+  /// No description provided for @errorSaveShiftWork.
+  ///
+  /// In ar, this message translates to:
+  /// **'مقدرناش نحفظ الصور على الموبايل، اتأكد إن فيه مساحة وجرّب تاني'**
+  String get errorSaveShiftWork;
+
+  /// No description provided for @errorShiftWorkWaiting.
+  ///
+  /// In ar, this message translates to:
+  /// **'فيه صور لسه بتتبعت، استنى لما توصل'**
+  String get errorShiftWorkWaiting;
+
+  /// No description provided for @shiftWorkWaitingTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'صورك محفوظة على الموبايل'**
+  String get shiftWorkWaitingTitle;
+
+  /// No description provided for @shiftWorkWaitingMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'هنفضل نبعتها لوحدنا لحد ما توصل. متمسحش التطبيق'**
+  String get shiftWorkWaitingMessage;
+
+  /// No description provided for @shiftWorkRefusedTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'اللي بعته محتاج يتراجع'**
+  String get shiftWorkRefusedTitle;
+
+  /// No description provided for @vehiclePhotosPickup.
+  ///
+  /// In ar, this message translates to:
+  /// **'صوّر المركبة واستلمها'**
+  String get vehiclePhotosPickup;
+
+  /// No description provided for @vehiclePhotosReturn.
+  ///
+  /// In ar, this message translates to:
+  /// **'صوّر المركبة وسلّمها'**
+  String get vehiclePhotosReturn;
+
+  /// No description provided for @vehicleConfirmPickup.
+  ///
+  /// In ar, this message translates to:
+  /// **'أكد الاستلام'**
+  String get vehicleConfirmPickup;
+
+  /// No description provided for @vehicleConfirmReturn.
+  ///
+  /// In ar, this message translates to:
+  /// **'أكد التسليم'**
+  String get vehicleConfirmReturn;
+
+  /// No description provided for @vehicleFormStep.
+  ///
+  /// In ar, this message translates to:
+  /// **'خطوة {number} من {count}: {page}'**
+  String vehicleFormStep(int number, int count, String page);
+
+  /// No description provided for @vehicleOdometer.
+  ///
+  /// In ar, this message translates to:
+  /// **'العداد'**
+  String get vehicleOdometer;
+
+  /// No description provided for @vehicleFuel.
+  ///
+  /// In ar, this message translates to:
+  /// **'البنزين'**
+  String get vehicleFuel;
+
+  /// No description provided for @vehicleSides.
+  ///
+  /// In ar, this message translates to:
+  /// **'المركبة من كل ناحية'**
+  String get vehicleSides;
+
+  /// No description provided for @vehicleReview.
+  ///
+  /// In ar, this message translates to:
+  /// **'مراجعة'**
+  String get vehicleReview;
+
+  /// No description provided for @vehicleReviewHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'راجع الصور والأرقام. لو فيه حاجة غلط، دوس عليها وعدّلها'**
+  String get vehicleReviewHint;
+
+  /// No description provided for @vehiclePhotoOdometer.
+  ///
+  /// In ar, this message translates to:
+  /// **'صورة العداد'**
+  String get vehiclePhotoOdometer;
+
+  /// No description provided for @vehiclePhotoOdometerHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'قرّب لحد ما الأرقام تبان كلها'**
+  String get vehiclePhotoOdometerHint;
+
+  /// No description provided for @vehiclePhotoFuel.
+  ///
+  /// In ar, this message translates to:
+  /// **'صورة مؤشر البنزين'**
+  String get vehiclePhotoFuel;
+
+  /// No description provided for @vehiclePhotoFuelHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'شغّل الكونتاكت عشان المؤشر يبان'**
+  String get vehiclePhotoFuelHint;
+
+  /// No description provided for @vehiclePhotoFront.
+  ///
+  /// In ar, this message translates to:
+  /// **'صورة المركبة من قدام'**
+  String get vehiclePhotoFront;
+
+  /// No description provided for @vehiclePhotoBack.
+  ///
+  /// In ar, this message translates to:
+  /// **'صورة المركبة من ورا'**
+  String get vehiclePhotoBack;
+
+  /// No description provided for @vehiclePhotoLeft.
+  ///
+  /// In ar, this message translates to:
+  /// **'صورة الناحية الشمال'**
+  String get vehiclePhotoLeft;
+
+  /// No description provided for @vehiclePhotoRight.
+  ///
+  /// In ar, this message translates to:
+  /// **'صورة الناحية اليمين'**
+  String get vehiclePhotoRight;
+
+  /// No description provided for @vehiclePhotoSideHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'خلّي الناحية كلها تبان في الصورة'**
+  String get vehiclePhotoSideHint;
+
+  /// No description provided for @vehiclePhotoPlace.
+  ///
+  /// In ar, this message translates to:
+  /// **'صورة المركبة في مكانها'**
+  String get vehiclePhotoPlace;
+
+  /// No description provided for @vehiclePhotoPlaceHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اركن المركبة، وبيّن المكان حواليها'**
+  String get vehiclePhotoPlaceHint;
+
+  /// No description provided for @vehicleOdometerReading.
+  ///
+  /// In ar, this message translates to:
+  /// **'قراءة العداد بالكيلومتر'**
+  String get vehicleOdometerReading;
+
+  /// No description provided for @vehicleOdometerHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب الرقم زي ما هو على العداد'**
+  String get vehicleOdometerHint;
+
+  /// No description provided for @vehicleOdometerNeeded.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب قراءة العداد الأول'**
+  String get vehicleOdometerNeeded;
+
+  /// No description provided for @vehicleLastReading.
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر قراءة: {km}'**
+  String vehicleLastReading(String km);
+
+  /// No description provided for @vehicleReadingIsRight.
+  ///
+  /// In ar, this message translates to:
+  /// **'القراءة صح، ابعت'**
+  String get vehicleReadingIsRight;
+
+  /// No description provided for @vehicleFuelQuestion.
+  ///
+  /// In ar, this message translates to:
+  /// **'البنزين قد إيه؟'**
+  String get vehicleFuelQuestion;
+
+  /// No description provided for @vehicleFuelNeeded.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختار مستوى البنزين الأول'**
+  String get vehicleFuelNeeded;
+
+  /// No description provided for @fuelEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'فاضي'**
+  String get fuelEmpty;
+
+  /// No description provided for @fuelQuarter.
+  ///
+  /// In ar, this message translates to:
+  /// **'ربع'**
+  String get fuelQuarter;
+
+  /// No description provided for @fuelHalf.
+  ///
+  /// In ar, this message translates to:
+  /// **'نص'**
+  String get fuelHalf;
+
+  /// No description provided for @fuelThreeQuarters.
+  ///
+  /// In ar, this message translates to:
+  /// **'3 ترباع'**
+  String get fuelThreeQuarters;
+
+  /// No description provided for @fuelFull.
+  ///
+  /// In ar, this message translates to:
+  /// **'مليان'**
+  String get fuelFull;
+
+  /// No description provided for @vehicleFormSaved.
+  ///
+  /// In ar, this message translates to:
+  /// **'اتحفظت على الموبايل، وبنبعتها دلوقتي'**
+  String get vehicleFormSaved;
+
+  /// No description provided for @locationForPhotosTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'بيّن الصور اتاخدت فين'**
+  String get locationForPhotosTitle;
+
+  /// No description provided for @locationForPhotosMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'لو سمحت بالموقع، مكانك هيتسجل مع كل صورة تاخدها هنا. وتقدر تصوّر من غيره'**
+  String get locationForPhotosMessage;
+
+  /// No description provided for @returnContinue.
+  ///
+  /// In ar, this message translates to:
+  /// **'كمّل التسليم'**
+  String get returnContinue;
+
+  /// No description provided for @shiftWorkProgress.
+  ///
+  /// In ar, this message translates to:
+  /// **'اتبعت {sent} من {total} صور'**
+  String shiftWorkProgress(int sent, int total);
+
+  /// No description provided for @shiftWorkSendNow.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابعت دلوقتي'**
+  String get shiftWorkSendNow;
+
+  /// No description provided for @shiftWorkCorrect.
+  ///
+  /// In ar, this message translates to:
+  /// **'راجعها وابعت تاني'**
+  String get shiftWorkCorrect;
+
+  /// No description provided for @vehiclePlace.
+  ///
+  /// In ar, this message translates to:
+  /// **'مكان المركبة'**
+  String get vehiclePlace;
 }
 
 class _AppLocalizationsDelegate

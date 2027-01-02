@@ -53,6 +53,19 @@ import 'package:gebha_driver/features/orders/presentation/view_model/order_cubit
 import 'package:gebha_driver/features/orders/presentation/view_model/order_photo_cubit.dart';
 import 'package:gebha_driver/features/orders/presentation/view_model/orders_board_cubit.dart';
 import 'package:gebha_driver/features/orders/presentation/view_model/route_cubit.dart';
+import 'package:gebha_driver/features/fleet/domain/entities/shift_work.dart';
+import 'package:gebha_driver/features/fleet/presentation/view/screens/shift_code_screen.dart';
+import 'package:gebha_driver/features/fleet/presentation/view/screens/shift_screen.dart';
+import 'package:gebha_driver/features/fleet/presentation/view/screens/shift_settings_screen.dart';
+import 'package:gebha_driver/features/fleet/presentation/view/screens/vehicle_form_screen.dart';
+import 'package:gebha_driver/features/fleet/presentation/view_model/fleet_driver_cubit.dart';
+import 'package:gebha_driver/features/fleet/presentation/view_model/fleet_enabled_cubit.dart';
+import 'package:gebha_driver/features/fleet/presentation/view_model/shift_code_cubit.dart';
+import 'package:gebha_driver/features/fleet/presentation/view_model/shift_cubit.dart';
+import 'package:gebha_driver/features/fleet/presentation/view_model/shift_work_cubit.dart';
+import 'package:gebha_driver/features/fleet/presentation/view_model/submit_vehicle_form_cubit.dart';
+import 'package:gebha_driver/features/fleet/presentation/view_model/vehicle_form_cubit.dart';
+import 'package:gebha_driver/features/fleet/presentation/view_model/vehicle_return_cubit.dart';
 import 'package:gebha_driver/features/signup/presentation/view/screens/signup_screen.dart';
 import 'package:gebha_driver/features/signup/presentation/view_model/save_draft_cubit.dart';
 import 'package:gebha_driver/features/signup/presentation/view_model/signup_cubit.dart';
@@ -84,9 +97,51 @@ abstract final class AppRouter {
   static final Map<String, WidgetBuilder> _routes = {
     AppRoutes.splash: (_) => _splash(const Duration(seconds: 2)),
     AppRoutes.opening: (_) => _splash(Duration.zero),
-    AppRoutes.login: (context) => BlocProvider(
-      create: (_) => serviceLocator<LoginCubit>(),
+    AppRoutes.login: (context) => MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (_) => serviceLocator<LoginCubit>()),
+        BlocProvider(
+          create: (_) => serviceLocator<FleetEnabledCubit>()..load(),
+        ),
+      ],
       child: LoginScreen(notice: serviceLocator<Session>().endMessage),
+    ),
+    AppRoutes.shiftCode: (_) => BlocProvider(
+      create: (_) => serviceLocator<ShiftCodeCubit>(),
+      child: const ShiftCodeScreen(),
+    ),
+    AppRoutes.shift: (_) => MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (_) => serviceLocator<ShiftCubit>()..load()),
+        BlocProvider(create: (_) => serviceLocator<FleetDriverCubit>()..load()),
+        BlocProvider(
+          // Sends what was left when the app was closed, whatever is on screen.
+          lazy: false,
+          create: (_) => serviceLocator<ShiftWorkCubit>()..send(),
+        ),
+      ],
+      child: const AppUpdateNotice(child: ShiftScreen()),
+    ),
+    AppRoutes.shiftSettings: (_) => MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (_) => serviceLocator<ShiftCubit>()..load()),
+        BlocProvider(create: (_) => serviceLocator<VehicleReturnCubit>()),
+      ],
+      child: const ShiftSettingsScreen(),
+    ),
+    AppRoutes.vehicleForm: (context) => _withArguments<ShiftStage>(
+      context,
+      (stage) => MultiBlocProvider(
+        providers: [
+          BlocProvider.value(value: serviceLocator<LocationCubit>()),
+          BlocProvider(create: (_) => serviceLocator<ShiftCubit>()..load()),
+          BlocProvider(
+            create: (_) => serviceLocator<VehicleFormCubit>()..load(stage),
+          ),
+          BlocProvider(create: (_) => serviceLocator<SubmitVehicleFormCubit>()),
+        ],
+        child: VehicleFormScreen(stage: stage),
+      ),
     ),
     AppRoutes.password: (context) => BlocProvider(
       create: (_) => serviceLocator<PasswordCubit>(),
@@ -325,7 +380,7 @@ abstract final class AppRouter {
     child: SplashScreen(duration: duration),
   );
 
-  /// A route that is not listed here is only for drivers.
+  /// A route that is not listed here is only for independent drivers.
   static bool _isAllowed(String? name, AccountAccess access) => switch (name) {
     AppRoutes.splash ||
     AppRoutes.opening ||
@@ -333,11 +388,16 @@ abstract final class AppRouter {
     AppRoutes.password ||
     AppRoutes.verifyPhone ||
     AppRoutes.verifyReset ||
+    AppRoutes.shiftCode ||
     AppRoutes.terms => true,
-    AppRoutes.resetPassword => access != AccountAccess.signedOut,
+    AppRoutes.resetPassword =>
+      access != AccountAccess.signedOut && access != AccountAccess.fleetDriver,
     AppRoutes.completeProfile => access == AccountAccess.newUser,
     AppRoutes.waitingApproval ||
     AppRoutes.signup => access == AccountAccess.notDriver,
+    AppRoutes.shift ||
+    AppRoutes.shiftSettings ||
+    AppRoutes.vehicleForm => access == AccountAccess.fleetDriver,
     _ => access == AccountAccess.driver,
   };
 

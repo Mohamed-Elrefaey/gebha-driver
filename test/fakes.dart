@@ -9,6 +9,7 @@ import 'package:gebha_driver/core/l10n/app_texts.dart';
 import 'package:gebha_driver/core/l10n/locale_cubit.dart';
 import 'package:gebha_driver/core/networking/result_api.dart';
 import 'package:gebha_driver/core/routes/app_navigation.dart';
+import 'package:gebha_driver/core/session/fleet_session.dart';
 import 'package:gebha_driver/core/session/session.dart';
 import 'package:gebha_driver/core/theme/theme_mode_cubit.dart';
 import 'package:gebha_driver/features/access/presentation/view_model/access_cubit.dart';
@@ -48,6 +49,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'fake_access.dart';
 import 'fake_chat.dart';
 import 'fake_errands.dart';
+import 'fake_fleet.dart';
 import 'fake_wallet.dart';
 import 'fake_orders.dart';
 import 'fake_saved_photos.dart';
@@ -63,6 +65,12 @@ class FakeSession implements Session {
   /// Fails the next reads when not null.
   String? error;
   int refreshes = 0;
+
+  @override
+  FleetSession? get fleet => access == AccountAccess.fleetDriver
+      ? const FleetSession(shiftId: 's1', sessionId: 'n1')
+      : null;
+
   ResultApi<void> signOutResult = const Success(null);
 
   final StreamController<void> _end = StreamController.broadcast();
@@ -82,7 +90,8 @@ class FakeSession implements Session {
   }
 
   /// Ends the session as the server does.
-  void end(String message) {
+  @override
+  Future<void> end(String message) async {
     endMessage = message;
     access = AccountAccess.signedOut;
     _end.add(null);
@@ -268,6 +277,14 @@ class DriverHarness {
     registerChat(orders, chat, chatOutbox);
     registerSupport(support, chatOutbox);
     registerSavedPhotos(photos);
+    registerFleet(
+      session,
+      shiftCodes,
+      shifts,
+      shiftWork,
+      vehicleForms,
+      tracking,
+    );
     serviceLocator
       ..registerSingleton<PhoneApps>(phoneApps)
       ..registerSingleton<Session>(session)
@@ -316,6 +333,10 @@ class DriverHarness {
   final FakeSession session = FakeSession();
   final AppNavigation navigation = AppNavigation();
   late final FakeAuthRepo auth = FakeAuthRepo(session);
+  late final FakeShiftCodeRepo shiftCodes = FakeShiftCodeRepo(session);
+  final FakeShiftRepo shifts = FakeShiftRepo();
+  final FakeShiftWorkRepo shiftWork = FakeShiftWorkRepo();
+  final FakeVehicleFormRepo vehicleForms = FakeVehicleFormRepo();
   final FakeAccountRepo account = FakeAccountRepo();
   final FakeApplicationRepo application = FakeApplicationRepo();
   final FakeNotificationsRepo notifications = FakeNotificationsRepo();

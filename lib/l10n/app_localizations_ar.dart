@@ -2348,4 +2348,340 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get errorOpenGallery =>
       'مقدرناش نفتح الصور، اتأكد إنك سمحت للتطبيق بيها';
+
+  @override
+  String get fleetSessionEnded =>
+      'دخولك على الموبايل ده انتهى. لو ورديتك لسه شغالة، اطلب كود جديد من الإدارة';
+
+  @override
+  String get fleetDrivers => 'مناديب جبها';
+
+  @override
+  String get shiftCode => 'كود الوردية';
+
+  @override
+  String get shiftCodeHint =>
+      'اكتب الكود اللي خدته من الإدارة عشان تبدأ ورديتك';
+
+  @override
+  String get shiftCodeEnter => 'ادخل الوردية';
+
+  @override
+  String get shiftCodeOnceTitle => 'الكود بيشتغل مرة واحدة';
+
+  @override
+  String get shiftCodeOnceMessage =>
+      'ومدته قصيرة. لو انتهى أو مش شغال، اطلب كود جديد من الإدارة';
+
+  @override
+  String get errorShiftCode =>
+      'الكود مش شغال، راجعه أو اطلب كود جديد من الإدارة';
+
+  @override
+  String errorShiftCodeTriesLeft(int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: 'الكود مش شغال، راجعه. فاضل لك $left محاولة',
+      few: 'الكود مش شغال، راجعه. فاضل لك $left محاولات',
+      two: 'الكود مش شغال، راجعه. فاضل لك محاولتين',
+      one: 'الكود مش شغال، راجعه. فاضل لك محاولة واحدة',
+      zero: 'الكود مش شغال، والمحاولات خلصت. اطلب كود جديد من الإدارة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get errorShiftCodeLocked =>
+      'كتبت أكواد غلط كتير، استنى شوية وجرّب تاني';
+
+  @override
+  String errorShiftCodeLockedUntil(String time) {
+    return 'كتبت أكواد غلط كتير، جرّب تاني الساعة $time';
+  }
+
+  @override
+  String get errorFleetOff => 'خدمة مناديب جبها مقفولة دلوقتي، كلّم الإدارة';
+
+  @override
+  String get errorOpenOrder =>
+      'معاك طلب لسه مفتوح، خلّصه الأول وبعدين سلّم المركبة';
+
+  @override
+  String get errorShiftChanged => 'حالة الوردية اتغيّرت، راجع آخر حالة';
+
+  @override
+  String get errorShiftPhotoMissing => 'فيه صورة ناقصة، صوّرها وابعت تاني';
+
+  @override
+  String get errorPhotosUnavailable => 'رفع الصور مش متاح دلوقتي، كلّم الإدارة';
+
+  @override
+  String errorOdometerLow(String km) {
+    return 'قراءة العداد أقل من آخر قراءة ($km)، راجعها';
+  }
+
+  @override
+  String errorOdometerJump(String km) {
+    return 'قراءة العداد بعيدة عن آخر قراءة ($km)، راجعها وأكدها';
+  }
+
+  @override
+  String get errorOdometerWrong => 'راجع قراءة العداد';
+
+  @override
+  String get myShift => 'ورديتي';
+
+  @override
+  String get shiftSettings => 'الإعدادات';
+
+  @override
+  String get shiftAwaitingPickup => 'مستنيين تستلم المركبة';
+
+  @override
+  String get shiftActive => 'ورديتك شغالة';
+
+  @override
+  String get shiftReturning => 'بتسلّم المركبة';
+
+  @override
+  String get shiftSettling => 'ورديتك بتتراجع';
+
+  @override
+  String get shiftClosed =>
+      'الإدارة قفلت ورديتك. لورديتك الجاية هتاخد كود جديد';
+
+  @override
+  String get shiftCancelled =>
+      'الوردية دي اتلغت. كلّم الإدارة لو محتاج كود جديد';
+
+  @override
+  String get shiftNextPickup =>
+      'الخطوة الجاية: تصوّر العداد والبنزين والمركبة من كل ناحية، وتأكد الاستلام';
+
+  @override
+  String get shiftNextWork =>
+      'لما تخلّص شغلك، افتح الإعدادات واضغط «تسليم المركبة»';
+
+  @override
+  String get shiftNextReturn =>
+      'الخطوة الجاية: تركن المركبة، وتصوّرها هي والعداد والبنزين، وتأكد التسليم';
+
+  @override
+  String get shiftNextReview =>
+      'سلّمت المركبة، والإدارة بتراجعها. هتخرج لوحدك لما الوردية تتقفل';
+
+  @override
+  String get shiftStepPickup => 'استلام المركبة';
+
+  @override
+  String get shiftStepWork => 'الشغل';
+
+  @override
+  String get shiftStepReturn => 'تسليم المركبة';
+
+  @override
+  String get shiftStepReview => 'مراجعة الإدارة';
+
+  @override
+  String get shiftStepDone => 'خلص';
+
+  @override
+  String get shiftStepNow => 'دلوقتي';
+
+  @override
+  String get shiftStepLater => 'بعدين';
+
+  @override
+  String get shiftVehicle => 'المركبة';
+
+  @override
+  String get shiftVehicleType => 'النوع';
+
+  @override
+  String get shiftVehicleModel => 'الموديل';
+
+  @override
+  String get shiftLastKm => 'آخر قراءة للعداد';
+
+  @override
+  String get shiftStartKm => 'العداد عند الاستلام';
+
+  @override
+  String get shiftDriver => 'بياناتك';
+
+  @override
+  String get shiftDriverName => 'الاسم';
+
+  @override
+  String get shiftLicenseUntil => 'رخصتك سارية لحد';
+
+  @override
+  String get shiftStartedAt => 'بدأت الوردية';
+
+  @override
+  String get returnVehicle => 'تسليم المركبة';
+
+  @override
+  String get returnHint => 'لما تخلّص طلباتك كلها، ابدأ التسليم من هنا';
+
+  @override
+  String get returnBeforePickup => 'هتقدر تسلّم المركبة بعد ما تأكد استلامها';
+
+  @override
+  String get returnStartedHint => 'بدأت التسليم. لو هتكمّل شغل، ارجع للوردية';
+
+  @override
+  String get returnCancel => 'ارجع للوردية';
+
+  @override
+  String get shiftNoSignOut => 'هتفضل داخل لحد ما الإدارة تقفل الوردية';
+
+  @override
+  String get errorSaveShiftWork =>
+      'مقدرناش نحفظ الصور على الموبايل، اتأكد إن فيه مساحة وجرّب تاني';
+
+  @override
+  String get errorShiftWorkWaiting => 'فيه صور لسه بتتبعت، استنى لما توصل';
+
+  @override
+  String get shiftWorkWaitingTitle => 'صورك محفوظة على الموبايل';
+
+  @override
+  String get shiftWorkWaitingMessage =>
+      'هنفضل نبعتها لوحدنا لحد ما توصل. متمسحش التطبيق';
+
+  @override
+  String get shiftWorkRefusedTitle => 'اللي بعته محتاج يتراجع';
+
+  @override
+  String get vehiclePhotosPickup => 'صوّر المركبة واستلمها';
+
+  @override
+  String get vehiclePhotosReturn => 'صوّر المركبة وسلّمها';
+
+  @override
+  String get vehicleConfirmPickup => 'أكد الاستلام';
+
+  @override
+  String get vehicleConfirmReturn => 'أكد التسليم';
+
+  @override
+  String vehicleFormStep(int number, int count, String page) {
+    return 'خطوة $number من $count: $page';
+  }
+
+  @override
+  String get vehicleOdometer => 'العداد';
+
+  @override
+  String get vehicleFuel => 'البنزين';
+
+  @override
+  String get vehicleSides => 'المركبة من كل ناحية';
+
+  @override
+  String get vehicleReview => 'مراجعة';
+
+  @override
+  String get vehicleReviewHint =>
+      'راجع الصور والأرقام. لو فيه حاجة غلط، دوس عليها وعدّلها';
+
+  @override
+  String get vehiclePhotoOdometer => 'صورة العداد';
+
+  @override
+  String get vehiclePhotoOdometerHint => 'قرّب لحد ما الأرقام تبان كلها';
+
+  @override
+  String get vehiclePhotoFuel => 'صورة مؤشر البنزين';
+
+  @override
+  String get vehiclePhotoFuelHint => 'شغّل الكونتاكت عشان المؤشر يبان';
+
+  @override
+  String get vehiclePhotoFront => 'صورة المركبة من قدام';
+
+  @override
+  String get vehiclePhotoBack => 'صورة المركبة من ورا';
+
+  @override
+  String get vehiclePhotoLeft => 'صورة الناحية الشمال';
+
+  @override
+  String get vehiclePhotoRight => 'صورة الناحية اليمين';
+
+  @override
+  String get vehiclePhotoSideHint => 'خلّي الناحية كلها تبان في الصورة';
+
+  @override
+  String get vehiclePhotoPlace => 'صورة المركبة في مكانها';
+
+  @override
+  String get vehiclePhotoPlaceHint => 'اركن المركبة، وبيّن المكان حواليها';
+
+  @override
+  String get vehicleOdometerReading => 'قراءة العداد بالكيلومتر';
+
+  @override
+  String get vehicleOdometerHint => 'اكتب الرقم زي ما هو على العداد';
+
+  @override
+  String get vehicleOdometerNeeded => 'اكتب قراءة العداد الأول';
+
+  @override
+  String vehicleLastReading(String km) {
+    return 'آخر قراءة: $km';
+  }
+
+  @override
+  String get vehicleReadingIsRight => 'القراءة صح، ابعت';
+
+  @override
+  String get vehicleFuelQuestion => 'البنزين قد إيه؟';
+
+  @override
+  String get vehicleFuelNeeded => 'اختار مستوى البنزين الأول';
+
+  @override
+  String get fuelEmpty => 'فاضي';
+
+  @override
+  String get fuelQuarter => 'ربع';
+
+  @override
+  String get fuelHalf => 'نص';
+
+  @override
+  String get fuelThreeQuarters => '3 ترباع';
+
+  @override
+  String get fuelFull => 'مليان';
+
+  @override
+  String get vehicleFormSaved => 'اتحفظت على الموبايل، وبنبعتها دلوقتي';
+
+  @override
+  String get locationForPhotosTitle => 'بيّن الصور اتاخدت فين';
+
+  @override
+  String get locationForPhotosMessage =>
+      'لو سمحت بالموقع، مكانك هيتسجل مع كل صورة تاخدها هنا. وتقدر تصوّر من غيره';
+
+  @override
+  String get returnContinue => 'كمّل التسليم';
+
+  @override
+  String shiftWorkProgress(int sent, int total) {
+    return 'اتبعت $sent من $total صور';
+  }
+
+  @override
+  String get shiftWorkSendNow => 'ابعت دلوقتي';
+
+  @override
+  String get shiftWorkCorrect => 'راجعها وابعت تاني';
+
+  @override
+  String get vehiclePlace => 'مكان المركبة';
 }
