@@ -2334,6 +2334,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get profilePhotoGallery => 'اختار من الصور';
 
   @override
+  String get editProfile => 'تعديل بياناتي';
+
+  @override
+  String get reviewedDetailsNote =>
+      'الاسم والرقم اتراجعوا مع مستنداتك. لو فيهم غلط كلّم الدعم.';
+
+  @override
   String get yourPhoto => 'صورتك';
 
   @override

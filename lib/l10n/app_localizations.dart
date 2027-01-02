@@ -4307,6 +4307,18 @@ abstract class AppLocalizations {
   /// **'اختار من الصور'**
   String get profilePhotoGallery;
 
+  /// No description provided for @editProfile.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل بياناتي'**
+  String get editProfile;
+
+  /// No description provided for @reviewedDetailsNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاسم والرقم اتراجعوا مع مستنداتك. لو فيهم غلط كلّم الدعم.'**
+  String get reviewedDetailsNote;
+
   /// No description provided for @yourPhoto.
   ///
   /// In ar, this message translates to:

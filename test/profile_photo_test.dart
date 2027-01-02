@@ -153,7 +153,7 @@ void main() {
     });
   });
 
-  group('the account tab', () {
+  group('the form of the details', () {
     late DriverHarness app;
 
     setUp(() => app = DriverHarness());
@@ -169,6 +169,8 @@ void main() {
     Future<void> open(WidgetTester tester) async {
       await app.open(tester, access: AccountAccess.driver);
       await tapText(tester, 'حسابي');
+      expect(find.text('ضيف صورتك'), findsNothing);
+      await tapText(tester, 'تعديل بياناتي');
     }
 
     testWidgets('without a photo it shows the initial, and adds one', (
@@ -202,7 +204,8 @@ void main() {
     testWidgets('a photo is shown, and can be removed', (tester) async {
       have(path);
       await open(tester);
-      expect(app.photos.loaded, [path]);
+      // In the account, and in the form.
+      expect(app.photos.loaded, [path, path]);
       expect(find.text('م'), findsNothing);
       await tapText(tester, 'شيل الصورة');
       expect(app.account.photoActions, ['removed']);
@@ -244,6 +247,7 @@ void main() {
           language: language,
         );
         await tapText(tester, texts.tabAccount);
+        await tapText(tester, texts.editProfile);
         await expectLater(tester, meetsGuideline(iOSTapTargetGuideline));
         await tapText(tester, texts.changeProfilePhoto);
         expect(tester.takeException(), isNull);

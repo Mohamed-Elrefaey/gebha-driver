@@ -702,6 +702,8 @@
   "removeProfilePhoto": "Remove photo",
   "profilePhotoCamera": "Take a photo",
   "profilePhotoGallery": "Choose from your photos",
+  "editProfile": "Edit my details",
+  "reviewedDetailsNote": "Your name and number were reviewed with your documents. If they are wrong, contact support.",
   "yourPhoto": "Your photo",
   "savingPhoto": "Saving your photo",
   "errorSavePhoto": "We couldn't save your photo. Try again",

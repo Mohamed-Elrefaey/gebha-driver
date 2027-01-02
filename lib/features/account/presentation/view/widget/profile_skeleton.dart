@@ -15,8 +15,7 @@ class ProfileSkeleton extends StatelessWidget {
           height: AppSizes.profilePhoto,
           radius: AppRadius.pill,
         ),
-        // The buttons of the photo.
-        SizedBox(height: AppSizes.control),
+        SizedBox(height: AppSpacing.sm),
         SkeletonBox(width: 140, height: 28),
         SizedBox(height: AppSpacing.xxs),
         SkeletonBox(width: 110, height: 18),

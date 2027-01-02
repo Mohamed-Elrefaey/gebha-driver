@@ -46,6 +46,9 @@ void main() {
     expect(find.text('محمد'), findsOneWidget);
     expect(find.textContaining('0100 123 4567'), findsOneWidget);
 
+    // The tab bar floats over the end of the screen.
+    await tester.drag(find.byType(AccountScreen), const Offset(0, -300));
+    await tester.pumpAndSettle();
     await tapText(tester, 'غامق');
     final theme = Theme.of(tester.element(find.byType(AccountScreen)));
     expect(theme.scaffoldBackgroundColor, const Color(0xFF000000));

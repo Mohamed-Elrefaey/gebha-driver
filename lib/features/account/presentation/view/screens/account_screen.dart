@@ -1,11 +1,13 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gebha_driver/core/l10n/l10n.dart';
 import 'package:gebha_driver/core/l10n/locale_cubit.dart';
+import 'package:gebha_driver/core/routes/app_routes.dart';
 import 'package:gebha_driver/core/state/base_state.dart';
 import 'package:gebha_driver/core/theme/app_dimens.dart';
 import 'package:gebha_driver/core/theme/app_palette.dart';
 import 'package:gebha_driver/core/theme/theme_mode_cubit.dart';
 import 'package:gebha_driver/core/utils/egyptian_phone.dart';
+import 'package:gebha_driver/core/widgets/app_card.dart';
 import 'package:gebha_driver/core/widgets/tab_status.dart';
 import 'package:gebha_driver/features/account/domain/entities/driver_profile.dart';
 import 'package:gebha_driver/features/account/presentation/view/widget/language_picker.dart';
@@ -88,6 +90,21 @@ class _Profile extends StatelessWidget {
             EgyptianPhone.toDisplay(profile.phone),
             style: context.text.caption,
           ),
+        const SizedBox(height: AppSpacing.md),
+        AppCard(
+          onTap: () => Navigator.pushNamed(context, AppRoutes.editProfile),
+          child: Row(
+            children: [
+              Expanded(
+                child: Text(
+                  context.l10n.editProfile,
+                  style: context.text.bodyBold,
+                ),
+              ),
+              Icon(Icons.edit_outlined, color: context.colors.primaryDark),
+            ],
+          ),
+        ),
       ],
     );
   }

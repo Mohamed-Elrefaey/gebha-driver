@@ -1251,6 +1251,8 @@
   "removeProfilePhoto": "شيل الصورة",
   "profilePhotoCamera": "صوّر بالكاميرا",
   "profilePhotoGallery": "اختار من الصور",
+  "editProfile": "تعديل بياناتي",
+  "reviewedDetailsNote": "الاسم والرقم اتراجعوا مع مستنداتك. لو فيهم غلط كلّم الدعم.",
   "yourPhoto": "صورتك",
   "savingPhoto": "بنحفظ صورتك",
   "errorSavePhoto": "مقدرناش نحفظ صورتك، جرّب تاني",

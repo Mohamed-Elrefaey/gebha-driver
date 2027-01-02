@@ -2417,6 +2417,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profilePhotoGallery => 'Choose from your photos';
 
   @override
+  String get editProfile => 'Edit my details';
+
+  @override
+  String get reviewedDetailsNote =>
+      'Your name and number were reviewed with your documents. If they are wrong, contact support.';
+
+  @override
   String get yourPhoto => 'Your photo';
 
   @override

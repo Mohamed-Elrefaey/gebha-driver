@@ -16,12 +16,49 @@ import 'package:gebha_driver/features/account/presentation/view_model/profile_ph
 import 'package:gebha_driver/features/orders/presentation/view_model/saved_photo_cubit.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// The driver's photo, or the first letter of their name, with the buttons that
-/// change it and take it away.
+/// The driver's photo, or the first letter of their name.
 class ProfilePhoto extends StatelessWidget {
-  const ProfilePhoto({super.key, required this.path, required this.name});
+  const ProfilePhoto({
+    super.key,
+    required this.path,
+    required this.name,
+    this.isSaving = false,
+  });
 
   /// In Storage. Null when they have none.
+  final String? path;
+  final String name;
+  final bool isSaving;
+
+  @override
+  Widget build(BuildContext context) {
+    final initial = _Initial(name);
+    return SizedBox.square(
+      dimension: AppSizes.profilePhoto,
+      child: ClipOval(
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            switch (path) {
+              final path? => _SavedPhoto(
+                key: ValueKey(path),
+                path: path,
+                fallback: initial,
+              ),
+              null => initial,
+            },
+            if (isSaving) const _Saving(),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// The photo, with the buttons that change it and take it away.
+class ProfilePhotoEditor extends StatelessWidget {
+  const ProfilePhotoEditor({super.key, required this.path, required this.name});
+
   final String? path;
   final String name;
 
@@ -59,28 +96,9 @@ class ProfilePhoto extends StatelessWidget {
         },
         builder: (context, state) {
           final isSaving = state is LoadingState;
-          final initial = _Initial(name);
           return Column(
             children: [
-              SizedBox.square(
-                dimension: AppSizes.profilePhoto,
-                child: ClipOval(
-                  child: Stack(
-                    fit: StackFit.expand,
-                    children: [
-                      switch (path) {
-                        final path? => _SavedPhoto(
-                          key: ValueKey(path),
-                          path: path,
-                          fallback: initial,
-                        ),
-                        null => initial,
-                      },
-                      if (isSaving) const _Saving(),
-                    ],
-                  ),
-                ),
-              ),
+              ProfilePhoto(path: path, name: name, isSaving: isSaving),
               Wrap(
                 alignment: WrapAlignment.center,
                 children: [

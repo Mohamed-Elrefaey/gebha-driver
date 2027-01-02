@@ -18,6 +18,7 @@ abstract final class AppRoutes {
   /// The driver's application, or the correction of a rejected one.
   static const String signup = '/signup';
   static const String home = '/home';
+  static const String editProfile = '/edit-profile';
   static const String notifications = '/notifications';
 
   /// Opened with an `AvailableOrder` from the list, or with the order's id from
