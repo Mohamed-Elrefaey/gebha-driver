@@ -9,6 +9,13 @@ DateTime cairoDay(DateTime at) {
   return DateTime.utc(local.year, local.month, local.day);
 }
 
+/// Such as `2026-12-31T09`, the hour in Cairo at the moment [at].
+String cairoHour(DateTime at) {
+  final utc = at.toUtc();
+  final local = utc.add(Duration(hours: _isSummer(utc) ? 3 : 2));
+  return local.toIso8601String().substring(0, 13);
+}
+
 /// The first moment of [day] in Cairo.
 DateTime startOfCairoDay(DateTime day) {
   // There is no midnight on the day summer time starts: it starts at 01:00.

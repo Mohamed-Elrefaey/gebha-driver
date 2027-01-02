@@ -929,5 +929,15 @@
   "monthDraft": "Being checked",
   "correction": "Correction",
   "sharePaid": "Share you got",
-  "cashReceived": "Cash you handed over"
+  "cashReceived": "Cash you handed over",
+  "errorScores": "We couldn't get your score, try again",
+  "scoresTitle": "Your score and bonus",
+  "scoreTotal": "Score",
+  "scorePunctuality": "On time",
+  "scoreRating": "Customer rating",
+  "scoreSpeed": "Delivery speed",
+  "scoreAcceptance": "Orders accepted",
+  "scoreOrders": "Orders delivered",
+  "scoreNotMeasured": "Not measured",
+  "scoreBonusPending": "Being checked"
 }

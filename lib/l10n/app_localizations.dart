@@ -5674,6 +5674,66 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'الكاش اللي سلّمته'**
   String get cashReceived;
+
+  /// No description provided for @errorScores.
+  ///
+  /// In ar, this message translates to:
+  /// **'مش قادرين نجيب تقييمك، جرّب تاني'**
+  String get errorScores;
+
+  /// No description provided for @scoresTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقييمك ومكافأتك'**
+  String get scoresTitle;
+
+  /// No description provided for @scoreTotal.
+  ///
+  /// In ar, this message translates to:
+  /// **'التقييم'**
+  String get scoreTotal;
+
+  /// No description provided for @scorePunctuality.
+  ///
+  /// In ar, this message translates to:
+  /// **'الالتزام بالمواعيد'**
+  String get scorePunctuality;
+
+  /// No description provided for @scoreRating.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقييم العملاء'**
+  String get scoreRating;
+
+  /// No description provided for @scoreSpeed.
+  ///
+  /// In ar, this message translates to:
+  /// **'سرعة التوصيل'**
+  String get scoreSpeed;
+
+  /// No description provided for @scoreAcceptance.
+  ///
+  /// In ar, this message translates to:
+  /// **'قبول الطلبات'**
+  String get scoreAcceptance;
+
+  /// No description provided for @scoreOrders.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلبات سلّمتها'**
+  String get scoreOrders;
+
+  /// No description provided for @scoreNotMeasured.
+  ///
+  /// In ar, this message translates to:
+  /// **'مش محسوب'**
+  String get scoreNotMeasured;
+
+  /// No description provided for @scoreBonusPending.
+  ///
+  /// In ar, this message translates to:
+  /// **'لسه بتتراجع'**
+  String get scoreBonusPending;
 }
 
 class _AppLocalizationsDelegate

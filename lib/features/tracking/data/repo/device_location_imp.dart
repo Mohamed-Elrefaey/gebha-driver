@@ -67,6 +67,7 @@ class GeolocatorDeviceLocation implements DeviceLocation {
       place: GeoPosition(position.latitude, position.longitude),
       at: position.timestamp,
       heading: isMoving ? heading : null,
+      speedKmh: position.speed >= 0 ? position.speed * 3.6 : null,
     );
   }
 }

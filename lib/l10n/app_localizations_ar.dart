@@ -3071,4 +3071,34 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get cashReceived => 'الكاش اللي سلّمته';
+
+  @override
+  String get errorScores => 'مش قادرين نجيب تقييمك، جرّب تاني';
+
+  @override
+  String get scoresTitle => 'تقييمك ومكافأتك';
+
+  @override
+  String get scoreTotal => 'التقييم';
+
+  @override
+  String get scorePunctuality => 'الالتزام بالمواعيد';
+
+  @override
+  String get scoreRating => 'تقييم العملاء';
+
+  @override
+  String get scoreSpeed => 'سرعة التوصيل';
+
+  @override
+  String get scoreAcceptance => 'قبول الطلبات';
+
+  @override
+  String get scoreOrders => 'طلبات سلّمتها';
+
+  @override
+  String get scoreNotMeasured => 'مش محسوب';
+
+  @override
+  String get scoreBonusPending => 'لسه بتتراجع';
 }

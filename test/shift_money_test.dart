@@ -1,3 +1,6 @@
+import 'package:gebha_driver/features/fleet/data/model/driver_score_dto.dart';
+import 'package:gebha_driver/features/fleet/domain/entities/driver_score.dart';
+
 import 'dart:async';
 import 'dart:io';
 
@@ -300,6 +303,28 @@ void main() {
     );
   });
 
+  test('a score is read as the server answers it', () {
+    final [score] = DriverScoreDto.fromAnswer({
+      'scores': [
+        {
+          'month': '2027-01',
+          'score': null,
+          'orders': 3,
+          'details': {
+            'punctuality': {'weight': 25, 'percent': 80},
+            'rating': {'weight': 25, 'percent': null},
+          },
+          'status': 'suggested',
+          'bonus': null,
+        },
+      ],
+    });
+    expect(score.score, isNull);
+    expect(score.bonus, isNull);
+    expect(score.parts[ScorePart.punctuality], 80);
+    expect(score.parts[ScorePart.rating], isNull);
+  });
+
   test('the smallest approval that covers the amount is used', () {
     ShiftRecord approval(String id, int amount, [RecordStatus? status]) =>
         ShiftRecord(
@@ -460,6 +485,14 @@ void main() {
           ..devicePixelRatio = 1;
         addTearDown(tester.view.reset);
         app.fleetDay
+          ..scores = const Success([
+            DriverScore(
+              month: '2027-01',
+              orders: 40,
+              score: 87,
+              parts: {ScorePart.punctuality: 90, ScorePart.rating: null},
+            ),
+          ])
           ..records = const ShiftRecords(
             expenses: [
               ShiftRecord(
