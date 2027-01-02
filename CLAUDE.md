@@ -95,6 +95,11 @@ python tool/build_icons.py      # launcher icons, needs Pillow
 - Expenses, approval requests, cash handed in and emergencies are `ShiftTask`s: one file each in the
   shift's folder (`ShiftTaskOutbox`), sent oldest first with the same `requestId` until the server
   answers. What it refuses stays until the driver removes it.
+- `ShiftPlacesCubit` follows the vehicle from the pickup to the confirmed return, by
+  `docs/fleet_api_c.md` of `gebha`, only while the app is open. Each point is a line in the
+  shift's folder (`PlaceStore`), goes once to `reportPlace`, which also says how long to wait, and
+  the whole hour goes to `saveTrackHour` until the server answers. The server writes the customer's
+  `tracking/driver` from it, so this app does not write it for such a driver.
 - Tests use hand-written fakes.
 
 ## Firebase

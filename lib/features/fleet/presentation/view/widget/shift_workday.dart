@@ -39,42 +39,20 @@ class ShiftWorkday extends StatefulWidget {
 }
 
 class _ShiftWorkdayState extends State<ShiftWorkday> {
-  late final LocationCubit _location;
-
   @override
   void initState() {
     super.initState();
-    _location = context.read<LocationCubit>()..load();
+    context.read<LocationCubit>().load();
     final orders = context.read<ShiftOrdersCubit>();
     if (orders.state == null) orders.load();
-    _follow(orders.state);
     context.read<ShiftMoneyCubit>().load();
-  }
-
-  /// The customers of the open orders see where the driver is.
-  void _follow(BaseState<List<DriverOrder>>? state) {
-    if (state case SuccessState(:final data)) {
-      _location.follow({
-        for (final order in data)
-          if (order.status.isOpen) order.id,
-      });
-    }
-  }
-
-  @override
-  void dispose() {
-    _location.follow(const {});
-    super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     return BlocListener<ShiftOrdersCubit, BaseState<List<DriverOrder>>?>(
-      listener: (context, state) {
-        _follow(state);
-        // A delivered order changes the sums.
-        context.read<ShiftMoneyCubit>().load();
-      },
+      // A delivered order changes the sums.
+      listener: (context, state) => context.read<ShiftMoneyCubit>().load(),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: AppSpacing.lg,

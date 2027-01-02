@@ -76,6 +76,8 @@ import 'package:gebha_driver/features/fleet/presentation/view_model/confirm_sett
 import 'package:gebha_driver/features/fleet/presentation/view_model/expense_form_cubit.dart';
 import 'package:gebha_driver/features/fleet/presentation/view_model/shift_money_cubit.dart';
 import 'package:gebha_driver/features/fleet/presentation/view_model/shift_orders_cubit.dart';
+import 'package:gebha_driver/features/fleet/presentation/view/widget/shift_places.dart';
+import 'package:gebha_driver/features/fleet/presentation/view_model/shift_places_cubit.dart';
 import 'package:gebha_driver/features/fleet/presentation/view_model/shift_records_cubit.dart';
 import 'package:gebha_driver/features/fleet/presentation/view_model/shift_tasks_cubit.dart';
 import 'package:gebha_driver/features/fleet/presentation/view_model/statements_cubit.dart';
@@ -140,6 +142,7 @@ abstract final class AppRouter {
           create: (_) => serviceLocator<ShiftTasksCubit>()..send(),
         ),
         BlocProvider(create: (_) => serviceLocator<AddShiftTaskCubit>()),
+        BlocProvider(create: (_) => serviceLocator<ShiftPlacesCubit>()),
         BlocProvider(
           lazy: false,
           create: (_) => serviceLocator<PushCubit>()
@@ -151,7 +154,9 @@ abstract final class AppRouter {
           create: (_) => serviceLocator<ReceivedPushCubit>()..start(),
         ),
       ],
-      child: const AppUpdateNotice(child: PushListener(child: ShiftScreen())),
+      child: const AppUpdateNotice(
+        child: PushListener(child: ShiftPlaces(child: ShiftScreen())),
+      ),
     ),
     AppRoutes.shiftMoney: (_) => MultiBlocProvider(
       providers: [

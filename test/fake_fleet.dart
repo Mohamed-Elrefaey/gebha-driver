@@ -1,3 +1,11 @@
+import 'package:gebha_driver/features/tracking/domain/entities/driver_position.dart';
+import 'package:gebha_driver/features/fleet/domain/entities/vehicle_point.dart';
+import 'package:gebha_driver/features/fleet/domain/repo/place_repo_interface.dart';
+import 'package:gebha_driver/features/fleet/domain/use_case/record_place_use_case.dart';
+import 'package:gebha_driver/features/fleet/domain/use_case/report_place_use_case.dart';
+import 'package:gebha_driver/features/fleet/domain/use_case/send_track_use_case.dart';
+import 'package:gebha_driver/features/fleet/domain/use_case/sync_places_use_case.dart';
+import 'package:gebha_driver/features/fleet/presentation/view_model/shift_places_cubit.dart';
 import 'package:gebha_driver/features/fleet/domain/entities/driver_score.dart';
 import 'package:gebha_driver/features/fleet/domain/use_case/get_my_scores_use_case.dart';
 import 'package:gebha_driver/features/fleet/presentation/view_model/scores_cubit.dart';
@@ -454,6 +462,41 @@ class FakeShiftTaskRepo implements ShiftTaskRepo {
   Future<ResultApi<TaskPhoto?>> takeLostPhoto() async => const Success(null);
 }
 
+class FakePlaceRepo implements PlaceRepo {
+  /// What was asked of it, in order.
+  final List<String> log = [];
+
+  /// What the server says to wait between points.
+  Duration interval = const Duration(seconds: 7);
+
+  @override
+  Future<ResultApi<Duration?>> sync() async {
+    log.add('sync');
+    return const Success(null);
+  }
+
+  @override
+  Future<ResultApi<VehiclePoint?>> record(DriverPosition position) async {
+    log.add('record');
+    return const Success(VehiclePoint(at: 1, latitude: 30, longitude: 31));
+  }
+
+  @override
+  Future<ResultApi<Duration?>> report(VehiclePoint point) async {
+    log.add('report');
+    return Success(interval);
+  }
+
+  @override
+  Future<ResultApi<void>> sendTrack({
+    required bool isRecording,
+    required bool withCurrent,
+  }) async {
+    log.add('send $isRecording $withCurrent');
+    return const Success(null);
+  }
+}
+
 void registerFleet(
   Session session,
   FakeShiftCodeRepo codes,
@@ -463,6 +506,7 @@ void registerFleet(
   TrackingRepo tracking, {
   FakeFleetWorkdayRepo? workday,
   FakeShiftTaskRepo? tasks,
+  FakePlaceRepo? places,
 }) {
   serviceLocator
     ..registerFactory(() => ForgetShiftWorkUseCase(work))
@@ -501,6 +545,17 @@ void registerFleet(
         CancelReturnUseCase(shifts, work),
       ),
     );
+
+  final vehicle = places ?? FakePlaceRepo();
+  serviceLocator.registerFactory(
+    () => ShiftPlacesCubit(
+      SyncPlacesUseCase(vehicle),
+      GetPositionUseCase(tracking),
+      RecordPlaceUseCase(vehicle),
+      ReportPlaceUseCase(vehicle),
+      SendTrackUseCase(vehicle),
+    ),
+  );
 
   final day = workday ?? FakeFleetWorkdayRepo();
   final queue = tasks ?? FakeShiftTaskRepo();

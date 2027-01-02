@@ -108,7 +108,7 @@ import 'package:gebha_driver/features/auth/presentation/view_model/login_cubit.d
 import 'package:gebha_driver/features/auth/presentation/view_model/password_cubit.dart'
     as _i410;
 import 'package:gebha_driver/features/auth/presentation/view_model/reset_password_cubit.dart'
-    as _i148;
+    as _i149;
 import 'package:gebha_driver/features/auth/presentation/view_model/sign_out_cubit.dart'
     as _i700;
 import 'package:gebha_driver/features/auth/presentation/view_model/verify_phone_cubit.dart'
@@ -191,6 +191,12 @@ import 'package:gebha_driver/features/fleet/data/repo/fleet_workday_data_source_
     as _i268;
 import 'package:gebha_driver/features/fleet/data/repo/fleet_workday_repo_imp.dart'
     as _i19;
+import 'package:gebha_driver/features/fleet/data/repo/place_data_source_imp.dart'
+    as _i234;
+import 'package:gebha_driver/features/fleet/data/repo/place_repo_imp.dart'
+    as _i707;
+import 'package:gebha_driver/features/fleet/data/repo/place_store_imp.dart'
+    as _i148;
 import 'package:gebha_driver/features/fleet/data/repo/shift_code_data_source_imp.dart'
     as _i984;
 import 'package:gebha_driver/features/fleet/data/repo/shift_code_repo_imp.dart'
@@ -221,6 +227,12 @@ import 'package:gebha_driver/features/fleet/domain/repo/fleet_workday_data_sourc
     as _i440;
 import 'package:gebha_driver/features/fleet/domain/repo/fleet_workday_repo_interface.dart'
     as _i438;
+import 'package:gebha_driver/features/fleet/domain/repo/place_data_source_interface.dart'
+    as _i1033;
+import 'package:gebha_driver/features/fleet/domain/repo/place_repo_interface.dart'
+    as _i790;
+import 'package:gebha_driver/features/fleet/domain/repo/place_store_interface.dart'
+    as _i583;
 import 'package:gebha_driver/features/fleet/domain/repo/shift_code_data_source_interface.dart'
     as _i262;
 import 'package:gebha_driver/features/fleet/domain/repo/shift_code_repo_interface.dart'
@@ -269,10 +281,14 @@ import 'package:gebha_driver/features/fleet/domain/use_case/open_expense_draft_u
     as _i142;
 import 'package:gebha_driver/features/fleet/domain/use_case/open_vehicle_form_use_case.dart'
     as _i1018;
+import 'package:gebha_driver/features/fleet/domain/use_case/record_place_use_case.dart'
+    as _i168;
 import 'package:gebha_driver/features/fleet/domain/use_case/refuse_fleet_order_use_case.dart'
     as _i686;
 import 'package:gebha_driver/features/fleet/domain/use_case/remove_shift_task_use_case.dart'
     as _i925;
+import 'package:gebha_driver/features/fleet/domain/use_case/report_place_use_case.dart'
+    as _i360;
 import 'package:gebha_driver/features/fleet/domain/use_case/save_expense_draft_use_case.dart'
     as _i299;
 import 'package:gebha_driver/features/fleet/domain/use_case/save_vehicle_form_use_case.dart'
@@ -281,10 +297,14 @@ import 'package:gebha_driver/features/fleet/domain/use_case/send_shift_tasks_use
     as _i257;
 import 'package:gebha_driver/features/fleet/domain/use_case/send_shift_work_use_case.dart'
     as _i467;
+import 'package:gebha_driver/features/fleet/domain/use_case/send_track_use_case.dart'
+    as _i91;
 import 'package:gebha_driver/features/fleet/domain/use_case/sign_in_with_shift_code_use_case.dart'
     as _i265;
 import 'package:gebha_driver/features/fleet/domain/use_case/start_return_use_case.dart'
     as _i129;
+import 'package:gebha_driver/features/fleet/domain/use_case/sync_places_use_case.dart'
+    as _i919;
 import 'package:gebha_driver/features/fleet/domain/use_case/take_expense_photo_use_case.dart'
     as _i524;
 import 'package:gebha_driver/features/fleet/domain/use_case/take_lost_expense_photo_use_case.dart'
@@ -333,6 +353,8 @@ import 'package:gebha_driver/features/fleet/presentation/view_model/shift_money_
     as _i917;
 import 'package:gebha_driver/features/fleet/presentation/view_model/shift_orders_cubit.dart'
     as _i895;
+import 'package:gebha_driver/features/fleet/presentation/view_model/shift_places_cubit.dart'
+    as _i993;
 import 'package:gebha_driver/features/fleet/presentation/view_model/shift_records_cubit.dart'
     as _i929;
 import 'package:gebha_driver/features/fleet/presentation/view_model/shift_tasks_cubit.dart'
@@ -392,7 +414,7 @@ import 'package:gebha_driver/features/notifications/presentation/view_model/noti
 import 'package:gebha_driver/features/notifications/presentation/view_model/push_cubit.dart'
     as _i217;
 import 'package:gebha_driver/features/notifications/presentation/view_model/push_permission_cubit.dart'
-    as _i91;
+    as _i92;
 import 'package:gebha_driver/features/notifications/presentation/view_model/received_push_cubit.dart'
     as _i565;
 import 'package:gebha_driver/features/notifications/presentation/view_model/unread_count_cubit.dart'
@@ -689,6 +711,7 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i519.Client>(),
       ),
     );
+    gh.lazySingleton<_i583.PlaceStore>(() => const _i148.DevicePlaceStore());
     gh.lazySingleton<_i659.DeviceLocation>(
       () => const _i353.GeolocatorDeviceLocation(),
     );
@@ -770,6 +793,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i105.PhotoCamera>(
       () => _i105.DevicePhotoCamera(gh<_i183.ImagePicker>()),
+    );
+    gh.lazySingleton<_i1033.PlaceDataSource>(
+      () => _i234.FirebasePlaceDataSource(gh<_i87.CallableClient>()),
     );
     gh.lazySingleton<_i871.ChatRepo>(
       () =>
@@ -1002,6 +1028,13 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i398.PushRepo>(
       () => _i948.PushRepoImpl(gh<_i1072.PushDataSource>()),
     );
+    gh.lazySingleton<_i790.PlaceRepo>(
+      () => _i707.PlaceRepoImpl(
+        gh<_i215.Session>(),
+        gh<_i583.PlaceStore>(),
+        gh<_i1033.PlaceDataSource>(),
+      ),
+    );
     gh.lazySingleton<_i960.WalletDataSource>(
       () => _i347.FirebaseWalletDataSource(
         gh<_i59.FirebaseAuth>(),
@@ -1200,8 +1233,20 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i615.OrdersRepo>(
       () => _i574.OrdersRepoImpl(gh<_i947.OrdersDataSource>()),
     );
-    gh.factory<_i148.ResetPasswordCubit>(
-      () => _i148.ResetPasswordCubit(gh<_i715.ResetPasswordUseCase>()),
+    gh.factory<_i149.ResetPasswordCubit>(
+      () => _i149.ResetPasswordCubit(gh<_i715.ResetPasswordUseCase>()),
+    );
+    gh.factory<_i168.RecordPlaceUseCase>(
+      () => _i168.RecordPlaceUseCase(gh<_i790.PlaceRepo>()),
+    );
+    gh.factory<_i360.ReportPlaceUseCase>(
+      () => _i360.ReportPlaceUseCase(gh<_i790.PlaceRepo>()),
+    );
+    gh.factory<_i91.SendTrackUseCase>(
+      () => _i91.SendTrackUseCase(gh<_i790.PlaceRepo>()),
+    );
+    gh.factory<_i919.SyncPlacesUseCase>(
+      () => _i919.SyncPlacesUseCase(gh<_i790.PlaceRepo>()),
     );
     gh.factory<_i337.ForgetUnsentSupportUseCase>(
       () => _i337.ForgetUnsentSupportUseCase(gh<_i704.SupportRepo>()),
@@ -1351,8 +1396,8 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i442.FinishErrandUseCase>(),
       ),
     );
-    gh.factory<_i91.PushPermissionCubit>(
-      () => _i91.PushPermissionCubit(
+    gh.factory<_i92.PushPermissionCubit>(
+      () => _i92.PushPermissionCubit(
         gh<_i1008.IsPushAllowedUseCase>(),
         gh<_i31.RequestPushPermissionUseCase>(),
       ),
@@ -1523,6 +1568,15 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i576.WatchShiftUseCase>(),
         gh<_i311.WatchSessionEndsUseCase>(),
         gh<_i215.Session>(),
+      ),
+    );
+    gh.factory<_i993.ShiftPlacesCubit>(
+      () => _i993.ShiftPlacesCubit(
+        gh<_i919.SyncPlacesUseCase>(),
+        gh<_i781.GetPositionUseCase>(),
+        gh<_i168.RecordPlaceUseCase>(),
+        gh<_i360.ReportPlaceUseCase>(),
+        gh<_i91.SendTrackUseCase>(),
       ),
     );
     gh.factory<_i338.SupportChatCubit>(
