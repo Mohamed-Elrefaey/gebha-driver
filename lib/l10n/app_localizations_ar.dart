@@ -2686,6 +2686,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get vehiclePlace => 'مكان المركبة';
 
   @override
+  String get addShopBill => 'إضافة حساب';
+
+  @override
   String get payShop => 'ادفع للمحل';
 
   @override

@@ -4931,6 +4931,12 @@ abstract class AppLocalizations {
   /// **'مكان المركبة'**
   String get vehiclePlace;
 
+  /// No description provided for @addShopBill.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة حساب'**
+  String get addShopBill;
+
   /// No description provided for @payShop.
   ///
   /// In ar, this message translates to:

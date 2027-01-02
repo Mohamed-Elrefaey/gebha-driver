@@ -806,6 +806,7 @@
   "shiftWorkSendNow": "Send now",
   "shiftWorkCorrect": "Check it and send again",
   "vehiclePlace": "Where it is parked",
+  "addShopBill": "Add a bill",
   "payShop": "Pay the shop",
   "costNotKnown": "Not known",
   "enterBillOf": "Photograph the receipt of {shop}",

@@ -25,11 +25,13 @@ class PickupShopCard extends StatelessWidget {
       children: [
         if (shop.description case final description?)
           Text(description, style: context.text.body),
-        if (shop.cost == ShopCost.paid)
+        if (shop.cost == ShopCost.paid && itemsTotal == null)
           Text(l10n.storePaidTitle, style: context.text.captionBold)
         else
           OrderRow(
-            label: shop.needsBill ? l10n.itemsPrice : l10n.payShop,
+            label: shop.cost == ShopCost.known && shop.billPhoto == null
+                ? l10n.payShop
+                : l10n.itemsPrice,
             value: itemsTotal == null
                 ? l10n.costNotKnown
                 : formatPrice(itemsTotal),
@@ -39,7 +41,11 @@ class PickupShopCard extends StatelessWidget {
           SavedPhoto(title: l10n.customerPhoto, path: path),
         if (onBill case final onBill?)
           CustomButton(
-            title: itemsTotal == null ? l10n.billPhotoTake : l10n.editBill,
+            title: shop.billPhoto != null
+                ? l10n.editBill
+                : shop.needsBill
+                ? l10n.billPhotoTake
+                : l10n.addShopBill,
             kind: ButtonKind.secondary,
             onTap: onBill,
           ),

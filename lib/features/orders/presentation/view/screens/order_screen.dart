@@ -174,7 +174,10 @@ class _OrderScreenState extends State<OrderScreen> {
           CustomButton(
             title: switch (order.nextBill) {
               final index? => context.l10n.enterBillOf(order.shops[index].name),
-              null when order.billStatus == null => context.l10n.enterBill,
+              null when order.billStatus == null =>
+                order.requiresBill
+                    ? context.l10n.enterBill
+                    : context.l10n.addShopBill,
               null => context.l10n.editBill,
             },
             kind: order.billAllowsDelivery

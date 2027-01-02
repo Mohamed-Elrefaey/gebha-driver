@@ -261,6 +261,7 @@ void main() {
           'address': 'الفلل',
           'costMode': 'unknown',
           'itemsTotal': ?market,
+          if (market != null) 'billPhoto': 'orders/1/bill/old2.jpg',
         },
         {'name': 'المكتبة', 'address': 'الفلل', 'costMode': 'paid'},
       ],
@@ -281,6 +282,8 @@ void main() {
       expect(find.text('لتطبيق قديم'), findsNothing);
       // Only the two shops whose cost nobody knew.
       expect(find.text('صوّر الفاتورة'), findsNWidgets(2));
+      // The others can still ask for money.
+      expect(find.text('إضافة حساب'), findsNWidgets(2));
       expect(isEnabled(tester, 'استلمت الأوردر، رايح للعميل'), isFalse);
     });
 
@@ -328,6 +331,40 @@ void main() {
       await endToast(tester);
     });
 
+    testWidgets('a shop that was paid asks for money', (tester) async {
+      DriverOrder paid({int? amount}) => DriverOrderDto.fromMap('1', {
+        'type': 'pickup',
+        'status': 'preparing',
+        'number': 1,
+        'storeName': 'المكتبة',
+        'costMode': 'paid',
+        'deliveryFee': 3100,
+        'total': 3100 + (amount ?? 0),
+        if (amount != null) ...{
+          'itemsTotal': amount,
+          'billStatus': 'open',
+          'billPhoto': 'orders/1/bill/0.jpg',
+        },
+      })!;
+      await open(tester, AppRoutes.order, paid());
+      expect(find.text('الحساب مدفوع، متدفعش حاجة للمحل'), findsOneWidget);
+      // It can leave without a bill.
+      expect(isEnabled(tester, 'استلمت الأوردر، رايح للعميل'), isTrue);
+      await tapText(tester, 'إضافة حساب');
+      await tapText(tester, 'صوّر الفاتورة');
+      await typeAmount(tester, '45');
+      await tapText(tester, 'تأكيد الفاتورة');
+      expect(app.orders.actions, [('bill', '1', 4500)]);
+      expect(app.orders.billShops, [null]);
+      await endToast(tester);
+
+      app.orders.change(() => app.orders.mine = {'1': paid(amount: 4500)});
+      await tester.pumpAndSettle();
+      expect(find.text('الحساب مدفوع، متدفعش حاجة للمحل'), findsNothing);
+      expect(find.textContaining('76\u2069'), findsOneWidget);
+      expect(find.text('عدّل الحساب'), findsOneWidget);
+    });
+
     test('an order from before them needs none', () {
       final old = DriverOrderDto.fromMap('1', {
         ...data(),
@@ -335,7 +372,6 @@ void main() {
         'shops': null,
       })!;
       expect(old.billAllowsDelivery, isTrue);
-      expect(old.canEditBill, isFalse);
     });
   });
 

@@ -114,19 +114,21 @@ class DriverOrder {
     return index < 0 ? null : index;
   }
 
-  bool get _hasBill => type == OrderType.buy || needsBill;
+  /// It cannot leave without one.
+  bool get requiresBill => type == OrderType.buy || needsBill;
 
   bool get hasPendingChange => itemChange?.status == ItemChangeStatus.pending;
 
   /// The server checks the same before the order leaves or is delivered.
   bool get billAllowsDelivery =>
-      !_hasBill ||
+      (billStatus == null && !requiresBill) ||
       billStatus == BillStatus.open ||
       billStatus == BillStatus.approved;
 
-  /// The driver can enter the cost, or correct it until the customer approves.
+  /// The driver can enter the cost, or correct it until the customer approves. A
+  /// pickup shop can ask for money even when the customer said it was paid.
   bool get canEditBill =>
-      _hasBill &&
+      (type == OrderType.buy || type == OrderType.pickup) &&
       (status == OrderStatus.preparing || status == OrderStatus.onTheWay) &&
       billStatus != BillStatus.approved &&
       !hasPendingChange;

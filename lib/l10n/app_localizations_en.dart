@@ -2776,6 +2776,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get vehiclePlace => 'Where it is parked';
 
   @override
+  String get addShopBill => 'Add a bill';
+
+  @override
   String get payShop => 'Pay the shop';
 
   @override

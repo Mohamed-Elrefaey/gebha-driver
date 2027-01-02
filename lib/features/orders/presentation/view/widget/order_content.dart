@@ -71,7 +71,10 @@ class OrderContent extends StatelessWidget {
             ),
           ],
           OrderType.pickup => [
-            if (order.isStorePaid && order.status.isOpen)
+            // Not once a shop asked for money after all.
+            if (order.isStorePaid &&
+                order.itemsTotal == null &&
+                order.status.isOpen)
               StorePaidBanner(
                 hasOutstandingFee: (order.outstandingFee ?? 0) > 0,
               ),
@@ -81,7 +84,7 @@ class OrderContent extends StatelessWidget {
               for (final (index, shop) in order.shops.indexed)
                 PickupShopCard(
                   shop: shop,
-                  onBill: shop.needsBill && order.canEditBill && onBill != null
+                  onBill: order.canEditBill && onBill != null
                       ? () => onBill!(index)
                       : null,
                 ),
